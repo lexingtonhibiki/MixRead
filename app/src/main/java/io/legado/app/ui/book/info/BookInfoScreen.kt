@@ -475,6 +475,7 @@ private fun BookInfoScreenContent(
                                         BookInfoSummary(
                                             book = book,
                                             tocLoadFailed = state.tocLoadFailed,
+                                            onlineTocRefreshFailed = state.onlineTocRefreshFailed,
                                             onRemarkClick = { onIntent(BookInfoIntent.RemarkClick) },
                                             bookSource = state.bookSource,
                                             onJumpToAnotherApp = jumpToAnotherApp,
@@ -1502,6 +1503,7 @@ private fun BookInfoActionCard(
 private fun BookInfoSummary(
     book: BookInfoBookUi,
     tocLoadFailed: Boolean,
+    onlineTocRefreshFailed: Boolean,
     onRemarkClick: () -> Unit,
     bookSource: BookSource?,
     onJumpToAnotherApp: (Uri) -> Unit,
@@ -1531,36 +1533,40 @@ private fun BookInfoSummary(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            AnimatedTextLine(
-                text = stringResource(R.string.read_chapter_total, book.totalChapterNum),
-                style = LegadoTheme.typography.labelMedium,
-                color = LegadoTheme.colorScheme.primary,
-                fontWeight = FontWeight.Bold,
-            )
-            AppText(
-                text = "|",
-                color = LegadoTheme.colorScheme.secondary
-            )
-            AnimatedTextLine(
-                text = when {
-                    book.durChapterIndex == 0 && book.durChapterPos == 0 -> stringResource(R.string.is_unread)
-                    book.durChapterIndex + 1 == book.totalChapterNum && book.totalChapterNum > 0 -> "已读完"
-                    else -> stringResource(R.string.read_chapter_index, book.durChapterIndex + 1)
-                },
-                style = LegadoTheme.typography.labelMedium,
-                color = LegadoTheme.colorScheme.secondary,
-            )
             if (tocLoadFailed) {
-                AppText(
-                    text = " · ",
-                    color = LegadoTheme.colorScheme.secondary
-                )
                 AnimatedTextLine(
                     text = stringResource(R.string.error_load_toc),
                     style = LegadoTheme.typography.labelMedium,
-                    color = LegadoTheme.colorScheme.error
+                    color = LegadoTheme.colorScheme.error,
+                )
+            } else if (book.totalChapterNum > 0) {
+                AnimatedTextLine(
+                    text = stringResource(R.string.read_chapter_total, book.totalChapterNum),
+                    style = LegadoTheme.typography.labelMedium,
+                    color = LegadoTheme.colorScheme.primary,
+                    fontWeight = FontWeight.Bold,
+                )
+                AppText(
+                    text = "|",
+                    color = LegadoTheme.colorScheme.secondary
+                )
+                AnimatedTextLine(
+                    text = when {
+                        book.durChapterIndex == 0 && book.durChapterPos == 0 -> stringResource(R.string.is_unread)
+                        book.durChapterIndex + 1 == book.totalChapterNum -> "已读完"
+                        else -> stringResource(R.string.read_chapter_index, book.durChapterIndex + 1)
+                    },
+                    style = LegadoTheme.typography.labelMedium,
+                    color = LegadoTheme.colorScheme.secondary,
                 )
             }
+        }
+        if (onlineTocRefreshFailed) {
+            AppText(
+                text = stringResource(R.string.error_refresh_toc_cached_available),
+                style = LegadoTheme.typography.labelMedium,
+                color = LegadoTheme.colorScheme.onSurfaceVariant,
+            )
         }
         Spacer(modifier = Modifier.height(4.dp))
         book.remark?.takeIf { it.isNotBlank() }?.let { remark ->

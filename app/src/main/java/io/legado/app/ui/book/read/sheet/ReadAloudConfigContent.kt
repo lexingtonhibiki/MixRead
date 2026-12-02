@@ -32,6 +32,7 @@ import io.legado.app.ui.book.read.ReadBookSheet
 import io.legado.app.ui.book.read.ReadBookUiState
 import io.legado.app.ui.book.readaloud.player.ReadAloudPlayerIntent
 import io.legado.app.ui.book.readaloud.player.ReadAloudPlayerUiState
+import io.legado.app.ui.book.readaloud.player.formatReadAloudSpeedLabel
 import io.legado.app.ui.widget.components.SectionTitle
 import io.legado.app.ui.widget.components.modalBottomSheet.AppModalBottomSheet
 import io.legado.app.ui.widget.components.settingItem.SliderSettingItem
@@ -72,6 +73,7 @@ fun ReadAloudConfigContent(
      * 没有这套宿主，传 false 以免留下点了没反应的死入口。
      */
     bgmSceneActionsEnabled: Boolean = true,
+    bookCastingEnabled: Boolean = true,
 ) {
     val pagerState = rememberPagerState(initialPage = selectedTab, pageCount = { 3 })
     val scope = rememberCoroutineScope()
@@ -247,6 +249,34 @@ fun ReadAloudConfigContent(
                     // 配乐入口都已收进朗读设置，这里留在「引擎与音色」「角色与配乐」两个 tab，
                     // 用户不必在正文和朗读设置之间来回找同一个开关。
                     SectionTitle(stringResource(R.string.read_aloud_section_engine))
+                    TinySwitchSettingItem(
+                        title = stringResource(R.string.flow_sys),
+                        checked = state.readAloudTtsFollowSys,
+                        onCheckedChange = { onIntent(ReadBookIntent.SetReadAloudTtsFollowSys(it)) },
+                    )
+                    if (!state.readAloudTtsFollowSys) {
+                        val currentRate = state.readAloudTtsSpeechRate.toString()
+                        val presetValues = arrayOf("2", "5", "10")
+                        val presetLabels = arrayOf(
+                            stringResource(R.string.mixread_speech_slow),
+                            stringResource(R.string.mixread_speech_normal),
+                            stringResource(R.string.mixread_speech_fast),
+                        )
+                        val custom = currentRate !in presetValues
+                        val displayEntries = if (custom) {
+                            presetLabels + stringResource(
+                                R.string.mixread_speech_custom,
+                                formatReadAloudSpeedLabel(state.readAloudTtsSpeechRate),
+                            )
+                        } else presetLabels
+                        TinyDropdownSettingItem(
+                            title = stringResource(R.string.read_aloud_speed),
+                            selectedValue = currentRate,
+                            displayEntries = displayEntries,
+                            entryValues = if (custom) presetValues + currentRate else presetValues,
+                            onValueChange = { onIntent(ReadBookIntent.SetReadAloudTtsSpeechRate(it.toInt())) },
+                        )
+                    }
                     TinyClickableSettingItem(
                         title = stringResource(R.string.read_aloud_engines_and_voices),
                         description = stringResource(R.string.read_aloud_engines_and_voices_summary),
@@ -459,7 +489,7 @@ fun ReadAloudConfigContent(
                             onIntent(ReadBookIntent.SetMultiRoleCast(it))
                         },
                     )
-                    TinyClickableSettingItem(
+                    if (bookCastingEnabled) TinyClickableSettingItem(
                         title = stringResource(R.string.read_aloud_character_casting),
                         description = stringResource(R.string.book_voice_casting_entry_summary),
                         onClick = { onIntent(ReadBookIntent.OpenBookVoiceCasting) },

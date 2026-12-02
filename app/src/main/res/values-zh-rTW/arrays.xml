@@ -60,6 +60,7 @@
         <item>全域雙頁</item>
         <item>橫向雙頁</item>
         <item>平板/橫向雙页</item>
+        <item>@string/read_page_layout_auto</item>
     </string-array>
 
     <string-array name="progress_bar_behavior_title">

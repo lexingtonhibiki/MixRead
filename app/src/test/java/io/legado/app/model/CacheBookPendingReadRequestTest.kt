@@ -66,4 +66,18 @@ class CacheBookPendingReadRequestTest {
 
         assertFalse(request.preserveReadAloudPosition)
     }
+
+    @Test
+    fun keepsColdOpenCallbackWhenAnotherReadRequestJoinsDownload() {
+        val calls = mutableListOf<String>()
+        val open = mergePendingReadRequest(null, true, false) { calls.add("open") }
+        val refresh = mergePendingReadRequest(open, false, true)
+        val joined = mergePendingReadRequest(refresh, false, true) { calls.add("joined") }
+
+        assertTrue(calls.isEmpty())
+        joined.successCallbacks.forEach { it() }
+        assertEquals(listOf("open", "joined"), calls)
+        assertTrue(joined.resetPageOffset)
+        assertFalse(joined.preserveReadAloudPosition)
+    }
 }

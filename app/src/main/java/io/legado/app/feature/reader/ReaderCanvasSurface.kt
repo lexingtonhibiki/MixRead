@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapShader
 import android.graphics.Paint
 import android.graphics.Shader
+import android.os.Build
 import android.graphics.drawable.Drawable
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -72,6 +73,7 @@ import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
 import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.platform.LocalGraphicsContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
@@ -154,10 +156,12 @@ import io.legado.app.feature.reader.core.transition.ReaderViewportLayerPolicy
 import io.legado.app.feature.reader.core.transition.transforms
 import io.legado.app.feature.reader.platform.ReaderAndroidPaintFactory
 import io.legado.app.feature.reader.platform.ReaderBookmarkBadgeRenderer
+import io.legado.app.feature.reader.platform.ReaderPerfTrace
 import io.legado.app.feature.reader.platform.ReaderPageDecorationDrawCache
 import io.legado.app.feature.reader.platform.ReaderTextBackgroundLoader
 import io.legado.app.ui.theme.LegadoTheme
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -234,6 +238,7 @@ fun ReaderCanvasSurface(
     /** 宿主要求建立选区（全文搜索命中）：旧 View 的命中就是一次真选区，带手柄与菜单。 */
     externalSelections: Flow<ReaderSelection>,
     onVisibleBodyTextPositionProvider: ((() -> ReaderVisibleTextPosition?)?) -> Unit,
+    onMixReadVisiblePagesProvider: ((() -> List<io.legado.app.feature.reader.core.gesture.ReaderPagePlacement>)?) -> Unit = {},
 ) {
     // 所有翻页同步换窗：宿主回调直接返回新窗口，先写入 pending 供绘制与
     // 手势立即使用；宿主 StateFlow 回声（同一实例）或外部窗口变化会将其清除。
@@ -379,6 +384,7 @@ fun ReaderCanvasSurface(
     // `ScrollPageDelegate.onAnimStart/Stop` 会 `autoPager.pause()/resume()`：两者同时写
     // scrollOffset 会叠加成双倍速度，动画期间必须把自动滚屏挂起。
     var scrollMotionActive by remember { mutableStateOf(false) }
+    var readerGestureActive by remember { mutableStateOf(false) }
     var textSelection by remember { mutableStateOf<ReaderSelection?>(null) }
     // API 28+ 的平台放大镜直接采样当前 Compose View；未指定 sourceCenter 时会立即隐藏。
     // 采样点始终是正在移动的文字端点，而不是被把手遮挡的手指位置。
@@ -429,6 +435,11 @@ fun ReaderCanvasSurface(
         } else {
             ReaderPageViewportLayout.paged(window)
         }
+    val latestMixReadPages by rememberUpdatedState { pageViewportLayout().placements }
+    DisposableEffect(onMixReadVisiblePagesProvider) {
+        onMixReadVisiblePagesProvider { latestMixReadPages() }
+        onDispose { onMixReadVisiblePagesProvider(null) }
+    }
     fun selectionEndpointBound(
         selection: ReaderSelection,
         endpoint: ReaderSelectionEndpoint,
@@ -840,6 +851,7 @@ fun ReaderCanvasSurface(
         transitionMode,
         isEInkMode,
         scrollMotionActive,
+        readerGestureActive,
         current.id,
         textSelection,
     ) {
@@ -848,15 +860,21 @@ fun ReaderCanvasSurface(
             autoPageRemainingMillis = ReaderAutoPagePolicy.pageDurationMillis(autoReadSpeedSeconds)
             return@LaunchedEffect
         }
-        if (autoPagePaused) return@LaunchedEffect
+        if (autoPagePaused || textSelection != null) {
+            // A modal may navigate to another page. Restart the reveal interval on return so
+            // its partially revealed predecessor cannot immediately advance the new location.
+            autoRevealPx = 0f
+            return@LaunchedEffect
+        }
         // 滚动动画期间挂起：对照旧 View 的 ReadView.onScrollAnimStart/Stop →
         // autoPager.pause()/resume()，避免 fling / 点击步距与自动滚屏叠加。
-        if (scrollMotionActive) return@LaunchedEffect
+        if (scrollMotionActive || readerGestureActive) return@LaunchedEffect
         if (ReaderAutoPagePolicy.visualMode(isEInkMode) == ReaderAutoPageVisualMode.DISCRETE) {
             // 旧 `AutoPager` 的电子墨水分支：`pause()` 只 removeCallbacks，`resume()` 重新
             // `postDelayed(this, autoReadSpeed * 1000L)` —— **整段重新计时**，不保留剩余时间。
             autoRevealPx = 0f
             delay(autoPageRemainingMillis)
+            if (latestAutoPagePaused || !latestAutoPageActive) return@LaunchedEffect
             autoPageRemainingMillis = ReaderAutoPagePolicy.pageDurationMillis(autoReadSpeedSeconds)
             if (!canTurn(ReaderTurnDirection.NEXT)) latestAutoPageStop() else latestNextPage()
             return@LaunchedEffect
@@ -864,6 +882,7 @@ fun ReaderCanvasSurface(
         var previousFrame = withFrameNanos { it }
         while (true) {
             val frame = withFrameNanos { it }
+            if (latestAutoPagePaused || !latestAutoPageActive) break
             val elapsedMs = (frame - previousFrame) / 1_000_000f
             previousFrame = frame
             if (transitionMode == ReaderTransitionMode.SCROLL) {
@@ -882,10 +901,17 @@ fun ReaderCanvasSurface(
                     ReaderPageNavigator.canTurnNext(window, latestHasNextChapter())
                 )
                 applyScrollResult(result, window)
-                // 滚动模式到书末不自动关闭自动翻页：旧 View 的 AutoPager.computeOffset 在
-                // isScroll 分支只把累计偏移交给 curPage.scroll() 钳制，"失败即 stop"这条
-                // 路径只存在于分页模式的 progress >= height 分支。这里同样保持开关开启态，
-                // 由用户停止，避免翻到书末自动阅读被悄悄关掉。
+                // A missing rendered neighbor may still be loading. Only stop at a real
+                // book boundary, never on a loading placeholder or while a chapter exists.
+                if (ReaderAutoPagePolicy.shouldStopAtScrollEnd(
+                        result.hitBoundary,
+                        page.isPlaceholder,
+                        ReaderPageNavigator.canTurnNext(window, latestHasNextChapter()),
+                    )
+                ) {
+                    latestAutoPageStop()
+                    break
+                }
             } else {
                 val viewport = current.heightPx.toFloat().coerceAtLeast(1f)
                 val delta = viewport /
@@ -969,6 +995,7 @@ fun ReaderCanvasSurface(
             val horizontalReversalSlopPx = viewConfiguration.touchSlop
             awaitEachGesture {
                 val down = awaitFirstDown(requireUnconsumed = false)
+                readerGestureActive = true
                 latestReaderInteraction()
                 pageMotionJob?.cancel()
                 curlRevealJob?.cancel()
@@ -1235,6 +1262,7 @@ fun ReaderCanvasSurface(
                             }
                             continue
                         }
+                        var capturedScroll = false
                         if (!horizontalTurn && !bookmarkDrag && !scrollDrag && total.getDistance() >= pageTouchSlop) {
                             val pull = pullBookmark(
                                 total,
@@ -1253,6 +1281,7 @@ fun ReaderCanvasSurface(
                             }
                             scrollDrag = transitionMode == ReaderTransitionMode.SCROLL &&
                                     ReaderMainAxisPolicy.isVerticalDominant(total.x, total.y)
+                            capturedScroll = scrollDrag
                             horizontalTurn = !bookmarkDrag && !scrollDrag &&
                                     ReaderMainAxisPolicy.isHorizontalDominant(total.x, total.y)
                             if (horizontalTurn) {
@@ -1330,7 +1359,9 @@ fun ReaderCanvasSurface(
                             if (page != null) {
                                 val result = ReaderScrollPolicy.apply(
                                     scrollOffset,
-                                    moveDelta.y,
+                                    if (capturedScroll) {
+                                        total.y - kotlin.math.sign(total.y) * pageTouchSlop
+                                    } else moveDelta.y,
                                     window.previous?.scrollExtentPx ?: 0f,
                                     page.scrollExtentPx,
                                     page.scrollViewportExtentPx(),
@@ -1353,6 +1384,7 @@ fun ReaderCanvasSurface(
                         }
                     }
                 } finally {
+                    readerGestureActive = false
                     longPressJob.cancel()
                     selectionDragHandleCenter = null
                     selectionDragEndpoint = null
@@ -1465,7 +1497,7 @@ fun ReaderCanvasSurface(
                     val hitElement = hitPage?.elementAt(down.position.x, downPageY)
                     val elementHandled = if (
                         hitPage != null && hitElement is ReaderElement.Text &&
-                        hitElement.markingId != null
+                        hitElement.markingId != null && hitElement.mixTokenId == null
                     ) {
                         val markingElements = hitPage.elements
                             .filterIsInstance<ReaderElement.Text>()
@@ -1914,6 +1946,13 @@ private fun ScrollPageStack(
     loadImage: suspend (ReaderElement.Image) -> Bitmap?,
 ) {
     val cache = remember { ScrollPageDrawCache() }
+    val graphicsContext = LocalGraphicsContext.current
+    val recordedPages = remember(graphicsContext) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) ScrollPageGraphicsLayerCache(graphicsContext) else null
+    }
+    DisposableEffect(recordedPages) {
+        onDispose { recordedPages?.clear() }
+    }
     // 角色胶囊只跟主题（深浅模式切换），绝不跟正文/高亮样式取色
     val castColorArgb = LegadoTheme.colorScheme.onSurface.toArgb()
     val castVariantArgb = LegadoTheme.colorScheme.onSurfaceVariant.toArgb()
@@ -1925,26 +1964,35 @@ private fun ScrollPageStack(
         // 预热含下下页：跨页后新进入窗口的 next 页就是上一窗口的 nextPlus，绘制数据
         // 早已就绪。数据构建放 Default 线程——跨页帧主线程对页数据零构建，只有重绘
         // （对照 shutiao 的四页流预热；miss 时的 draw 期同步构建仍是兜底）。
-        listOfNotNull(
-            pageWindow.previous,
+        val pages = listOfNotNull(
             pageWindow.current,
             pageWindow.next,
+            pageWindow.previous,
             pageWindow.nextPlus,
-        ).forEach { page ->
-            val data = cache.peek(page)
-                ?: withContext(Dispatchers.Default) { ScrollPageDrawData(page) }
-                    .also { cache.put(page, it) }
-            val sources = data.textBackgrounds.map { it.image.source }.distinct()
-            val cachedSources = sources.mapNotNull { source ->
-                ReaderTextBackgroundLoader.cached(source)?.let { source to it }
-            }.toMap()
-            if (cachedSources.isNotEmpty()) data.textBackgroundRevision.value++
-            val loadedSources = withContext(Dispatchers.IO) {
-                sources.mapNotNull { source ->
-                    ReaderTextBackgroundLoader.load(source)?.let { source to it }
-                }.toMap()
+        )
+        val missing = pages.filter { cache.peek(it) == null }
+        if (missing.isNotEmpty()) {
+            withContext(Dispatchers.Default) {
+                missing.forEach { page ->
+                    ensureActive()
+                    if (cache.peek(page) == null) cache.keep(page, ScrollPageDrawData(page))
+                }
             }
-            if (loadedSources.isNotEmpty()) data.textBackgroundRevision.value++
+        }
+        // Prepare every neighbouring page before waiting on any of its images.
+        for (page in pages) {
+            val data = cache.peek(page) ?: continue
+            if (data.textBackgrounds.isNotEmpty()) {
+                val sources = data.textBackgrounds.map { it.image.source }.distinct()
+                val missingSources = sources.filter { ReaderTextBackgroundLoader.cached(it) == null }
+                if (missingSources.size < sources.size) data.textBackgroundRevision.value++
+                if (missingSources.isNotEmpty()) {
+                    val loaded = withContext(Dispatchers.IO) {
+                        missingSources.mapNotNull { ReaderTextBackgroundLoader.load(it) }.isNotEmpty()
+                    }
+                    if (loaded) data.textBackgroundRevision.value++
+                }
+            }
             page.elements.filterIsInstance<ReaderElement.Image>().forEach { element ->
                 // The controller owns inline bitmaps in a byte-bounded LRU. Do not retain
                 // another strong reference for every cached draw page.
@@ -1959,41 +2007,57 @@ private fun ScrollPageStack(
     ) {
         // draw 期快照读：页窗口（同步换窗的 pending）变化只重绘不重组；拖拽平移只更新
         // graphicsLayer 变换，draw 块不执行。相邻页的 y 是栈坐标，整画布随层平移偏移。
-        val window = windowProvider()
-        val current = window.current ?: return@Canvas
-        val activeSelection = selectionProvider()
-        fun drawOne(page: ReaderPage, stackOffsetY: Float) {
-            val data = cache.ensure(page)
-            val selectedBounds = if (activeSelection != null || page.searchStart != null) {
-                data.textElements
-                    .filter {
-                        page.isSearchResult(it) ||
-                                activeSelection?.contains(it, page.id.chapterIndex) == true
+        ReaderPerfTrace.section("scroll.draw-stack") {
+            val window = windowProvider()
+            val current = window.current ?: return@section
+            val activeSelection = selectionProvider()
+            fun drawOne(page: ReaderPage, stackOffsetY: Float, slot: String) =
+                ReaderPerfTrace.section("scroll.draw-$slot") {
+                    val data = cache.ensure(page)
+                    val selectedBounds = if (activeSelection != null || page.searchStart != null) {
+                        data.textElements
+                            .filter {
+                                page.isSearchResult(it) ||
+                                        activeSelection?.contains(it, page.id.chapterIndex) == true
+                            }
+                            .map(ReaderElement.Text::bounds)
+                            .mergeSelectionBounds()
+                    } else emptyList()
+                    withTransform({ translate(0f, stackOffsetY) }) {
+                        fun drawPage(scope: androidx.compose.ui.graphics.drawscope.DrawScope) = scope.drawScrollPageContent(
+                            page,
+                            data,
+                            selection,
+                            readAloud,
+                            activeSelection,
+                            selectedBounds,
+                            selectionPreviewStyle,
+                            cachedImage,
+                            castColorArgb,
+                            castVariantArgb,
+                        )
+                        val canRecord = recordedPages != null && drawContext.canvas.nativeCanvas.isHardwareAccelerated &&
+                            activeSelection == null && selectionPreviewStyle == null && !page.isPlaceholder &&
+                            page.searchStart == null && page.readAloudParagraphIndex == null &&
+                            page.widthPx > 0 && page.heightPx > 0 && data.isStaticText
+                        val layer = if (canRecord) {
+                            recordedPages?.layer(page, this, readAloud.toArgb()) { drawPage(this) }
+                        } else null
+                        if (layer != null) {
+                            drawLayer(layer)
+                        } else {
+                            ReaderPerfTrace.marker("scroll.compose-layer.fallback")
+                            drawPage(this)
+                        }
                     }
-                    .map(ReaderElement.Text::bounds)
-                    .mergeSelectionBounds()
-            } else emptyList()
-            withTransform({ translate(0f, stackOffsetY) }) {
-                drawScrollPageContent(
-                    page,
-                    data,
-                    selection,
-                    readAloud,
-                    activeSelection,
-                    selectedBounds,
-                    selectionPreviewStyle,
-                    cachedImage,
-                    castColorArgb,
-                    castVariantArgb,
-                )
-            }
-        }
-        window.previous?.let { drawOne(it, -it.scrollExtentPx) }
-        drawOne(current, 0f)
-        window.next?.let { next ->
-            drawOne(next, current.scrollExtentPx)
-            window.nextPlus?.let { following ->
-                drawOne(following, current.scrollExtentPx + next.scrollExtentPx)
+                }
+            window.previous?.let { drawOne(it, -it.scrollExtentPx, "previous") }
+            drawOne(current, 0f, "current")
+            window.next?.let { next ->
+                drawOne(next, current.scrollExtentPx, "next")
+                window.nextPlus?.let { following ->
+                    drawOne(following, current.scrollExtentPx + next.scrollExtentPx, "nextPlus")
+                }
             }
         }
     }
@@ -2051,7 +2115,7 @@ private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawScrollPageConte
             // 链接下划线仍由原生 Paint 绘制。
             paint.isUnderlineText = (e.style.nativeUnderline && e.style.underline == null) ||
                     e.drawsLinkUnderline
-            native.drawText(e.value, e.bounds.left, e.baselinePx, paint)
+            drawMixReadText(native, e, paint)
         }
 
         is ReaderElement.Image -> cachedImage(e)?.let { bitmap ->
@@ -2778,7 +2842,7 @@ private fun ReaderPageCanvas(
                 // 链接下划线仍按旧版优先（`TextHtmlColumn.draw` 的 isUnderlineText）。
                 paint.isUnderlineText = (e.style.nativeUnderline && e.style.underline == null) ||
                         e.drawsLinkUnderline
-                native.drawText(e.value, e.bounds.left, e.baselinePx, paint)
+                drawMixReadText(native, e, paint)
             }
             is ReaderElement.Image -> images[e]?.let { bitmap ->
                 ReaderImageDrawLayout.forElement(e, bitmap.width, bitmap.height)?.let { layout ->
@@ -2842,6 +2906,42 @@ private fun ReaderPageCanvas(
         native.restoreToCount(contentClipSave)
         if (drawDecoration) drawPageDecoration(native, page, tipPaints, badgeImage)
     }
+}
+
+/** Draw the hint inside the extra ascent reserved by the chapter measurer in both page modes. */
+private fun drawMixReadText(canvas: android.graphics.Canvas, element: ReaderElement.Text, paint: Paint) {
+    val token = element.mixTokenId != null
+    // The lookup affordance belongs to the English text and survives hint fading.
+    val bodyPaint = if (token) Paint(paint).apply { isUnderlineText = false } else paint
+    val textX = if (token) {
+        element.bounds.left + (element.bounds.width - paint.measureText(element.value)).coerceAtLeast(0f) / 2f
+    } else element.bounds.left
+    canvas.drawText(element.value, textX, element.baselinePx, bodyPaint)
+    if (token) {
+        val underlinePaint = Paint(paint).apply {
+            isUnderlineText = false
+            isStrikeThruText = false
+            clearShadowLayer()
+            alpha = (alpha * 0.30f).roundToInt()
+            strokeWidth = (textSize * 0.035f).coerceAtLeast(0.7f)
+            strokeCap = Paint.Cap.ROUND
+        }
+        val underlineY = element.baselinePx + paint.textSize * 0.12f
+        canvas.drawLine(textX, underlineY, textX + paint.measureText(element.value), underlineY, underlinePaint)
+    }
+    val hint = element.hint?.takeIf { token && element.hintHeightPx > 0f && it.isNotBlank() } ?: return
+    val hintPaint = Paint(paint).apply {
+        textSize = element.hintFontSizePx
+        isUnderlineText = false
+        isStrikeThruText = false
+        clearShadowLayer()
+        alpha = (alpha * 0.58f * element.hintOpacity.coerceIn(0f, 1f)).roundToInt()
+    }
+    val bodyTop = element.baselinePx + paint.fontMetrics.ascent
+    val gap = element.hintSpacingPx
+    val hintBaseline = bodyTop - gap - hintPaint.fontMetrics.descent
+    val center = (element.bounds.left + element.bounds.right) / 2f
+    canvas.drawText(hint, center - hintPaint.measureText(hint) / 2f, hintBaseline, hintPaint)
 }
 
 private fun ReaderPage.withoutSelectionDecorations(selection: ReaderSelection): ReaderPage = copy(
@@ -2958,7 +3058,7 @@ private fun ReaderPage.isSearchResult(text: ReaderElement.Text): Boolean {
     val start = searchStart ?: return false
     val end = searchEndInclusive ?: return false
     if (text.emphasized != searchIsTitle) return false
-    val textEnd = text.chapterPosition + text.value.length - 1
+    val textEnd = text.chapterPosition + text.semanticLength - 1
     return text.chapterPosition <= maxOf(start, end) && textEnd >= minOf(start, end)
 }
 

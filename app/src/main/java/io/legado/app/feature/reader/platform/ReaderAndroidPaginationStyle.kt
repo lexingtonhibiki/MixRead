@@ -6,6 +6,7 @@ import io.legado.app.feature.reader.core.model.ReaderEmphasisUnderline
 import io.legado.app.feature.reader.core.layout.ReaderColumnMode
 import io.legado.app.feature.reader.core.layout.ReaderPageUnderline
 import io.legado.app.feature.reader.core.source.ReaderTitleSegmentation
+import kotlin.math.ceil
 
 /** Immutable-per-pagination Android shaping input, independent of the legacy page model. */
 data class ReaderAndroidPaginationStyle(
@@ -31,6 +32,7 @@ data class ReaderAndroidPaginationStyle(
     val columnMode: ReaderColumnMode = ReaderColumnMode.SINGLE,
     val isTablet: Boolean = false,
     val isScroll: Boolean = false,
+    val adaptiveMinViewportWidthPx: Int = Int.MAX_VALUE,
     val textBottomJustify: Boolean = false,
     val pageUnderline: ReaderPageUnderline? = null,
     val emphasisUnderlineStyle: ReaderEmphasisUnderline? = null,
@@ -42,6 +44,12 @@ data class ReaderAndroidPaginationStyle(
      */
     val excludeActionImages: Boolean = false,
 ) {
-    fun columnCount(widthPx: Int, heightPx: Int): Int =
-        columnMode.columnCount(widthPx, heightPx, isTablet, isScroll)
+    fun columnCount(widthPx: Int, heightPx: Int, horizontalContentPaddingPx: Int): Int {
+        val columnPadding = paddingLeftPx + paddingRightPx + horizontalContentPaddingPx
+        val readableColumnWidth = ceil(bodyPaint.textSize * 20).toInt() + columnPadding
+        return columnMode.columnCount(
+            widthPx, heightPx, isTablet, isScroll,
+            adaptiveMinWidthPx = maxOf(adaptiveMinViewportWidthPx, readableColumnWidth * 2),
+        )
+    }
 }

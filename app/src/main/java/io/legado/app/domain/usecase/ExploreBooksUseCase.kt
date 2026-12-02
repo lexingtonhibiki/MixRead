@@ -27,7 +27,7 @@ class ExploreBooksUseCase(
         val request = resolveRequest(sourceUrl, moduleUrl, args, key)
         val books = gateway.exploreBooks(request.source, request.url, page, key = key)
         if (books.isNotEmpty()) gateway.saveSearchBooks(books)
-        ExploreResult(request.url, books)
+        ExploreResult(request.url, books, gateway.canPaginate(request.source, request.url))
     }
 
     suspend fun executeForRanking(
@@ -38,7 +38,8 @@ class ExploreBooksUseCase(
         val request = resolveRequest(sourceUrl, moduleUrl, args)
         var books = gateway.exploreBooks(request.source, request.url, page = 1)
         var page = 1
-        while (books.size < MAX_RANKING_BOOKS && page < MAX_RANKING_PAGES) {
+        val canPaginate = gateway.canPaginate(request.source, request.url)
+        while (canPaginate && books.size < MAX_RANKING_BOOKS && page < MAX_RANKING_PAGES) {
             page++
             val next = try {
                 gateway.exploreBooks(request.source, request.url, page)
@@ -72,7 +73,11 @@ class ExploreBooksUseCase(
         return ExploreRequest(source, url)
     }
 
-    data class ExploreResult(val resolvedUrl: String, val books: List<SearchBook>)
+    data class ExploreResult(
+        val resolvedUrl: String,
+        val books: List<SearchBook>,
+        val canPaginate: Boolean,
+    )
 
     private data class ExploreRequest(
         val source: BookSource,

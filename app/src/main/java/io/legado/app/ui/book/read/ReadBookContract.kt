@@ -235,6 +235,7 @@ data class ReadBookUiState(
     val durChapterPos: Int = 0,
     val isLocalBook: Boolean = true,
     val msg: String? = null,
+    val loadFailure: String? = null,
     val isInitFinish: Boolean = false,
     val activeReminder: ReminderUiState? = null,
     // Search
@@ -554,6 +555,7 @@ sealed interface ReadBookIntent {
 
     // Content operations
     data object RefreshCurrentChapter : ReadBookIntent
+    data object RetryCurrentChapter : ReadBookIntent
     data object RefreshAllChapters : ReadBookIntent
     data object RefreshContentAfter : ReadBookIntent
     data class ChangeReplaceRule(val enabled: Boolean) : ReadBookIntent

@@ -92,6 +92,28 @@ class NormalizeConfigMapTest {
     }
 
     @Test
+    fun `本地恢复保留设备的 WebDAV 设置`() {
+        val result = normalizeConfigMap(
+            map = mapOf(
+                PreferKey.webDavUrl to "https://example.invalid",
+                PreferKey.webDavDir to "remote",
+                PreferKey.webDavAccount to "account",
+                PreferKey.webDavPassword to "encrypted",
+                PreferKey.syncBookProgress to true,
+                PreferKey.syncBookProgressPlus to true,
+                PreferKey.autoCheckNewBackup to true,
+                PreferKey.backupSyncMode to "both",
+                PreferKey.readBrightnessMode to "1",
+            ),
+            keyIsNotIgnore = { true },
+            decryptWebDavPassword = { error("Local restore must leave credentials untouched") },
+            hasLocalWebDavPassword = false,
+            fromLocal = true,
+        )
+        assertEquals(mapOf(PreferKey.readBrightnessMode to "1"), result)
+    }
+
+    @Test
     fun `旧版 bookInfoBackgroundBlur 补写两个新背景键`() {
         val result = normalize(mapOf(PreferKey.bookInfoBackgroundBlur to "blur"))
         assertEquals("blur", result[PreferKey.bookInfoBackgroundBlur])

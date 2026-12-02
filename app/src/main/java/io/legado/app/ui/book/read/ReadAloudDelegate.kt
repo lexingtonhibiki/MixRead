@@ -117,6 +117,7 @@ class ReadAloudDelegate(
                         bgmVolume = io.legado.app.help.readaloud.cast.BgmPoolStore.volume(),
                         defaultReadAloudInterface = prefs.defaultInterface,
                         preDownloadNum = host.preDownloadNum,
+                        preSynthesisConcurrency = prefs.ttsPreSynthesisConcurrency,
                         audioCacheCleanTime = prefs.audioCacheCleanTime,
                         readAloudParagraphInterval = prefs.ttsParagraphInterval,
                     )
@@ -439,22 +440,27 @@ class ReadAloudDelegate(
     }
 
     fun setTtsFollowSys(value: Boolean) {
-        updateSettings { it.copy(ttsFollowSys = value) }
+        scope.launch {
+            readAloudSettingsRepository.update { it.copy(ttsFollowSys = value) }
+            ReadAloud.upTtsSpeechRate(context)
+        }
         host.updateState { it.copy(readAloudTtsFollowSys = value) }
     }
 
     fun setTtsTimer(value: Int) {
         val timer = PlaybackTimer.normalize(value)
-        ReadAloud.setTimer(context, timer)
-        // 两种定时互斥：设分钟定时即切到分钟模式并清掉章节配额
-        updateSettings {
-            it.copy(
-                ttsTimer = timer,
-                timerMode = ReadAloudTimerMode.Minute.storageValue,
-                timerChapters = 0,
-            )
+        val revision = java.util.UUID.randomUUID().toString()
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            readAloudSettingsRepository.update {
+                it.copy(
+                    ttsTimer = timer,
+                    timerMode = ReadAloudTimerMode.Minute.storageValue,
+                    timerChapters = 0,
+                    timerRevision = revision,
+                )
+            }
+            ReadAloud.setTimer(context, timer, revision)
         }
-        ReadAloud.setTimerChapters(context, 0)
         host.updateState {
             it.copy(
                 readAloudTtsTimer = timer,
@@ -470,18 +476,25 @@ class ReadAloudDelegate(
     }
 
     fun setTimerMode(mode: ReadAloudTimerMode) {
-        val prefs = readAloudSettingsRepository.currentSettings
-        val minutes = if (mode == ReadAloudTimerMode.Minute) prefs.ttsTimer else 0
-        val chapters = if (mode == ReadAloudTimerMode.Chapter) prefs.timerChapters else 0
-        updateSettings {
-            it.copy(
-                timerMode = mode.storageValue,
-                ttsTimer = minutes,
-                timerChapters = chapters,
-            )
+        val state = host.uiState
+        val minutes = if (mode == ReadAloudTimerMode.Minute) state.readAloudTtsTimer else 0
+        val chapters = if (mode == ReadAloudTimerMode.Chapter) state.readAloudTimerChapters else 0
+        val revision = java.util.UUID.randomUUID().toString()
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            readAloudSettingsRepository.update {
+                it.copy(
+                    timerMode = mode.storageValue,
+                    ttsTimer = minutes,
+                    timerChapters = chapters,
+                    timerRevision = revision,
+                )
+            }
+            if (mode == ReadAloudTimerMode.Minute) {
+                ReadAloud.setTimer(context, minutes, revision)
+            } else {
+                ReadAloud.setTimerChapters(context, chapters, revision)
+            }
         }
-        ReadAloud.setTimer(context, minutes)
-        ReadAloud.setTimerChapters(context, chapters)
         host.updateState {
             it.copy(
                 readAloudTimerMode = mode.storageValue,
@@ -493,16 +506,18 @@ class ReadAloudDelegate(
 
     fun setTimerChapters(value: Int) {
         val chapters = PlaybackTimer.normalizeChapters(value)
-        ReadAloud.setTimerChapters(context, chapters)
-        updateSettings {
-            it.copy(
-                timerChapters = chapters,
-                timerMode = ReadAloudTimerMode.Chapter.storageValue,
-                ttsTimer = 0,
-            )
+        val revision = java.util.UUID.randomUUID().toString()
+        scope.launch(start = CoroutineStart.UNDISPATCHED) {
+            readAloudSettingsRepository.update {
+                it.copy(
+                    timerChapters = chapters,
+                    timerMode = ReadAloudTimerMode.Chapter.storageValue,
+                    ttsTimer = 0,
+                    timerRevision = revision,
+                )
+            }
+            ReadAloud.setTimerChapters(context, chapters, revision)
         }
-        // 切到章节模式要同时停掉正在跑的分钟倒计时
-        ReadAloud.setTimer(context, 0)
         host.updateState {
             it.copy(
                 readAloudTimerChapters = chapters,

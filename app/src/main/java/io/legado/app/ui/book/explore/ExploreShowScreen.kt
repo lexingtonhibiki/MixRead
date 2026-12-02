@@ -166,7 +166,7 @@ fun ExploreShowScreen(
     val isGridMode = state.layoutState == 1
     val hazeState = remember { HazeState() }
     val showLoadMoreFooter = !state.isRefreshing &&
-        (state.isLoading || state.errorMsg != null || state.isEnd)
+        (state.isLoading || state.errorMsg != null || (state.isEnd && state.canForceLoad))
     val canLoadMore = state.books.isNotEmpty() &&
         !state.isLoading &&
         !state.isRefreshing &&

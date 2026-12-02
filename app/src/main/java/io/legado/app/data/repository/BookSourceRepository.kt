@@ -4,11 +4,17 @@ import io.legado.app.data.dao.BookSourceDao
 import io.legado.app.data.entities.BookSource
 import io.legado.app.data.entities.BookSourcePart
 import io.legado.app.help.source.SourceHelp
+import io.legado.app.model.webBook.WikisourceClassics
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.withContext
 
 class BookSourceRepository(private val bookSourceDao: BookSourceDao) {
+
+    suspend fun restoreBuiltInClassics(): Boolean = withContext(Dispatchers.IO) {
+        bookSourceDao.appendIfAbsent(WikisourceClassics.newSource())
+    }
 
     fun flowAll(): Flow<List<BookSourcePart>> {
         return bookSourceDao.flowAll()
@@ -38,6 +44,21 @@ class BookSourceRepository(private val bookSourceDao: BookSourceDao) {
         return withContext(Dispatchers.IO) {
             bookSourceDao.getBookSource(sourceUrl)
         }
+    }
+
+    /** Look up only imported URLs; keep each statement below older SQLite bind limits. */
+    suspend fun findExistingForImport(sources: List<BookSource>): Map<String, BookSource> =
+        withContext(Dispatchers.IO) {
+            buildMap {
+                sources.asSequence().map { it.bookSourceUrl }.distinct().chunked(250).forEach { urls ->
+                    ensureActive()
+                    for (source in bookSourceDao.getBookSources(urls)) put(source.bookSourceUrl, source)
+                }
+            }
+        }
+
+    suspend fun importSources(sources: List<BookSource>) = withContext(Dispatchers.IO) {
+        SourceHelp.insertBookSource(*sources.toTypedArray())
     }
 
     suspend fun getBookSourcePart(sourceUrl: String): BookSourcePart? {

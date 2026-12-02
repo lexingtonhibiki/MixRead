@@ -505,7 +505,9 @@ fun BookshelfScreen(
         }
     }
 
-    val currentGroupName by remember { derivedStateOf { uiState.currentGroupName } }
+    val currentGroupName = uiState.currentGroupName?.let { name ->
+        uiState.groups.firstOrNull { it.groupId == uiState.selectedGroupId }?.displayName() ?: name
+    }
 
     PredictiveBackHandler(enabled = bookGroupStyle == 2 && !isInFolderRoot && !isEditMode) { progress ->
         try {
@@ -779,9 +781,7 @@ fun BookshelfScreen(
                         ) {
                             val selectedTabIndex =
                                 pagerState.currentPage.coerceIn(0, uiState.groups.size - 1)
-                            val tabTitles = remember(uiState.groups) {
-                                uiState.groups.map { it.groupName }
-                            }
+                            val tabTitles = uiState.groups.map { it.displayName() }
 
                             AppTabRow(
                                 tabTitles = tabTitles,
@@ -814,7 +814,7 @@ fun BookshelfScreen(
                                     ) { dismiss ->
                                         uiState.groups.forEachIndexed { index, group ->
                                             RoundDropdownMenuItem(
-                                                text = group.groupName,
+                                                text = group.displayName(),
                                                 onClick = {
                                                     if (uiState.isSearch) {
                                                         onIntent(BookshelfIntent.ChangeGroup(group.groupId))
@@ -862,7 +862,7 @@ fun BookshelfScreen(
 
                                                 allGroup?.let { group ->
                                                     RoundDropdownMenuItem(
-                                                        text = group.groupName,
+                                                        text = group.displayName(),
                                                         onClick = {
                                                             onIntent(BookshelfIntent.ChangeGroup(group.groupId))
                                                             dismiss()
@@ -881,7 +881,7 @@ fun BookshelfScreen(
 
                                                 hiddenGroups.forEach { group ->
                                                     RoundDropdownMenuItem(
-                                                        text = group.groupName,
+                                                        text = group.displayName(),
                                                         onClick = {
                                                             onIntent(BookshelfIntent.ChangeGroup(group.groupId))
                                                             dismiss()
@@ -1251,7 +1251,7 @@ fun BookshelfScreen(
                         ) { dismiss ->
                             uiState.groups.forEach { group ->
                                 RoundDropdownMenuItem(
-                                    text = group.groupName,
+                                    text = group.displayName(),
                                     onClick = {
                                         val targetIndex =
                                             uiState.groups.indexOfFirst { it.groupId == group.groupId }

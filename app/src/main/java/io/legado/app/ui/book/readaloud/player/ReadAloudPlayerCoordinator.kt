@@ -11,6 +11,10 @@ import io.legado.app.domain.model.readaloud.ContentSplitPolicies
 import io.legado.app.domain.model.readaloud.ReadAloudSessionStatus
 import io.legado.app.domain.model.settings.ReadAloudContentSplitMode
 import io.legado.app.domain.model.settings.ReadAloudTimerMode
+import io.legado.app.domain.model.readaloud.TtsEngineDescriptor
+import io.legado.app.help.readaloud.playback.SystemTtsVoiceCatalog
+import io.legado.app.lib.dialogs.SelectItem
+import io.legado.app.utils.GSON
 import io.legado.app.feature.reader.core.readaloud.ReaderReadAloudChapter
 import io.legado.app.model.ReadAloud
 import io.legado.app.model.ReadAloudSessionStore
@@ -34,6 +38,7 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.merge
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
@@ -60,7 +65,11 @@ class ReadAloudPlayerCoordinator(
      * 改变快照内容。这里去重，避免每次进度事件都让下游 `flatMapLatest` 重新订阅 Room 章节流、
      * 重建目录列表实例（对照 `AudioPlayCoordinator.chapters` 的同名处理）。
      */
-    private val bookState = merge(bookChanges, refreshRequests, configChanges)
+    private val sessionIdentityChanges = sessionStore.state
+        .map { Triple(it.status, it.playback.bookUrl, it.playback.chapterIndex) }
+        .distinctUntilChanged()
+        .map { Unit }
+    private val bookState = merge(bookChanges, refreshRequests, configChanges, sessionIdentityChanges)
         .map { snapshotBook() }
         .distinctUntilChanged()
 
@@ -79,7 +88,7 @@ class ReadAloudPlayerCoordinator(
                     )
                 }.toImmutableList()
                 book to sourceChapters
-            }
+            }.onStart { emit(book to persistentListOf()) }
         }
     }
 
@@ -89,17 +98,20 @@ class ReadAloudPlayerCoordinator(
         readAloudSettingsGateway.settings,
     ) { session, (book, chapters), settings ->
         val playback = session.playback
+        val bookMatches = !BaseReadAloudService.isRun || book.bookUrl == playback.bookUrl
+        val chapterMatches = bookMatches &&
+            (!BaseReadAloudService.isRun || book.chapterIndex == playback.chapterIndex)
         ReadAloudPlayerSourceState(
-            bookUrl = book.bookUrl,
-            bookName = book.bookName,
-            author = book.author,
-            coverPath = book.coverPath,
-            sourceOrigin = book.sourceOrigin,
-            chapterIndex = book.chapterIndex,
-            chapterTitle = book.chapterTitle,
-            chapters = chapters,
-            chapterText = book.chapterText,
-            textLines = book.textLines,
+            bookUrl = if (bookMatches) book.bookUrl else playback.bookUrl,
+            bookName = if (bookMatches) book.bookName else "",
+            author = if (bookMatches) book.author else "",
+            coverPath = if (bookMatches) book.coverPath else null,
+            sourceOrigin = if (bookMatches) book.sourceOrigin else null,
+            chapterIndex = if (chapterMatches) book.chapterIndex else playback.chapterIndex,
+            chapterTitle = if (chapterMatches) book.chapterTitle else playback.chapterTitle,
+            chapters = if (bookMatches) chapters else persistentListOf(),
+            chapterText = if (chapterMatches) book.chapterText else "",
+            textLines = if (chapterMatches) book.textLines else persistentListOf(),
             chapterPosition = playback.chapterPosition,
             chapterLength = playback.chapterLength.coerceAtLeast(1),
             playbackText = playback.text,
@@ -152,17 +164,25 @@ class ReadAloudPlayerCoordinator(
     private var chapterSnapshotCache: ChapterSnapshot? = null
 
     private fun snapshotBook(): BookState {
-        val book = ReadBook.book
-        val input = ReadBook.readerChapterInputWindow.current
+        val playback = sessionStore.state.value.playback
+        val book = ReadBook.book?.takeIf {
+            !BaseReadAloudService.isRun || playback.bookUrl.isNotEmpty() && it.bookUrl == playback.bookUrl
+        }
+        val input = if (BaseReadAloudService.isRun) {
+            ReadBook.readerChapterInputFor(playback.chapterIndex)
+                ?.takeIf { it.book.bookUrl == book?.bookUrl }
+        } else {
+            ReadBook.readerChapterInputWindow.current
+        }
         val chapter = input?.let(::chapterSnapshot)
         return BookState(
-            bookUrl = book?.bookUrl.orEmpty(),
+            bookUrl = if (BaseReadAloudService.isRun) playback.bookUrl else book?.bookUrl.orEmpty(),
             bookName = book?.name.orEmpty(),
             author = book?.author.orEmpty(),
             coverPath = book?.getDisplayCover(),
             sourceOrigin = book?.origin,
-            chapterIndex = chapter?.chapterIndex ?: -1,
-            chapterTitle = chapter?.title.orEmpty(),
+            chapterIndex = chapter?.chapterIndex ?: playback.chapterIndex,
+            chapterTitle = chapter?.title ?: playback.chapterTitle,
             chapterText = input?.source?.semanticContent.orEmpty(),
             textLines = chapter?.textLines ?: persistentListOf(),
         )
@@ -240,50 +260,67 @@ class ReadAloudPlayerCoordinator(
         ReadAloud.upTtsSpeechRate(application)
     }
 
+    suspend fun setFollowSystemSpeechRate(value: Boolean) {
+        readAloudSettingsGateway.update { it.copy(ttsFollowSys = value) }
+        ReadAloud.upTtsSpeechRate(application)
+    }
+
+    suspend fun systemTtsEngines(): List<TtsEngineDescriptor> =
+        SystemTtsVoiceCatalog(application).getEngines()
+
+    suspend fun selectSystemTtsEngine(id: String, label: String) {
+        val value = if (id.isEmpty()) null else GSON.toJson(SelectItem(label, id))
+        readAloudSettingsGateway.update { it.copy(ttsEngine = value) }
+        ReadAloud.upReadAloudClass()
+    }
+
     suspend fun setTimer(minutes: Int) {
         val timer = PlaybackTimer.normalize(minutes)
+        val revision = java.util.UUID.randomUUID().toString()
         readAloudSettingsGateway.update {
             it.copy(
                 ttsTimer = timer,
                 timerMode = ReadAloudTimerMode.Minute.storageValue,
                 // 两种模式互斥：切到分钟模式时清掉章节配额，避免两个倒计时同时生效
                 timerChapters = 0,
+                timerRevision = revision,
             )
         }
-        ReadAloud.setTimer(application, timer)
+        ReadAloud.setTimer(application, timer, revision)
     }
 
     /** 切换定时模式；切过去的模式若没设过值，等于关闭定时。 */
     suspend fun setTimerMode(mode: ReadAloudTimerMode) {
+        val revision = java.util.UUID.randomUUID().toString()
         readAloudSettingsGateway.update {
             it.copy(
                 timerMode = mode.storageValue,
                 ttsTimer = if (mode == ReadAloudTimerMode.Chapter) 0 else it.ttsTimer,
                 timerChapters = if (mode == ReadAloudTimerMode.Minute) 0 else it.timerChapters,
+                timerRevision = revision,
             )
         }
         val settings = readAloudSettingsGateway.currentSettings
-        ReadAloud.setTimer(
-            application,
-            if (mode == ReadAloudTimerMode.Minute) settings.ttsTimer else 0,
-        )
-        ReadAloud.setTimerChapters(
-            application,
-            if (mode == ReadAloudTimerMode.Chapter) settings.timerChapters else 0,
-        )
+        if (mode == ReadAloudTimerMode.Minute) {
+            ReadAloud.setTimer(application, settings.ttsTimer, revision)
+        } else {
+            ReadAloud.setTimerChapters(application, settings.timerChapters, revision)
+        }
     }
 
     /** 章节定时剩余章数；0 关闭。 */
     suspend fun setTimerChapters(chapters: Int) {
         val quota = PlaybackTimer.normalizeChapters(chapters)
+        val revision = java.util.UUID.randomUUID().toString()
         readAloudSettingsGateway.update {
             it.copy(
                 timerChapters = quota,
                 timerMode = ReadAloudTimerMode.Chapter.storageValue,
                 ttsTimer = 0,
+                timerRevision = revision,
             )
         }
-        ReadAloud.setTimerChapters(application, quota)
+        ReadAloud.setTimerChapters(application, quota, revision)
     }
 
     /** 分钟定时到点后是否读完本章再停。 */
@@ -372,9 +409,9 @@ internal const val READ_ALOUD_SPEED_MAX = 80
 internal fun coerceReadAloudSpeed(value: Int): Int =
     value.coerceIn(READ_ALOUD_SPEED_MIN, READ_ALOUD_SPEED_MAX)
 
-/** 语速显示文本，如 20 -> "2.0"、15 -> "1.5"，与播放器 valueLabel 格式化一致。 */
+/** 与系统及 HTTP 朗读服务使用的 (setting + 5) / 10 倍速一致。 */
 internal fun formatReadAloudSpeedLabel(speed: Int): String {
-    val display = speed / 10f
+    val display = (speed + 5) / 10f
     return if (display == display.roundToInt().toFloat()) {
         "${display.roundToInt()}.0"
     } else {

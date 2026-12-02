@@ -1,5 +1,7 @@
 package io.legado.app.domain.gateway
 
+import io.legado.app.domain.model.settings.MixReadAppearance
+
 sealed interface ReadStyleMutation {
     data class IntValue(val key: ReadStyleIntKey, val value: Int) : ReadStyleMutation
     data class FloatValue(val key: ReadStyleFloatKey, val value: Float) : ReadStyleMutation
@@ -7,6 +9,7 @@ sealed interface ReadStyleMutation {
     data class StringValue(val key: ReadStyleStringKey, val value: String) : ReadStyleMutation
     data class ColorValue(val key: ReadStyleColorKey, val value: Int) : ReadStyleMutation
     data class Background(val type: Int, val value: String) : ReadStyleMutation
+    data class Appearance(val preset: MixReadAppearance) : ReadStyleMutation
 }
 
 enum class ReadStyleIntKey {

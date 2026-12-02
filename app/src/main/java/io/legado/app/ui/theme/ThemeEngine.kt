@@ -6,6 +6,7 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.ui.graphics.Color
+import io.legado.app.domain.model.settings.MixReadAppearance
 import io.legado.app.lib.theme.primaryColor
 import io.legado.app.ui.theme.ThemeResolver.resolvePaletteStyle
 import io.legado.app.ui.theme.colorScheme.AugustColorScheme
@@ -14,6 +15,7 @@ import io.legado.app.ui.theme.colorScheme.ElinkColorScheme
 import io.legado.app.ui.theme.colorScheme.GRColorScheme
 import io.legado.app.ui.theme.colorScheme.KoharuColorScheme
 import io.legado.app.ui.theme.colorScheme.LemonColorScheme
+import io.legado.app.ui.theme.colorScheme.MixReadColorScheme
 import io.legado.app.ui.theme.colorScheme.MujikaColorScheme
 import io.legado.app.ui.theme.colorScheme.PhoebeColorScheme
 import io.legado.app.ui.theme.colorScheme.SoraColorScheme
@@ -36,6 +38,8 @@ object ThemeEngine {
         AppThemeMode.Phoebe to PhoebeColorScheme,
         AppThemeMode.Mujika to MujikaColorScheme,
         AppThemeMode.Transparent to TransparentColorScheme,
+        AppThemeMode.XuanPaper to MixReadColorScheme(MixReadAppearance.XuanPaper),
+        AppThemeMode.Terminal to MixReadColorScheme(MixReadAppearance.Terminal),
     )
 
     fun getColorScheme(

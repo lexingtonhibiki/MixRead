@@ -327,21 +327,23 @@ object ReadAloud {
         }
     }
 
-    fun setTimer(context: Context, minute: Int) {
+    fun setTimer(context: Context, minute: Int, revision: String) {
         if (BaseReadAloudService.isRun) {
             val intent = Intent(context, aloudClass)
             intent.action = IntentAction.setTimer
             intent.putExtra("minute", PlaybackTimer.normalize(minute))
+            intent.putExtra("timerRevision", revision)
             context.startForegroundServiceCompat(intent)
         }
     }
 
     /** 章节定时剩余章数；0 关闭。走独立 action，避免清掉分钟倒计时。 */
-    fun setTimerChapters(context: Context, chapters: Int) {
+    fun setTimerChapters(context: Context, chapters: Int, revision: String) {
         if (BaseReadAloudService.isRun) {
             val intent = Intent(context, aloudClass)
             intent.action = IntentAction.setTimerChapters
             intent.putExtra("chapters", PlaybackTimer.normalizeChapters(chapters))
+            intent.putExtra("timerRevision", revision)
             context.startForegroundServiceCompat(intent)
         }
     }

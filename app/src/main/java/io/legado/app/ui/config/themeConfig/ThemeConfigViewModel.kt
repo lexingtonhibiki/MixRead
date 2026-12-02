@@ -9,10 +9,15 @@ import io.legado.app.domain.gateway.AppShellSettingsGateway
 import io.legado.app.domain.gateway.CoverSettingsGateway
 import io.legado.app.domain.gateway.LabSettingsGateway
 import io.legado.app.domain.gateway.ReadSettingsGateway
+import io.legado.app.domain.gateway.ReadStyleGateway
+import io.legado.app.domain.gateway.ReadStyleMutation
 import io.legado.app.domain.gateway.ThemeSettingsGateway
 import io.legado.app.domain.model.settings.AppShellSettings
 import io.legado.app.domain.model.settings.CoverSettings
+import io.legado.app.domain.model.settings.MixReadAppearance
 import io.legado.app.domain.model.settings.ThemeSettings
+import io.legado.app.ui.book.read.ConfigUpdateAction
+import io.legado.app.ui.book.read.ReadConfigUpdateBus
 import io.legado.app.ui.main.MainDestination
 import io.legado.app.utils.FileDoc
 import io.legado.app.utils.FileUtils
@@ -43,6 +48,7 @@ class ThemeConfigViewModel(
     private val readSettingsGateway: ReadSettingsGateway,
     private val themeSettingsGateway: ThemeSettingsGateway,
     private val labSettingsGateway: LabSettingsGateway,
+    private val readStyleGateway: ReadStyleGateway,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(
@@ -249,6 +255,15 @@ class ThemeConfigViewModel(
                     containerOpacity = if (value == "13") 0 else it.containerOpacity,
                 )
             }
+            MixReadAppearance.fromValue(value)?.let { preset ->
+                readStyleGateway.updateCurrentStyle(ReadStyleMutation.Appearance(preset))
+                readStyleGateway.save()
+                ReadConfigUpdateBus.post(setOf(
+                    ConfigUpdateAction.UpdateBackground,
+                    ConfigUpdateAction.UpdateStyle,
+                    ConfigUpdateAction.UpdateSystemUi,
+                ))
+            }
         }
     }
 
@@ -257,7 +272,9 @@ class ThemeConfigViewModel(
             themeSettingsGateway.update {
                 it.copy(
                     useMiuixMonet = enabled,
-                    appTheme = if (enabled && it.appTheme != "0" && it.appTheme != "12") {
+                    appTheme = if (enabled && it.appTheme != "0" && it.appTheme != "12" &&
+                        MixReadAppearance.fromValue(it.appTheme) == null
+                    ) {
                         "0"
                     } else {
                         it.appTheme

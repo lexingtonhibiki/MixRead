@@ -107,6 +107,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.ByteArrayOutputStream
+import java.util.concurrent.atomic.AtomicLong
 
 class BookInfoViewModel(
     application: Application,
@@ -278,6 +279,8 @@ class BookInfoViewModel(
     }
     private var currentChapterList: List<BookChapter> = emptyList()
     private var tocLoadFailed = false
+    private var onlineTocRefreshFailed = false
+    private val tocLoadGeneration = AtomicLong()
     private var currentWebFiles: List<BookInfoWebFile> = emptyList()
     private var currentRelatedBooks: List<RelatedBooksUi> = emptyList()
     private var currentCharacters: List<BookInfoCharacterUi> = emptyList()
@@ -878,11 +881,11 @@ class BookInfoViewModel(
             if (book.order == 0) {
                 book.order = bookRepository.getMinOrder() - 1
             }
-            bookRepository.getBook(book.name, book.author)?.let {
-                book.durChapterIndex = it.durChapterIndex
-                book.durChapterPos = it.durChapterPos
-                book.durChapterTitle = it.durChapterTitle
-            }
+            copySavedBookProgress(
+                book,
+                findByUrl = { bookRepository.getBook(it) },
+                findByNameAuthor = { name, author -> bookRepository.getBook(name, author) },
+            )
             book.save()
             if (ReadBook.isCurrentBook(book)) {
                 ReadBook.replaceCurrentBook(book)
@@ -1100,6 +1103,9 @@ class BookInfoViewModel(
     }
 
     fun refreshBook(book: Book) {
+        val bookUrl = book.bookUrl
+        val generation = tocLoadGeneration.incrementAndGet()
+        onlineTocRefreshFailed = false
         syncUiState(isTocLoading = true)
         execute {
             if (book.isLocal) {
@@ -1123,7 +1129,7 @@ class BookInfoViewModel(
                 }
             }
         }.onFinally {
-            loadBookInfo(book, canReName = false)
+            if (ownsTocLoad(bookUrl, generation)) loadBookInfo(book, canReName = false)
         }
     }
 
@@ -1134,6 +1140,8 @@ class BookInfoViewModel(
         scope: CoroutineScope = viewModelScope,
         showLoading: Boolean = true,
     ) {
+        val bookUrl = book.bookUrl
+        val generation = tocLoadGeneration.incrementAndGet()
         syncUiState(isTocLoading = showLoading)
         if (book.isLocal) {
             LocalBook.upBookInfo(book)
@@ -1142,13 +1150,12 @@ class BookInfoViewModel(
             loadChapter(book, showLoading = showLoading)
         } else {
             val source = bookSource ?: run {
-                currentChapterList = emptyList()
-                syncUiState(isTocLoading = false)
-                showMessage(R.string.error_no_source)
+                execute { finishTocLoadFailure(bookUrl, generation) }
                 return
             }
             WebBook.getBookInfo(scope, source, book, canReName = canReName)
                 .onSuccess(IO) { loadedBook ->
+                    if (!ownsTocLoad(bookUrl, generation)) return@onSuccess
                     val dbBook = bookRepository.getBook(loadedBook.name, loadedBook.author)
                     if (!inBookshelf && dbBook != null && !dbBook.isNotShelf && dbBook.origin == loadedBook.origin) {
                         dbBook.updateTo(loadedBook)
@@ -1160,6 +1167,7 @@ class BookInfoViewModel(
                     }
                     // 爬取后的身份最可信（canReName 可能改写书名/作者），重算一次
                     refreshShelfDuplicates(loadedBook)
+                    if (!ownsTocLoad(loadedBook.bookUrl, generation)) return@onSuccess
                     syncUiState(isTocLoading = showLoading)
                     refreshMeta(loadedBook)
                     if (loadedBook.isWebFile) {
@@ -1172,8 +1180,7 @@ class BookInfoViewModel(
                     scheduleRelatedBooksLoad(loadedBook, source)
                 }.onError {
                     AppLog.put("获取书籍信息失败\n${it.localizedMessage}", it)
-                    showMessage(R.string.error_get_book_info)
-                    syncUiState(isTocLoading = false)
+                    finishTocLoadFailure(bookUrl, generation)
                 }
         }
     }
@@ -1184,6 +1191,10 @@ class BookInfoViewModel(
         options: ChangeSourceMigrationOptions,
         replacedBook: Book? = null,
     ) {
+        if (toc.isEmpty() && !book.isWebFile) {
+            showMessage(R.string.error_load_toc)
+            return
+        }
         val shouldPersist = replacedBook != null || inBookshelf
         changeSourceCoroutine?.cancel()
         changeSourceCoroutine = execute {
@@ -1195,12 +1206,15 @@ class BookInfoViewModel(
             }
             book
         }.onSuccess {
+            tocLoadGeneration.incrementAndGet()
             bookSource = source
             currentBook = it
             if (shouldPersist) {
                 inBookshelf = true
             }
             currentChapterList = toc
+            tocLoadFailed = false
+            onlineTocRefreshFailed = false
             currentRelatedBooks = emptyList()
             currentCharacters = emptyList()
             currentGroupNames = null
@@ -1211,13 +1225,19 @@ class BookInfoViewModel(
             // 换源会改写书名/作者，旧的副本统计已不对应这本书
             refreshShelfDuplicates(it)
             postEvent(EventBus.SOURCE_CHANGED, book.bookUrl)
+        }.onError {
+            AppLog.put("换源失败", it, true)
+            showMessage(R.string.error_load_toc)
         }
     }
 
     private fun upBook(book: Book, source: BookSource?) {
+        val bookUrl = book.bookUrl
+        val generation = tocLoadGeneration.incrementAndGet()
         currentBook = book
         currentChapterList = emptyList()
         tocLoadFailed = false
+        onlineTocRefreshFailed = false
         currentWebFiles = emptyList()
         currentRelatedBooks = emptyList()
         currentCharacters = emptyList()
@@ -1233,22 +1253,27 @@ class BookInfoViewModel(
         upCoverByRule(book)
         // 副本统计与书籍加载无关，异步跑即可；爬取路径会在拿到更可信的身份后再重算一次
         viewModelScope.launch { refreshShelfDuplicates(book) }
-        if (book.tocUrl.isEmpty() && !book.isLocal) {
-            loadBookInfo(book, runPreUpdateJs = inBookshelf, showLoading = false)
-        } else {
-            execute {
-                bookRepository.getChapters(book.bookUrl)
-            }.onSuccess { chapters ->
-                if (chapters.isNotEmpty()) {
-                    currentChapterList = chapters
-                    syncUiState(isTocLoading = false)
-                    source?.let { scheduleRelatedBooksLoad(book, it) }
-                } else {
-                    loadChapter(book, showLoading = false)
-                }
-            }.onError {
+        fun loadUncachedToc() {
+            if (!ownsTocLoad(bookUrl, generation)) return
+            if (book.tocUrl.isEmpty() && !book.isLocal) {
+                loadBookInfo(book, runPreUpdateJs = inBookshelf, showLoading = false)
+            } else {
                 loadChapter(book, showLoading = false)
             }
+        }
+        execute {
+            bookRepository.getChapters(bookUrl)
+        }.onSuccess { chapters ->
+            if (!ownsTocLoad(bookUrl, generation)) return@onSuccess
+            if (chapters.isNotEmpty()) {
+                currentChapterList = chapters
+                syncUiState(isTocLoading = false)
+                source?.let { scheduleRelatedBooksLoad(book, it) }
+            } else {
+                loadUncachedToc()
+            }
+        }.onError {
+            loadUncachedToc()
         }
     }
 
@@ -1306,58 +1331,82 @@ class BookInfoViewModel(
         val hasCustomGroup: Boolean,
     )
 
+    private fun ownsTocLoad(bookUrl: String, generation: Long): Boolean =
+        tocLoadGeneration.get() == generation && currentBook?.bookUrl == bookUrl
+
+    private suspend fun finishTocLoadFailure(bookUrl: String, generation: Long) {
+        if (!ownsTocLoad(bookUrl, generation)) return
+        if (currentChapterList.isEmpty()) {
+            val cachedChapters = try {
+                bookRepository.getChapters(bookUrl)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                AppLog.put("读取缓存目录失败", error)
+                emptyList()
+            }
+            if (!ownsTocLoad(bookUrl, generation)) return
+            if (currentChapterList.isEmpty()) currentChapterList = cachedChapters
+        }
+        tocLoadFailed = currentChapterList.isEmpty()
+        onlineTocRefreshFailed = currentBook?.isLocal == false && currentChapterList.isNotEmpty()
+        syncUiState(isTocLoading = false)
+    }
+
     private fun loadChapter(
         book: Book,
         runPreUpdateJs: Boolean = true,
         scope: CoroutineScope = viewModelScope,
         showLoading: Boolean = true,
     ) {
+        val bookUrl = book.bookUrl
+        val generation = tocLoadGeneration.incrementAndGet()
         tocLoadFailed = false
+        onlineTocRefreshFailed = false
         syncUiState(isTocLoading = showLoading)
         if (book.isLocal) {
             execute(scope) {
                 LocalBook.getChapterList(book).also {
-                    bookRepository.update(book)
-                    bookRepository.deleteChaptersByBook(book.bookUrl)
-                    bookRepository.insertChapters(*it.toTypedArray())
-                    ReadBook.onChapterListUpdated(book)
+                    if (it.isEmpty()) throw NoStackTraceException("目录为空")
+                    if (ownsTocLoad(bookUrl, generation)) {
+                        bookRepository.replaceChaptersAndUpdateBook(book, it)
+                        ReadBook.onChapterListUpdated(book)
+                    }
                 }
             }.onSuccess {
+                if (!ownsTocLoad(bookUrl, generation)) return@onSuccess
                 currentBook = book
                 currentChapterList = it
                 syncUiState(isTocLoading = false)
             }.onError {
-                currentChapterList = emptyList()
-                tocLoadFailed = true
-                syncUiState(isTocLoading = false)
+                finishTocLoadFailure(bookUrl, generation)
             }
         } else {
             val source = bookSource ?: run {
-                currentChapterList = emptyList()
-                syncUiState(isTocLoading = false)
-                showMessage(R.string.error_no_source)
+                execute { finishTocLoadFailure(bookUrl, generation) }
                 return
             }
-            val oldBook = book.copy()
-            WebBook.getChapterList(scope, source, book, runPreUpdateJs)
+            val updatedBook = book.uiCopy()
+            WebBook.getChapterList(scope, source, updatedBook, runPreUpdateJs)
                 .onSuccess(IO) { chapters ->
+                    if (!ownsTocLoad(bookUrl, generation)) return@onSuccess
+                    if (chapters.isEmpty()) throw NoStackTraceException("目录为空")
                     if (inBookshelf) {
-                        bookRepository.replace(oldBook, book)
-                        if (oldBook.bookUrl != book.bookUrl) {
-                            BookHelp.updateCacheFolder(oldBook, book)
+                        if (bookUrl != updatedBook.bookUrl) {
+                            bookRepository.replace(book, updatedBook)
+                            BookHelp.updateCacheFolder(book, updatedBook)
                         }
-                        bookRepository.deleteChaptersByBook(oldBook.bookUrl)
-                        bookRepository.insertChapters(*chapters.toTypedArray())
-                        ReadBook.onChapterListUpdated(book)
+                        bookRepository.replaceChaptersAndUpdateBook(updatedBook, chapters)
+                        ReadBook.onChapterListUpdated(updatedBook, previousBookUrl = bookUrl)
                     }
-                    currentBook = book
+                    if (!ownsTocLoad(bookUrl, generation)) return@onSuccess
+                    currentBook = updatedBook
                     currentChapterList = chapters
+                    tocLoadFailed = false
                     syncUiState(isTocLoading = false)
                 }.onError {
-                    currentChapterList = emptyList()
-                    tocLoadFailed = true
-                    syncUiState(isTocLoading = false)
                     AppLog.put("获取目录失败\n${it.localizedMessage}", it)
+                    finishTocLoadFailure(bookUrl, generation)
                 }
         }
     }
@@ -1790,9 +1839,13 @@ class BookInfoViewModel(
     private fun syncUiState(isTocLoading: Boolean = _screenState.value.isTocLoading) {
         _screenState.update {
             it.copy(
-                book = currentBook?.toBookInfoBookUi(),
+                book = currentBook?.toBookInfoBookUi()?.let { book ->
+                    if (currentChapterList.isEmpty()) book
+                    else book.copy(totalChapterNum = currentChapterList.size)
+                },
                 hasChapters = currentChapterList.isNotEmpty(),
-                tocLoadFailed = tocLoadFailed,
+                tocLoadFailed = tocLoadFailed && currentChapterList.isEmpty(),
+                onlineTocRefreshFailed = onlineTocRefreshFailed && currentChapterList.isNotEmpty(),
                 webFiles = currentWebFiles,
                 relatedBooks = currentRelatedBooks.toImmutableList(),
                 characters = currentCharacters.toImmutableList(),
@@ -2126,6 +2179,18 @@ internal fun BookInfoUiState.withSettings(
     defaultCoverDark = cover.defaultCoverDark,
     showMangaUi = other.showMangaUi,
 )
+
+/** Keep the current copy's progress when several sources share the same title and author. */
+internal suspend fun copySavedBookProgress(
+    book: Book,
+    findByUrl: suspend (String) -> Book?,
+    findByNameAuthor: suspend (String, String) -> Book?,
+) {
+    val saved = findByUrl(book.bookUrl) ?: findByNameAuthor(book.name, book.author) ?: return
+    book.durChapterIndex = saved.durChapterIndex
+    book.durChapterPos = saved.durChapterPos
+    book.durChapterTitle = saved.durChapterTitle
+}
 
 private val BookInfoWebFile.suffix: String
     get() = UrlUtil.getSuffix(name)

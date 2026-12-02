@@ -26,15 +26,24 @@ dependencyResolutionManagement {
                 includeGroupByRegex("androidx.*")
             }
         }
-        maven { url 'https://maven.aliyun.com/repository/google' }
-        maven { url 'https://maven.aliyun.com/repository/public' }
+        maven {
+            url = providers.gradleProperty('mixreadMavenBridge').getOrElse('https://repo.maven.apache.org/maven2')
+            allowInsecureProtocol = url.scheme == 'http' && url.host == 'localhost'
+        }
+        maven {
+            url 'https://maven.aliyun.com/repository/google'
+            content { includeGroupByRegex("com\\.android.*"); includeGroupByRegex("com\\.google.*"); includeGroupByRegex("androidx.*") }
+        }
+        maven {
+            url 'https://maven.aliyun.com/repository/public'
+            content { includeGroupByRegex("com\\.github.*") }
+        }
         maven {
             url = uri("https://jitpack.io")
             content {
                 includeGroupByRegex("com\\.github.*")
             }
         }
-        mavenCentral()
     }
 }
 rootProject.name = 'legado'

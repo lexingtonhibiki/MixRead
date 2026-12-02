@@ -33,12 +33,14 @@ import io.legado.app.R
 import io.legado.app.domain.model.settings.ReadAloudTimerMode
 import io.legado.app.ui.book.read.ReadBookIntent
 import io.legado.app.ui.book.read.ReadBookUiState
+import io.legado.app.ui.book.readaloud.player.formatReadAloudSpeedLabel
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.settingItem.TinyClickableSettingItem
 import io.legado.app.ui.widget.components.settingItem.TinySliderSettingItem
 import io.legado.app.ui.widget.components.settingItem.TinySwitchSettingItem
 import io.legado.app.ui.widget.components.text.AppText
+import kotlin.math.roundToInt
 
 /**
  * 经典朗读控制面板的内容。
@@ -165,6 +167,7 @@ fun ReadAloudContent(
             valueRange = 0f..80f,
             steps = 79,
             enabled = !state.readAloudTtsFollowSys,
+            valueFormat = { "${formatReadAloudSpeedLabel(it.roundToInt())}×" },
             // 拖动中写设置会与外部 value 回流打架（滑块来回跳），松手才提交
             onValueChange = { speechRatePreview = it },
             onValueChangeFinished = {

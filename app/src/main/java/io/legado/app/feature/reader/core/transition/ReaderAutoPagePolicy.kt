@@ -7,6 +7,9 @@ enum class ReaderAutoPageVisualMode {
 
 /** Keeps e-ink auto paging free of continuous frame updates, matching the legacy reader. */
 object ReaderAutoPagePolicy {
+    fun shouldStopAtScrollEnd(hitBoundary: Boolean, isPlaceholder: Boolean, canTurnNext: Boolean): Boolean =
+        hitBoundary && !isPlaceholder && !canTurnNext
+
     fun visualMode(isEInkMode: Boolean): ReaderAutoPageVisualMode =
         if (isEInkMode) ReaderAutoPageVisualMode.DISCRETE else ReaderAutoPageVisualMode.PROGRESSIVE
 

@@ -848,7 +848,18 @@ interface BookDao {
     @Query("update books set `group` = `group` - :group where `group` & :group > 0")
     fun removeGroup(group: Long)
 
-    @Query("delete from books where type & ${BookType.notShelf} > 0")
+    // A temporary book can still contain a downloaded TOC or saved reading position.
+    // Deleting its book row cascades to chapters and can make its cached content unusable.
+    // durChapterTime is not a reliable signal: a newly constructed Book defaults it to now.
+    @Query("""
+        DELETE FROM books
+        WHERE type & ${BookType.notShelf} > 0
+          AND totalChapterNum = 0
+          AND durChapterIndex = 0
+          AND durChapterPos = 0
+          AND (durChapterTitle IS NULL OR durChapterTitle = '')
+          AND NOT EXISTS (SELECT 1 FROM chapters WHERE chapters.bookUrl = books.bookUrl)
+    """)
     fun deleteNotShelfBook()
 
     // ── Group preview / count queries (DB-level, replaces in-memory buildGroupPreviewState) ──

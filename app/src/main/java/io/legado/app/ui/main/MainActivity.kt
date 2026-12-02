@@ -352,6 +352,7 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
     }
     private var shouldApplyDefaultToRead = true
     private var restoredReadBookRoute: MainRouteReadBook? = null
+    private var deferBookshelfCoverPreload = false
     internal var activeReadBookInputHandler: ReadBookInputHandler? = null
     internal var activeReadBookRoute: MainRouteReadBook? = null
     internal var activeMangaKeyHandler: ((Int) -> Boolean)? = null
@@ -361,6 +362,9 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
         shouldApplyDefaultToRead = savedInstanceState == null
         restoredReadBookRoute = savedInstanceState?.restoreReadBookRoute()
             ?: navRouteTracker.lastReadBookRoute()
+        deferBookshelfCoverPreload = restoredReadBookRoute != null &&
+            intent?.hasExplicitStartRoute() != true &&
+            !MainIntent.shouldOpenRouteWithHomeParent(intent)
         super.onCreate(savedInstanceState)
 
         if (checkStartupRoute()) return
@@ -402,10 +406,12 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
 
         // 书架封面预热：必须早于书架首帧发起。卡片请求带了 placeholderMemoryCacheKey，
         // 内存缓存里已有同一键时 Coil 会在真实加载之前就把缓存图交给 target，于是进入书架
-        // 的第一帧就是封面，而不是"灰底 → 稍后出现"。独立协程，不阻塞上面的启动关键路径；
+        // 的第一帧更可能显示封面，而不是"灰底 → 稍后出现"；恢复阅读时延后到返回书架。
         // 预热失败对 UI 无影响（卡片自己的请求会照常决定成功/错误态）。
-        lifecycleScope.launch {
-            runCatching { bookshelfCoverPreloader.preloadCurrentGroupFirstScreen() }
+        if (!deferBookshelfCoverPreload) {
+            lifecycleScope.launch {
+                runCatching { bookshelfCoverPreloader.preloadCurrentGroupFirstScreen() }
+            }
         }
     }
 
@@ -514,6 +520,19 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
         }
         val backStack = rememberNavBackStack(*startRoutes)
         SideEffect { navRouteTracker.onBackStackChanged(backStack) }
+        LaunchedEffect(backStack) {
+            if (deferBookshelfCoverPreload) {
+                // 恢复阅读时不要与首章争用数据库和图片解码；回到书架后仍执行预热。
+                snapshotFlow { backStack.lastOrNull() }.first { it == MainRouteHome }
+                try {
+                    bookshelfCoverPreloader.preloadCurrentGroupFirstScreen()
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (_: Exception) {
+                    // 卡片自身仍会加载封面。
+                }
+            }
+        }
 
         // 悬浮胶囊是全局叠层：数据来自全局朗读会话与设置，不依赖阅读器是否在栈上。
         val pageShellPlayerViewModel: ReadAloudPlayerViewModel =
@@ -981,8 +1000,8 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
         if (otherSettingsGateway.currentSettings.autoRefresh) {
             outState.putBoolean("isAutoRefreshedBook", true)
         }
-        val readRoute = navRouteTracker.backStack.value.lastOrNull() as? MainRouteReadBook
-            ?: activeReadBookRoute
+        val readRoute = navRouteTracker.lastReadBookRoute()
+            ?: activeReadBookRoute?.let(navRouteTracker::readerRestoreRoute)
         if (readRoute != null) {
             outState.putBoolean(KEY_RESTORE_READ_ROUTE, true)
             outState.putString(KEY_RESTORE_READ_BOOK_URL, readRoute.bookUrl)

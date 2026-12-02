@@ -1,0 +1,268 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "novel-actions",
+    "version": 1,
+    "sourceLanguage": "zh",
+    "targetLanguage": "en",
+    "domain": "general",
+    "entries": [
+      {
+        "id": "shrugged",
+        "source": "耸了耸肩",
+        "target": "shrugged",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "耸了耸肩",
+        "context": "completed-action"
+      },
+      {
+        "id": "shook-head",
+        "source": "摇了摇头",
+        "target": "shook their head",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "摇了摇头",
+        "context": "completed-action"
+      },
+      {
+        "id": "blinked",
+        "source": "眨了眨眼",
+        "target": "blinked",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "眨了眨眼",
+        "context": "completed-action"
+      },
+      {
+        "id": "rubbed-eyes",
+        "source": "揉了揉眼睛",
+        "target": "rubbed their eyes",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "揉了揉眼睛",
+        "context": "completed-action"
+      },
+      {
+        "id": "cleared-throat",
+        "source": "清了清嗓子",
+        "target": "cleared their throat",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "清了清嗓子",
+        "context": "completed-action"
+      },
+      {
+        "id": "lowered-head",
+        "source": "低下了头",
+        "target": "lowered their head",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "低下了头",
+        "context": "completed-action"
+      },
+      {
+        "id": "raised-head",
+        "source": "抬起了头",
+        "target": "raised their head",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "抬起了头",
+        "context": "completed-action"
+      },
+      {
+        "id": "closed-eyes",
+        "source": "闭上了眼睛",
+        "target": "closed their eyes",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "闭上了眼睛",
+        "context": "completed-action"
+      },
+      {
+        "id": "opened-eyes",
+        "source": "睁开了眼睛",
+        "target": "opened their eyes",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "睁开了眼睛",
+        "context": "completed-action"
+      },
+      {
+        "id": "turned-around",
+        "source": "转过了身",
+        "target": "turned around",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "转过了身",
+        "context": "completed-action"
+      },
+      {
+        "id": "looked-up",
+        "source": "抬头看了一眼",
+        "target": "looked up",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "抬头看了一眼",
+        "context": "completed-action"
+      },
+      {
+        "id": "looked-down",
+        "source": "低头看了一眼",
+        "target": "looked down",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "低头看了一眼",
+        "context": "completed-action"
+      },
+      {
+        "id": "took-deep-breath",
+        "source": "深吸了一口气",
+        "target": "took a deep breath",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "深吸了一口气",
+        "context": "completed-action"
+      },
+      {
+        "id": "held-breath",
+        "source": "屏住了呼吸",
+        "target": "held their breath",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "屏住了呼吸",
+        "context": "completed-action"
+      },
+      {
+        "id": "folded-arms",
+        "source": "抱起了双臂",
+        "target": "folded their arms",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "抱起了双臂",
+        "context": "completed-action"
+      },
+      {
+        "id": "clenched-fists",
+        "source": "握紧了拳头",
+        "target": "clenched their fists",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "握紧了拳头",
+        "context": "completed-action"
+      },
+      {
+        "id": "stood-up",
+        "source": "站起了身",
+        "target": "stood up",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "站起了身",
+        "context": "completed-action"
+      },
+      {
+        "id": "sat-down",
+        "source": "坐了下来",
+        "target": "sat down",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "坐了下来",
+        "context": "completed-action"
+      },
+      {
+        "id": "stepped-aside",
+        "source": "让开了一步",
+        "target": "stepped aside",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "让开了一步",
+        "context": "completed-action"
+      },
+      {
+        "id": "wiped-tears",
+        "source": "擦了擦眼泪",
+        "target": "wiped away their tears",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "擦了擦眼泪",
+        "context": "completed-action"
+      }
+    ]
+  },
+  {
+    "schemaVersion": 1,
+    "id": "novel-objects",
+    "version": 1,
+    "sourceLanguage": "zh",
+    "targetLanguage": "en",
+    "domain": "general",
+    "entries": [
+      {
+        "id": "shoelaces",
+        "source": "鞋带",
+        "target": "shoelaces",
+        "level": 1,
+        "partOfSpeech": "n.",
+        "meaning": "鞋带",
+        "context": "anchored",
+        "before": ["系好", "解开", "系紧"],
+        "after": ["。", "，", "；", "才", "后"]
+      },
+      {
+        "id": "doorbell",
+        "source": "门铃",
+        "target": "doorbell",
+        "level": 1,
+        "partOfSpeech": "n.",
+        "meaning": "门铃",
+        "context": "anchored",
+        "before": ["按响", "按下", "按了按"],
+        "after": ["。", "，", "；", "才", "后"]
+      },
+      {
+        "id": "paper-bag",
+        "source": "纸袋",
+        "target": "paper bag",
+        "level": 1,
+        "partOfSpeech": "n.",
+        "meaning": "纸袋",
+        "context": "anchored",
+        "before": ["提起", "提着", "打开", "拿起"],
+        "after": ["。", "，", "；", "才", "后"]
+      },
+      {
+        "id": "candlestick",
+        "source": "烛台",
+        "target": "candlestick",
+        "level": 1,
+        "partOfSpeech": "n.",
+        "meaning": "烛台",
+        "context": "anchored",
+        "before": ["扶住", "扶稳", "搬走", "拿起"],
+        "after": ["。", "，", "；", "才", "后"]
+      },
+      {
+        "id": "glasses-case",
+        "source": "眼镜盒",
+        "target": "glasses case",
+        "level": 1,
+        "partOfSpeech": "n.",
+        "meaning": "眼镜盒",
+        "context": "anchored",
+        "before": ["合上", "打开", "扣上", "拿起"],
+        "after": ["。", "，", "；", "才", "后"]
+      },
+      {
+        "id": "umbrella-handle",
+        "source": "伞柄",
+        "target": "umbrella handle",
+        "level": 1,
+        "partOfSpeech": "n.",
+        "meaning": "伞柄",
+        "context": "anchored",
+        "before": ["握紧", "抓住", "握住"],
+        "after": ["。", "，", "；", "才", "后"]
+      }
+    ]
+  }
+]

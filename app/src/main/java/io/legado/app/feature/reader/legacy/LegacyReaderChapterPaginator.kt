@@ -249,10 +249,13 @@ object LegacyReaderChapterPaginator {
         )
         // 分页会话先于测量建立：块一到就推进排版游标，页成型即经 [onPage] 流出
         // （旧 View `TextChapterLayout` 也是边排版边 `channel.trySend`）。
+        val columnCount = paginationStyle.columnCount(
+            viewportWidthPx, viewportHeightPx, contentPaddingLeftPx + contentPaddingRightPx,
+        )
         val paginationConfig = ReaderPaginationConfig(
             chapterIndex = chapter.index,
             chapterTitle = displayTitle,
-            columnCount = paginationStyle.columnCount(viewportWidthPx, viewportHeightPx),
+            columnCount = columnCount,
             viewportWidthPx = viewportWidthPx,
             viewportHeightPx = viewportHeightPx,
             paddingLeftPx = (paginationStyle.paddingLeftPx + contentPaddingLeftPx).toFloat(),
@@ -320,7 +323,7 @@ object LegacyReaderChapterPaginator {
                 imageAlignment = imageAlignment,
                 excludeActionImages = paginationStyle.excludeActionImages,
                 imageAvailableWidthPx = (
-                    viewportWidthPx / paginationStyle.columnCount(viewportWidthPx, viewportHeightPx) -
+                    viewportWidthPx / columnCount -
                         paginationStyle.paddingLeftPx - paginationStyle.paddingRightPx -
                         contentPaddingLeftPx - contentPaddingRightPx
                     ).coerceAtLeast(0).toFloat(),

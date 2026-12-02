@@ -37,6 +37,18 @@ class MainNavRouteTracker {
 
     val currentRoute: NavKey? get() = _backStack.value.lastOrNull()
 
+    private val readerSourceUrls = mutableMapOf<MainRouteReadBook, String>()
+
+    fun onReaderSourceCommitted(reader: MainRouteReadBook, bookUrl: String) {
+        if (reader in backStack.value) readerSourceUrls[reader] = bookUrl
+    }
+
+    fun readerRestoreRoute(reader: MainRouteReadBook): MainRouteReadBook {
+        val bookUrl = readerSourceUrls[reader] ?: return reader
+        // Keep the original navigation key so results still reach the current reader.
+        return reader.copy(bookUrl = bookUrl)
+    }
+
     private val _bookPageResults =
         MutableStateFlow<PersistentMap<NavKey, BookPageResult>>(persistentMapOf())
     val bookPageResults = _bookPageResults.asStateFlow()
@@ -67,6 +79,7 @@ class MainNavRouteTracker {
     }
 
     fun onBackStackChanged(backStack: List<NavKey>) {
+        readerSourceUrls.keys.retainAll { it in backStack }
         _backStack.value = backStack.toList()
         var results = _bookInfoResults.value
         results.keys.filterNot { it in backStack }.forEach { reader ->
@@ -89,5 +102,6 @@ class MainNavRouteTracker {
      * 「朗读中挂后台，回来落到书架」。用户自己退回书架时栈顶已经不是阅读页，
      * 这里返回 null，不会把阅读页硬塞回去。
      */
-    fun lastReadBookRoute(): MainRouteReadBook? = currentRoute as? MainRouteReadBook
+    fun lastReadBookRoute(): MainRouteReadBook? =
+        (currentRoute as? MainRouteReadBook)?.let(::readerRestoreRoute)
 }

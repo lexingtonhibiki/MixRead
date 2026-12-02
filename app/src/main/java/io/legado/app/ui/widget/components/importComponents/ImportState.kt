@@ -20,6 +20,7 @@ enum class ImportStatus {
 sealed interface BaseImportUiState<out T> {
     data object Idle : BaseImportUiState<Nothing>
     data object Loading : BaseImportUiState<Nothing>
+    data object Saving : BaseImportUiState<Nothing>
     data class Error(val msg: String) : BaseImportUiState<Nothing>
     data class Success<T>(
         val source: String,
@@ -30,6 +31,7 @@ sealed interface BaseImportUiState<out T> {
         val keepOriginalGroup: Boolean = false,
         val keepOriginalEnable: Boolean = false,
         val customGroup: String? = null,
-        val isAddGroup: Boolean = false
+        val isAddGroup: Boolean = false,
+        val skippedEmptyUrls: Int = 0,
     ) : BaseImportUiState<T>
 }

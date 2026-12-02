@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mixread_classics_network">This chapter hasn’t been cached. Check your connection and retry.</string>
+    <string name="mixread_classics_busy">Wikisource is busy. Wait a moment before retrying, or open a cached chapter.</string>
+    <string name="mixread_classics_unavailable">Wikisource couldn’t load this chapter (HTTP %1$d). Try again later.</string>
+    <string name="mixread_classics_invalid_chapter">This chapter link has changed. Refresh the table of contents and reopen it.</string>
+    <string name="mixread_classics_unreadable">Wikisource returned an unreadable chapter. Try again later, or open a cached chapter.</string>
+</resources>

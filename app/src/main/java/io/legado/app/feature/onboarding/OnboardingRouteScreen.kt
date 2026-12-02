@@ -6,6 +6,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.legado.app.help.config.ThemeConfigStore
@@ -22,6 +23,11 @@ fun OnboardingRouteScreen(
 ) {
     val context = LocalContext.current
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val navigateHome by rememberUpdatedState(onNavigateHome)
+
+    LaunchedEffect(state.isComplete) {
+        if (state.isComplete) navigateHome()
+    }
 
     val folderPicker = rememberLauncherForActivityResult(
         ActivityResultContracts.OpenDocumentTree()
@@ -42,7 +48,6 @@ fun OnboardingRouteScreen(
     LaunchedEffect(Unit) {
         viewModel.effects.collectLatest { effect ->
             when (effect) {
-                OnboardingEffect.NavigateHome -> onNavigateHome()
                 OnboardingEffect.Finish -> onFinish()
                 OnboardingEffect.OpenBookFolderPicker -> folderPicker.launch(null)
                 OnboardingEffect.OpenRestoreFilePicker ->

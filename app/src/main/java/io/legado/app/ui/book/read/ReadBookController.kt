@@ -146,6 +146,40 @@ class ReadBookController(
     var onUnhandledEffect: (ReadBookEffect) -> Unit = {}
     var onClose: (() -> Unit)? = null
 
+    /** The reading host routes token actions into the MixRead Feature ViewModel. */
+    var onMixReadWordClick: ((wordId: String, context: String, contextOffset: Int) -> Unit)? = null
+    private var mixReadSpeech: io.legado.app.platform.mixread.MixReadSpeech? = null
+    private var mixReadSpeechRequest = 0L
+
+    fun speakMixReadWord(english: String, onFailure: (unavailable: Boolean) -> Unit) {
+        val request = ++mixReadSpeechRequest
+        val speech = mixReadSpeech ?: io.legado.app.platform.mixread.MixReadSpeech(activity)
+            .also { mixReadSpeech = it }
+        speech.speak(english) { failure ->
+            if (request != mixReadSpeechRequest) return@speak
+            when (failure) {
+                io.legado.app.platform.mixread.MixReadSpeechFailure.EnglishOfflineVoiceUnavailable,
+                io.legado.app.platform.mixread.MixReadSpeechFailure.EngineUnavailable -> onFailure(true)
+                io.legado.app.platform.mixread.MixReadSpeechFailure.EmptyWord,
+                io.legado.app.platform.mixread.MixReadSpeechFailure.SpeakRejected,
+                io.legado.app.platform.mixread.MixReadSpeechFailure.SpeakFailed -> onFailure(false)
+                else -> Unit // Replacement, pause and close are intentional cancellation.
+            }
+        }
+    }
+
+    fun stopMixReadSpeech() {
+        mixReadSpeechRequest++
+        mixReadSpeech?.stop()
+    }
+
+    fun refreshMixReadContent() {
+        stopMixReadSpeech()
+        ReadBook.relayoutContent()
+        ReadBook.requestWholeBookPageEstimate()
+        rebuildDirectReaderPages()
+    }
+
     // 页面状态
     var pageChanged: Boolean = false
         private set
@@ -548,6 +582,10 @@ class ReadBookController(
     }
 
     fun onComposeRendererDetached() {
+        stopMixReadSpeech()
+        mixReadSpeech?.close()
+        mixReadSpeech = null
+        onMixReadWordClick = null
         ReadBook.unregisterRender(this)
         readerChapterInputPublishJob?.cancel()
         readerChapterInputPublishJob = null
@@ -587,6 +625,17 @@ class ReadBookController(
 
     fun onComposeReaderElementClick(element: ReaderElement): Boolean = when (element) {
         is ReaderElement.Text -> when {
+            element.mixTokenId != null -> {
+                val page = directReaderPages.firstOrNull { element in it.elements }
+                    ?: _readerPageWindow.value.current
+                val paragraph = page?.elements.orEmpty().filterIsInstance<ReaderElement.Text>()
+                    .filter { it.paragraphIndex == element.paragraphIndex }
+                val context = paragraph.joinToString("") { it.originalText ?: it.value }
+                val contextOffset = paragraph.takeWhile { it.chapterPosition < element.chapterPosition }
+                    .sumOf { (it.originalText ?: it.value).length }
+                onMixReadWordClick?.invoke(element.mixTokenId, context, contextOffset)
+                true
+            }
             element.markingId != null -> { onMarkingClick(element.markingId); true }
             element.link != null -> {
                 activity.startActivity(Intent(activity, OpenUrlConfirmActivity::class.java).putExtra("uri", element.link))
@@ -733,7 +782,8 @@ class ReadBookController(
 
     /** 会话指向的不是本路由要开的书：画布只能出加载占位页，不能把上一本书的正文排上来。 */
     private fun isReaderSessionStale(): Boolean {
-        val expected = routeBookUrl?.takeIf { it.isNotBlank() } ?: return false
+        val expected = (viewModel.committedSourceBookUrl.value ?: routeBookUrl)
+            ?.takeIf { it.isNotBlank() } ?: return false
         return ReadBook.book?.bookUrl != expected
     }
 
@@ -957,16 +1007,17 @@ class ReadBookController(
     }
 
     /** 同步平移页窗口并发布；返回发布的窗口，供滚动渲染层当帧折算使用。 */
-    private fun publishDirectReaderWindow(index: Int): ReaderPageWindow? {
-        if (directReaderPages.isEmpty()) return null
-        val boundedIndex = ensureBoundaryPlaceholderPages(index.coerceIn(directReaderPages.indices))
-        directReaderPageIndex = boundedIndex
-        viewModel.updateComposeReaderPage(
-            position = ReaderPageNavigator.chapterPosition(directReaderPages, boundedIndex),
-            pageContext = directReaderPageContext(boundedIndex),
-        )
-        return updateReaderPageWindow(directReaderWindow(boundedIndex))
-    }
+    private fun publishDirectReaderWindow(index: Int): ReaderPageWindow? =
+        ReaderPerfTrace.section("window.publish") {
+            if (directReaderPages.isEmpty()) return@section null
+            val boundedIndex = ensureBoundaryPlaceholderPages(index.coerceIn(directReaderPages.indices))
+            directReaderPageIndex = boundedIndex
+            viewModel.updateComposeReaderPage(
+                position = ReaderPageNavigator.chapterPosition(directReaderPages, boundedIndex),
+                pageContext = directReaderPageContext(boundedIndex),
+            )
+            updateReaderPageWindow(directReaderWindow(boundedIndex))
+        }
 
     /**
      * 主线程：登记某章开始逐页流出。已经有一整章页的章节（重排 / 换样式）保持旧行为——
@@ -1254,7 +1305,9 @@ class ReadBookController(
             append('|').append(width).append('x').append(height)
             append('|').append(contentPadding.left).append(',').append(contentPadding.top)
             append(',').append(contentPadding.right).append(',').append(contentPadding.bottom)
-            append('|').append(resolvedPaginationStyle.columnCount(width, height))
+            append('|').append(
+                resolvedPaginationStyle.columnCount(width, height, contentPadding.left + contentPadding.right)
+            )
             append('|').append(resolvedPaginationStyle.isScroll)
             append('|').append(resolvedPaginationStyle.excludeActionImages)
             append('|').append(resolvedPaginationStyle.textBottomJustify)
@@ -1807,6 +1860,7 @@ class ReadBookController(
 
     /** Release listeners even if the route's effect collector has already stopped. */
     fun onPause() {
+        stopMixReadSpeech()
         stopAutoPage()
         unregisterTimeBatteryReceiver()
         networkChangedListener.unRegister()
@@ -3022,10 +3076,16 @@ class ReadBookController(
     ): ReaderPage? {
         val viewport = layoutController.viewport.value ?: return null
         val paginationStyle = LegacyReaderPaginationStyleFactory.create()
-        val contentTop = viewport.contentPadding.top.toFloat()
-        val contentBottom = (viewport.heightPx - viewport.contentPadding.bottom).toFloat()
+        val padding = viewport.contentPadding
+        // The message page shares the scrolling clip with adjacent body pages.
+        val contentTop = (padding.top + paginationStyle.paddingTopPx).toFloat() +
+            LegacyReaderPageDecorationFactory.headerExtentPx()
+        val contentBottom = (viewport.heightPx - padding.bottom - paginationStyle.paddingBottomPx).toFloat() -
+            LegacyReaderPageDecorationFactory.footerExtentPx()
         if (contentBottom - contentTop <= 0f) return null
-        val contentWidth = viewport.contentWidthPx.toFloat()
+        val contentLeft = (padding.left + paginationStyle.paddingLeftPx).toFloat()
+        val contentRight = (viewport.widthPx - padding.right - paginationStyle.paddingRightPx).toFloat()
+        val contentWidth = (contentRight - contentLeft).coerceAtLeast(1f)
         val lineHeight = paginationStyle.bodyTextHeightPx
         val layout = StaticLayout.Builder
             .obtain(
@@ -3033,7 +3093,7 @@ class ReadBookController(
                 0,
                 text.length,
                 paginationStyle.bodyPaint,
-                viewport.contentWidthPx.coerceAtLeast(1)
+                contentWidth.toInt()
             )
             .setAlignment(Layout.Alignment.ALIGN_NORMAL)
             .setLineSpacing(0f, 1f)
@@ -3044,8 +3104,7 @@ class ReadBookController(
         val elements = (0 until layout.lineCount).map { lineIndex ->
             val lineTop = blockTop + layout.getLineTop(lineIndex)
             val lineWidth = layout.getLineMax(lineIndex)
-            val x = viewport.contentPadding.left.toFloat() +
-                    ((contentWidth - lineWidth) / 2f).coerceAtLeast(0f)
+            val x = contentLeft + ((contentWidth - lineWidth) / 2f).coerceAtLeast(0f)
             ReaderElement.Text(
                 bounds = ReaderRect(x, lineTop, x + lineWidth, lineTop + lineHeight),
                 baselinePx = blockTop + layout.getLineBaseline(lineIndex),
@@ -3068,8 +3127,8 @@ class ReadBookController(
             heightPx = viewport.heightPx,
             contentTopPx = contentTop,
             contentBottomPx = contentBottom,
-            contentLeftPx = viewport.contentPadding.left.toFloat(),
-            contentRightPx = (viewport.widthPx - viewport.contentPadding.right).toFloat(),
+            contentLeftPx = contentLeft,
+            contentRightPx = contentRight.coerceAtLeast(contentLeft + 1f),
             elements = elements,
             revision = 1L,
             scrollExtentPx = contentBottom - contentTop,

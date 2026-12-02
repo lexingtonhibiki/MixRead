@@ -1,6 +1,7 @@
 package io.legado.app.ui.config.readConfig
 
 import androidx.compose.runtime.Stable
+import io.legado.app.domain.model.settings.ReadSettings
 import io.legado.app.ui.book.read.EyeProtectionUiState
 
 @Stable
@@ -24,7 +25,7 @@ data class ReadConfigUiState(
     val brightnessAuto: Boolean = true,
     val useUnderline: Boolean = false,
     val readSliderMode: String = "0",
-    val doubleHorizontalPage: String = "0",
+    val doubleHorizontalPage: String = ReadSettings.DEFAULT_PAGE_LAYOUT,
     val progressBarBehavior: String = "page",
     val mouseWheelPage: Boolean = true,
     val volumeKeyPage: Boolean = true,

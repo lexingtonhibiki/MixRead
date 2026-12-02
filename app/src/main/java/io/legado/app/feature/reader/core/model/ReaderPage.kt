@@ -250,6 +250,15 @@ sealed interface ReaderElement {
         val backgroundFrameRightPx: Float = 0f,
         /** 同一行内紧随同背景图元素之后（对照旧 View TextLine 的行内连续绘制）。 */
         val continuesBackgroundRun: Boolean = false,
+        val mixTokenId: String? = null,
+        val hint: String? = null,
+        val originalText: String? = null,
+        val semanticLength: Int = value.length,
+        val hintFontSizePx: Float = 0f,
+        val hintHeightPx: Float = 0f,
+        val hintOpacity: Float = 1f,
+        /** Measured from the user setting; Canvas must use the same gap as layout. */
+        val hintSpacingPx: Float = 0f,
     ) : ReaderElement {
         /** HTML links keep the legacy reader's accent priority, including during read-aloud. */
         fun resolvedColorArgb(accentColorArgb: Int): Int =

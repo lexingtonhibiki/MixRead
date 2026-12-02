@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mixread_built_in_source_restore">恢复内置书源</string>
+    <string name="mixread_built_in_source_restore_success">已恢复内置书源</string>
+    <string name="mixread_built_in_source_restore_existing">内置书源已存在</string>
+    <string name="mixread_built_in_source_restore_failed">无法恢复内置书源</string>
+</resources>

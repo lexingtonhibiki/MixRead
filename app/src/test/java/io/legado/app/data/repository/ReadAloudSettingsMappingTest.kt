@@ -5,6 +5,7 @@ import io.legado.app.domain.model.AiReasoningLevel
 import io.legado.app.domain.model.settings.ReadAloudContentSplitMode
 import io.legado.app.domain.model.settings.ReadAloudSettings
 import io.legado.app.domain.model.settings.ReadAloudTimerMode
+import io.legado.app.domain.model.settings.consumeChapterTimerSetting
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -50,6 +51,38 @@ class ReadAloudSettingsMappingTest {
     }
 
     @Test
+    fun `自然章末通过原子设置路径持久化已耗尽配额`() {
+        val current = ReadAloudSettings(
+            timerMode = ReadAloudTimerMode.Chapter.storageValue,
+            timerChapters = 1,
+            timerRevision = "old",
+        )
+        val values = captureAtomicUpdateValues(
+            current = current,
+            read = { it.toReadAloudSettings() },
+            toPrefMap = ReadAloudSettings::toPrefMap,
+            transform = { consumeChapterTimerSetting(it, "old", 1, 0) },
+        )
+        assertEquals(mapOf(PreferKey.readAloudTimerChapters to 0), values)
+    }
+
+    @Test
+    fun `旧章末不能原子清除同值重设的一章`() {
+        val reselected = ReadAloudSettings(
+            timerMode = ReadAloudTimerMode.Chapter.storageValue,
+            timerChapters = 1,
+            timerRevision = "new",
+        )
+        val values = captureAtomicUpdateValues(
+            current = reselected,
+            read = { it.toReadAloudSettings() },
+            toPrefMap = ReadAloudSettings::toPrefMap,
+            transform = { consumeChapterTimerSetting(it, "old", 1, 0) },
+        )
+        assertEquals(emptyMap<String, Any?>(), values)
+    }
+
+    @Test
     fun `安卓媒体控制默认关闭`() {
         val settings = emptyMap<String, Any?>().toTestPreferences().toReadAloudSettings()
 
@@ -91,6 +124,7 @@ private fun readAloudMappingSamples(): List<ReadAloudSettings> {
         capsuleOffsetX = 3.25f,
         capsuleOffsetY = -4.5f,
         ttsTimer = 33,
+        timerRevision = "timer-selection-unique",
         ttsSpeechRate = 44,
         speechAnalysisMode = "ai",
         speechAnalysisReasoningLevel = "medium",
@@ -154,6 +188,7 @@ private fun ReadAloudSettings.expectedPrefMap(): Map<String, Any?> = mapOf(
     PreferKey.finishCurrentChapterAfterTimer to finishCurrentChapterAfterTimer,
     PreferKey.readAloudTimerMode to timerMode,
     PreferKey.readAloudTimerChapters to timerChapters,
+    "readAloudTimerRevision" to timerRevision,
     PreferKey.ttsFollowSys to ttsFollowSys,
     PreferKey.ttsSpeechRate to ttsSpeechRate,
     PreferKey.speechAnalysisMode to speechAnalysisMode,

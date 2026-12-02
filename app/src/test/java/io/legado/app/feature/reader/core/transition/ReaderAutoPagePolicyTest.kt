@@ -1,9 +1,19 @@
 package io.legado.app.feature.reader.core.transition
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ReaderAutoPagePolicyTest {
+    @Test
+    fun `scroll auto page stops only at a loaded book end`() {
+        assertTrue(ReaderAutoPagePolicy.shouldStopAtScrollEnd(true, false, false))
+        assertFalse(ReaderAutoPagePolicy.shouldStopAtScrollEnd(false, false, false))
+        assertFalse(ReaderAutoPagePolicy.shouldStopAtScrollEnd(true, true, false))
+        assertFalse(ReaderAutoPagePolicy.shouldStopAtScrollEnd(true, false, true))
+    }
+
     @Test
     fun `e ink uses discrete page changes while normal displays reveal progressively`() {
         assertEquals(ReaderAutoPageVisualMode.DISCRETE, ReaderAutoPagePolicy.visualMode(true))

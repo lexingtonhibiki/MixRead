@@ -627,12 +627,13 @@ class TTSReadAloudService : BaseReadAloudService(), KoinComponent {
             // storedStart 已经把引擎下标换算回正文（含 utteranceStartPos 与被删掉的标记），
             // 上游的 utteranceStartOffset 参数是我们这里的子集，不用再传一遍。
             val position = currentRangePosition(utteranceStartReadAloudNumber, storedStart)
-            updateReadAloudProgressSnapshot(position)
             val msg =
                 "onRangeStart nowSpeak:$nowSpeak pageIndex:$pageIndex utteranceId:$utteranceId start:$start end:$end frame:$frame"
             LogUtils.d(TAG, msg)
             if (moveToReadAloudPage(position)) {
                 upTtsProgress(position)
+            } else {
+                publishRangeProgress(position)
             }
         }
 

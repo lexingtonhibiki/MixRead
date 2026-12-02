@@ -58,7 +58,8 @@ data class ReaderSelection(
 
     fun contains(element: ReaderElement.Text, pageChapterIndex: Int): Boolean =
         comparePosition(
-            pageChapterIndex, element.emphasized, element.chapterPosition,
+            pageChapterIndex, element.emphasized,
+            element.chapterPosition + element.semanticLength.coerceAtLeast(1) - 1,
             startChapterIndex, startIsTitle, start,
         ) >= 0 && comparePosition(
             pageChapterIndex, element.emphasized, element.chapterPosition,
@@ -134,7 +135,7 @@ data class ReaderSelection(
                                 prior.paragraphIndex != text.paragraphIndex)
                     ) append('\n')
                 }
-                append(text.value)
+                append(text.originalText ?: text.value)
                 previous = chapter to text
             }
         }
@@ -208,6 +209,11 @@ object ReaderSelectionPolicy {
         // Glyph bounds intentionally omit letter- and justification-spacing. Long presses in
         // those visual gaps should start selection just like handle drags do.
         val hit = snapToText(page, x, y) ?: return null
+        if (hit.mixTokenId != null) return ReaderSelection(
+            page.id.chapterIndex, hit.chapterPosition,
+            hit.chapterPosition + hit.semanticLength.coerceAtLeast(1) - 1,
+            hit.emphasized,
+        )
         val paragraph = page.elements.filterIsInstance<ReaderElement.Text>()
             .filter {
                 it.emphasized == hit.emphasized &&
@@ -217,8 +223,8 @@ object ReaderSelectionPolicy {
         val hitIndex = paragraph.indexOf(hit)
         if (hitIndex < 0) return null
 
-        val text = paragraph.joinToString(separator = "", transform = ReaderElement.Text::value)
-        val hitOffset = paragraph.take(hitIndex).sumOf { it.value.length }
+        val text = paragraph.joinToString(separator = "") { it.originalText ?: it.value }
+        val hitOffset = paragraph.take(hitIndex).sumOf { it.semanticLength }
         val boundary = BreakIterator.getWordInstance(locale).apply { setText(text) }
         var start = boundary.first()
         var end = boundary.next()
@@ -234,7 +240,7 @@ object ReaderSelectionPolicy {
         var first: ReaderElement.Text? = null
         var last: ReaderElement.Text? = null
         paragraph.forEach { element ->
-            val elementEnd = offset + element.value.length
+            val elementEnd = offset + element.semanticLength
             if (offset < end && elementEnd > start) {
                 if (first == null) first = element
                 last = element

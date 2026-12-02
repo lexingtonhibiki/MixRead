@@ -391,7 +391,7 @@ class ReadSettingsRepository(
             brightnessAuto = compatDsValue(Keys.BrightnessAuto, true),
             useUnderline = compatDsValue(Keys.UseUnderline, false),
             readSliderMode = compatDsValue(Keys.ReadSliderMode, "0"),
-            doubleHorizontalPage = compatDsValue(Keys.DoubleHorizontalPage, "0"),
+            doubleHorizontalPage = compatDsValue(Keys.DoubleHorizontalPage, ReadSettings.DEFAULT_PAGE_LAYOUT),
             progressBarBehavior = compatDsValue(Keys.ProgressBarBehavior, "page"),
             mouseWheelPage = compatDsValue(Keys.MouseWheelPage, true),
             volumeKeyPage = compatDsValue(Keys.VolumeKeyPage, true),

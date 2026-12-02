@@ -1,6 +1,7 @@
 package io.legado.app.domain.usecase
 
 import io.legado.app.data.dao.BookChapterDao
+import io.legado.app.data.dao.BookDao
 import io.legado.app.data.dao.BookSourceDao
 import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookChapter
@@ -11,6 +12,7 @@ import io.legado.app.model.webBook.WebBook
 class GetChapterContentUseCase(
     private val bookSourceDao: BookSourceDao,
     private val bookChapterDao: BookChapterDao,
+    private val bookDao: BookDao,
 ) {
 
     /**
@@ -19,10 +21,20 @@ class GetChapterContentUseCase(
     suspend fun getToc(book: Book): Pair<List<BookChapter>, BookSource> {
         val source = bookSourceDao.getBookSource(book.origin)
             ?: throw NoStackTraceException("书源不存在")
+        val savedBook = bookDao.getBook(book.bookUrl)?.takeIf { it.origin == book.origin }
+        if (savedBook != null) {
+            val savedToc = bookChapterDao.getChapterList(savedBook.bookUrl)
+            if (savedToc.isNotEmpty()) {
+                book.tocUrl = savedBook.tocUrl
+                book.totalChapterNum = savedToc.size
+                return Pair(savedToc, source)
+            }
+        }
         if (book.tocUrl.isEmpty()) {
             WebBook.getBookInfoAwait(source, book)
         }
         val toc = WebBook.getChapterListAwait(source, book).getOrThrow()
+        if (toc.isEmpty()) throw NoStackTraceException("目录为空")
         return Pair(toc, source)
     }
 

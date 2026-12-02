@@ -157,6 +157,10 @@ object BookChapterList {
                 }
             }
         }
+        return finishChapterList(book, list)
+    }
+
+    internal suspend fun finishChapterList(book: Book, list: List<BookChapter>): List<BookChapter> {
         val replaceRules = ContentProcessor.get(book).getTitleReplaceRules()
         book.durChapterTitle = list.getOrElse(book.durChapterIndex) { list.last() }
             .getDisplayTitle(
@@ -284,7 +288,7 @@ object BookChapterList {
         return Pair(chapterList, nextUrlList)
     }
 
-    private fun preserveChapterMetadata(list: ArrayList<BookChapter>, book: Book) {
+    private fun preserveChapterMetadata(list: List<BookChapter>, book: Book) {
         val chapterList = appDb.bookChapterDao.getChapterList(book.bookUrl)
         if (chapterList.isNotEmpty()) {
             val map = chapterList.associateBy(

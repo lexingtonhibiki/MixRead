@@ -422,7 +422,6 @@ private fun PageAnimDropdown(
 ) {
     val pageAnimOptions = listOf(
         R.string.btn_default_s to -1,
-        R.string.page_anim_cover to PageAnim.coverPageAnim,
         R.string.page_anim_slide to PageAnim.slidePageAnim,
         R.string.page_anim_simulation to PageAnim.simulationPageAnim,
         R.string.page_anim_scroll to PageAnim.scrollPageAnim,

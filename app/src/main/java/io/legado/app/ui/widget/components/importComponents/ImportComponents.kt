@@ -122,9 +122,9 @@ fun <T> BatchImportDialog(
     itemSubtitle: (data: T) -> String? = { null }
 ) {
     AppAlertDialog(
-        data = importState as? BaseImportUiState.Loading,
-        onDismissRequest = onDismissRequest,
-        title = stringResource(R.string.loading),
+        show = importState is BaseImportUiState.Loading || importState is BaseImportUiState.Saving,
+        onDismissRequest = { if (importState is BaseImportUiState.Loading) onDismissRequest() },
+        title = stringResource(if (importState is BaseImportUiState.Saving) R.string.importing else R.string.loading),
         content = {
             Box(
                 modifier = Modifier
@@ -226,6 +226,14 @@ fun <T> BatchImportDialog(
                 editingIndex?.let { onUpdateItem(it, data) }
             }
         } else {
+            if (currentState.skippedEmptyUrls > 0) {
+                AppText(
+                    text = stringResource(R.string.book_source_import_skipped_empty_url, currentState.skippedEmptyUrls),
+                    style = LegadoTheme.typography.bodySmall,
+                    color = LegadoTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
+                )
+            }
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -235,10 +243,9 @@ fun <T> BatchImportDialog(
                     contentPadding = PaddingValues(vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    itemsIndexed(
-                        currentState.items,
-                        key = { _, item -> item.data.hashCode() }
-                    ) { index, itemWrapper ->
+                    // Preview rows are edited in place by index. Content hashes are not unique,
+                    // and the input may legitimately present two rows with the same source URL.
+                    itemsIndexed(currentState.items) { index, itemWrapper ->
                         ImportItemRow(
                             title = itemTitle(itemWrapper.data),
                             subtitle = itemSubtitle(itemWrapper.data),

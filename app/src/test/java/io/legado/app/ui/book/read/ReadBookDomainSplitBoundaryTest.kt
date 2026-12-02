@@ -184,9 +184,11 @@ class ReadBookDomainSplitBoundaryTest {
      */
     private val hostOwnedState = mapOf(
         "_uiState" to "阅读页唯一的对外状态源，宿主渲染直接消费",
+        "_committedSourceBookUrl" to "宿主导航与画布共用的已提交换源身份，开书隔离仍由入口路由控制",
         "_effects" to "一次性效果与 toast 通道",
         "_readAloudProgress" to "朗读进度流，服务层与 UI 协作",
         "_readPreferences" to "阅读偏好流，多屏共用",
+        "_readerBatteryLevel" to "宿主持有设备电量，沉浸状态指示器单独收集，页眉排版按需直读",
         "readBookSyncJob" to "UiState 全量重建的尾随合并，属于宿主渲染节流",
         "backupJob" to "退出/切后台触发的备份任务，绑定宿主生命周期",
         "pendingBooksDirReloadChapterList" to "跨 Activity Result 回调的参数，由宿主持有",
@@ -207,8 +209,7 @@ class ReadBookDomainSplitBoundaryTest {
      * - `seekProgress` / `seekMax` / `readingAnchorAvailable`：翻页、拖进度条、
      *   `upSeekBarThrottle`（200 ms）都会刷，已摘进 `ReadBookViewModel.seekState`，
      *   只有 `MenuBottomBar` 与 `ReadBookFloatingActionBar` 各自收集；
-     * - `time` / `battery`：EventBus 每分钟广播，已摘成 VM 的 `@Volatile` 直读字段，
-     *   消费方只有 `ReadBookController` 建 decoration 时；
+     * - `time` / `battery`：页眉排版按需直读，沉浸电量指示器单独收集电量流；
      * - `durPageIndex`：只写不读（Canvas 页位置经 `composePagePosition` 同步），
      *   留在全屏 state 里等于每次翻页白付一次整屏重组。
      */

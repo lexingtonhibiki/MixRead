@@ -1,5 +1,6 @@
 package io.legado.app.ui.association
 
+import android.content.ClipData
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
@@ -65,18 +66,17 @@ class FileAssociationActivity : BaseComposeActivity(transparent = true) {
     private val openTreeLauncher =
         registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) { treeUri ->
             val bookUri = pendingImportUri
-            if (bookUri == null) {
+            if (treeUri == null || bookUri == null) {
+                pendingImportUri = null
                 finish()
                 return@registerForActivityResult
             }
-            if (treeUri == null ||
-                RealPathUtil.getTreePath(treeUri)?.startsWith(appCtx.externalFiles.parent!!) == true
-            ) {
-                // 取消选择或选到了应用私有目录：提示说明后直接按原方式导入
+            if (RealPathUtil.getTreePath(treeUri)?.startsWith(appCtx.externalFiles.parent!!) == true) {
                 toastStorageHelp()
-                importBook(null, bookUri)
+                showSelectDirFlow.value = true
                 return@registerForActivityResult
             }
+            pendingImportUri = null
             if (treeUri.isContentScheme()) {
                 treeUri.takePersistablePermissionSafely(this)
             }
@@ -106,7 +106,13 @@ class FileAssociationActivity : BaseComposeActivity(transparent = true) {
         viewModel.successLive.observe(this) {
             when (it.first) {
                 "bookSource" -> {
-                    startActivity(MainActivity.createBookSourceManageIntent(this, it.second))
+                    val sourceUri = Uri.parse(it.second)
+                    startActivity(MainActivity.createBookSourceManageIntent(this, it.second).apply {
+                        if (sourceUri.isContentScheme()) {
+                            clipData = ClipData.newRawUri(null, sourceUri)
+                            addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        }
+                    })
                     finish()
                 }
                 "rssSource" -> showDialogFragment(ImportRssSourceDialog(it.second, true))
@@ -179,7 +185,12 @@ class FileAssociationActivity : BaseComposeActivity(transparent = true) {
         }
         FilePickerSheet(
             show = showSelectDir,
-            onDismissRequest = { showSelectDirFlow.value = false },
+            onDismissRequest = {
+                if (showSelectDirFlow.value) {
+                    pendingImportUri = null
+                    finish()
+                }
+            },
             title = stringResource(R.string.select_book_folder),
             onSelectSysDir = {
                 showSelectDirFlow.value = false

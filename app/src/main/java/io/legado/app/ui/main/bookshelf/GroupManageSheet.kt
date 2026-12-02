@@ -228,7 +228,8 @@ fun GroupManageSheet(
                     verticalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     itemsIndexed(listData, key = { _, group -> group.groupId }) { index, group ->
-                        val manageNameInfo = remember(group) { group.getManageName(context) }
+                        val displayName = group.toBookGroupUi().displayName()
+                        val defaultLabel = group.getManageName(context).suffix
                         GroupManageGridItem(
                             state = reorderableState,
                             key = group.groupId,
@@ -241,8 +242,8 @@ fun GroupManageSheet(
                                 }
                                 viewModel.upGroup(*updatedGroups.toTypedArray())
                             },
-                            title = group.groupName.ifBlank { manageNameInfo.suffix.orEmpty() },
-                            subtitle = if (group.groupName.isNotBlank()) manageNameInfo.suffix else null,
+                            title = displayName.ifBlank { defaultLabel.orEmpty() },
+                            subtitle = defaultLabel?.takeIf { displayName.isNotBlank() && it != displayName },
                             isEnabled = group.show,
                             onEnabledChange = { isChecked ->
                                 viewModel.upGroup(group.copy(show = isChecked))

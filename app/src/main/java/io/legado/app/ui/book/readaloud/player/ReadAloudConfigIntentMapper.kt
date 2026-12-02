@@ -75,6 +75,9 @@ internal fun ReadAloudPlayerViewModel.applyReadBookConfigIntent(
         return
     }
     when (intent) {
+        is ReadBookIntent.SetReadAloudTtsFollowSys -> setFollowSystemSpeechRate(intent.value)
+        is ReadBookIntent.SetReadAloudTtsSpeechRate ->
+            onIntent(ReadAloudPlayerIntent.SetSpeed(intent.value))
         is ReadBookIntent.SetDefaultReadAloudInterface ->
             onConfigIntent(ReadAloudConfigOption.DefaultInterface, value = intent.value)
 

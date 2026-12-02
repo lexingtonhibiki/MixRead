@@ -77,6 +77,8 @@ class ReadBookStyleConfigRepository(
             is ReadStyleMutation.ColorValue -> updateColor(mutation.key, mutation.value)
             is ReadStyleMutation.Background ->
                 mutateCurrentStyle { it.withCurBg(mutation.type, mutation.value) }
+            is ReadStyleMutation.Appearance ->
+                configStore.updateStyleAt(ReadBookConfig.readStyleSelect) { it.withAppearance(mutation.preset) }
         }
         publishState()
     }

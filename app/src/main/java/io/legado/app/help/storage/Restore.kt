@@ -5,7 +5,6 @@ import android.database.sqlite.SQLiteConstraintException
 import android.net.Uri
 import android.os.Environment
 import androidx.core.net.toUri
-import androidx.documentfile.provider.DocumentFile
 import androidx.room.withTransaction
 import io.legado.app.BuildConfig
 import io.legado.app.R
@@ -36,6 +35,8 @@ import io.legado.app.data.entities.readRecord.ReadRecord
 import io.legado.app.data.entities.readRecord.ReadRecordDetail
 import io.legado.app.data.entities.readRecord.ReadRecordIdentity
 import io.legado.app.data.entities.readRecord.ReadRecordSession
+import io.legado.app.data.mixread.MixReadBackupSnapshot
+import io.legado.app.data.mixread.MixReadRepository
 import io.legado.app.data.repository.ReadRecordRepository
 import io.legado.app.domain.gateway.AppLocaleGateway
 import io.legado.app.domain.gateway.ReadStyleGateway
@@ -59,14 +60,14 @@ import io.legado.app.utils.ACache
 import io.legado.app.utils.FileUtils
 import io.legado.app.utils.GSON
 import io.legado.app.utils.LogUtils
-import io.legado.app.utils.compress.ZipUtils
 import io.legado.app.utils.fromJsonArray
 import io.legado.app.utils.getPrefString
 import io.legado.app.utils.isContentScheme
 import io.legado.app.utils.isJsonArray
 import io.legado.app.utils.isUri
-import io.legado.app.utils.openInputStream
 import io.legado.app.utils.toastOnUi
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
@@ -77,6 +78,7 @@ import org.xmlpull.v1.XmlPullParserFactory
 import splitties.init.appCtx
 import java.io.File
 import java.io.FileInputStream
+import java.io.IOException
 
 /**
  * 恢复
@@ -90,42 +92,53 @@ object Restore : KoinComponent {
 
     suspend fun restore(context: Context, uri: Uri) {
         BackupRestoreLock.withLock {
-            LogUtils.d(TAG, "开始恢复备份 uri:$uri")
-            val unzipResult = kotlin.runCatching {
-                FileUtils.delete(Backup.backupPath)
-                if (uri.isContentScheme()) {
-                    DocumentFile.fromSingleUri(context, uri)!!.openInputStream()!!.use {
-                        ZipUtils.unZipToPath(it, Backup.backupPath)
-                    }
-                } else {
-                    ZipUtils.unZipToPath(File(uri.path!!), Backup.backupPath)
-                }
-            }.onFailure {
-                AppLog.put("复制解压文件出错\n${it.localizedMessage}", it)
-            }
-            if (unzipResult.isSuccess) {
-                kotlin.runCatching {
-                    restoreUnzipped(Backup.backupPath)
+            withContext(IO) {
+                LogUtils.d(TAG, "开始恢复备份 uri:$uri")
+                val path = Backup.backupPath
+                try {
+                    FileUtils.delete(path)
+                    check(!File(path).exists()) { "无法清理恢复临时目录" }
+                    extractLocalBackup(context, uri, File(path))
+                    restoreUnzipped(path, fromLocal = true)
                     LocalConfig.lastBackup = System.currentTimeMillis()
-                }.onFailure {
-                    appCtx.toastOnUi("恢复备份出错\n${it.localizedMessage}")
-                    AppLog.put("恢复备份出错\n${it.localizedMessage}", it)
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    AppLog.put("恢复备份出错\n${error.localizedMessage}", error)
+                    throw error
+                } finally {
+                    FileUtils.delete(path)
                 }
             }
+        }
+    }
+
+    private fun extractLocalBackup(context: Context, uri: Uri, destination: File) {
+        val recognizedNames = Backup.backupFileNames + MixReadBackupSnapshot.FILE_NAME
+        if (!uri.isContentScheme()) {
+            val source = uri.path ?: throw IOException("无法读取所选的备份 ZIP")
+            extractLocalBackupArchive(File(source), destination, recognizedNames)
+            return
+        }
+        val archive = File.createTempFile("mixread-restore-", ".zip", context.cacheDir)
+        try {
+            val input = context.contentResolver.openInputStream(uri)
+                ?: throw IOException("无法读取所选的备份 ZIP")
+            input.use { source -> archive.outputStream().use { source.copyTo(it) } }
+            extractLocalBackupArchive(archive, destination, recognizedNames)
+        } finally {
+            archive.delete()
         }
     }
 
     suspend fun restoreLocked(path: String) {
         BackupRestoreLock.withLock {
-            restoreUnzipped(path)
+            restoreUnzipped(path, fromLocal = true)
         }
     }
 
-    internal suspend fun restoreUnzipped(path: String) {
-        restore(path)
-    }
-
-    private suspend fun restore(path: String) {
+    internal suspend fun restoreUnzipped(path: String, fromLocal: Boolean = false) {
+        val mixReadSnapshot = if (fromLocal) MixReadBackupSnapshot.readFrom(File(path)) else null
         val aes = BackupAES()
         fileToListT<Book>(path, "bookshelf.json")?.let {
             it.forEach { book ->
@@ -383,14 +396,14 @@ object Restore : KoinComponent {
             try {
                 val map = readXmlToMap(configFile)
                 if (map.isNotEmpty()) {
-                    applyConfigMap(map, aes)
+                    applyConfigMap(map, aes, fromLocal)
                 }
             } catch (e: Exception) {
                 AppLog.put("恢复配置 XML 出错\n${e.localizedMessage}", e)
             }
         }
 
-        appCtx.toastOnUi(R.string.restore_success)
+        mixReadSnapshot?.let { MixReadRepository.restoreBackup(it) }
         withContext(Main) {
             delay(100)
             get<AppLocaleGateway>().apply { setLanguage(currentLanguage) }
@@ -399,6 +412,7 @@ object Restore : KoinComponent {
             }
             ThemeConfigStore.applyDayNight(appCtx)
         }
+        appCtx.toastOnUi(R.string.restore_success)
     }
 
     private fun localBookLocationStatus(bookUrl: String): LocalBookLocationStatus {
@@ -522,13 +536,14 @@ object Restore : KoinComponent {
         }
     }
 
-    private suspend fun applyConfigMap(map: Map<String, Any?>, aes: BackupAES) {
+    private suspend fun applyConfigMap(map: Map<String, Any?>, aes: BackupAES, fromLocal: Boolean) {
         val finalMap = normalizeConfigMap(
             map = map,
             keyIsNotIgnore = { BackupConfig.keyIsNotIgnore(it) },
             decryptWebDavPassword = { runCatching { aes.decryptStr(it) }.getOrNull() },
             hasLocalWebDavPassword = !appCtx.getPrefString(PreferKey.webDavPassword)
                 .isNullOrBlank(),
+            fromLocal = fromLocal,
         )
         // 经快照层批量恢复：立即对读侧生效（onRestoreFinish 的读取不再依赖回灌时机），单次原子 edit 落盘
         AppConfigStore.putAll(finalMap)

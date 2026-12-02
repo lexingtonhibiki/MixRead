@@ -844,10 +844,12 @@ fun MainActivity.mainEntryProvider(
     entry<MainRouteReadBook>(
         metadata = readerEntryMetadata(configuration.appShell.predictiveBackEnabled)
     ) { route ->
+        var savedBookUrl by rememberSaveable(route.bookUrl) { mutableStateOf(route.bookUrl) }
+        val entryBookUrl = remember(route) { savedBookUrl }
         // 私密闸门：阅读记录 / 通知栏 / 深链等直开阅读器的路径全都在这里被拦一次，
         // 未授权时阅读器根本不会被组合（也就没有加载正文的机会）
         PrivateReadGate(
-            bookUrl = route.bookUrl,
+            bookUrl = entryBookUrl,
             onExit = {
                 if (backStack.size > 1) {
                     MainNavigator.navigateBack(
@@ -871,6 +873,17 @@ fun MainActivity.mainEntryProvider(
             val readBookViewModel = koinViewModel<ReadBookViewModel>(
                 key = "ReadBook:${route.bookUrl ?: "last-read"}"
             )
+            LaunchedEffect(readBookViewModel) {
+                if (entryBookUrl != null && entryBookUrl != route.bookUrl) {
+                    navRouteTracker.onReaderSourceCommitted(route, entryBookUrl)
+                }
+                readBookViewModel.committedSourceBookUrl.collect { committedUrl ->
+                    if (committedUrl != null) {
+                        savedBookUrl = committedUrl
+                        navRouteTracker.onReaderSourceCommitted(route, committedUrl)
+                    }
+                }
+            }
             ReaderPerfTrace.marker("nav.book-vm.ready")
             val readerSessionViewModel = koinViewModel<ReaderSessionViewModel>(
                 key = "ReaderSession:${route.bookUrl ?: "last-read"}"
@@ -883,14 +896,14 @@ fun MainActivity.mainEntryProvider(
                     readerSessionViewModel,
                     // 画布在首次组合就会请求分页，本路由要开哪本书必须随构造就位：
                     // 那期间 ReadBook 单例里可能还是上一本书的章节。
-                    routeBookUrl = route.bookUrl,
+                    routeBookUrl = entryBookUrl,
                 )
             }
             ReaderPerfTrace.marker("nav.controller.ready")
             val lifecycleOwner = LocalLifecycleOwner.current
             val initRequest = remember(route) {
                 ReadBookInitRequest(
-                    bookUrl = route.bookUrl,
+                    bookUrl = entryBookUrl,
                     inBookshelf = route.inBookshelf,
                     chapterChanged = route.chapterChanged,
                 )
@@ -1721,6 +1734,7 @@ fun MainActivity.mainEntryProvider(
             onNavigateToEngines = { backStack.add(MainRouteCloudTtsEngines()) },
             onNavigateToRecognition = { backStack.add(MainRouteMultiRoleRecognition) },
             onNavigateToRegexCast = { backStack.add(MainRouteRegexCastRule) },
+            onNavigateToCache = { backStack.add(MainRouteTtsCache) },
         )
     }
 

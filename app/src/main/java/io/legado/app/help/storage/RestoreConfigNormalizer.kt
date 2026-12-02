@@ -2,6 +2,17 @@ package io.legado.app.help.storage
 
 import io.legado.app.constant.PreferKey
 
+private val webDavRestoreKeys = setOf(
+    PreferKey.webDavUrl,
+    PreferKey.webDavDir,
+    PreferKey.webDavAccount,
+    PreferKey.webDavPassword,
+    PreferKey.syncBookProgress,
+    PreferKey.syncBookProgressPlus,
+    PreferKey.autoCheckNewBackup,
+    PreferKey.backupSyncMode,
+)
+
 /**
  * 把 config.xml 解析出的原始键值规整为可直接批量写入设置存储的 map（纯函数，便于 JVM 单测）：
  * - [PreferKey.webDavPassword]：AES 解密；解密失败时本地无密码则保留原文，否则丢弃；
@@ -14,9 +25,11 @@ internal fun normalizeConfigMap(
     keyIsNotIgnore: (String) -> Boolean,
     decryptWebDavPassword: (String) -> String?,
     hasLocalWebDavPassword: Boolean,
+    fromLocal: Boolean = false,
 ): Map<String, Any> {
     val finalMap = mutableMapOf<String, Any>()
     map.forEach { (key, value) ->
+        if (fromLocal && key in webDavRestoreKeys) return@forEach
         if (!keyIsNotIgnore(key)) return@forEach
         if (key == PreferKey.showBrightnessView || key == PreferKey.brightnessVwPos) return@forEach
         when (key) {

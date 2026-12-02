@@ -94,6 +94,7 @@ sealed interface BookSourceIntent {
     data class UpdateCheckOptions(val options: BookSourceCheckOptionsUi) : BookSourceIntent
     data object CancelCheck : BookSourceIntent
     data class Import(val text: String) : BookSourceIntent
+    data object RestoreBuiltInSource : BookSourceIntent
     data class Export(val uri: Uri, val ids: Set<String>) : BookSourceIntent
     data class Upload(val ids: Set<String>) : BookSourceIntent
     data class ToggleImportItem(val index: Int) : BookSourceIntent

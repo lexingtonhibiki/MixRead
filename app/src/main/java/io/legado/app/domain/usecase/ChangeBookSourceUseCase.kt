@@ -13,6 +13,7 @@ import io.legado.app.domain.gateway.OtherSettingsGateway
 import io.legado.app.domain.gateway.ReadSettingsGateway
 import io.legado.app.help.book.BookHelp
 import io.legado.app.help.book.isLocal
+import io.legado.app.help.book.isWebFile
 import io.legado.app.model.ReadBook
 import io.legado.app.model.webBook.WebBook
 import io.legado.app.utils.mapAsync
@@ -98,7 +99,9 @@ class ChangeBookSourceUseCase(
         newBook: Book,
         chapters: List<BookChapter>,
         options: ChangeSourceMigrationOptions,
+        updateReader: Boolean = true,
     ): ChangeBookSourceResult {
+        require(chapters.isNotEmpty() || newBook.isWebFile) { "换源目录为空" }
         val oldBookUrl = oldBook.bookUrl
         applyMigration(oldBook, newBook, chapters, options)
         if (options.deleteDownloadedChapters) {
@@ -107,17 +110,25 @@ class ChangeBookSourceUseCase(
             BookHelp.updateCacheFolder(oldBook, newBook)
         }
         database.withTransaction {
-            bookChapterDao.delByBook(oldBook.bookUrl)
-            bookDao.delete(oldBook)
-            bookDao.insert(newBook)
+            if (oldBookUrl != newBook.bookUrl) {
+                bookChapterDao.delByBook(oldBookUrl)
+                bookDao.delete(oldBook)
+            }
+            val savedDestination = bookDao.getBook(newBook.bookUrl)
+            if (savedDestination != null) {
+                bookDao.update(newBook)
+            } else {
+                bookDao.insert(newBook)
+            }
             if (options.migrateChapters) {
+                bookChapterDao.delByBook(newBook.bookUrl)
                 bookChapterDao.insert(*chapters.toTypedArray())
             }
             // 旧书已从书架删除，它的阅读会话必须跟着改挂到新副本，否则新副本的时长会从零开始。
             readRecordRepository.reassignBookReadSessions(oldBook, newBook)
         }
-        if (options.migrateChapters) {
-            ReadBook.onChapterListUpdated(newBook)
+        if (updateReader && options.migrateChapters) {
+            ReadBook.onChapterListUpdated(newBook, previousBookUrl = oldBookUrl)
         }
         return ChangeBookSourceResult(oldBookUrl, newBook)
     }
@@ -160,7 +171,7 @@ class ChangeBookSourceUseCase(
                 .onFailure {
                     AppLog.put("获取目录出错\n${it.localizedMessage}", it, true)
                 }.getOrNull()
-            if (chapters == null) {
+            if (chapters.isNullOrEmpty()) {
                 failedCount++
             } else {
                 changeTo(book, newBook, chapters, options)
@@ -242,6 +253,7 @@ class ChangeBookSourceUseCase(
             .onFailure {
                 AppLog.put("获取目录出错\n${it.localizedMessage}", it, true)
             }.getOrNull() ?: return null
+        if (chapters.isEmpty()) return null
         book.totalChapterNum = chapters.size
         return chapters
     }

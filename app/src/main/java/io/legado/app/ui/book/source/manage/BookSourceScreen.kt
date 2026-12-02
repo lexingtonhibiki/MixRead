@@ -164,7 +164,6 @@ fun BookSourceScreen(
     onSearchSource: (String, String) -> Unit,
     onDebugSource: (String) -> Unit,
 ) {
-    val context = LocalContext.current
     val rules = state.items
     val selectedIds = state.selectedIds
     val listState = rememberLazyListState()
@@ -218,11 +217,7 @@ fun BookSourceScreen(
     }
     val importDocument =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-            uri?.let {
-                context.contentResolver.openInputStream(it)?.bufferedReader()?.use { reader ->
-                    onIntent(BookSourceIntent.Import(reader.readText()))
-                }
-            }
+            uri?.let { onIntent(BookSourceIntent.Import(it.toString())) }
         }
     val qrCodeImport =
         rememberLauncherForActivityResult(QrCodeResult()) { result ->
@@ -532,6 +527,9 @@ fun BookSourceScreen(
                     dismiss(); importDocument.launch(
                     arrayOf(
                         "application/json",
+                        // Some Android document providers classify .json as binary.
+                        // The import parser still validates its JSON/source structure.
+                        "application/octet-stream",
                         "text/plain",
                         "text/*"
                     )
@@ -543,6 +541,13 @@ fun BookSourceScreen(
             RoundDropdownMenuItem(
                 text = stringResource(R.string.import_on_line),
                 onClick = { dismiss(); showOnlineImport = true })
+            RoundDropdownMenuItem(
+                text = stringResource(R.string.mixread_built_in_source_restore),
+                onClick = {
+                    dismiss()
+                    onIntent(BookSourceIntent.RestoreBuiltInSource)
+                },
+            )
             RoundDropdownMenuItem(
                 text = stringResource(R.string.group_sources_by_domain),
                 isSelected = state.groupByDomain,

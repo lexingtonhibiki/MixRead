@@ -44,6 +44,7 @@
         <item>全局双页</item>
         <item>横屏双页</item>
         <item>平板/横屏双页</item>
+        <item>@string/read_page_layout_auto</item>
     </string-array>
 
     <string-array name="NavBarColors">

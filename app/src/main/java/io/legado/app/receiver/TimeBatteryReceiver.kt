@@ -23,7 +23,11 @@ class TimeBatteryReceiver : BroadcastReceiver() {
             }
             Intent.ACTION_BATTERY_CHANGED -> {
                 val level = intent.getIntExtra(BatteryManager.EXTRA_LEVEL, -1)
-                postEvent(EventBus.BATTERY_CHANGED, level)
+                val scale = intent.getIntExtra(BatteryManager.EXTRA_SCALE, -1)
+                if (level >= 0 && scale > 0) {
+                    val percent = (level.toLong() * 100 / scale).coerceIn(0, 100).toInt()
+                    postEvent(EventBus.BATTERY_CHANGED, percent)
+                }
             }
         }
     }

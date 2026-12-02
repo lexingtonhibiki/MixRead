@@ -7,9 +7,10 @@ import androidx.documentfile.provider.DocumentFile
 import io.legado.app.constant.AppLog
 import io.legado.app.constant.PreferKey
 import io.legado.app.data.appDb
+import io.legado.app.data.mixread.MixReadBackupSnapshot
+import io.legado.app.data.mixread.MixReadRepository
 import io.legado.app.domain.gateway.BackupSettingsGateway
 import io.legado.app.domain.gateway.ReadStyleGateway
-import io.legado.app.exception.NoStackTraceException
 import io.legado.app.help.AppWebDav
 import io.legado.app.help.DirectLinkUpload
 import io.legado.app.help.book.isLocal
@@ -22,15 +23,18 @@ import io.legado.app.model.BookCover
 import io.legado.app.utils.FileUtils
 import io.legado.app.utils.GSON
 import io.legado.app.utils.LogUtils
+import io.legado.app.utils.NetworkUtils
 import io.legado.app.utils.compress.ZipUtils
 import io.legado.app.utils.createFolderIfNotExist
 import io.legado.app.utils.externalFiles
 import io.legado.app.utils.getFile
 import io.legado.app.utils.isContentScheme
 import io.legado.app.utils.normalizeFileName
+import io.legado.app.utils.openInputStream
 import io.legado.app.utils.openOutputStream
 import io.legado.app.utils.outputStream
 import io.legado.app.utils.writeToOutputStream
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -38,11 +42,14 @@ import kotlinx.coroutines.withContext
 import org.koin.core.context.GlobalContext
 import splitties.init.appCtx
 import java.io.File
-import java.io.FileInputStream
-import java.io.FileOutputStream
+import java.io.IOException
+import java.io.InputStream
+import java.security.DigestInputStream
+import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.util.UUID
 import java.util.concurrent.TimeUnit
 
 /**
@@ -63,8 +70,8 @@ object Backup {
 
     private const val TAG = "Backup"
 
-    private val backupFileNames by lazy {
-        arrayOf(
+    internal val backupFileNames by lazy {
+        setOf(
             "bookshelf.json",
             "bookmark.json",
             "bookMarking.json",
@@ -118,11 +125,12 @@ object Backup {
             Coroutine.async {
                 BackupRestoreLock.withLock {
                     if (shouldBackup()) {
-                        val backupZipFileName = getNowZipFileName()
-                        if (!AppWebDav.hasBackUp(backupZipFileName)) {
-                            backup(context, backupSettingsGateway.currentSettings.backupPath)
-                        } else {
+                        val settings = backupSettingsGateway.currentSettings
+                        val mode = resolveAutoBackupMode(settings.backupSyncMode, AppWebDav.isOk)
+                        if (mode != "local" && AppWebDav.hasBackUp(getNowZipFileName())) {
                             LocalConfig.lastBackup = System.currentTimeMillis()
+                        } else {
+                            backup(context, settings.backupPath, mode)
                         }
                     }
                 }
@@ -140,9 +148,8 @@ object Backup {
         }
     }
 
-    private suspend fun backup(context: Context, path: String?, mode: String = "both") {
+    private suspend fun backup(context: Context, path: String?, mode: String) {
         LogUtils.d(TAG, "开始备份 path:$path")
-        LocalConfig.lastBackup = System.currentTimeMillis()
         val aes = BackupAES()
         FileUtils.delete(backupPath)
         writeListToJson(
@@ -302,52 +309,72 @@ object Backup {
 
         currentCoroutineContext().ensureActive()
         val zipFileName = getNowZipFileName()
-        val paths = backupFileNames
+        val commonPaths = backupFileNames
             .map { File(backupPath, it) }
             .filter(File::isFile)
             .map(File::getAbsolutePath)
         FileUtils.delete(zipFilePath)
-        FileUtils.delete(zipFilePath.replace("tmp_", ""))
         val backupFileName = if (backupSettingsGateway.currentSettings.onlyLatestBackup) {
             "backup.zip"
         } else {
             zipFileName
         }
-        if (ZipUtils.zipFiles(paths, zipFilePath)) {
-            if (mode == "both" || mode == "local") {
+        val includesLocal = mode == "both" || mode == "local"
+        try {
+            if (includesLocal) {
+                val snapshot = File(backupPath, MixReadBackupSnapshot.FILE_NAME)
+                snapshot.writeText(MixReadRepository.exportBackup())
+                // WebDAV reads zipFilePath. The archive with learning data only exists here.
+                val localZip = File(backupPath, "local.zip")
+                check(ZipUtils.zipFiles(commonPaths + snapshot.absolutePath, localZip.absolutePath)) {
+                    "无法生成本机备份 ZIP"
+                }
                 when {
                     path.isNullOrBlank() -> {
-                        copyBackup(context.getExternalFilesDir(null)!!, backupFileName)
+                        copyBackup(localZip, context.getExternalFilesDir(null)!!, backupFileName)
                     }
 
                     path.isContentScheme() -> {
-                        copyBackup(context, path.toUri(), backupFileName)
+                        copyBackup(localZip, context, path.toUri(), backupFileName)
                     }
 
                     else -> {
-                        copyBackup(File(path), backupFileName)
+                        copyBackup(localZip, File(path), backupFileName)
                     }
                 }
+                LocalConfig.lastBackup = System.currentTimeMillis()
             }
             if (mode == "both" || mode == "webdav") {
                 try {
+                    check(AppWebDav.isOk) { "WebDAV 尚未连接" }
+                    check(NetworkUtils.isAvailable()) { "网络未连接" }
+                    check(ZipUtils.zipFiles(commonPaths, zipFilePath)) { "无法生成 WebDAV 备份 ZIP" }
                     AppWebDav.backUpWebDav(zipFileName)
-                } catch (e: Exception) {
-                    AppLog.put("上传备份至webdav失败\n$e", e)
+                    LocalConfig.lastBackup = System.currentTimeMillis()
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    AppLog.put("上传备份至 WebDAV 失败\n${error.localizedMessage}", error)
+                    if (includesLocal) {
+                        throw IOException("本机备份已保存。WebDAV 备份失败。\n${error.localizedMessage.orEmpty()}", error)
+                    }
+                    throw error
+                }
+                currentCoroutineContext().ensureActive()
+                val backgrounds = readStyleGateway.allBackgroundImagePaths().map {
+                    if (it.contains(File.separator)) File(it) else appCtx.externalFiles.getFile("bg", it)
+                }
+                try {
+                    AppWebDav.upBgs(backgrounds.toTypedArray())
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    throw IOException("备份 ZIP 已保存。WebDAV 背景图上传失败。\n${error.localizedMessage.orEmpty()}", error)
                 }
             }
-        }
-        FileUtils.delete(backupPath)
-        FileUtils.delete(zipFilePath)
-        currentCoroutineContext().ensureActive()
-        readStyleGateway.allBackgroundImagePaths().map {
-            if (it.contains(File.separator)) {
-                File(it)
-            } else {
-                appCtx.externalFiles.getFile("bg", it)
-            }
-        }.let {
-            AppWebDav.upBgs(it.toTypedArray())
+        } finally {
+            FileUtils.delete(backupPath)
+            FileUtils.delete(zipFilePath)
         }
     }
 
@@ -369,29 +396,57 @@ object Backup {
 
     @Throws(Exception::class)
     @Suppress("SameParameterValue")
-    private fun copyBackup(context: Context, uri: Uri, fileName: String) {
-        val treeDoc = DocumentFile.fromTreeUri(context, uri)!!
-        treeDoc.findFile(fileName)?.delete()
-        val fileDoc = treeDoc.createFile("", fileName)
-            ?: throw NoStackTraceException("创建文件失败")
-        val outputS = fileDoc.openOutputStream()
-            ?: throw NoStackTraceException("打开OutputStream失败")
-        outputS.use {
-            FileInputStream(zipFilePath).use { inputS ->
-                inputS.copyTo(outputS)
+    private fun copyBackup(zipFile: File, context: Context, uri: Uri, fileName: String) {
+        val tree = DocumentFile.fromTreeUri(context, uri)
+            ?: throw IOException("无法访问本机备份目录")
+        val stagingName = "backup-staging-${UUID.randomUUID()}.zip"
+        val staged = tree.createFile("application/zip", stagingName)
+            ?: throw IOException("无法暂存本机备份")
+        var verified = false
+        try {
+            val digest = MessageDigest.getInstance("SHA-256")
+            val output = staged.openOutputStream() ?: throw IOException("无法写入本机备份")
+            output.use {
+                DigestInputStream(zipFile.inputStream(), digest).use { input -> input.copyTo(output) }
             }
+            val input = staged.openInputStream() ?: throw IOException("无法校验本机备份")
+            verified = input.use { it.sha256().contentEquals(digest.digest()) }
+            check(verified) { "本机备份暂存校验失败" }
+
+            val previous = tree.findFile(fileName)
+            val previousName = "backup-previous-${UUID.randomUUID()}.zip"
+            if (previous != null && (!previous.isFile || !previous.renameTo(previousName))) {
+                throw IOException("无法替换旧备份。新备份已保存为 ${staged.name ?: stagingName}")
+            }
+            if (!staged.renameTo(fileName) || staged.name != fileName) {
+                val restoredName = previous == null ||
+                    (previous.renameTo(fileName) && previous.name == fileName)
+                val previousLocation = if (restoredName) "" else {
+                    "旧备份保存在 ${previous.name ?: previousName}。"
+                }
+                throw IOException("无法完成备份替换。${previousLocation}新备份已保存为 ${staged.name ?: stagingName}")
+            }
+            previous?.delete()
+        } finally {
+            if (!verified) staged.delete()
         }
+    }
+
+    private fun InputStream.sha256(): ByteArray {
+        val digest = MessageDigest.getInstance("SHA-256")
+        val buffer = ByteArray(DEFAULT_BUFFER_SIZE)
+        var count = read(buffer)
+        while (count != -1) {
+            digest.update(buffer, 0, count)
+            count = read(buffer)
+        }
+        return digest.digest()
     }
 
     @Throws(Exception::class)
     @Suppress("SameParameterValue")
-    private fun copyBackup(rootFile: File, fileName: String) {
-        FileInputStream(File(zipFilePath)).use { inputS ->
-            val file = FileUtils.createFileIfNotExist(rootFile, fileName)
-            FileOutputStream(file).use { outputS ->
-                inputS.copyTo(outputS)
-            }
-        }
+    private fun copyBackup(zipFile: File, rootFile: File, fileName: String) {
+        FileUtils.copyFileAtomic(zipFile, File(rootFile, fileName).absolutePath)
     }
 
     fun clearCache() {
@@ -399,3 +454,10 @@ object Backup {
         FileUtils.delete(zipFilePath)
     }
 }
+
+internal fun resolveAutoBackupMode(preferredMode: String, webDavReady: Boolean): String =
+    when {
+        preferredMode == "local" || !webDavReady -> "local"
+        preferredMode == "webdav" -> "webdav"
+        else -> "both"
+    }

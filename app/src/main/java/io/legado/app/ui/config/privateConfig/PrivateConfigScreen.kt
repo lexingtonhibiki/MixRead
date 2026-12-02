@@ -1,5 +1,7 @@
 package io.legado.app.ui.config.privateConfig
 
+import io.legado.app.BuildConfig
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -190,7 +192,7 @@ fun PrivateConfigScreen(
                         description = stringResource(R.string.ignore_battery_permission_rationale),
                         onClick = { onIntent(PrivateConfigIntent.RequestBatteryPermission) }
                     )
-                    SwitchSettingItem(
+                    if (BuildConfig.MIXREAD_ANALYTICS_SUPPORTED) SwitchSettingItem(
                         title = stringResource(R.string.firebase_enable_title),
                         description = stringResource(R.string.firebase_enable_summary),
                         checked = state.firebaseEnable,

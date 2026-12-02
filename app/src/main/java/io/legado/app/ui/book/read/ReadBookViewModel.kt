@@ -158,18 +158,20 @@ class ReadBookViewModel(
 
     private val _uiState = MutableStateFlow(ReadBookUiState())
     val uiState = _uiState.asStateFlow()
+    private val _committedSourceBookUrl = MutableStateFlow<String?>(null)
+    val committedSourceBookUrl = _committedSourceBookUrl.asStateFlow()
 
     /**
      * 页眉页脚要烘进 `LegacyReaderPageDecorationFactory` decoration 的时钟与电量：
-     * 只有 `ReadBookController` 直读，刷新由 `ReadBookEffect.UpTime` / `UpBattery`
-     * 重发页窗驱动。不进 `uiState`——一次广播就重组整屏。
+     * 装饰由 `ReadBookEffect.UpTime` / `UpBattery` 重发页窗刷新。独立电量 Flow
+     * 只供沉浸模式的小图标订阅，避免电量变化重组整个阅读页。
      */
     @Volatile
     var pageTime: String = ""
         private set
-    @Volatile
-    var pageBatteryPercent: Int = 0
-        private set
+    private val _readerBatteryLevel = MutableStateFlow<Int?>(null)
+    val readerBatteryLevel = _readerBatteryLevel.asStateFlow()
+    val pageBatteryPercent: Int get() = _readerBatteryLevel.value ?: 0
 
     private val _effects = MutableSharedFlow<ReadBookEffect>(extraBufferCapacity = 16)
     val effects = _effects.asSharedFlow()
@@ -449,6 +451,10 @@ class ReadBookViewModel(
         context = context,
         scope = viewModelScope,
         host = object : ReadBookLoadDelegate.Host {
+            override fun onSourceBookCommitted(bookUrl: String) {
+                _committedSourceBookUrl.value = bookUrl
+            }
+
             override var justInitData: Boolean
                 get() = this@ReadBookViewModel.justInitData
                 set(value) {
@@ -917,6 +923,7 @@ class ReadBookViewModel(
             is ReadBookIntent.ToggleAutoPage -> _effects.tryEmit(ReadBookEffect.ToggleAutoPage)
             is ReadBookIntent.StopAutoPage -> _effects.tryEmit(ReadBookEffect.StopAutoPage)
             is ReadBookIntent.RefreshCurrentChapter -> refreshCurrentChapter()
+            is ReadBookIntent.RetryCurrentChapter -> loadDelegate.refreshCurrentChapter(forceDownload = false)
             is ReadBookIntent.RefreshAllChapters -> refreshAllChapters()
             is ReadBookIntent.RefreshContentAfter -> refreshContentAfter()
             is ReadBookIntent.ChangeReplaceRule ->
@@ -1808,7 +1815,7 @@ class ReadBookViewModel(
         }
         viewModelScope.launch {
             eventFlow<Int>(EventBus.BATTERY_CHANGED).collect { level ->
-                pageBatteryPercent = level
+                _readerBatteryLevel.value = level
                 _effects.tryEmit(ReadBookEffect.UpBattery(level))
             }
         }
@@ -2092,6 +2099,7 @@ class ReadBookViewModel(
             durChapterPos = ReadBook.durChapterPos,
             isLocalBook = ReadBook.isLocalBook,
             msg = ReadBook.msg,
+            loadFailure = ReadBook.loadFailure,
             readAloudDetachReminderEnabled = ReadBookConfig.readAloudDetachReminderEnabled,
             replaceRuleEnabled = book?.getUseReplaceRule(
                 otherSettingsGateway.currentSettings.replaceEnableDefault
@@ -2307,16 +2315,7 @@ class ReadBookViewModel(
         }
     }
 
-    private fun refreshCurrentChapter() {
-        execute {
-            ReadBook.book?.let { book ->
-                currentChapter()?.let { chapter ->
-                    BookHelp.delContent(book, chapter)
-                    ReadBook.loadContent(ReadBook.durChapterIndex, resetPageOffset = false)
-                }
-            }
-        }
-    }
+    private fun refreshCurrentChapter() = loadDelegate.refreshCurrentChapter()
 
     // Backward-compatible alias for Activity
     fun refreshContentDur(book: Book) {

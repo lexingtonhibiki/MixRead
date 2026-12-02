@@ -187,6 +187,9 @@ sealed interface ReaderMeasuredBlock {
         val decorations: List<ReaderParagraphDecoration> = emptyList(),
         /** Legacy HTML justification expands word spaces when a line contains several of them. */
         val justifyAtWordBoundaries: Boolean = false,
+        /** A chapter-wide hint lane; it consumes existing leading before adding any height. */
+        val hintBandHeightPx: Float = 0f,
+        val hintSpacingPx: Float = 0f,
     ) : ReaderMeasuredBlock
 
     data class BlankLine(
@@ -220,6 +223,14 @@ sealed interface ReaderMeasuredInlineItem {
         val baselineOffsetPx: Float? = null,
         /** Positive values move this glyph below the line baseline; negative values move it above. */
         val baselineShiftPx: Float = 0f,
+        val mixTokenId: String? = null,
+        val hint: String? = null,
+        val originalText: String? = null,
+        val semanticLength: Int = value.length,
+        val hintFontSizePx: Float = 0f,
+        val hintHeightPx: Float = 0f,
+        val hintOpacity: Float = 1f,
+        val hintSpacingPx: Float = 0f,
     ) : ReaderMeasuredInlineItem
 
     data class Image(
@@ -798,8 +809,8 @@ internal class ReaderPaginationSession(
                     if (tallHeightPx > maxImageHeightPx) maxImageHeightPx = tallHeightPx
                 }
             }
-            val fallbackLineHeight = paragraph.lineHeightPx * maxTextScale
-            val fallbackBaseline = paragraph.baselineOffsetPx * maxTextScale
+            val fallbackLineHeight = paragraph.lineHeightPx * maxTextScale + paragraph.hintBandHeightPx
+            val fallbackBaseline = paragraph.baselineOffsetPx * maxTextScale + paragraph.hintBandHeightPx
             // Keep the paragraph's unshifted line box as the minimum. A line containing
             // only <sup> or only <sub> must not cancel its own visual movement by moving
             // the shared baseline in the opposite direction.
@@ -906,6 +917,14 @@ internal class ReaderPaginationSession(
                             markingId = item.markingId,
                             chapterPosition = item.chapterPosition,
                             paragraphIndex = paragraphIndex,
+                            mixTokenId = item.mixTokenId,
+                            hint = item.hint,
+                            originalText = item.originalText,
+                            semanticLength = item.semanticLength,
+                            hintFontSizePx = item.hintFontSizePx,
+                            hintHeightPx = item.hintHeightPx,
+                            hintOpacity = item.hintOpacity,
+                            hintSpacingPx = item.hintSpacingPx,
                             // 富文本逐项样式：与前一项同背景图才视作同一 run 的延续。
                             // 比较「绘制用实例」，非九宫格背景图同样要拿到放行标记，
                             // 否则字间距会把它切成逐字绘制。
@@ -993,7 +1012,7 @@ internal class ReaderPaginationSession(
                 }
                 pageText.append(
                     when (item) {
-                        is ReaderMeasuredInlineItem.Text -> item.value
+                        is ReaderMeasuredInlineItem.Text -> item.originalText ?: item.value
                         is ReaderMeasuredInlineItem.RoleCast -> item.raw
                         // 配乐胶囊零字符：正文语义坐标与不开时逐字节一致
                         is ReaderMeasuredInlineItem.BgmScene -> ""
@@ -1022,12 +1041,23 @@ internal class ReaderPaginationSession(
             // 九宫格的下边条就画在这截里。
             val htmlSpacingAddPx =
                 if (paragraph.justifyAtWordBoundaries) config.htmlLineSpacingAddPx else 0f
-            y += linePadBottomPx + if (htmlSpacingAddPx > 0f) {
+            val normalAdvance = if (htmlSpacingAddPx > 0f) {
                 (actualLineHeight * paragraph.lineSpacingMultiplier + htmlSpacingAddPx) *
                         paragraph.lineSpacingMultiplier
             } else {
                 actualLineHeight * paragraph.lineSpacingMultiplier
             }
+            val lineAdvance = if (paragraph.hintBandHeightPx > 0f) {
+                // Hints live in the normal leading. Multiplying their extra ascent by
+                // the legacy HTML multiplier twice makes isolated words open large gaps.
+                val bodyHeight = paragraph.lineHeightPx * maxTextScale
+                val bodyAdvance = if (htmlSpacingAddPx > 0f) {
+                    (bodyHeight * paragraph.lineSpacingMultiplier + htmlSpacingAddPx) *
+                            paragraph.lineSpacingMultiplier
+                } else bodyHeight * paragraph.lineSpacingMultiplier
+                maxOf(bodyAdvance, actualLineHeight + paragraph.hintSpacingPx)
+            } else normalAdvance
+            y += linePadBottomPx + lineAdvance
         }
         if (appendSeparator) {
             pageText.append('\n')

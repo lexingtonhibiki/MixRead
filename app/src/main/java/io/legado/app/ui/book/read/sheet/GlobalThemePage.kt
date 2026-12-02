@@ -45,6 +45,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -69,6 +70,7 @@ import io.legado.app.ui.widget.components.card.TextCard
 import io.legado.app.ui.widget.components.icon.AppIcon
 import io.legado.app.ui.widget.components.menuItem.RoundDropdownMenu
 import io.legado.app.ui.widget.components.menuItem.RoundDropdownMenuItem
+import io.legado.app.ui.widget.components.settingItem.TinyDropdownSettingItem
 import io.legado.app.ui.widget.components.settingItem.TinySettingItem
 import io.legado.app.ui.widget.components.settingItem.TinySliderSettingItem
 import io.legado.app.ui.widget.components.text.AppText
@@ -92,7 +94,7 @@ fun GlobalThemePage(
 ) {
     // Derive values directly from styleConfig (reactive state)
     val textSize = styleConfig.textSize
-    val pageAnim = styleConfig.pageAnim
+    val pageAnim = if (styleConfig.pageAnim == PageAnim.coverPageAnim) PageAnim.slidePageAnim else styleConfig.pageAnim
     val pageAnimSpeed = styleConfig.pageAnimSpeed
     val styleSelect = styleConfig.styleSelect
     val shareLayout = styleConfig.shareLayout
@@ -319,7 +321,6 @@ fun GlobalThemePage(
         // 每一项带自己的 PageAnim 取值：菜单里加一项或换个顺序都不会再让「下标 == 常量值」这个
         // 隐含约定错位（菜单里加一项或换个顺序都不会再让「下标 == 常量值」这个隐含约定错位）。
         val pageAnimOptions = listOf(
-            R.string.page_anim_cover to PageAnim.coverPageAnim,
             R.string.page_anim_slide to PageAnim.slidePageAnim,
             R.string.page_anim_simulation to PageAnim.simulationPageAnim,
             R.string.page_anim_scroll to PageAnim.scrollPageAnim,
@@ -428,6 +429,16 @@ fun GlobalThemePage(
                 }
             }
         }
+        Spacer(Modifier.height(8.dp))
+        TinyDropdownSettingItem(
+            title = stringResource(R.string.double_page_horizontal),
+            selectedValue = preferences.doubleHorizontalPage,
+            displayEntries = stringArrayResource(R.array.double_page_title),
+            entryValues = stringArrayResource(R.array.double_page_value),
+            onValueChange = {
+                onIntent(ReadBookIntent.UpdateConfig(ConfigUpdate.DoubleHorizontalPage(it)))
+            },
+        )
     }
 }
 

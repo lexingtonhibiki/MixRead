@@ -17,7 +17,6 @@ fun PageAnimConfigSheet(
     // （最后一项写着「无动画」，落库的却是别的值）。
     val items = listOf(
         R.string.btn_default_s to -1,
-        R.string.page_anim_cover to PageAnim.coverPageAnim,
         R.string.page_anim_slide to PageAnim.slidePageAnim,
         R.string.page_anim_simulation to PageAnim.simulationPageAnim,
         R.string.page_anim_scroll to PageAnim.scrollPageAnim,

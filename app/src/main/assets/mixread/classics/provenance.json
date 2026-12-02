@@ -1,0 +1,3828 @@
+{
+  "transformation": "opencc-python-reimplemented 0.1.7 t2s",
+  "works": [
+    {
+      "path": "三國演義",
+      "source": "https://zh.wikisource.org/wiki/%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9",
+      "catalogRevision": "5401635",
+      "exportUrl": "https://ws-export.wmcloud.org/?lang=zh&page=%E4%B8%89%E5%9C%8B%E6%BC%94%E7%BE%A9&format=epub-3&images=false",
+      "exportLastModified": "Wed, 11 Nov 2026 11:06:35 GMT",
+      "epubSha256": "77f5e8dd6ab54e64d04a41d2614cb215566987824621ab5fb85dec7417a4cbf1",
+      "rightsDeclaredInExport": [
+        "Creative Commons BY-SA 3.0",
+        "GNU Free Documentation License"
+      ],
+      "originalExportNoticeAsset": "mixread/classics/sanguo/about.xhtml",
+      "originalExportNoticeSha256": "302519007cb5ec683f4767ed71421952cb535464849e5a5f9d16581060f9579c",
+      "contributorsAsset": "mixread/classics/sanguo/contributors.txt",
+      "contributorsCount": 107,
+      "chapters": [
+        {
+          "path": "第001回",
+          "asset": "mixread/classics/sanguo/001.txt",
+          "xhtml": "OPS/c4_san_guo_yan_yi_di001hui.xhtml",
+          "xhtmlSha256": "d796c743d08ab9b2c4bded3224ece478ad880e433b3693a3e9927876a8be3bdf",
+          "textSha256": "00c117dd246f7bd26dc07c5618baaa667a54b1cc1d5a8f9063b7f3041ca0aa94",
+          "bytes": 14266,
+          "lines": 25,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第002回",
+          "asset": "mixread/classics/sanguo/002.txt",
+          "xhtml": "OPS/c5_san_guo_yan_yi_di002hui.xhtml",
+          "xhtmlSha256": "2ccbd3215f15dce51f155f2ca0182cb035713105d452a052ec25c4f03829864d",
+          "textSha256": "2022efa70707576590677775dacb97edc6e50465095c28236fb0179327c8465d",
+          "bytes": 17380,
+          "lines": 22,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第003回",
+          "asset": "mixread/classics/sanguo/003.txt",
+          "xhtml": "OPS/c6_san_guo_yan_yi_di003hui.xhtml",
+          "xhtmlSha256": "f6f621aaa8c2d2f71e8335ebb837a5e1c0f76b6baeaf0c618d361b18aa6ccdbf",
+          "textSha256": "93a3fec953c60a011cc409820d0d1a3f96d33886cd902af399e85cacc690d220",
+          "bytes": 14950,
+          "lines": 22,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第004回",
+          "asset": "mixread/classics/sanguo/004.txt",
+          "xhtml": "OPS/c7_san_guo_yan_yi_di004hui.xhtml",
+          "xhtmlSha256": "86fef5862da68aedd92f882e273e5b523a2f8b94897400c19231037bca80e670",
+          "textSha256": "ed1884bf30015ec2ec99e16167bf7c14aba060023125a8135d0f36f3945b5040",
+          "bytes": 12498,
+          "lines": 36,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第005回",
+          "asset": "mixread/classics/sanguo/005.txt",
+          "xhtml": "OPS/c8_san_guo_yan_yi_di005hui.xhtml",
+          "xhtmlSha256": "bdf95cbecb2c98c7758ee2078469c3ad664463dd73ac2360a2c7aee71a2810e3",
+          "textSha256": "868bcda26dcf66c1611b28235325d43e65770404d875b1c870fb86926bb53668",
+          "bytes": 17253,
+          "lines": 69,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第006回",
+          "asset": "mixread/classics/sanguo/006.txt",
+          "xhtml": "OPS/c9_san_guo_yan_yi_di006hui.xhtml",
+          "xhtmlSha256": "b69f7578088c3170acd417aeaf4a76bdc18cee2b6416e261473e6f1f23d14cb6",
+          "textSha256": "9f87657c71c8a8f9af3f2ebc20ed932fcec335013108fb9467458e1f29a8e927",
+          "bytes": 12501,
+          "lines": 16,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第007回",
+          "asset": "mixread/classics/sanguo/007.txt",
+          "xhtml": "OPS/c10_san_guo_yan_yi_di007hui.xhtml",
+          "xhtmlSha256": "cf326b2b6ff61586d48bf94cf3c497db3e3bbd4d679c49617e8b815c01c6ef2e",
+          "textSha256": "054508965d40ca596bf13f3612d12cd5be34b6dbf288c2be350ab7d409803a42",
+          "bytes": 13863,
+          "lines": 18,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第008回",
+          "asset": "mixread/classics/sanguo/008.txt",
+          "xhtml": "OPS/c11_san_guo_yan_yi_di008hui.xhtml",
+          "xhtmlSha256": "d6dcc46bd3cf1f18681c69efc2ef4279401ab895683ddb0a4c0190bb52d4499d",
+          "textSha256": "e14ef13e10dd2d83b2b9e5b39173b2c09cef12b059269a8006cfa092baca3467",
+          "bytes": 12745,
+          "lines": 25,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第009回",
+          "asset": "mixread/classics/sanguo/009.txt",
+          "xhtml": "OPS/c12_san_guo_yan_yi_di009hui.xhtml",
+          "xhtmlSha256": "213ea1da6fa8ba77334ff8ec07170ff8c21f00fdcb28322dd42eef14226990d3",
+          "textSha256": "f9a6017d105f5f756a3c600b85ba8a0f59193c9e03683e14343e71d81ba4abf8",
+          "bytes": 16053,
+          "lines": 30,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第010回",
+          "asset": "mixread/classics/sanguo/010.txt",
+          "xhtml": "OPS/c13_san_guo_yan_yi_di010hui.xhtml",
+          "xhtmlSha256": "8d65706cbbb2f41f2d0f03cd42d06fa50faa954e013479c0329e9cd060147fd0",
+          "textSha256": "01c81bd45515cfc72ab9db0ba9c8bd52b900e3b7163c1df9defa360ec0f7897b",
+          "bytes": 12665,
+          "lines": 20,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第011回",
+          "asset": "mixread/classics/sanguo/011.txt",
+          "xhtml": "OPS/c14_san_guo_yan_yi_di011hui.xhtml",
+          "xhtmlSha256": "28b14d2cdd0d0baaecf15d12223d9d29fc11bfeb5b3f112979b6d5a53e432cdd",
+          "textSha256": "fcd782c9a9ddeb181082985298f0ca6dae1b9320d7ea2e7fb3a083c2163fc4f1",
+          "bytes": 17376,
+          "lines": 27,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第012回",
+          "asset": "mixread/classics/sanguo/012.txt",
+          "xhtml": "OPS/c15_san_guo_yan_yi_di012hui.xhtml",
+          "xhtmlSha256": "2f2591b25254ca94ca1e615cb3f4938b57f8c8a07378e6dbedee0d642fc596b2",
+          "textSha256": "7ef5579bb4423849f4f03b731547550dfaa0b7c14c981fec928e0bd4a37bc429",
+          "bytes": 13736,
+          "lines": 26,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第013回",
+          "asset": "mixread/classics/sanguo/013.txt",
+          "xhtml": "OPS/c16_san_guo_yan_yi_di013hui.xhtml",
+          "xhtmlSha256": "65ecc3c684f43be118c5750e79618ba839d7a5943df64898c2814728df15af12",
+          "textSha256": "48472eeb2e71529691a060f20b65a66c094d5ee059bbd09c19e5cdaeea3468c1",
+          "bytes": 17977,
+          "lines": 46,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第014回",
+          "asset": "mixread/classics/sanguo/014.txt",
+          "xhtml": "OPS/c17_san_guo_yan_yi_di014hui.xhtml",
+          "xhtmlSha256": "264fd07bda292ad2f31c827d83dc32e53130455d953c4ab2d2561d1a6e0d615e",
+          "textSha256": "06960c2803d4b167cc5fa8b2b6b8f3ca6ec0aedf54207a16b735f38e8e3ad2f6",
+          "bytes": 19077,
+          "lines": 45,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第015回",
+          "asset": "mixread/classics/sanguo/015.txt",
+          "xhtml": "OPS/c18_san_guo_yan_yi_di015hui.xhtml",
+          "xhtmlSha256": "304a3b6d196fa41676f7cfc9cc4f89b5cb29048e1f7415232dd141ca7058b9fe",
+          "textSha256": "bc4be8ec255764233073cc5d736c6a51409c60929def632276756b3fd9e7f891",
+          "bytes": 21746,
+          "lines": 47,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第016回",
+          "asset": "mixread/classics/sanguo/016.txt",
+          "xhtml": "OPS/c19_san_guo_yan_yi_di016hui.xhtml",
+          "xhtmlSha256": "d601e9618f15d0bdd0e235fee79d75d92562d6a00a853b28532eee196f221f9f",
+          "textSha256": "9c808b19654381b2e2e5af6f61681c4087b95c486081f2e8a60dd2db6ee1c715",
+          "bytes": 20369,
+          "lines": 50,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第017回",
+          "asset": "mixread/classics/sanguo/017.txt",
+          "xhtml": "OPS/c20_san_guo_yan_yi_di017hui.xhtml",
+          "xhtmlSha256": "ecf3050572ac54b7396cceb05c42f10bc46d6fbc89ab75e9e7b4fd32bc1c21f5",
+          "textSha256": "8989635ae2c6c48e542df5367b32c2c4c4ee302926391127992d042a6b206b05",
+          "bytes": 13135,
+          "lines": 30,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第018回",
+          "asset": "mixread/classics/sanguo/018.txt",
+          "xhtml": "OPS/c21_san_guo_yan_yi_di018hui.xhtml",
+          "xhtmlSha256": "025696cce0a69bb5f1d8b497e95422eac4e515d516063d59237c2ea743354460",
+          "textSha256": "81202eb61e2040dfc3ce0dc4b247406ab5a844cf1c104799fac37480a53af785",
+          "bytes": 11449,
+          "lines": 28,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第019回",
+          "asset": "mixread/classics/sanguo/019.txt",
+          "xhtml": "OPS/c22_san_guo_yan_yi_di019hui.xhtml",
+          "xhtmlSha256": "bfe8d349651ec529a88491bec30eec76059d861240d5236ef0e50722d4acb0e2",
+          "textSha256": "bfc816cda3a61ded3281fd4d2a458354ba33320d961708223c3fff14b047564b",
+          "bytes": 19604,
+          "lines": 56,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第020回",
+          "asset": "mixread/classics/sanguo/020.txt",
+          "xhtml": "OPS/c23_san_guo_yan_yi_di020hui.xhtml",
+          "xhtmlSha256": "fcdab6dccc146b33cb94bb095bfaeb1561ef4190d1daee57a29f5481ab70393a",
+          "textSha256": "7531ec523f7f411e36c48c609ddaee635e558f5939b2c9ffec3a0b9084e2a616",
+          "bytes": 13632,
+          "lines": 24,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第021回",
+          "asset": "mixread/classics/sanguo/021.txt",
+          "xhtml": "OPS/c24_san_guo_yan_yi_di021hui.xhtml",
+          "xhtmlSha256": "8ad8d2a666d8ba22aa5c38397c8d2e2d0ade9f7088b04286988cf4f8ff3ee621",
+          "textSha256": "92ac12e5e030441379233795076d55967488c6c9b38ed45c9b19c67266f2f073",
+          "bytes": 14409,
+          "lines": 36,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第022回",
+          "asset": "mixread/classics/sanguo/022.txt",
+          "xhtml": "OPS/c25_san_guo_yan_yi_di022hui.xhtml",
+          "xhtmlSha256": "95fdeaefee316e7d34f1ede46be919cf4122203e37f679b1fdb27269fbc3d7f0",
+          "textSha256": "73c60ec81d7a8eb376cb4f7e6ee1ac9c0b1a305b4f6deef95005ab06faf66993",
+          "bytes": 16431,
+          "lines": 33,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第023回",
+          "asset": "mixread/classics/sanguo/023.txt",
+          "xhtml": "OPS/c26_san_guo_yan_yi_di023hui.xhtml",
+          "xhtmlSha256": "a110c243567b5c470dfd24896475897d2d1406cbbd3427cd407a0693838adfae",
+          "textSha256": "ae6a734c27646e193dd5c7cbe96b572efbf2d33780c4d1ecb58bb9145a9bc43e",
+          "bytes": 17171,
+          "lines": 35,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第024回",
+          "asset": "mixread/classics/sanguo/024.txt",
+          "xhtml": "OPS/c27_san_guo_yan_yi_di024hui.xhtml",
+          "xhtmlSha256": "d6e13ce90cbd5d02e086f27a188c3bac7db719ff51fd05196b951f5112bd38f7",
+          "textSha256": "9a0700d122f3b70967e8e075caf6f0532716995aa9c3bec4729b554cb74a762e",
+          "bytes": 8452,
+          "lines": 25,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第025回",
+          "asset": "mixread/classics/sanguo/025.txt",
+          "xhtml": "OPS/c28_san_guo_yan_yi_di025hui.xhtml",
+          "xhtmlSha256": "499a5f95fe85fa68f9f09c3069b62c303c4a327287d5f54ea7d9b691757ed067",
+          "textSha256": "27ea8aba24fece83f39a69b205a877e450c46afa8b0f33aaddd83e95d4733fab",
+          "bytes": 15125,
+          "lines": 32,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第026回",
+          "asset": "mixread/classics/sanguo/026.txt",
+          "xhtml": "OPS/c29_san_guo_yan_yi_di026hui.xhtml",
+          "xhtmlSha256": "c6aa52b9acb7801e0f68c110da8c359e4f5b0374d677200a48afc78e2c97f083",
+          "textSha256": "961d671e43dd8d79cd1eafa1a22f49d903a7d344be5fc8267f05834ac56b891a",
+          "bytes": 12450,
+          "lines": 27,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第027回",
+          "asset": "mixread/classics/sanguo/027.txt",
+          "xhtml": "OPS/c30_san_guo_yan_yi_di027hui.xhtml",
+          "xhtmlSha256": "5b265ce41046bad0043bd6e527de1eedc1cc25fcb8b280bd3be643c4e1cb2fc6",
+          "textSha256": "3e1d15f819da39512f8b6de5c8a8c319ee9106e7d190527126cf6b4edae31ce5",
+          "bytes": 15406,
+          "lines": 19,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第028回",
+          "asset": "mixread/classics/sanguo/028.txt",
+          "xhtml": "OPS/c31_san_guo_yan_yi_di028hui.xhtml",
+          "xhtmlSha256": "e446c4fe534b42563e3f3ce08d5dcf6905b75ad09bdfdc3690229ecf2187196f",
+          "textSha256": "2dbf88f49f84063a9e4359c562109a5d8ee7beae469dd3fc2548bbb687d37ddd",
+          "bytes": 18229,
+          "lines": 37,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第029回",
+          "asset": "mixread/classics/sanguo/029.txt",
+          "xhtml": "OPS/c32_san_guo_yan_yi_di029hui.xhtml",
+          "xhtmlSha256": "113461bf289392224993eedd837ca478529b40b4449fa62da5d43054001e9557",
+          "textSha256": "c2405dd1486db29260662e9c3357eff216fcffb559d765cc7098bc73741656bc",
+          "bytes": 15177,
+          "lines": 39,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第030回",
+          "asset": "mixread/classics/sanguo/030.txt",
+          "xhtml": "OPS/c33_san_guo_yan_yi_di030hui.xhtml",
+          "xhtmlSha256": "a56027a21ca90675d20278b817f5fe63127ce02c775a1605a126eb0fb1628d96",
+          "textSha256": "befb49014880107a1ea3124c95877613d63128d65637037f08ff8d68d5c7e2e8",
+          "bytes": 17522,
+          "lines": 41,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第031回",
+          "asset": "mixread/classics/sanguo/031.txt",
+          "xhtml": "OPS/c34_san_guo_yan_yi_di031hui.xhtml",
+          "xhtmlSha256": "35d0d8ab91152595003aa27e40f3a240be9c8872430990921b8fa569bc07e916",
+          "textSha256": "347cb46b1ecf97a4581bf7c7a0b43dfa6658ddf84c1becba20e9bbeb4f334679",
+          "bytes": 14452,
+          "lines": 34,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第032回",
+          "asset": "mixread/classics/sanguo/032.txt",
+          "xhtml": "OPS/c35_san_guo_yan_yi_di032hui.xhtml",
+          "xhtmlSha256": "441b84f37e141421e6b843feaee0c828909ff41e696603bbfe7196e38ba02c36",
+          "textSha256": "ad4169423107e36441eb222544f4302bf4f39a21f71da02858bd299c073564ec",
+          "bytes": 16820,
+          "lines": 40,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第033回",
+          "asset": "mixread/classics/sanguo/033.txt",
+          "xhtml": "OPS/c36_san_guo_yan_yi_di033hui.xhtml",
+          "xhtmlSha256": "a534a24e0e94bf99bf3e88b21bbc4b7aed73bb525dd7f0b4453e4f6843a43c04",
+          "textSha256": "4d9af48c45dc0d35fdf00da801f77435a174d2324983dfc55188ab8800df3575",
+          "bytes": 15608,
+          "lines": 43,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第034回",
+          "asset": "mixread/classics/sanguo/034.txt",
+          "xhtml": "OPS/c37_san_guo_yan_yi_di034hui.xhtml",
+          "xhtmlSha256": "cb1ccac0384a8e92a90b134dc472fcb8895506072b1ca39a58318ee185a8d7bd",
+          "textSha256": "e52081922945803581f1cb59e0c6565bcc18d0109f1ab16bd08d3c510083f457",
+          "bytes": 13220,
+          "lines": 44,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第035回",
+          "asset": "mixread/classics/sanguo/035.txt",
+          "xhtml": "OPS/c38_san_guo_yan_yi_di035hui.xhtml",
+          "xhtmlSha256": "97b20a194c502e1b3c67748e973fa118da80cc9a60b94c90531a6677d71fef35",
+          "textSha256": "971460f8a61aa2a21ef487a2d2b5501d3254083037a1ddf729c7cf45030d60d3",
+          "bytes": 11577,
+          "lines": 27,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第036回",
+          "asset": "mixread/classics/sanguo/036.txt",
+          "xhtml": "OPS/c39_san_guo_yan_yi_di036hui.xhtml",
+          "xhtmlSha256": "391051ed0b8fd97a1a7dad92b158eab365fdca96f0511fb368adbebd2be61770",
+          "textSha256": "f5481b53e216d213b32f07b27041ac1c85ca2d1080c3cdf386475741334efd45",
+          "bytes": 12703,
+          "lines": 28,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第037回",
+          "asset": "mixread/classics/sanguo/037.txt",
+          "xhtml": "OPS/c40_san_guo_yan_yi_di037hui.xhtml",
+          "xhtmlSha256": "64bbac74ea09f251654155641982be59f6a34542b46523e4d995cdd16071506b",
+          "textSha256": "62ce52aa6d56586dee0e2bf8549cc12407495af0c57b7fcbf820b0f0bcef99d3",
+          "bytes": 14667,
+          "lines": 75,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第038回",
+          "asset": "mixread/classics/sanguo/038.txt",
+          "xhtml": "OPS/c41_san_guo_yan_yi_di038hui.xhtml",
+          "xhtmlSha256": "25ee4e822fbf07aba7434ed2edf1b0ddb0d0fe7f79504048662a80dbb0450c44",
+          "textSha256": "d0f44fb7be55edc7303c8b3673b779bf0d347597d6e21c87b0cbf1510bfbb5bb",
+          "bytes": 15270,
+          "lines": 48,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第039回",
+          "asset": "mixread/classics/sanguo/039.txt",
+          "xhtml": "OPS/c42_san_guo_yan_yi_di039hui.xhtml",
+          "xhtmlSha256": "2bb33c44cddff790d3117b3b36911aabfda5f346efde7132d31d42d215a6e769",
+          "textSha256": "e600a79a4e5c8261d83e8320d10aea57512a6461a83684cf70223fec01dbb502",
+          "bytes": 14481,
+          "lines": 33,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第040回",
+          "asset": "mixread/classics/sanguo/040.txt",
+          "xhtml": "OPS/c43_san_guo_yan_yi_di040hui.xhtml",
+          "xhtmlSha256": "65e17da14d3225580b8c74964606c1f9a2f2376227e5e8ca4f667fa5e2690426",
+          "textSha256": "b01e18923e37758dd6338afb9c2456b8385a4e35910df7a9cfa52c716703c3a9",
+          "bytes": 13695,
+          "lines": 39,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第041回",
+          "asset": "mixread/classics/sanguo/041.txt",
+          "xhtml": "OPS/c44_san_guo_yan_yi_di041hui.xhtml",
+          "xhtmlSha256": "1ae73f8dae22501235f6b63fa34f35a96f5a750dabe9a01240732b98f0ff06b9",
+          "textSha256": "22e14e3cb210a675e16f941d503cdf1cfd6edaa5e86496b13fad7ad06a2924f1",
+          "bytes": 18388,
+          "lines": 51,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第042回",
+          "asset": "mixread/classics/sanguo/042.txt",
+          "xhtml": "OPS/c45_san_guo_yan_yi_di042hui.xhtml",
+          "xhtmlSha256": "724356353490630f72d7a2f7294548c6b7461842d6b8e6259d3d42827550f542",
+          "textSha256": "ce95270820d6b410384ada7b489d00e6d8552afcea176efceb3a8391929d1a57",
+          "bytes": 11291,
+          "lines": 32,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第043回",
+          "asset": "mixread/classics/sanguo/043.txt",
+          "xhtml": "OPS/c46_san_guo_yan_yi_di043hui.xhtml",
+          "xhtmlSha256": "6e6ba437144f6d4e0a1019d5d74430d7b7971d4800a836a5d975787a10f8f6ca",
+          "textSha256": "9c60cc29b84b91e1bb7df289981eea7250f3cf5b0123a3b2293a5ca250f4dc69",
+          "bytes": 16290,
+          "lines": 30,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第044回",
+          "asset": "mixread/classics/sanguo/044.txt",
+          "xhtml": "OPS/c47_san_guo_yan_yi_di044hui.xhtml",
+          "xhtmlSha256": "0a3f8a7fabecb61017d6eac3efc832a1ba9b5f716d3f7aaec8ec1cd222bcf74f",
+          "textSha256": "ae1ee15d126e7f2f1a6e40c0e294a1455ad5f2af08d1e463d084afb87461c05a",
+          "bytes": 14238,
+          "lines": 48,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第045回",
+          "asset": "mixread/classics/sanguo/045.txt",
+          "xhtml": "OPS/c48_san_guo_yan_yi_di045hui.xhtml",
+          "xhtmlSha256": "b32ab7e0e2332f2fd550cc13837b58aa6616800c87b818f65be6b1cf573e49b9",
+          "textSha256": "ab274683ac2302d55b832503cc9e8432f28fed00034ac92076a46177d5235f4e",
+          "bytes": 16717,
+          "lines": 37,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第046回",
+          "asset": "mixread/classics/sanguo/046.txt",
+          "xhtml": "OPS/c49_san_guo_yan_yi_di046hui.xhtml",
+          "xhtmlSha256": "7c909f073a93f9bf2ae843b211dfa1935327aa51f884b1f92496967346f444a7",
+          "textSha256": "48145b4b4b7818514e3e625dbe737268f3532f944aef616e87421c87605919d0",
+          "bytes": 14775,
+          "lines": 57,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第047回",
+          "asset": "mixread/classics/sanguo/047.txt",
+          "xhtml": "OPS/c50_san_guo_yan_yi_di047hui.xhtml",
+          "xhtmlSha256": "52ef31c7a1d00c479ebdcac79ef0d41169bff364f4ad1e952ebca825104f01f8",
+          "textSha256": "2f6de3cb84ef0c8b102c5ce330d978f0c15004c173dfe812765394949c931630",
+          "bytes": 12202,
+          "lines": 28,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第048回",
+          "asset": "mixread/classics/sanguo/048.txt",
+          "xhtml": "OPS/c51_san_guo_yan_yi_di048hui.xhtml",
+          "xhtmlSha256": "0a5d397217b4fda143c6f3d683ff7f4c4af33fd980b682a4c44463c44b097e21",
+          "textSha256": "8f7bb3b963cea5b1ecaa5414b882ef7a4bffc5bbdfe2680d2ad469e55ce58822",
+          "bytes": 10423,
+          "lines": 40,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第049回",
+          "asset": "mixread/classics/sanguo/049.txt",
+          "xhtml": "OPS/c52_san_guo_yan_yi_di049hui.xhtml",
+          "xhtmlSha256": "63c608d96d9f63b0001c87f063fa3ce51ccbbffa8a6c6baa4d6f45b72d6624f3",
+          "textSha256": "bab86d541e72664f2964b01c3b0847bcaafc3c5fbc2294b6c5554331a1a3c899",
+          "bytes": 16010,
+          "lines": 34,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第050回",
+          "asset": "mixread/classics/sanguo/050.txt",
+          "xhtml": "OPS/c53_san_guo_yan_yi_di050hui.xhtml",
+          "xhtmlSha256": "abab6c194fd4f01d691f30368926810f1e1800256fefaba71bd03973266527b8",
+          "textSha256": "634cb4cf2821d79e53fdae885dc94b371352b0b6249ca9768ffe02a387606b96",
+          "bytes": 11843,
+          "lines": 31,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第051回",
+          "asset": "mixread/classics/sanguo/051.txt",
+          "xhtml": "OPS/c54_san_guo_yan_yi_di051hui.xhtml",
+          "xhtmlSha256": "1bb2d4008617c569cee8d81f4fae7cd02d442950dd290183135352a2077c5dfc",
+          "textSha256": "0dc1f8b1ff5af92c0b7393bd88e25498fb24afa3eb4e54c72c91057a01aa7bd7",
+          "bytes": 13459,
+          "lines": 31,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第052回",
+          "asset": "mixread/classics/sanguo/052.txt",
+          "xhtml": "OPS/c55_san_guo_yan_yi_di052hui.xhtml",
+          "xhtmlSha256": "64dd8161090abbb58130bc6b6041214a10cf23d594a3ec45f7a2a89db4f413cb",
+          "textSha256": "998dd83228a59176ff7794d31bbe98559aebdc2ab557f94c00550e672846d658",
+          "bytes": 13854,
+          "lines": 24,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第053回",
+          "asset": "mixread/classics/sanguo/053.txt",
+          "xhtml": "OPS/c56_san_guo_yan_yi_di053hui.xhtml",
+          "xhtmlSha256": "7c23ead9c0c3a4716e48122e50e1795903ab41780b2d258742e0462552fdec38",
+          "textSha256": "b574d8afb351266b95d21c7661ef777d5abd2fd8871137ea35c3bef95150df62",
+          "bytes": 14282,
+          "lines": 37,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第054回",
+          "asset": "mixread/classics/sanguo/054.txt",
+          "xhtml": "OPS/c57_san_guo_yan_yi_di054hui.xhtml",
+          "xhtmlSha256": "4d5c086060ff4125da884b76b16eed12ea51ed8fe283b71d527e0b9ae486c339",
+          "textSha256": "8ae3d455c7bf03077348f1e19d142371a262993eb40f7e5709ba7d7d5a8508ff",
+          "bytes": 15628,
+          "lines": 40,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第055回",
+          "asset": "mixread/classics/sanguo/055.txt",
+          "xhtml": "OPS/c58_san_guo_yan_yi_di055hui.xhtml",
+          "xhtmlSha256": "9dcf471aa438e7ef2d65ebfd8167591d4a2f6f0468850522db959838fc9fefb5",
+          "textSha256": "27ff6d072883cbf5e3309419d3530d85c8310654204b9ab5487d995a51a1569e",
+          "bytes": 13054,
+          "lines": 22,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第056回",
+          "asset": "mixread/classics/sanguo/056.txt",
+          "xhtml": "OPS/c59_san_guo_yan_yi_di056hui.xhtml",
+          "xhtmlSha256": "f3883afc0574dea97a32442e7cc91f296949184c95cd21a1bcc88039439947f1",
+          "textSha256": "a35d4b23b6183f8ec1478f44fcc5c3d7355ebc7facd16801fc6baf94f81d0b71",
+          "bytes": 14565,
+          "lines": 24,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第057回",
+          "asset": "mixread/classics/sanguo/057.txt",
+          "xhtml": "OPS/c60_san_guo_yan_yi_di057hui.xhtml",
+          "xhtmlSha256": "575146a47289a90c9546224a50cadf44981bb977aa6f3b9a88aa98594ea6040d",
+          "textSha256": "fea43b0903ccbb965f8d7ebf7a116e350a4218c071a60244720e88077fc03b8d",
+          "bytes": 17016,
+          "lines": 63,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第058回",
+          "asset": "mixread/classics/sanguo/058.txt",
+          "xhtml": "OPS/c61_san_guo_yan_yi_di058hui.xhtml",
+          "xhtmlSha256": "51def0763294be308d2dd20ff02831b6f3c0057de8d5cd2f0c02da60c6c0a94c",
+          "textSha256": "3b2601bd0dc512b22d01866bc64439d1036c78b54a982ce51f6c624118c1dbb6",
+          "bytes": 15777,
+          "lines": 27,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第059回",
+          "asset": "mixread/classics/sanguo/059.txt",
+          "xhtml": "OPS/c62_san_guo_yan_yi_di059hui.xhtml",
+          "xhtmlSha256": "82dfd26afaa1959bfe7ee2a0216c998bb7394e0e60b37e6f4540e3fedfdf404a",
+          "textSha256": "3143e5551ffcd87dbc63d2f24ee33910663c488b5512bae4d8514e2b24109c13",
+          "bytes": 16166,
+          "lines": 26,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第060回",
+          "asset": "mixread/classics/sanguo/060.txt",
+          "xhtml": "OPS/c63_san_guo_yan_yi_di060hui.xhtml",
+          "xhtmlSha256": "219621b208d99c34d1eff967dca72ef1f518934a03fa4cb508679a951842b56d",
+          "textSha256": "b7524aeba33dd444f1c29fc5d6fe2ac05eaa844bc4f3045eb1e7806b63dea508",
+          "bytes": 22142,
+          "lines": 42,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第061回",
+          "asset": "mixread/classics/sanguo/061.txt",
+          "xhtml": "OPS/c64_san_guo_yan_yi_di061hui.xhtml",
+          "xhtmlSha256": "ca764721eeeef75d3ea39081accd05b2ea18cebd303e14054917ced3670b79ed",
+          "textSha256": "a0c41a4ae6fe7473414e03de5b216eab6b5313f0570cad180f7f3c05c6f75656",
+          "bytes": 14583,
+          "lines": 48,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第062回",
+          "asset": "mixread/classics/sanguo/062.txt",
+          "xhtml": "OPS/c65_san_guo_yan_yi_di062hui.xhtml",
+          "xhtmlSha256": "b00380ba3afb6ef8ffb9bca77c0bc5580a2be54aebd2bbf68e4e753a0127ca8e",
+          "textSha256": "c719becc907d5c0f3d783dd58fb3be2c34763c1adf4b340b5307904b8c6429a2",
+          "bytes": 16510,
+          "lines": 34,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第063回",
+          "asset": "mixread/classics/sanguo/063.txt",
+          "xhtml": "OPS/c66_san_guo_yan_yi_di063hui.xhtml",
+          "xhtmlSha256": "f4c25842176d1cd13a32552a9e9e9dfcefa51f969a2ee784aa7ad72e7a73ad24",
+          "textSha256": "533feeefd88e6c629dafdf277590afbca1be0bd0c7e3ff68af7f4bdde6eec426",
+          "bytes": 16371,
+          "lines": 39,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第064回",
+          "asset": "mixread/classics/sanguo/064.txt",
+          "xhtml": "OPS/c67_san_guo_yan_yi_di064hui.xhtml",
+          "xhtmlSha256": "2dafa2553adf41d5e33c5544ff4a815799b0ff53c92fe545747a190dfc3e4329",
+          "textSha256": "10db124b03e750e2eda78cd2a5dad2473b9426f441d71163a1d5cb01db1bea8a",
+          "bytes": 15862,
+          "lines": 31,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第065回",
+          "asset": "mixread/classics/sanguo/065.txt",
+          "xhtml": "OPS/c68_san_guo_yan_yi_di065hui.xhtml",
+          "xhtmlSha256": "d2b3b9c469948e250094ebf0cb8ca3d783b5392cb9ead22f06c9f4ef8b4bcb62",
+          "textSha256": "d799fd58bba03bf43e9e85ff21ad2e450516f00ef5dda0a4c42d88f2109bb970",
+          "bytes": 18285,
+          "lines": 27,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第066回",
+          "asset": "mixread/classics/sanguo/066.txt",
+          "xhtml": "OPS/c69_san_guo_yan_yi_di066hui.xhtml",
+          "xhtmlSha256": "4cb7e620f45baff1169d16d81ad901c4ddea2968f0b37698855312c8b0ea0cd5",
+          "textSha256": "aa97b211a77269c236e04127bc4366e028266d38f003ceb8e06e9424c7e75baa",
+          "bytes": 15690,
+          "lines": 36,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第067回",
+          "asset": "mixread/classics/sanguo/067.txt",
+          "xhtml": "OPS/c70_san_guo_yan_yi_di067hui.xhtml",
+          "xhtmlSha256": "0af40c4c982705f6a04d3c586d2c3fc01c453bcf82fe2bd5dbee4bb1f1376021",
+          "textSha256": "bfa9db4facf99c5e0f7c681c3372c3572f1d6dab645c13b227a478fdb068f63e",
+          "bytes": 16278,
+          "lines": 39,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第068回",
+          "asset": "mixread/classics/sanguo/068.txt",
+          "xhtml": "OPS/c71_san_guo_yan_yi_di068hui.xhtml",
+          "xhtmlSha256": "0dec8a3c7e35ce4c12694968a31726c0a58d3b707dbf1ce5d40987a109de3b6c",
+          "textSha256": "692f48571f8d3b70efa5b4b4d2488a096aeda3a9955550b49d1fc29bcaad7e22",
+          "bytes": 15245,
+          "lines": 32,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第069回",
+          "asset": "mixread/classics/sanguo/069.txt",
+          "xhtml": "OPS/c72_san_guo_yan_yi_di069hui.xhtml",
+          "xhtmlSha256": "76190c575a1cbd56cc5e424fadab43bdd7dcab039abe440295538b9712b64d01",
+          "textSha256": "cd3a47b2746d0c021c6c24b47cec8f3ca79ed086a01f76e8bffd5f47e037931f",
+          "bytes": 14937,
+          "lines": 33,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第070回",
+          "asset": "mixread/classics/sanguo/070.txt",
+          "xhtml": "OPS/c73_san_guo_yan_yi_di070hui.xhtml",
+          "xhtmlSha256": "13e80579cae93249aef240a031d7bb98a83e81a8ff1eb5182f3879df6bc718fe",
+          "textSha256": "7c290ef2409bbb3107b40681656b3a48fdb5d054572b0ce63e27369b4359bff6",
+          "bytes": 15593,
+          "lines": 25,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第071回",
+          "asset": "mixread/classics/sanguo/071.txt",
+          "xhtml": "OPS/c74_san_guo_yan_yi_di071hui.xhtml",
+          "xhtmlSha256": "13b366d5b18d1d5ed19273f4da76bc233dee0441b1c4f1e43878c870ea8ad7f6",
+          "textSha256": "2b83babf32b761ba8332bfe90760a28fd2f6abf64caf6d9cfe737471cbc3166d",
+          "bytes": 16737,
+          "lines": 30,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第072回",
+          "asset": "mixread/classics/sanguo/072.txt",
+          "xhtml": "OPS/c75_san_guo_yan_yi_di072hui.xhtml",
+          "xhtmlSha256": "d44b4b4058298baf019552cb7bbd966cfb7e0f465ef11feb5a2eea5279e6a4c7",
+          "textSha256": "11d5ff15a8989b7646624eca26e7f9080ed575d0ea1d0d5b18fc6e999357bfe2",
+          "bytes": 12770,
+          "lines": 22,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第073回",
+          "asset": "mixread/classics/sanguo/073.txt",
+          "xhtml": "OPS/c76_san_guo_yan_yi_di073hui.xhtml",
+          "xhtmlSha256": "c40a7ea3852da92dfb8a577c4df31e04b6c81d05ee4a10e7f783b0c77a95b3ff",
+          "textSha256": "1e06fc09c03b4f18d5d2fdf0bcc594a36b8d2dfb4177f59daeaf72fa8ca7ae34",
+          "bytes": 14989,
+          "lines": 27,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第074回",
+          "asset": "mixread/classics/sanguo/074.txt",
+          "xhtml": "OPS/c77_san_guo_yan_yi_di074hui.xhtml",
+          "xhtmlSha256": "1251073970267f53440629cc4e7ae5887b97983fc84c57ad53fa6bd1519c8fa0",
+          "textSha256": "5d75866b2c9015bc5c22d2c1f457ae1f2544ea8e63ff1aff8e7b4c3aee75e2ad",
+          "bytes": 13406,
+          "lines": 20,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第075回",
+          "asset": "mixread/classics/sanguo/075.txt",
+          "xhtml": "OPS/c78_san_guo_yan_yi_di075hui.xhtml",
+          "xhtmlSha256": "eee75913762f4ae7792accfa88ee8a7c1d1126e045f5e1191926b6424d1671d3",
+          "textSha256": "7aab0e7c63ab963b3de17348db462ad543efb8996f445bab6c3ce41a3e7ac6a4",
+          "bytes": 11996,
+          "lines": 19,
+          "discardedMetadataBlocks": {},
+          "rareCharacterSourceRevision": 2568039,
+          "restoredCharacters": 4
+        },
+        {
+          "path": "第076回",
+          "asset": "mixread/classics/sanguo/076.txt",
+          "xhtml": "OPS/c79_san_guo_yan_yi_di076hui.xhtml",
+          "xhtmlSha256": "883892d6f99b50552943ecf1f0469e3e829e816ddd4ebf6fb917355161a82f54",
+          "textSha256": "4751cc9fc82bb345cdd362df1ddcd1e3ada472017b00aa3b7c6a062c8285625b",
+          "bytes": 14228,
+          "lines": 21,
+          "discardedMetadataBlocks": {},
+          "rareCharacterSourceRevision": 2568038,
+          "restoredCharacters": 2
+        },
+        {
+          "path": "第077回",
+          "asset": "mixread/classics/sanguo/077.txt",
+          "xhtml": "OPS/c80_san_guo_yan_yi_di077hui.xhtml",
+          "xhtmlSha256": "e6613679c0c12b249034eecd1af6fb43245bc804d664851299f13d4a3f9b91ee",
+          "textSha256": "d80a919f9dc3e0295ef2bbf2b45527dd62bd803304d7b2c8f28cd467dc9953e4",
+          "bytes": 13412,
+          "lines": 29,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第078回",
+          "asset": "mixread/classics/sanguo/078.txt",
+          "xhtml": "OPS/c81_san_guo_yan_yi_di078hui.xhtml",
+          "xhtmlSha256": "1bbb5691366bad054553137a3ba6f26e24db48e1c866e581471cb4da38b380c4",
+          "textSha256": "62a03530833120c6e780f5163c99e69466ad79c0ed7adc9dc516c62b1b906b2b",
+          "bytes": 12317,
+          "lines": 32,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第079回",
+          "asset": "mixread/classics/sanguo/079.txt",
+          "xhtml": "OPS/c82_san_guo_yan_yi_di079hui.xhtml",
+          "xhtmlSha256": "7e6ada4a3d91f849b25fd6eab6e51dc9b99e42ad54425a61f48e475cf5e4c8c4",
+          "textSha256": "2c5c8afedf5b1d9a2412527dd4e14f21b3ac7ddce5d39608cbcd5c33b866db4a",
+          "bytes": 11777,
+          "lines": 29,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第080回",
+          "asset": "mixread/classics/sanguo/080.txt",
+          "xhtml": "OPS/c83_san_guo_yan_yi_di080hui.xhtml",
+          "xhtmlSha256": "d9333f23d901a56734cf46113206d51029c6fa1a4b51f853a18ff75ad2bc082a",
+          "textSha256": "5f8d121b5481bb751319cbb64e8aeccd04b59b80d994af9acac91d49e81ed51d",
+          "bytes": 13260,
+          "lines": 27,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第081回",
+          "asset": "mixread/classics/sanguo/081.txt",
+          "xhtml": "OPS/c84_san_guo_yan_yi_di081hui.xhtml",
+          "xhtmlSha256": "cb5b9b70002901a674c60452695778cf204f16389c7e2ad591b778c278fa7704",
+          "textSha256": "398d06c9e4704a7d03a64d98ca5856208d91d2016ea2872aad3370bc372cf08f",
+          "bytes": 12036,
+          "lines": 21,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第082回",
+          "asset": "mixread/classics/sanguo/082.txt",
+          "xhtml": "OPS/c85_san_guo_yan_yi_di082hui.xhtml",
+          "xhtmlSha256": "1dbd04a68cbe072d470f003cc2454aa3d4b6c99c2a86f9b496460ce3e11a5d18",
+          "textSha256": "39c1fc14eb092609a06584a438b936fb6467ff787a7edde792ca2bd7825ab9d5",
+          "bytes": 13181,
+          "lines": 17,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第083回",
+          "asset": "mixread/classics/sanguo/083.txt",
+          "xhtml": "OPS/c86_san_guo_yan_yi_di083hui.xhtml",
+          "xhtmlSha256": "a99515a6503b62a081184c53651a7ca3efcf81eceabdb5197ba51dfc5fed56f8",
+          "textSha256": "2eadadadd5ea44d734085faa647e8959d0351e5baedc055bd75a4312e50c313a",
+          "bytes": 17359,
+          "lines": 31,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第084回",
+          "asset": "mixread/classics/sanguo/084.txt",
+          "xhtml": "OPS/c87_san_guo_yan_yi_di084hui.xhtml",
+          "xhtmlSha256": "1ac9b0c4a5431e185d18deeaccb550c469f9c5c22b7b4334797a43cf56442222",
+          "textSha256": "f723f3712833eaa56ee298b4a372318e65db0b0954f397b4a6327d4852ce3467",
+          "bytes": 14918,
+          "lines": 35,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第085回",
+          "asset": "mixread/classics/sanguo/085.txt",
+          "xhtml": "OPS/c88_san_guo_yan_yi_di085hui.xhtml",
+          "xhtmlSha256": "5253ba1165466cd05899e0071d3f8020a2809a74789390ae5aa1843b3caf5d86",
+          "textSha256": "49d3e953f2abbf8ad9ae4929966ef6e8d3ab8ea6a7b21746271b87b17e256bf4",
+          "bytes": 16221,
+          "lines": 27,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第086回",
+          "asset": "mixread/classics/sanguo/086.txt",
+          "xhtml": "OPS/c89_san_guo_yan_yi_di086hui.xhtml",
+          "xhtmlSha256": "fb4d626296319fb5cd23e24417e5881e19f39620620ea3cdfb4a8da9ebe1f1f7",
+          "textSha256": "7ea57c88d5bb78d1c0404c517ac988969a4714a398f4e1838c86e9cbecc30d86",
+          "bytes": 15661,
+          "lines": 21,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第087回",
+          "asset": "mixread/classics/sanguo/087.txt",
+          "xhtml": "OPS/c90_san_guo_yan_yi_di087hui.xhtml",
+          "xhtmlSha256": "506e45e79e7150e92839db4fe577cd25f4886bb3caeacf2fe565a5610bf1aace",
+          "textSha256": "cef30b58590eea80d59c23c03ac3d97f6e37cc8af1675246d968b895f4fbeb09",
+          "bytes": 17107,
+          "lines": 23,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第088回",
+          "asset": "mixread/classics/sanguo/088.txt",
+          "xhtml": "OPS/c91_san_guo_yan_yi_di088hui.xhtml",
+          "xhtmlSha256": "76eb2d8063c433ae95d6a3058894a8a3a6ae56d74a4d5008fdf160fc4b7acbf7",
+          "textSha256": "f70b7fce5d07fff18df376221fca8e301768698f24476e5ca8f28df366518ab6",
+          "bytes": 14782,
+          "lines": 24,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第089回",
+          "asset": "mixread/classics/sanguo/089.txt",
+          "xhtml": "OPS/c92_san_guo_yan_yi_di089hui.xhtml",
+          "xhtmlSha256": "90c775a65db9252662d3670886eb6f626e374a93ac559c47d11bd4eb9320eb83",
+          "textSha256": "4848f3cdc4a02bb79f26e87c15c5fcb6f2f42a934a5b53c6f5f385929b8fd45e",
+          "bytes": 16490,
+          "lines": 32,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第090回",
+          "asset": "mixread/classics/sanguo/090.txt",
+          "xhtml": "OPS/c93_san_guo_yan_yi_di090hui.xhtml",
+          "xhtmlSha256": "9c9e79e67d440da6570257ed3e14e725151ea7355906c3c10b8bff01349bb6e5",
+          "textSha256": "5da44e181d6b24f6957d087943de8c99b83980c5fa42a41e72c760d15b4fbd45",
+          "bytes": 20507,
+          "lines": 26,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第091回",
+          "asset": "mixread/classics/sanguo/091.txt",
+          "xhtml": "OPS/c94_san_guo_yan_yi_di091hui.xhtml",
+          "xhtmlSha256": "7c79404834f26861cd5f8d06ea76720f64f5a30e345648297fd928a237c10118",
+          "textSha256": "b8b8088d62f840a72844d4d350c416dff1f891f753d2112089823bedad0aba9c",
+          "bytes": 16555,
+          "lines": 27,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第092回",
+          "asset": "mixread/classics/sanguo/092.txt",
+          "xhtml": "OPS/c95_san_guo_yan_yi_di092hui.xhtml",
+          "xhtmlSha256": "47435cbb7e30a57fa869232ad5e2ab8d4219bd7ab2a15a8a56685b87dff9c872",
+          "textSha256": "efcbc1b2e6dfed23bf3c7d8940992387aee878fe98a4ba08d2c71163552a4446",
+          "bytes": 14846,
+          "lines": 22,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第093回",
+          "asset": "mixread/classics/sanguo/093.txt",
+          "xhtml": "OPS/c96_san_guo_yan_yi_di093hui.xhtml",
+          "xhtmlSha256": "7ecde45839a9ae4511d4240784bbb97db22f9ac39125d9509c32e4ffbbf48aa4",
+          "textSha256": "781fda9cbbb77ad27a377c34a47b0d520033919a1799f6c7511f1e07cfaa0fde",
+          "bytes": 16285,
+          "lines": 19,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第094回",
+          "asset": "mixread/classics/sanguo/094.txt",
+          "xhtml": "OPS/c97_san_guo_yan_yi_di094hui.xhtml",
+          "xhtmlSha256": "b7ee091ed68f19f941b91874c9d7452d9d1776f02321380d002bccfec4dda92e",
+          "textSha256": "1fdd93818107762f81701f116f6c0d33cf46e9c618bf95778018af773b47c30f",
+          "bytes": 16363,
+          "lines": 19,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第095回",
+          "asset": "mixread/classics/sanguo/095.txt",
+          "xhtml": "OPS/c98_san_guo_yan_yi_di095hui.xhtml",
+          "xhtmlSha256": "f255a0bfcf5870a381cf21fa5683fb3de8acfce1386d516d11b00753f8f9e740",
+          "textSha256": "cfff2decb9c200a45b95a82ab2872a6ad0e3bbc48b6d2f730e0d5bd44a728e12",
+          "bytes": 17938,
+          "lines": 22,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第096回",
+          "asset": "mixread/classics/sanguo/096.txt",
+          "xhtml": "OPS/c99_san_guo_yan_yi_di096hui.xhtml",
+          "xhtmlSha256": "d6e368f2ac10c5fe9664ed841e0e77b35fa8fde92928b15855d5159e28953874",
+          "textSha256": "30f7b8d1034319ff4a2cf8460a607d1f26d19f0b420372493e2ab91afaf89904",
+          "bytes": 13856,
+          "lines": 20,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第097回",
+          "asset": "mixread/classics/sanguo/097.txt",
+          "xhtml": "OPS/c100_san_guo_yan_yi_di097hui.xhtml",
+          "xhtmlSha256": "142e6377ebf6de3ec311f05e3130fe27238f027c8e2496b852fc91eebda2fa1c",
+          "textSha256": "7cc1f02f43fc0a11a0f2ac21b1275340e24f0b2e515e0b86dfe0e614d9139238",
+          "bytes": 14294,
+          "lines": 29,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第098回",
+          "asset": "mixread/classics/sanguo/098.txt",
+          "xhtml": "OPS/c101_san_guo_yan_yi_di098hui.xhtml",
+          "xhtmlSha256": "b4a5a642051f6401f0e8222e04b0e306efaad548d2add5531aa2c16de6c89648",
+          "textSha256": "7a6357e5ad14a676baf2ebf2e27b134a238713859fedc30249450b87458df42c",
+          "bytes": 15293,
+          "lines": 26,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第099回",
+          "asset": "mixread/classics/sanguo/099.txt",
+          "xhtml": "OPS/c102_san_guo_yan_yi_di099hui.xhtml",
+          "xhtmlSha256": "450df9d408966443b88326213280b5f7859f6aa039897d2ed422ddcd926ccad8",
+          "textSha256": "8b41042bff0b9468f4b2c3da4a01b145a68ad4a5f2c6f9c954e935d0dbfe4ddf",
+          "bytes": 16930,
+          "lines": 31,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第100回",
+          "asset": "mixread/classics/sanguo/100.txt",
+          "xhtml": "OPS/c103_san_guo_yan_yi_di100hui.xhtml",
+          "xhtmlSha256": "d9a57361abc1c82128495325a7df9fd41c8510785c80b101fb8ebd9389819b75",
+          "textSha256": "2b65d35b617a8b17bc0b2066f858db89c16dbf1dd8e4bcabe215af081f45efde",
+          "bytes": 15829,
+          "lines": 22,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第101回",
+          "asset": "mixread/classics/sanguo/101.txt",
+          "xhtml": "OPS/c104_san_guo_yan_yi_di101hui.xhtml",
+          "xhtmlSha256": "54d04aed0845fe483150251f758683cce726004d5bafc80a160abf91429946c8",
+          "textSha256": "cdf3151432380bae98eea3b6ea7e0437118b87c0d0d1fd2ecd955d43f69e9bf2",
+          "bytes": 17115,
+          "lines": 27,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第102回",
+          "asset": "mixread/classics/sanguo/102.txt",
+          "xhtml": "OPS/c105_san_guo_yan_yi_di102hui.xhtml",
+          "xhtmlSha256": "f962afc2e5c013348e51430cc2b05b48362e013a087f043c4756c06b41fc0b9e",
+          "textSha256": "e45410509ba6c9b6052f71c6894855b0f900a433597184ce61ccd8b5dcb3bffc",
+          "bytes": 19708,
+          "lines": 33,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第103回",
+          "asset": "mixread/classics/sanguo/103.txt",
+          "xhtml": "OPS/c106_san_guo_yan_yi_di103hui.xhtml",
+          "xhtmlSha256": "d95b220a4098da521ef6bcf6c33eff1b8ffcdbb072b40cc36a078cd2e7def61d",
+          "textSha256": "241dc3f32f690c3aac9e44cd7caf8b9f37397e35c713ec6a80a6bbbfc2f52230",
+          "bytes": 17258,
+          "lines": 29,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第104回",
+          "asset": "mixread/classics/sanguo/104.txt",
+          "xhtml": "OPS/c107_san_guo_yan_yi_di104hui.xhtml",
+          "xhtmlSha256": "a3a146cd661e2cd136e5c26dbccf694f8b2cef7c8c1b74b95ac17bbbbf174bd0",
+          "textSha256": "844ece1a4401397e857d6a686ec100085ec93eeb088cf0c8c7a48d906f2a842a",
+          "bytes": 11624,
+          "lines": 32,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第105回",
+          "asset": "mixread/classics/sanguo/105.txt",
+          "xhtml": "OPS/c108_san_guo_yan_yi_di105hui.xhtml",
+          "xhtmlSha256": "0ec04891629bd0769afeeda8f71a3f14e837dbbe0431de8ab18ee8ec9859a07d",
+          "textSha256": "8391bc174fd350eb3a8d3d2793147db9bbc3d1895952c9e5514fd52d11d711f8",
+          "bytes": 16259,
+          "lines": 35,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第106回",
+          "asset": "mixread/classics/sanguo/106.txt",
+          "xhtml": "OPS/c109_san_guo_yan_yi_di106hui.xhtml",
+          "xhtmlSha256": "4e6b6e47c26dd2dae4554a7d64e189bb7031f9e6771833688a8cae46755e65ee",
+          "textSha256": "c661efdaea4f2dbe7a1bf8df06f3f4e9c1d7c1fef2875a3f1ef26189b635e3fd",
+          "bytes": 15307,
+          "lines": 18,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第107回",
+          "asset": "mixread/classics/sanguo/107.txt",
+          "xhtml": "OPS/c110_san_guo_yan_yi_di107hui.xhtml",
+          "xhtmlSha256": "02210c344f4eca814caf3e944f50544c927da29616094c1c3d561e3017b48756",
+          "textSha256": "f16eae2ec86fa0ae8b0d7bc8bbcfd1844f9d529e1824acd9032c222af9267fdb",
+          "bytes": 16447,
+          "lines": 28,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第108回",
+          "asset": "mixread/classics/sanguo/108.txt",
+          "xhtml": "OPS/c111_san_guo_yan_yi_di108hui.xhtml",
+          "xhtmlSha256": "8f331f8f5596d552557fb0be1bca7e837b7734fe22ea99339a637f53329bef30",
+          "textSha256": "2f3926e08aac9735375c57b957aa56ef57ca889e478a302f58224af511ffa7d7",
+          "bytes": 11941,
+          "lines": 22,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第109回",
+          "asset": "mixread/classics/sanguo/109.txt",
+          "xhtml": "OPS/c112_san_guo_yan_yi_di109hui.xhtml",
+          "xhtmlSha256": "066d0c043e906f00ee05531bbd316004ab78ed5808528af95b3e7cbb64578831",
+          "textSha256": "1af6f9a6570fe748a294921d784a52c2123aea5c2073ed95adb044fc191fee1d",
+          "bytes": 13158,
+          "lines": 24,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第110回",
+          "asset": "mixread/classics/sanguo/110.txt",
+          "xhtml": "OPS/c113_san_guo_yan_yi_di110hui.xhtml",
+          "xhtmlSha256": "7bb400537d0cd5509b0c3625d8acb119f66561454588c5d20609f76abecdb615",
+          "textSha256": "4bea8e32e2f1cc8cfc699ca0a61296143730c810aee87a1b3e0310f3876464b0",
+          "bytes": 13669,
+          "lines": 19,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第111回",
+          "asset": "mixread/classics/sanguo/111.txt",
+          "xhtml": "OPS/c114_san_guo_yan_yi_di111hui.xhtml",
+          "xhtmlSha256": "8a0611f81f5d4b4182e18c589390283bb84385904403cd6723fa75fd49aa7b64",
+          "textSha256": "dbe752016c1e96439fccae016b8b461008d4785e8e6f5ab6f8fa8652b9698d2c",
+          "bytes": 11676,
+          "lines": 14,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第112回",
+          "asset": "mixread/classics/sanguo/112.txt",
+          "xhtml": "OPS/c115_san_guo_yan_yi_di112hui.xhtml",
+          "xhtmlSha256": "17caa38126d652e9aa3fa7528dfc685c3a9871c512ac54d259c581c6ed37f6ce",
+          "textSha256": "bcc4ca5b93c72b38e919d0fc4f7a225649595ea198cfdb8df5bcb28032e49df2",
+          "bytes": 12029,
+          "lines": 23,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第113回",
+          "asset": "mixread/classics/sanguo/113.txt",
+          "xhtml": "OPS/c116_san_guo_yan_yi_di113hui.xhtml",
+          "xhtmlSha256": "c3a4f3ad3850e79248f6b12abcbacceb4b884c8276af221ef66b944d00a8f6c8",
+          "textSha256": "de2fa8c2d65a357507c2f61811985d67d63412ab5ce71d9ba95eadc97dcd060e",
+          "bytes": 13616,
+          "lines": 18,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第114回",
+          "asset": "mixread/classics/sanguo/114.txt",
+          "xhtml": "OPS/c117_san_guo_yan_yi_di114hui.xhtml",
+          "xhtmlSha256": "d89c3f36d5a0bf6e8fa88936b3e499e26cb8cd75b558ded3cda23afa2a9cd8eb",
+          "textSha256": "4dfd10d0a7a0d570b65590c104b2a0900dfafd1642c12473b25022794a0363f4",
+          "bytes": 11739,
+          "lines": 29,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第115回",
+          "asset": "mixread/classics/sanguo/115.txt",
+          "xhtml": "OPS/c118_san_guo_yan_yi_di115hui.xhtml",
+          "xhtmlSha256": "377519ded118485e4be842d5cd1ded8357b44984b05885b147bce2209194614d",
+          "textSha256": "b7e2ec035789b7a5ca2f55d765ddeae01d62de4b5a0e0f4eff16edde0028d46e",
+          "bytes": 12353,
+          "lines": 17,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第116回",
+          "asset": "mixread/classics/sanguo/116.txt",
+          "xhtml": "OPS/c119_san_guo_yan_yi_di116hui.xhtml",
+          "xhtmlSha256": "742d3529219865bb9fdcc2f7d746153bff0170354e78ef3fa2550178314d4467",
+          "textSha256": "f2484c6285b437324349acca398fd78f0e6bbcfed6c7c54d5d62973cfe8d44a2",
+          "bytes": 12967,
+          "lines": 18,
+          "discardedMetadataBlocks": {},
+          "rareCharacterSourceRevision": 2568079,
+          "restoredCharacters": 1
+        },
+        {
+          "path": "第117回",
+          "asset": "mixread/classics/sanguo/117.txt",
+          "xhtml": "OPS/c120_san_guo_yan_yi_di117hui.xhtml",
+          "xhtmlSha256": "882678ad58cd57ee8fd27921e997c3c905faee68f087d6001d1ab4bd9a34bfd1",
+          "textSha256": "a914ccae9cf4a3b286d29d160616982615053a113e8ab464b129b59c36c28292",
+          "bytes": 13828,
+          "lines": 25,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第118回",
+          "asset": "mixread/classics/sanguo/118.txt",
+          "xhtml": "OPS/c121_san_guo_yan_yi_di118hui.xhtml",
+          "xhtmlSha256": "87964d0b2e8d823c2236e797a5ba722e0d2c088b0364e4ceaf3dc8db0d85abef",
+          "textSha256": "8c5be269e2fc95b7e855486d261c9d9aef662ac36cd5cf163a8403b7ebeda9d1",
+          "bytes": 10903,
+          "lines": 31,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第119回",
+          "asset": "mixread/classics/sanguo/119.txt",
+          "xhtml": "OPS/c122_san_guo_yan_yi_di119hui.xhtml",
+          "xhtmlSha256": "33bee6c390ad061d76041ab8feb9a7df00623d08d1e47ef57ee6822d9be97f67",
+          "textSha256": "db493dc1b88fc37c74c66ec7fa064c80719c80ee6905fae1c6048fc4d31e883d",
+          "bytes": 14847,
+          "lines": 37,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第120回",
+          "asset": "mixread/classics/sanguo/120.txt",
+          "xhtml": "OPS/c123_san_guo_yan_yi_di120hui.xhtml",
+          "xhtmlSha256": "fdad08680a3c3ba37a5a4dd5f68d71afa0ad49a7c91803edd2dce199e925a6f9",
+          "textSha256": "9edecc9c2f394975423dd4b2613a192f94a3475c79f7a80f5a332eea277ca760",
+          "bytes": 19917,
+          "lines": 64,
+          "discardedMetadataBlocks": {},
+          "rareCharacterSourceRevision": 2568085,
+          "restoredCharacters": 5
+        }
+      ],
+      "rareCharacterRevisionResponseSha256": "e53cb4af45a203fe4ac98ddc6f62c74cbf47132d51473dd617175c3ff45080bc"
+    },
+    {
+      "path": "西遊記",
+      "source": "https://zh.wikisource.org/wiki/%E8%A5%BF%E9%81%8A%E8%A8%98",
+      "catalogRevision": "7905272",
+      "exportUrl": "https://ws-export.wmcloud.org/?lang=zh&page=%E8%A5%BF%E9%81%8A%E8%A8%98&format=epub-3&images=false",
+      "exportLastModified": "Wed, 11 Nov 2026 11:07:02 GMT",
+      "epubSha256": "f40b0e62e232346933c84273bb573636bd3ebb7dbb487273dc331d1e42a4afb1",
+      "rightsDeclaredInExport": [
+        "Creative Commons BY-SA 3.0",
+        "GNU Free Documentation License"
+      ],
+      "originalExportNoticeAsset": "mixread/classics/xiyou/about.xhtml",
+      "originalExportNoticeSha256": "f8bd10deebc8e93756906c610aadd992e98c2133cdda4b590df4f79d30941614",
+      "contributorsAsset": "mixread/classics/xiyou/contributors.txt",
+      "contributorsCount": 65,
+      "chapters": [
+        {
+          "path": "第001回",
+          "asset": "mixread/classics/xiyou/001.txt",
+          "xhtml": "OPS/c1_xi_you_ji_di001hui.xhtml",
+          "xhtmlSha256": "0851e5b93f89554d82a3eacc0c42af79195974f04de3b79e9bd53bd6215c76bc",
+          "textSha256": "1fccbebc1f813e6d048b092b10aeb81aaa1a0e089b5be4b9180177dc25637fe8",
+          "bytes": 21273,
+          "lines": 78,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第002回",
+          "asset": "mixread/classics/xiyou/002.txt",
+          "xhtml": "OPS/c2_xi_you_ji_di002hui.xhtml",
+          "xhtmlSha256": "6c11f11efd6632ae2d646d5847ef70d46fb093005f63c74163bad6eba71eb25d",
+          "textSha256": "dd8290c1652ed465e1d95883cb0596914de23a27187ddaf9ca51ee73fcbb7f37",
+          "bytes": 21453,
+          "lines": 53,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第003回",
+          "asset": "mixread/classics/xiyou/003.txt",
+          "xhtml": "OPS/c3_xi_you_ji_di003hui.xhtml",
+          "xhtmlSha256": "3b5ff2f17fcde2b5013f5478ea9682a4a9c40464d0df0a0a1204b1bd8d3ea70e",
+          "textSha256": "99cea5b1020d00d6f5f45fe1d9954c707b4bc57ecf7be76dabb4647cb2c66c83",
+          "bytes": 21398,
+          "lines": 35,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第004回",
+          "asset": "mixread/classics/xiyou/004.txt",
+          "xhtml": "OPS/c4_xi_you_ji_di004hui.xhtml",
+          "xhtmlSha256": "7e36493f6726ad650df09f1b99cba54ff114429bc1a659ac1e172ecc71358a65",
+          "textSha256": "7b90ad0c33465f3b72524f813969ba529ecd69163d46de5967e5cba69a92bd0e",
+          "bytes": 20377,
+          "lines": 37,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第005回",
+          "asset": "mixread/classics/xiyou/005.txt",
+          "xhtml": "OPS/c5_xi_you_ji_di005hui.xhtml",
+          "xhtmlSha256": "517d2c856db1cea2a7d3e80ef9f03090ae717f7ebe7b1b9d947bed9c2aefdfa9",
+          "textSha256": "d1195101b417bc8598fddf69ddcf31695eea8c85a47e6d33f8a6ead3cac262c8",
+          "bytes": 19307,
+          "lines": 44,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第006回",
+          "asset": "mixread/classics/xiyou/006.txt",
+          "xhtml": "OPS/c6_xi_you_ji_di006hui.xhtml",
+          "xhtmlSha256": "3cb97dd8d2f114e33702118341035ab6951d7422f8e513d1c4ecc392f8b424ec",
+          "textSha256": "e6e004daee1da2ce21b94cf9a33b54f6baa8ae8b047e4de2949d31c3916c0e29",
+          "bytes": 20035,
+          "lines": 36,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第007回",
+          "asset": "mixread/classics/xiyou/007.txt",
+          "xhtml": "OPS/c7_xi_you_ji_di007hui.xhtml",
+          "xhtmlSha256": "fd2194b8c2812414292dc7db8ea19aa301d8c1cd1673f9f2f8ffb1e908762974",
+          "textSha256": "42be2e5a4ec43c587a1fe0d0fe1ee2c69b65cb7e9ee5c6350404633391aaa843",
+          "bytes": 16106,
+          "lines": 82,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第008回",
+          "asset": "mixread/classics/xiyou/008.txt",
+          "xhtml": "OPS/c8_xi_you_ji_di008hui.xhtml",
+          "xhtmlSha256": "68852c91c83de91b77ec68301956f44b12fb5a8951bc1de3f83a0e49cd0f3b5f",
+          "textSha256": "c3c23ed7ace46153b48118b05a0ad883fd8d97ddfdc263cb0d1e6ec3d767078e",
+          "bytes": 19343,
+          "lines": 67,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第009回",
+          "asset": "mixread/classics/xiyou/009.txt",
+          "xhtml": "OPS/c9_xi_you_ji_di009hui.xhtml",
+          "xhtmlSha256": "b6c4bad5936737aee938eef2e2663cb11c6e126d5719c17efd41335bce8cf834",
+          "textSha256": "2be54cec50972c5df5936c9a7289d673e95a8eac163adf5334e0f378f30efc16",
+          "bytes": 20926,
+          "lines": 32,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第010回",
+          "asset": "mixread/classics/xiyou/010.txt",
+          "xhtml": "OPS/c10_xi_you_ji_di010hui.xhtml",
+          "xhtmlSha256": "34a2d4b057c0353838940f78cd9038f918643c7db938b93c338cf2fb677b4292",
+          "textSha256": "59c9c33e3fba25379f9dacb250ca4926fe21f8b0cf26349b1277be8cbb822a27",
+          "bytes": 25292,
+          "lines": 118,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第011回",
+          "asset": "mixread/classics/xiyou/011.txt",
+          "xhtml": "OPS/c11_xi_you_ji_di011hui.xhtml",
+          "xhtmlSha256": "732f907ea58cb320b4a41491aef6220cc77da377c6471eee50213367679512b7",
+          "textSha256": "b3a1181ceae7abfec29673484c57dfdba9d83a24a5b14a8d45576a8987abde65",
+          "bytes": 21641,
+          "lines": 67,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第012回",
+          "asset": "mixread/classics/xiyou/012.txt",
+          "xhtml": "OPS/c12_xi_you_ji_di012hui.xhtml",
+          "xhtmlSha256": "ecd236fead069862ffdc2ab240d9c073943b08902e7e131f2988d15378a14ff0",
+          "textSha256": "2db7e4fff5be4810f22a802f1cc911c90dba4c236a2a43737e80817f2c4704aa",
+          "bytes": 29403,
+          "lines": 102,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第013回",
+          "asset": "mixread/classics/xiyou/013.txt",
+          "xhtml": "OPS/c13_xi_you_ji_di013hui.xhtml",
+          "xhtmlSha256": "3f44a93803b3b65ce1e1ff9160ab83991971782033ce16c95d2b491a655a80e9",
+          "textSha256": "c43b84b34c36a6d1f7cd00f4984ab317a3c29e91fd4a64827b26874032727a6a",
+          "bytes": 19215,
+          "lines": 55,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第014回",
+          "asset": "mixread/classics/xiyou/014.txt",
+          "xhtml": "OPS/c14_xi_you_ji_di014hui.xhtml",
+          "xhtmlSha256": "42ccdeb301b8e61bf58ddfeb83363838870b769e799f610c1482f5b530123cdf",
+          "textSha256": "432b90380fb62c9945ce4bf82d32ecf43f8033eef2dab271a50bb9ec0dae2ca7",
+          "bytes": 25672,
+          "lines": 42,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第015回",
+          "asset": "mixread/classics/xiyou/015.txt",
+          "xhtml": "OPS/c15_xi_you_ji_di015hui.xhtml",
+          "xhtmlSha256": "f8329e0e481e2e36a8530e3481083f02bb07dc9cc9ae5dd67134c1d23e183c93",
+          "textSha256": "5a27af54bffdf8a74497a308f4abed46071ef1a2553126e17ff007d74a0d524c",
+          "bytes": 21790,
+          "lines": 39,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第016回",
+          "asset": "mixread/classics/xiyou/016.txt",
+          "xhtml": "OPS/c16_xi_you_ji_di016hui.xhtml",
+          "xhtmlSha256": "6f6012eebab21a3bc1b0ba264fa3f03c174a08b3b7f3dd4d04a0039b4833d774",
+          "textSha256": "71436e2f657b1e53c79986275747f1b71b5f6633e31646c5b8f4be04eec7d3fc",
+          "bytes": 23234,
+          "lines": 50,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第017回",
+          "asset": "mixread/classics/xiyou/017.txt",
+          "xhtml": "OPS/c17_xi_you_ji_di017hui.xhtml",
+          "xhtmlSha256": "22f539cca4fc9e3f89a660a3b282603467bcc02b72b7c252a3822c5bb987efc7",
+          "textSha256": "7f67ecd84d702584a8455043557752ad650a734b27c1e909ce92190a45dadc0f",
+          "bytes": 25343,
+          "lines": 89,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第018回",
+          "asset": "mixread/classics/xiyou/018.txt",
+          "xhtml": "OPS/c18_xi_you_ji_di018hui.xhtml",
+          "xhtmlSha256": "fdf89504cddc54a4189638e69c3924edd420fa75318d4fe13e37a5575cefcef7",
+          "textSha256": "dc469b647a5b9337f832a6b7998ec77c48ae739cea3d8a8673fc275cb0b73434",
+          "bytes": 17477,
+          "lines": 35,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第019回",
+          "asset": "mixread/classics/xiyou/019.txt",
+          "xhtml": "OPS/c19_xi_you_ji_di019hui.xhtml",
+          "xhtmlSha256": "2be33e22ac2e6a9bde02c362cfc04877de1883dfa0ded7aa726d71446b45e3aa",
+          "textSha256": "494b4e7f15cc461eaa7505e8039f2067d92b92517e8166b6cd71b7e47e30553b",
+          "bytes": 20796,
+          "lines": 101,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第020回",
+          "asset": "mixread/classics/xiyou/020.txt",
+          "xhtml": "OPS/c20_xi_you_ji_di020hui.xhtml",
+          "xhtmlSha256": "0ee8cc2d87d161de271fae617c0dfd6056ec3bf1c153abe3ccd4dd81e77cdacc",
+          "textSha256": "e4d5cbf8fc8c6f7b125d2516eda3dc020cc4037185a2582a57e74353a57a924a",
+          "bytes": 21143,
+          "lines": 65,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第021回",
+          "asset": "mixread/classics/xiyou/021.txt",
+          "xhtml": "OPS/c21_xi_you_ji_di021hui.xhtml",
+          "xhtmlSha256": "f7895f05fdc35a056bdcc83cad838fe92a497d70bb26c6d76ff53ecf43ab9bfb",
+          "textSha256": "83fecda0f10ee27079ccc0c01968845fb9ff073055047ff02b20c9c37f52467e",
+          "bytes": 21387,
+          "lines": 64,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第022回",
+          "asset": "mixread/classics/xiyou/022.txt",
+          "xhtml": "OPS/c22_xi_you_ji_di022hui.xhtml",
+          "xhtmlSha256": "326c37f0af2fbe19545227ab45a9ab8b568f59301b68589cfce898f142550778",
+          "textSha256": "9f059d02d0c62cbbc0634908fd8bab87717d50b4c382467b56a81f69c4810341",
+          "bytes": 20601,
+          "lines": 78,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第023回",
+          "asset": "mixread/classics/xiyou/023.txt",
+          "xhtml": "OPS/c23_xi_you_ji_di023hui.xhtml",
+          "xhtmlSha256": "ecca8329dc07746e8edd800fcbcea06bc10ed5d7bde44d392fdc4f334d962a03",
+          "textSha256": "bd8e5409636d87452613c26780c15a30c2a691238d4c4ce02137215e30c51066",
+          "bytes": 21996,
+          "lines": 58,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第024回",
+          "asset": "mixread/classics/xiyou/024.txt",
+          "xhtml": "OPS/c24_xi_you_ji_di024hui.xhtml",
+          "xhtmlSha256": "adc999a6d0a35d5b5c25f62b181d610f0d68b6583b41fb405bd427599e089809",
+          "textSha256": "3af928d64786eba155774db62869fdc47bfbf0a4b078633ae0b0b59cdbf1a864",
+          "bytes": 22239,
+          "lines": 40,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第025回",
+          "asset": "mixread/classics/xiyou/025.txt",
+          "xhtml": "OPS/c25_xi_you_ji_di025hui.xhtml",
+          "xhtmlSha256": "afb8a95c05cc611a01fde4444aba8dcbf8c5f6e43505afeab3d2216bd2c467b5",
+          "textSha256": "4cb23c6037f0fec651ce36a7be4d8770d9c0e8471c759eafcee84667275b7c5d",
+          "bytes": 22852,
+          "lines": 42,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第026回",
+          "asset": "mixread/classics/xiyou/026.txt",
+          "xhtml": "OPS/c26_xi_you_ji_di026hui.xhtml",
+          "xhtmlSha256": "7af8090b811456fed551c7dbeaa97d62804884a2e11fa3c4c612e0acfee607a9",
+          "textSha256": "5632867575860095e5c3d07b5580e13780f5f43e03e196bae1474066e7f668a0",
+          "bytes": 20812,
+          "lines": 88,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第027回",
+          "asset": "mixread/classics/xiyou/027.txt",
+          "xhtml": "OPS/c27_xi_you_ji_di027hui.xhtml",
+          "xhtmlSha256": "884188578f6e147e4cc9b52bf4794496ecbce16425ce34b6c3d1811f0690fca8",
+          "textSha256": "7fe8da9cb403d9212c87ddc3e3dea6193f6e223e87c77e338e17d4db7ea6f9a3",
+          "bytes": 21419,
+          "lines": 46,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第028回",
+          "asset": "mixread/classics/xiyou/028.txt",
+          "xhtml": "OPS/c28_xi_you_ji_di028hui.xhtml",
+          "xhtmlSha256": "a9b16a93a15e78b4edc74126a467263e779eedb27593183056c45718a4cbc1f1",
+          "textSha256": "7d7183e94f83ba2b3ad32fcc670772ad555bcb02404074f6b764edde15281421",
+          "bytes": 19437,
+          "lines": 68,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第029回",
+          "asset": "mixread/classics/xiyou/029.txt",
+          "xhtml": "OPS/c29_xi_you_ji_di029hui.xhtml",
+          "xhtmlSha256": "6fb2f4e9227e9efe2f1106c257ae7d0483b630c96b75259ba9e1200d34ef494f",
+          "textSha256": "d79e0961b8d390fe1009e220accba6305d7e9865ec90863b7c87efca78ffcc4e",
+          "bytes": 19222,
+          "lines": 36,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第030回",
+          "asset": "mixread/classics/xiyou/030.txt",
+          "xhtml": "OPS/c30_xi_you_ji_di030hui.xhtml",
+          "xhtmlSha256": "de7f0e946eaf01536424d4a6f61b74ba7aeec331dfcb7593ec4df96fffc7d093",
+          "textSha256": "300031c846da8818c301086cf7884d2f956e157bdf9a1be71432f4fb79799fdf",
+          "bytes": 24496,
+          "lines": 46,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第031回",
+          "asset": "mixread/classics/xiyou/031.txt",
+          "xhtml": "OPS/c31_xi_you_ji_di031hui.xhtml",
+          "xhtmlSha256": "ecc98c897d163cc12b650bf64381e4039e82a98c6d9bcf33a34c01512884d497",
+          "textSha256": "b3c3250e8029d219cf16c74c3765e7ab5ee9f01e4963326b2b7f92cade5a411d",
+          "bytes": 26338,
+          "lines": 33,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第032回",
+          "asset": "mixread/classics/xiyou/032.txt",
+          "xhtml": "OPS/c32_xi_you_ji_di032hui.xhtml",
+          "xhtmlSha256": "181cc652f0f86c79d7b64ba02a80fc1981284337ed139fd63578bc40d7e7b683",
+          "textSha256": "a84a35a05f2db5f1337eede9c6d9966dcf767622c231bb7c27ca963def1b71c9",
+          "bytes": 24225,
+          "lines": 48,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第033回",
+          "asset": "mixread/classics/xiyou/033.txt",
+          "xhtml": "OPS/c33_xi_you_ji_di033hui.xhtml",
+          "xhtmlSha256": "d6462dbab47970ce1ea9976950454bcd9c947d6da224296b3c7d36e4a85f36f5",
+          "textSha256": "131bbfcf91a4c7b652b04a7729024e43cff6815e4a94315bd09fdef137c6c99f",
+          "bytes": 23996,
+          "lines": 35,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第034回",
+          "asset": "mixread/classics/xiyou/034.txt",
+          "xhtml": "OPS/c34_xi_you_ji_di034hui.xhtml",
+          "xhtmlSha256": "8064233611c5c15101825c8f04c69e4dea737428867bcd81fbbea32f62307499",
+          "textSha256": "fba9852b32a5447e252f5d9d497c50dd31a11421fb9dab06d8120b7157e5bf4a",
+          "bytes": 24424,
+          "lines": 37,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第035回",
+          "asset": "mixread/classics/xiyou/035.txt",
+          "xhtml": "OPS/c35_xi_you_ji_di035hui.xhtml",
+          "xhtmlSha256": "03ea2f3cc8b2f5a0cab197280b8f9994acef183da078d05470f5e1aee57db879",
+          "textSha256": "4191656519cd0a1741a48fce25686743f0d7d066371abb3c64860dcbc22f3472",
+          "bytes": 20683,
+          "lines": 56,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第036回",
+          "asset": "mixread/classics/xiyou/036.txt",
+          "xhtml": "OPS/c36_xi_you_ji_di036hui.xhtml",
+          "xhtmlSha256": "9a0ea237585c74c8e95d63aebd706089ee2bc90808dde0ca8f3b173181379502",
+          "textSha256": "b73331fd142fe00ddd1c7268b26f489bf1024ccb5200da567ad058bd135efbd4",
+          "bytes": 21804,
+          "lines": 76,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第037回",
+          "asset": "mixread/classics/xiyou/037.txt",
+          "xhtml": "OPS/c37_xi_you_ji_di037hui.xhtml",
+          "xhtmlSha256": "8ea3057641dff50e1738e7f67acf499be41e2ae4fc37eb2fcf134d3b567d2415",
+          "textSha256": "d572964491fcad52257db639ad17b4b8ffffe19815dc83b747ce132e501ef5e5",
+          "bytes": 24150,
+          "lines": 49,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第038回",
+          "asset": "mixread/classics/xiyou/038.txt",
+          "xhtml": "OPS/c38_xi_you_ji_di038hui.xhtml",
+          "xhtmlSha256": "00578a6ae2d945071ed37f407fa72c7f6e85c53c5cb65e0cda1cc9c165dbe25b",
+          "textSha256": "5ee25d877a1d17ea28ad289c922528c6a68f4996ae1ec4fca8fad344269b243d",
+          "bytes": 22565,
+          "lines": 42,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第039回",
+          "asset": "mixread/classics/xiyou/039.txt",
+          "xhtml": "OPS/c39_xi_you_ji_di039hui.xhtml",
+          "xhtmlSha256": "20d48826dd0000830e3dc589417581d1f78665fdc3cd7a503fe4cb6a703df442",
+          "textSha256": "b05278037f1795c1545131a5969f2152092bf92233f011ae018a198087af5870",
+          "bytes": 23583,
+          "lines": 48,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第040回",
+          "asset": "mixread/classics/xiyou/040.txt",
+          "xhtml": "OPS/c40_xi_you_ji_di040hui.xhtml",
+          "xhtmlSha256": "14092b4f684e9483be99dc3fa1aa4d05363c4db45bb67d700f3a30551625dc77",
+          "textSha256": "76086d6205ca0011dad7b4075c2a28ebe8968e1f3defbacf7ef486921fd99314",
+          "bytes": 22934,
+          "lines": 44,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第041回",
+          "asset": "mixread/classics/xiyou/041.txt",
+          "xhtml": "OPS/c41_xi_you_ji_di041hui.xhtml",
+          "xhtmlSha256": "0529c46fbc00bc9d45970f054184eec4b80467614ff4b7ed958ad07cb6298e93",
+          "textSha256": "5360a334f8461c8c9ff658512cc331ccbb579520e5b4c2121aa9623780dc0ab9",
+          "bytes": 23841,
+          "lines": 73,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第042回",
+          "asset": "mixread/classics/xiyou/042.txt",
+          "xhtml": "OPS/c42_xi_you_ji_di042hui.xhtml",
+          "xhtmlSha256": "617411fa44ae8fc19ba311366b94739103b499693c90fc89b89f7f5e087a5d43",
+          "textSha256": "2a56beeecc25822d0a5c801902542db725fd0654fe6f37f9961246b7b47b9d51",
+          "bytes": 24681,
+          "lines": 45,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第043回",
+          "asset": "mixread/classics/xiyou/043.txt",
+          "xhtml": "OPS/c43_xi_you_ji_di043hui.xhtml",
+          "xhtmlSha256": "bdcbed91e9dc8e0c572f3e8b177f101f2f8d7b0183b767fff2a6123fe6e159cd",
+          "textSha256": "f49b33d9a23145f76bba9464f9f34d4277915f79a4380302065b8fee7d7bf8f2",
+          "bytes": 24065,
+          "lines": 67,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第044回",
+          "asset": "mixread/classics/xiyou/044.txt",
+          "xhtml": "OPS/c44_xi_you_ji_di044hui.xhtml",
+          "xhtmlSha256": "11af6cf73fbdc1cc611dc425f1433aa1a01230648b16e556f13af3e8be78f064",
+          "textSha256": "5d716c13b2c81bd4ad4c28e4ad4459ad4b2b3b67abfc1e011d83ce6dfc3afec0",
+          "bytes": 23989,
+          "lines": 41,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第045回",
+          "asset": "mixread/classics/xiyou/045.txt",
+          "xhtml": "OPS/c45_xi_you_ji_di045hui.xhtml",
+          "xhtmlSha256": "9dd793b3f20503830d6496ed6470181c55bab522fbf1c505da6bfe7bdc2a0a32",
+          "textSha256": "e2778a1195696beccdaa555bd8f73427484f89f51525d5929b8b7faf9e0946b4",
+          "bytes": 21567,
+          "lines": 44,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第046回",
+          "asset": "mixread/classics/xiyou/046.txt",
+          "xhtml": "OPS/c46_xi_you_ji_di046hui.xhtml",
+          "xhtmlSha256": "b0b798b52a2f8e669f4e534f752a8259c5781eeb542b60012ee5ad5f870d15f8",
+          "textSha256": "9967e4096c262a10b8b1573b08340151068b840444bc2e286138fe8c25a94dc9",
+          "bytes": 23818,
+          "lines": 55,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第047回",
+          "asset": "mixread/classics/xiyou/047.txt",
+          "xhtml": "OPS/c47_xi_you_ji_di047hui.xhtml",
+          "xhtmlSha256": "35bf6ef6dc1cb3acd7ddc0dfa00b700c7428cbdd518210a18f6fcad0163a52a9",
+          "textSha256": "bc9adf40a7c35c7c3f1a67bedda383e98ef50767d70a3b4b59e20f92c50dfe41",
+          "bytes": 23652,
+          "lines": 51,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第048回",
+          "asset": "mixread/classics/xiyou/048.txt",
+          "xhtml": "OPS/c48_xi_you_ji_di048hui.xhtml",
+          "xhtmlSha256": "dc3a35aad63a59843dfe7a6a0d8990ab6ac1a5aa1031556a97e83b961578f2c1",
+          "textSha256": "05642f7822bae2e0a8d73e4957dd29b8edba5072ebd79d94ffcfff6d62246402",
+          "bytes": 19618,
+          "lines": 43,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第049回",
+          "asset": "mixread/classics/xiyou/049.txt",
+          "xhtml": "OPS/c49_xi_you_ji_di049hui.xhtml",
+          "xhtmlSha256": "614fe292354343f8bcdc20bc5e887168a896e603f3920d1ba781d9cd5f316898",
+          "textSha256": "64d14f856696fc4b9945172e51fdf35c9e5a536db593d5d1277c6fdeeb0569b4",
+          "bytes": 23158,
+          "lines": 83,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第050回",
+          "asset": "mixread/classics/xiyou/050.txt",
+          "xhtml": "OPS/c50_xi_you_ji_di050hui.xhtml",
+          "xhtmlSha256": "0e8d826d2815abdf338138c3978fa96d9551ee860a32155bd7f2df576efdd1eb",
+          "textSha256": "969e40cfd14b277696fe8cd1dd58b4f4226e6652096ef96ce76572ed5b72ca4c",
+          "bytes": 19979,
+          "lines": 41,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第051回",
+          "asset": "mixread/classics/xiyou/051.txt",
+          "xhtml": "OPS/c51_xi_you_ji_di051hui.xhtml",
+          "xhtmlSha256": "78373504cbf9fe35c8b6acb9c6f80f4e7336a9aa19ba616d7ec2d41755dc8aee",
+          "textSha256": "8833761a807a5b492ffe5e4afa3d34d35ff771edcaaa289ce403a1406ffd63e5",
+          "bytes": 21167,
+          "lines": 51,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第052回",
+          "asset": "mixread/classics/xiyou/052.txt",
+          "xhtml": "OPS/c52_xi_you_ji_di052hui.xhtml",
+          "xhtmlSha256": "fb24ff8c2c42c2dc5ca89d1e59230dba678233f703b6e31c309a0250c904e7ee",
+          "textSha256": "67116cf42b490b8e3ab7e1d33793723c1fdb630a578b2f18a3eb7e274f471776",
+          "bytes": 23059,
+          "lines": 72,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第053回",
+          "asset": "mixread/classics/xiyou/053.txt",
+          "xhtml": "OPS/c53_xi_you_ji_di053hui.xhtml",
+          "xhtmlSha256": "279c9437636ef0acd1161779edf7023f48c7f038b794b1a080d0eff72cf8c757",
+          "textSha256": "7e7d2f52399d20b914736c994ca2d2ddda9fee48bb59b919a6eeef7ffa09806e",
+          "bytes": 23618,
+          "lines": 56,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第054回",
+          "asset": "mixread/classics/xiyou/054.txt",
+          "xhtml": "OPS/c54_xi_you_ji_di054hui.xhtml",
+          "xhtmlSha256": "8a902f76981152c6b44773c7a754902ea0edc78c2c2fdc76ea0ebf52e7ade5d4",
+          "textSha256": "5957fdb0c0cd8a4f6c4d9e180a0a7dcc2ed02913b2c3556784094f21283f1380",
+          "bytes": 21302,
+          "lines": 42,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第055回",
+          "asset": "mixread/classics/xiyou/055.txt",
+          "xhtml": "OPS/c55_xi_you_ji_di055hui.xhtml",
+          "xhtmlSha256": "46aabe9201f7c7fd88e2025737fea026a1646d59edf89c5b729c879737c3807e",
+          "textSha256": "0400e78b3f191d794807b8b57e615d4262319f748422fe04825c2069f8c4f6f7",
+          "bytes": 22785,
+          "lines": 48,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第056回",
+          "asset": "mixread/classics/xiyou/056.txt",
+          "xhtml": "OPS/c56_xi_you_ji_di056hui.xhtml",
+          "xhtmlSha256": "e35b33f6f033d28a86400bf7a5d09c2f51a0d1b874c9087c52da39d8b5c563f4",
+          "textSha256": "0489cf3349f0b9b0726da1cdf900371bf60f0bd16c1491b8f5ff85f6095b7d45",
+          "bytes": 22973,
+          "lines": 45,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第057回",
+          "asset": "mixread/classics/xiyou/057.txt",
+          "xhtml": "OPS/c57_xi_you_ji_di057hui.xhtml",
+          "xhtmlSha256": "5767d4aa3f6058ad6e25a187993c5b3b8ae7a4a36a11ae82d908e48e69ce16cf",
+          "textSha256": "b1cd03a9b710b3079026ae632d1d3b7f0356e77be6255d4160d25345b587b862",
+          "bytes": 20161,
+          "lines": 37,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第058回",
+          "asset": "mixread/classics/xiyou/058.txt",
+          "xhtml": "OPS/c58_xi_you_ji_di058hui.xhtml",
+          "xhtmlSha256": "53426a1520a3761b7506439c091c4aa865757d927cabcd35c7149e810f904048",
+          "textSha256": "19961fe79a15d921e5d0cdbdda98f9b39551b222ef91962fc82f660be608195a",
+          "bytes": 19673,
+          "lines": 34,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第059回",
+          "asset": "mixread/classics/xiyou/059.txt",
+          "xhtml": "OPS/c59_xi_you_ji_di059hui.xhtml",
+          "xhtmlSha256": "eeb02aa0351ef20397ec56bc620625911dc14f74570d5f59cedf1059164fc917",
+          "textSha256": "26cc66970f2a8222eb7465279336729ad27b1928074e76c97962859afb3676e9",
+          "bytes": 22438,
+          "lines": 36,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第060回",
+          "asset": "mixread/classics/xiyou/060.txt",
+          "xhtml": "OPS/c60_xi_you_ji_di060hui.xhtml",
+          "xhtmlSha256": "30cac121fa82f737e61e5ad423b08375807be16ada430feab4cfdb44bc67b9b2",
+          "textSha256": "4934fea9752171a342ad5f47969f8f72f9b88b9e3fdd222d2480899463ac9cc1",
+          "bytes": 21160,
+          "lines": 36,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第061回",
+          "asset": "mixread/classics/xiyou/061.txt",
+          "xhtml": "OPS/c61_xi_you_ji_di061hui.xhtml",
+          "xhtmlSha256": "f391d14d7af96f1aa1292c4eb1f737b72d6d219d126792b5977cf91cf4fd0e39",
+          "textSha256": "a9ba1ba14559801b48d1681bac4e9e07f6e653c0d2f568414192099829c88f16",
+          "bytes": 23210,
+          "lines": 53,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第062回",
+          "asset": "mixread/classics/xiyou/062.txt",
+          "xhtml": "OPS/c62_xi_you_ji_di062hui.xhtml",
+          "xhtmlSha256": "b03737223dd0ed1b07ae10ab73679f76c39fd312cbab36a3250dd96bcc049612",
+          "textSha256": "75d42cae44eaade2d0a31f2ad642176097e9088763516b987f348ffaecd97038",
+          "bytes": 20434,
+          "lines": 37,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第063回",
+          "asset": "mixread/classics/xiyou/063.txt",
+          "xhtml": "OPS/c63_xi_you_ji_di063hui.xhtml",
+          "xhtmlSha256": "3bbbe3e42c67d3afa1a756d5b1128d3ed0adc3f586e668198c9eb88d3b88fc39",
+          "textSha256": "44fc827fe14959ee2414a9768920d4c98e3ecba2e09e2b33d125eec0aa05d63e",
+          "bytes": 21125,
+          "lines": 55,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第064回",
+          "asset": "mixread/classics/xiyou/064.txt",
+          "xhtml": "OPS/c64_xi_you_ji_di064hui.xhtml",
+          "xhtmlSha256": "908f6378e3f7d6d5e469f897f5834fd2252ff215990b80fe16b54b6ac0b441ec",
+          "textSha256": "2f61d770aa4bbe93d512eb4c81a3367bf5bc070ae0bcf51cab9b8336efd21bf8",
+          "bytes": 21432,
+          "lines": 108,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第065回",
+          "asset": "mixread/classics/xiyou/065.txt",
+          "xhtml": "OPS/c65_xi_you_ji_di065hui.xhtml",
+          "xhtmlSha256": "fb23a17a0aac36ec301dda9cd4ca41292cf805eff628ddb3cbe8c6d16ba95bba",
+          "textSha256": "e3f306338524b46e6bd643a74b6615e1b328602d1ceb09ef712ee7846a0f1032",
+          "bytes": 19931,
+          "lines": 47,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第066回",
+          "asset": "mixread/classics/xiyou/066.txt",
+          "xhtml": "OPS/c66_xi_you_ji_di066hui.xhtml",
+          "xhtmlSha256": "7cd1a7410030692f0cabfbc95920f51f6fbe38dc9c0141a7c91caa0659a551f2",
+          "textSha256": "3241a7e161158551823bf46afab9543545bd63b24fed31a78a8ee2dee76e384d",
+          "bytes": 19899,
+          "lines": 64,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第067回",
+          "asset": "mixread/classics/xiyou/067.txt",
+          "xhtml": "OPS/c67_xi_you_ji_di067hui.xhtml",
+          "xhtmlSha256": "33011ca3972774b919c8680c60fbbb4d7b9259a39d8b3fbeefb4bb65faf58602",
+          "textSha256": "1534ef5cbc0839ae8f38f4c53bb3b38611cc0e136c6db172dae2647578008000",
+          "bytes": 21444,
+          "lines": 53,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第068回",
+          "asset": "mixread/classics/xiyou/068.txt",
+          "xhtml": "OPS/c68_xi_you_ji_di068hui.xhtml",
+          "xhtmlSha256": "52f1012022f07ee541cc83227a4a4232a7370f99b23605dbdd6397f965011291",
+          "textSha256": "5c7335023b6feaefc127e2126325d1771f80eb0c32dc1cbee060c7b926629abb",
+          "bytes": 21051,
+          "lines": 40,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第069回",
+          "asset": "mixread/classics/xiyou/069.txt",
+          "xhtml": "OPS/c69_xi_you_ji_di069hui.xhtml",
+          "xhtmlSha256": "9c426d9b0c642dd807c6ed6950ac90b50144be6c0acc78f3b04524620a916e5b",
+          "textSha256": "61fb71889e10ba2079122b22d66e67eb36c9061546c0f22775d786655bd1d0cc",
+          "bytes": 22207,
+          "lines": 40,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第070回",
+          "asset": "mixread/classics/xiyou/070.txt",
+          "xhtml": "OPS/c70_xi_you_ji_di070hui.xhtml",
+          "xhtmlSha256": "fe0cb4a77100a4dfad1bb9bc11cbb5c012c5dd5b6cd32be170b5a91f527405e3",
+          "textSha256": "73eea1ac4e42175ee07606e1479e7c1fd06b74beab20e69efb7b0ff0b89215ca",
+          "bytes": 23651,
+          "lines": 70,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第071回",
+          "asset": "mixread/classics/xiyou/071.txt",
+          "xhtml": "OPS/c71_xi_you_ji_di071hui.xhtml",
+          "xhtmlSha256": "725df488f36e4ba86897073a145974252a353d3f862356b91ec68a2b1a47d4f6",
+          "textSha256": "0d7aab0e0e5ae9c0b6ac512f9014df2db6207743fd055ce00a7ee6772f902262",
+          "bytes": 23148,
+          "lines": 78,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第072回",
+          "asset": "mixread/classics/xiyou/072.txt",
+          "xhtml": "OPS/c72_xi_you_ji_di072hui.xhtml",
+          "xhtmlSha256": "a2197594998c5323d34050ce2bf7ce0e90ac87f2014bab2f6dc685a0a9b4fc34",
+          "textSha256": "044fd16b4a7b118f4faf09c4f5b42c37cec0347435c1bc63d368cebf64df0888",
+          "bytes": 23576,
+          "lines": 69,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第073回",
+          "asset": "mixread/classics/xiyou/073.txt",
+          "xhtml": "OPS/c73_xi_you_ji_di073hui.xhtml",
+          "xhtmlSha256": "9f7d46d4b91309c6a5a878bb7b7f9ba8ee1a745eeac1596758e7d0a8fa57dc09",
+          "textSha256": "a978b12d993577a91a083ab94f56f8fa98d88841cd5078a224b2703b3c112568",
+          "bytes": 24328,
+          "lines": 64,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第074回",
+          "asset": "mixread/classics/xiyou/074.txt",
+          "xhtml": "OPS/c74_xi_you_ji_di074hui.xhtml",
+          "xhtmlSha256": "315839244b07bc44bf2123dd19430840c48ad10efcac8ae9b9231a5403cec2df",
+          "textSha256": "54c39103e1770b01b37fe228ce52ad118be7663db4cc61d3d07026b42c0d568c",
+          "bytes": 23809,
+          "lines": 32,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第075回",
+          "asset": "mixread/classics/xiyou/075.txt",
+          "xhtml": "OPS/c75_xi_you_ji_di075hui.xhtml",
+          "xhtmlSha256": "7846673340e54d5a1279ce1988ba3491a5305a8a667d48b89e7c856693bb7769",
+          "textSha256": "0f94a31c778e908222464020baffe808e7970c2a7d41b6e2dd71d33fe7b1b8ec",
+          "bytes": 23665,
+          "lines": 91,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第076回",
+          "asset": "mixread/classics/xiyou/076.txt",
+          "xhtml": "OPS/c76_xi_you_ji_di076hui.xhtml",
+          "xhtmlSha256": "f603424822195e8b1d4ce99caae73bb6f6b5c7f13c801a80a847b2444a49e32c",
+          "textSha256": "a451c3daaeaa30ff9f014c5b49cca82a15d79e8b576d7cae98b61811b51de971",
+          "bytes": 24076,
+          "lines": 36,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第077回",
+          "asset": "mixread/classics/xiyou/077.txt",
+          "xhtml": "OPS/c77_xi_you_ji_di077hui.xhtml",
+          "xhtmlSha256": "6c01d10ded3fdc521119f290da476765ed28ea2c5bb3fbda738b1bc497eb7ba3",
+          "textSha256": "fd8a91cca3c55555ecff5c89dc89176a0bd678ab464843b3893425fab5b498b1",
+          "bytes": 24315,
+          "lines": 39,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第078回",
+          "asset": "mixread/classics/xiyou/078.txt",
+          "xhtml": "OPS/c78_xi_you_ji_di078hui.xhtml",
+          "xhtmlSha256": "4e113421fc043d6f6f204dba465d8ba8538fa257cd2769af330ffd2b8a71ecb7",
+          "textSha256": "ece513b94fa8077acd9d650e629cd9dfb856e13bf99434bb2fe0f0c5fbdcf827",
+          "bytes": 19840,
+          "lines": 55,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第079回",
+          "asset": "mixread/classics/xiyou/079.txt",
+          "xhtml": "OPS/c79_xi_you_ji_di079hui.xhtml",
+          "xhtmlSha256": "e6ef6af6486c46ac2c567700d37d37e70d77dca42ee073fa3038d8159ae5582b",
+          "textSha256": "059dd5b4462d701937d3d95f967d3c92cf0b6845f2622bb8b4bf4cdac2aa8894",
+          "bytes": 18873,
+          "lines": 36,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第080回",
+          "asset": "mixread/classics/xiyou/080.txt",
+          "xhtml": "OPS/c80_xi_you_ji_di080hui.xhtml",
+          "xhtmlSha256": "8b3982b1499e92d2a6169f1803eddb7ea029b8f04818949b05a9bc7bce0149b2",
+          "textSha256": "e14fbac531bc081dd2c22c2dade1dd6e515c83efb7a5f6de779bba0cca91d357",
+          "bytes": 21027,
+          "lines": 45,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第081回",
+          "asset": "mixread/classics/xiyou/081.txt",
+          "xhtml": "OPS/c81_xi_you_ji_di081hui.xhtml",
+          "xhtmlSha256": "9baa1cd23f4f050601115b09591bacce651205f3bb535cb50d8fd0c83457b327",
+          "textSha256": "13442e32865eb11a31791cc50bf4e44999ddb3b6e497eaaa07a29d4accafc99a",
+          "bytes": 21820,
+          "lines": 40,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第082回",
+          "asset": "mixread/classics/xiyou/082.txt",
+          "xhtml": "OPS/c82_xi_you_ji_di082hui.xhtml",
+          "xhtmlSha256": "9a5175acf08b40fc9bd515f1cb37bd64eacdab8de4c901e5b93d79c2740fe729",
+          "textSha256": "e731ba49b78a43e1ea981851258b425228205038d6d8fd093161d9d3f091459a",
+          "bytes": 23070,
+          "lines": 41,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第083回",
+          "asset": "mixread/classics/xiyou/083.txt",
+          "xhtml": "OPS/c83_xi_you_ji_di083hui.xhtml",
+          "xhtmlSha256": "003c73bcb68c29d62794f9d72ae7f3ca46f61506023923f913d26421a2d9d0d9",
+          "textSha256": "45587131450a5831db29eb6d4abbcb55962140cb81c3d9922f222ebf56b58074",
+          "bytes": 20817,
+          "lines": 35,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第084回",
+          "asset": "mixread/classics/xiyou/084.txt",
+          "xhtml": "OPS/c84_xi_you_ji_di084hui.xhtml",
+          "xhtmlSha256": "7c4b3aae79b9a6b167d09cb83d1c8a806de62a5045f4f00366a06b1276d8ae2b",
+          "textSha256": "9b2fbae14c4169632d343496e2ff2f8133047fe7fffe86e92bb7b5a578f47a12",
+          "bytes": 22190,
+          "lines": 44,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第085回",
+          "asset": "mixread/classics/xiyou/085.txt",
+          "xhtml": "OPS/c85_xi_you_ji_di085hui.xhtml",
+          "xhtmlSha256": "173291a334c6723ceda815f120eb3c25df5cb13d68fc3cf70f4fa457c23db64f",
+          "textSha256": "942499bf915e7b2a958ae63d9905d2229cdb90192882ed1064c8f99cdc470ded",
+          "bytes": 23079,
+          "lines": 60,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第086回",
+          "asset": "mixread/classics/xiyou/086.txt",
+          "xhtml": "OPS/c86_xi_you_ji_di086hui.xhtml",
+          "xhtmlSha256": "e09e09d3ce98ef46d019f168bb5da0728fd4aed489a46ecdd989ccb9773db56b",
+          "textSha256": "fc371ee70c1055ad7f198250d89d827dbed4291ff2ba4c9a01f6341fc8d3e008",
+          "bytes": 23243,
+          "lines": 55,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第087回",
+          "asset": "mixread/classics/xiyou/087.txt",
+          "xhtml": "OPS/c87_xi_you_ji_di087hui.xhtml",
+          "xhtmlSha256": "7b5837c422117c90d73f841455ef2c9ed2f39f7a0efcb333ab28fc2e6dbe7427",
+          "textSha256": "da487b6f54d121df3acf77e5308249f9b0632c82607e1d42ffaa8f6079a56a4b",
+          "bytes": 20086,
+          "lines": 50,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第088回",
+          "asset": "mixread/classics/xiyou/088.txt",
+          "xhtml": "OPS/c88_xi_you_ji_di088hui.xhtml",
+          "xhtmlSha256": "dc274b842cdec5caa6cd24c4838185a275a03f006c5831602f5949d847195197",
+          "textSha256": "535d178b2f6f5384461b76e136f3284b75abb403fcb5e3a14d087b9b11fc27d7",
+          "bytes": 19791,
+          "lines": 46,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第089回",
+          "asset": "mixread/classics/xiyou/089.txt",
+          "xhtml": "OPS/c89_xi_you_ji_di089hui.xhtml",
+          "xhtmlSha256": "d8bdbe771e3917d746f80ae8982fb10f19a8d9f58b9fa5a1c8dc2a51ad63e4ef",
+          "textSha256": "e3cb9e0f1e08320df6af71131d7250da549b9d573c972c562133fc05f1e75719",
+          "bytes": 18906,
+          "lines": 37,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第090回",
+          "asset": "mixread/classics/xiyou/090.txt",
+          "xhtml": "OPS/c90_xi_you_ji_di090hui.xhtml",
+          "xhtmlSha256": "7f7af75a219b2f4e358bb91bac07ff018bc398b0b12bdd953b1a37f35f8ac8e8",
+          "textSha256": "ac0736064d696cad98c975521ba5ec70e77babe123dff3f286df373edba09fb3",
+          "bytes": 20237,
+          "lines": 41,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第091回",
+          "asset": "mixread/classics/xiyou/091.txt",
+          "xhtml": "OPS/c91_xi_you_ji_di091hui.xhtml",
+          "xhtmlSha256": "23898590b5289c451659e14cf4b8ad333a3065b86069675acb6ef6f3e7050cc8",
+          "textSha256": "d281103eec39708315413a835c0fcfefd84bdd7a993a80d5cfa7bca6f7e30aff",
+          "bytes": 20749,
+          "lines": 39,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第092回",
+          "asset": "mixread/classics/xiyou/092.txt",
+          "xhtml": "OPS/c92_xi_you_ji_di092hui.xhtml",
+          "xhtmlSha256": "b51d91bf7bd52c824534d4ed24e948e8c34d31cb4c4290a193315d7937d1ad5f",
+          "textSha256": "9914261d1f2b7c9718dc2a801be396365a51eeae9c2d571db382763aba0299e7",
+          "bytes": 21744,
+          "lines": 41,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第093回",
+          "asset": "mixread/classics/xiyou/093.txt",
+          "xhtml": "OPS/c93_xi_you_ji_di093hui.xhtml",
+          "xhtmlSha256": "8e95f9e70853c3b5f0eb818e45b9b7520e3952a1215b2ded31b287f5b5ba0a35",
+          "textSha256": "6ff2281d86965a8dd3c768997c7be33e66445cde2da3898b3ffa8613565c0560",
+          "bytes": 19768,
+          "lines": 43,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第094回",
+          "asset": "mixread/classics/xiyou/094.txt",
+          "xhtml": "OPS/c94_xi_you_ji_di094hui.xhtml",
+          "xhtmlSha256": "7d256e1d26e92671ac02fe5cf58fe8fa80125e7c720208fe027b4a83caa933d1",
+          "textSha256": "c06d7f02caaf803cc104bf3792d1fa0818d06de6e850b94e4ab6f1cb14336279",
+          "bytes": 17239,
+          "lines": 77,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第095回",
+          "asset": "mixread/classics/xiyou/095.txt",
+          "xhtml": "OPS/c95_xi_you_ji_di095hui.xhtml",
+          "xhtmlSha256": "4fcc9924868450347985c38860395033169e0dfcc08773a0beee0be442318093",
+          "textSha256": "e214bf0b1e4cbee55c9d8b716822a82707207115d6bbea7c8b42355b80c46dc4",
+          "bytes": 19496,
+          "lines": 59,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第096回",
+          "asset": "mixread/classics/xiyou/096.txt",
+          "xhtml": "OPS/c96_xi_you_ji_di096hui.xhtml",
+          "xhtmlSha256": "8b3828548641718f0265f03e3e1d2eb4ed906c55df5b9bb92c3b45b23f5d8fcd",
+          "textSha256": "b174c95eefc395837f0b130310a2056638606e199391d48bf4bef4cb2217511c",
+          "bytes": 18271,
+          "lines": 44,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第097回",
+          "asset": "mixread/classics/xiyou/097.txt",
+          "xhtml": "OPS/c97_xi_you_ji_di097hui.xhtml",
+          "xhtmlSha256": "b2621958ea7824451783146c3b77d6aa4aa2565b365d4c516ec008f2d0e15551",
+          "textSha256": "43a064d4836912f1c6fcee6d74a50d11fd9f0b3094d1315c24ec8c3d9c3527fe",
+          "bytes": 26016,
+          "lines": 36,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第098回",
+          "asset": "mixread/classics/xiyou/098.txt",
+          "xhtml": "OPS/c98_xi_you_ji_di098hui.xhtml",
+          "xhtmlSha256": "6cf1cb0e4ec077404e905e3ca57b0a06b728adfd4949e5df90b8e617b04e9ac0",
+          "textSha256": "ed703e2d2970c7894fa21bd3870771e48e8338c1e7f035d686ac764166f51a3e",
+          "bytes": 24856,
+          "lines": 131,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第099回",
+          "asset": "mixread/classics/xiyou/099.txt",
+          "xhtml": "OPS/c99_xi_you_ji_di099hui.xhtml",
+          "xhtmlSha256": "e695e858ea010a3fd8727b049b8230bea8b0b5547a7b3afddc6e78a90e50fb23",
+          "textSha256": "1a9c39710c8acaee243179742bdf3f06ffa8ca7c7a0de6fdf9afb541c45a8aa0",
+          "bytes": 14880,
+          "lines": 74,
+          "discardedMetadataBlocks": {}
+        },
+        {
+          "path": "第100回",
+          "asset": "mixread/classics/xiyou/100.txt",
+          "xhtml": "OPS/c100_xi_you_ji_di100hui.xhtml",
+          "xhtmlSha256": "23c6afb8407922e7b739e2a3672bc0c460d55fe1e9ddf3dc85166e9f244c5035",
+          "textSha256": "ad909f471d5ad88b0e5a2a3b973518e04d804048bf748e123c834d4bb905ce79",
+          "bytes": 18641,
+          "lines": 47,
+          "discardedMetadataBlocks": {}
+        }
+      ]
+    },
+    {
+      "path": "紅樓夢",
+      "source": "https://zh.wikisource.org/wiki/%E7%B4%85%E6%A8%93%E5%A4%A2",
+      "catalogRevision": "2644563",
+      "exportUrl": "https://ws-export.wmcloud.org/?lang=zh&page=%E7%B4%85%E6%A8%93%E5%A4%A2&format=epub-3&images=false",
+      "exportLastModified": "Wed, 11 Nov 2026 11:07:02 GMT",
+      "epubSha256": "f09189733cf2baadb1148d51e7f5b605f898eb4df7f224f35b086bfdf2e93f5c",
+      "rightsDeclaredInExport": [
+        "Creative Commons BY-SA 3.0",
+        "GNU Free Documentation License"
+      ],
+      "originalExportNoticeAsset": "mixread/classics/honglou/about.xhtml",
+      "originalExportNoticeSha256": "3a7ad4dc8e1aab87fff39cad527ef59e56521f73a4de1382b5eccd74d9b913ff",
+      "contributorsAsset": "mixread/classics/honglou/contributors.txt",
+      "contributorsCount": 96,
+      "chapters": [
+        {
+          "path": "第001回",
+          "asset": "mixread/classics/honglou/001.txt",
+          "xhtml": "OPS/c1_hong_lou_meng_di001hui.xhtml",
+          "xhtmlSha256": "651d3c43aba019da4dda5d89c9ca77d187415e73338df1570cb0fb66698d6227",
+          "textSha256": "c31b48176c8f790d6d1821362e2e19265b7b5dabd9b0b3218544a721c6e725d2",
+          "bytes": 23924,
+          "lines": 49,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第002回",
+          "asset": "mixread/classics/honglou/002.txt",
+          "xhtml": "OPS/c2_hong_lou_meng_di002hui.xhtml",
+          "xhtmlSha256": "e4e6360e8b139ffa2430471c9c3b7083d6f842bc15ec6cc923f32b2e876a1aeb",
+          "textSha256": "bf62ee31eac17bf5a4d08a072276d0de73fe56c6a14d8c239008d6c34ad4b575",
+          "bytes": 18109,
+          "lines": 22,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第003回",
+          "asset": "mixread/classics/honglou/003.txt",
+          "xhtml": "OPS/c3_hong_lou_meng_di003hui.xhtml",
+          "xhtmlSha256": "d93df6b0034ab5a032306a6e1cfdf34068ff11bea9a4ddf645096e067e2f3f48",
+          "textSha256": "a7bc41eea71f4eff5183b2a21c9ce9ce007fc246f69aa139177824e8c3838b03",
+          "bytes": 25617,
+          "lines": 30,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第004回",
+          "asset": "mixread/classics/honglou/004.txt",
+          "xhtml": "OPS/c4_hong_lou_meng_di004hui.xhtml",
+          "xhtmlSha256": "b51deb7a2cefb20d1a69eabe646e55b7c547f5a73cc12577581f460034e6b7cb",
+          "textSha256": "2391929fb69c170504a1a508b8c798b65eda70d9149d30da1bbbb7425f5fad8d",
+          "bytes": 17619,
+          "lines": 24,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第005回",
+          "asset": "mixread/classics/honglou/005.txt",
+          "xhtml": "OPS/c5_hong_lou_meng_di005hui.xhtml",
+          "xhtmlSha256": "2e38c22f8ce54d7980c54782967a78cc5550482c38f8d8ef1326701530c28de7",
+          "textSha256": "646cfe6b8a880fb269c71b7c750c7417148c2af199e25c8b7205d5983aa624ae",
+          "bytes": 22924,
+          "lines": 106,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第006回",
+          "asset": "mixread/classics/honglou/006.txt",
+          "xhtml": "OPS/c6_hong_lou_meng_di006hui.xhtml",
+          "xhtmlSha256": "6c2c03345f6fc5e109d4cbd536334d2f8f300234bbbd294220373042bb612bd1",
+          "textSha256": "aaa39cb93d3e25ef336079f748367de8a93d57ec977c71b82652e2efa2c8fb14",
+          "bytes": 22183,
+          "lines": 25,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第007回",
+          "asset": "mixread/classics/honglou/007.txt",
+          "xhtml": "OPS/c7_hong_lou_meng_di007hui.xhtml",
+          "xhtmlSha256": "41c157b7b75fa1ce0a4c18b8e5721db0a0cdecf9818889276a51f8056d9993d0",
+          "textSha256": "cb18ecc3ec1f82ea87f5f68bfe7ae0ee16c47cfeb829d147371d92d8e13a0db7",
+          "bytes": 22226,
+          "lines": 26,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第008回",
+          "asset": "mixread/classics/honglou/008.txt",
+          "xhtml": "OPS/c8_hong_lou_meng_di008hui.xhtml",
+          "xhtmlSha256": "88e8d35add60e571402408ff97abb10a28056ba650fde1bd5637f309ef270410",
+          "textSha256": "4134c8a8084135a6fe5b7c3de435d6df5f334494a0c7df775bf29276e5e903d1",
+          "bytes": 19800,
+          "lines": 32,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第009回",
+          "asset": "mixread/classics/honglou/009.txt",
+          "xhtml": "OPS/c9_hong_lou_meng_di009hui.xhtml",
+          "xhtmlSha256": "373170e820ed038c3a964f9106231f40d6f9f6bed7d26bd5c7e186db7954f229",
+          "textSha256": "668cd54dff1f513811ffae9b3ab7c473046c65ebe61dde2da7ca3e8804349d54",
+          "bytes": 16813,
+          "lines": 10,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第010回",
+          "asset": "mixread/classics/honglou/010.txt",
+          "xhtml": "OPS/c10_hong_lou_meng_di010hui.xhtml",
+          "xhtmlSha256": "fff70712edd4e7136996e519e0b75a3d0c2458efde4cc974f7e57637ebfed58c",
+          "textSha256": "c6fc8d45a82681185c2e2df5ab50b19bb2c95e00a7297454c7a009df9df13b2e",
+          "bytes": 15159,
+          "lines": 15,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第011回",
+          "asset": "mixread/classics/honglou/011.txt",
+          "xhtml": "OPS/c11_hong_lou_meng_di011hui.xhtml",
+          "xhtmlSha256": "c531f1bc41d361809624bc3b632e2f8ff77b124da945b3299cc9d1e6f59ca2a2",
+          "textSha256": "39c353990fbe33db94b888a7412081f032ffa5767db57885bf2f0a7b89f73cd8",
+          "bytes": 17501,
+          "lines": 20,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第012回",
+          "asset": "mixread/classics/honglou/012.txt",
+          "xhtml": "OPS/c12_hong_lou_meng_di012hui.xhtml",
+          "xhtmlSha256": "d8061fbd52e692d41ca72c9023e8a23afe0ae6cab2c530c6d72c3275e8fcc6ff",
+          "textSha256": "4aa3718270760e8f257120f58edf26d484d1fb6e7761da17c0e07f6c882ac636",
+          "bytes": 12677,
+          "lines": 14,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第013回",
+          "asset": "mixread/classics/honglou/013.txt",
+          "xhtml": "OPS/c13_hong_lou_meng_di013hui.xhtml",
+          "xhtmlSha256": "8bd715828cda4f532187549f935eb6a8d3cbde61129a9d3981c0bff379d505bf",
+          "textSha256": "9d634db2ef2388f3be961dfbc1fef984418425ef0b38a333c6cff94802db6c17",
+          "bytes": 15372,
+          "lines": 24,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第014回",
+          "asset": "mixread/classics/honglou/014.txt",
+          "xhtml": "OPS/c14_hong_lou_meng_di014hui.xhtml",
+          "xhtmlSha256": "05c67324c96bfd8d704b733b6fd09caf441d51baae6427dd03f35b0a903b06c4",
+          "textSha256": "b4b71ebaefc291b0219ccd507e738558d7af7a82882f1c5d3ceaee193a5e9421",
+          "bytes": 16698,
+          "lines": 27,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第015回",
+          "asset": "mixread/classics/honglou/015.txt",
+          "xhtml": "OPS/c15_hong_lou_meng_di015hui.xhtml",
+          "xhtmlSha256": "9bbdf37931f92c9e0aff3c62bc32f75598f34156f41fa069dc494cb0da708feb",
+          "textSha256": "e7d8851391bac0e3637dd18788f87042b54ee9b6cca321bcf05b14fa054e8844",
+          "bytes": 15023,
+          "lines": 14,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第016回",
+          "asset": "mixread/classics/honglou/016.txt",
+          "xhtml": "OPS/c16_hong_lou_meng_di016hui.xhtml",
+          "xhtmlSha256": "84e3f3f9ef887ebc2961bbfbd96b403fc4a053b83e1da29a802180d1cc5492ed",
+          "textSha256": "9e63c98211ed334533ef1995fadadb5943e18a60703a6562963792097c0e7fbe",
+          "bytes": 22568,
+          "lines": 22,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第017回",
+          "asset": "mixread/classics/honglou/017.txt",
+          "xhtml": "OPS/c17_hong_lou_meng_di017hui.xhtml",
+          "xhtmlSha256": "e7f9d608e23dd4f9c80dad89754385427bc74ecae1a7158a00c6d514f6b79f49",
+          "textSha256": "6e16c4e4817960892e2f725d18e59ac2a059df7270f5e912cfd2e7f109f4bcf4",
+          "bytes": 23203,
+          "lines": 27,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第018回",
+          "asset": "mixread/classics/honglou/018.txt",
+          "xhtml": "OPS/c18_hong_lou_meng_di018hui.xhtml",
+          "xhtmlSha256": "d1c244b7c5503464bc1772e9cb55174aefc6b0c979e3045a57e686e5a89d59e3",
+          "textSha256": "c0d05bf7b455421e0782571fcf89a7b2863d593662ea6e9f190b52d7156505a4",
+          "bytes": 25714,
+          "lines": 85,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第019回",
+          "asset": "mixread/classics/honglou/019.txt",
+          "xhtml": "OPS/c19_hong_lou_meng_di019hui.xhtml",
+          "xhtmlSha256": "b1a561664d45179c6aaa5b67b6a9aff6c005bc66d9209426ddd1236ffdf18469",
+          "textSha256": "24e78f815a018a39d031baf46534ba4aa130bae45d478c913dd1a6d7a6a54f31",
+          "bytes": 27520,
+          "lines": 28,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第020回",
+          "asset": "mixread/classics/honglou/020.txt",
+          "xhtml": "OPS/c20_hong_lou_meng_di020hui.xhtml",
+          "xhtmlSha256": "7c7102f0b7bbbb7842f1cb0106a9572b79184c5252d42b00e2c1a48e80477aaa",
+          "textSha256": "01a2c43d890575f3def47ced0291b7a1d1748ce09d26c94e0af8ca4c79e483d5",
+          "bytes": 15812,
+          "lines": 11,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第021回",
+          "asset": "mixread/classics/honglou/021.txt",
+          "xhtml": "OPS/c21_hong_lou_meng_di021hui.xhtml",
+          "xhtmlSha256": "5a34dadfbdff9808466a17a8ea1d7164b9a5304f34caa1ce2c4c82a70281c509",
+          "textSha256": "366debc71dfcc7257a438b965637137ea45f818ab6ac4dcb71700492e73640ec",
+          "bytes": 18025,
+          "lines": 23,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第022回",
+          "asset": "mixread/classics/honglou/022.txt",
+          "xhtml": "OPS/c22_hong_lou_meng_di022hui.xhtml",
+          "xhtmlSha256": "0d6e531cfe8f2f534689640edd8ad1578247058e88fb141fe0cc875d5ced8b44",
+          "textSha256": "6c10ac995f6d7cb58cf568dded5c5bb2965dde98ddee50b7f20b5d84985fe766",
+          "bytes": 20977,
+          "lines": 52,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第023回",
+          "asset": "mixread/classics/honglou/023.txt",
+          "xhtml": "OPS/c23_hong_lou_meng_di023hui.xhtml",
+          "xhtmlSha256": "5a3fb3b88167dfbadd3afe5eff913ec0843919ac2e25f8c52c7cb41aa3f74885",
+          "textSha256": "682d0ea015420ba6e130ff3396b6e9d3c67c11b549fafb7182996eb7b2e99162",
+          "bytes": 16327,
+          "lines": 40,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第024回",
+          "asset": "mixread/classics/honglou/024.txt",
+          "xhtml": "OPS/c24_hong_lou_meng_di024hui.xhtml",
+          "xhtmlSha256": "eab8a1a6aec042f199311259a9d9b70d01bf80539ab815fe973e9abc20a1f507",
+          "textSha256": "afc903b2eb41b12870b6d03f59e3288754817602d29e5c74b64877d974bc03e1",
+          "bytes": 25366,
+          "lines": 24,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第025回",
+          "asset": "mixread/classics/honglou/025.txt",
+          "xhtml": "OPS/c25_hong_lou_meng_di025hui.xhtml",
+          "xhtmlSha256": "6fe0c7807283eaafaab63fe8034f72e71a40f0bc00c1f13c7d573b83ffc0916d",
+          "textSha256": "40413656f977a03bb710c620e99d4cd933135978f7d3d8f7227279951f85b1c7",
+          "bytes": 24498,
+          "lines": 30,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第026回",
+          "asset": "mixread/classics/honglou/026.txt",
+          "xhtml": "OPS/c26_hong_lou_meng_di026hui.xhtml",
+          "xhtmlSha256": "0817a975e93aa30624044ee43eaaa7f0490b1b2f15a2ecb17dce8e0093f6e099",
+          "textSha256": "40f3bd8dc05f45b849c676dbe263c0265a93e8969442401e078c9ec32636671e",
+          "bytes": 21845,
+          "lines": 26,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第027回",
+          "asset": "mixread/classics/honglou/027.txt",
+          "xhtml": "OPS/c27_hong_lou_meng_di027hui.xhtml",
+          "xhtmlSha256": "3ba77c42f92599954e23f81bcda62106c1510ce6c100f408a72a36bb81286bdf",
+          "textSha256": "645d49fd02e78bc4bbee159ca1d01008e646ff8e5e16e116478fb3715603c381",
+          "bytes": 19228,
+          "lines": 44,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第028回",
+          "asset": "mixread/classics/honglou/028.txt",
+          "xhtml": "OPS/c28_hong_lou_meng_di028hui.xhtml",
+          "xhtmlSha256": "f02c0494f549975d40a815e85ebc6326b76be25ac0c4df6c5ca237fca5a6acab",
+          "textSha256": "664aa3a5327ba8547d913f79d42678fbd46d0e848ea3beb3b2099ae39bff715f",
+          "bytes": 28493,
+          "lines": 33,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第029回",
+          "asset": "mixread/classics/honglou/029.txt",
+          "xhtml": "OPS/c29_hong_lou_meng_di029hui.xhtml",
+          "xhtmlSha256": "801ec7fecfeca8dc4ddeab6830fc3b90361660c23f89b688329a5403fac6082d",
+          "textSha256": "bdd9456471d657abc234b14ed4472f11ad7eebd1093e69012019e60f7a49fba5",
+          "bytes": 25694,
+          "lines": 23,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第030回",
+          "asset": "mixread/classics/honglou/030.txt",
+          "xhtml": "OPS/c30_hong_lou_meng_di030hui.xhtml",
+          "xhtmlSha256": "d49ee0db795c4c88ff43934e2170e85c2bcae93abea7735889ae05a475cfd2d7",
+          "textSha256": "ab84e4098d8303f23304f3ef26cbba3ad3b6618b60b44cf2671621e8aee3181f",
+          "bytes": 17333,
+          "lines": 17,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第031回",
+          "asset": "mixread/classics/honglou/031.txt",
+          "xhtml": "OPS/c31_hong_lou_meng_di031hui.xhtml",
+          "xhtmlSha256": "6ffe8b7512e758e65e325cf81e209107964a825f2ff3317146572ef29ce88df8",
+          "textSha256": "15b4811cf5cd85c9fc8f32ef2d28ead0df331a1ca47bae55005b7271cd10f991",
+          "bytes": 21484,
+          "lines": 7,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第032回",
+          "asset": "mixread/classics/honglou/032.txt",
+          "xhtml": "OPS/c32_hong_lou_meng_di032hui.xhtml",
+          "xhtmlSha256": "a45b3bacc284e43b47fa5e683ae15ba99e307c571987cd417c82c4d7206767a2",
+          "textSha256": "7ebac6ea11d5640cbb5fd9761a563a6e01cd18d3f6ec3aae7412fd3e8d9e9db8",
+          "bytes": 17394,
+          "lines": 9,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第033回",
+          "asset": "mixread/classics/honglou/033.txt",
+          "xhtml": "OPS/c33_hong_lou_meng_di033hui.xhtml",
+          "xhtmlSha256": "b037ad7465390becb4f1a95385f15314e079b4261708500f9adb3ebac6e6933a",
+          "textSha256": "d9bddbd37002438e5683d543a8d7cbbc43c459e40b174bccbd9a5d30612106c8",
+          "bytes": 14332,
+          "lines": 10,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第034回",
+          "asset": "mixread/classics/honglou/034.txt",
+          "xhtml": "OPS/c34_hong_lou_meng_di034hui.xhtml",
+          "xhtmlSha256": "794dbbeeebd11e7b7315d85dc4e71425b55f86390345a39f48a3a56f28ad5b80",
+          "textSha256": "f0290ac9de4c93990a3c53d785dd2e8712f68185c3c5669baf8517f77ea58fcb",
+          "bytes": 21839,
+          "lines": 20,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第035回",
+          "asset": "mixread/classics/honglou/035.txt",
+          "xhtml": "OPS/c35_hong_lou_meng_di035hui.xhtml",
+          "xhtmlSha256": "3bb48a6481456f2afa369d4b33443a689586a55eaf1591f574d2559eaada213e",
+          "textSha256": "61eba4b34fca6795f64bdc2c04d9801be109bd691979663abf98e53615486d37",
+          "bytes": 23689,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第036回",
+          "asset": "mixread/classics/honglou/036.txt",
+          "xhtml": "OPS/c36_hong_lou_meng_di036hui.xhtml",
+          "xhtmlSha256": "98042ad793079ca0ab720d7e53bb3351b4cac7e58e1c1daad14d952a6bdc3d2e",
+          "textSha256": "f15ba80245bf8fd320562103741d32c48045c9fc9f891a86cb8862ff05354ece",
+          "bytes": 20148,
+          "lines": 12,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第037回",
+          "asset": "mixread/classics/honglou/037.txt",
+          "xhtml": "OPS/c37_hong_lou_meng_di037hui.xhtml",
+          "xhtmlSha256": "23afd851eb29110bf329e97f15015b22e12dec0476c4ab0857ea27eb80b7d3da",
+          "textSha256": "f7e0fd7683e506fd36d1038dad04b9a3668b5cc028764693d7c7e13413a5d334",
+          "bytes": 27360,
+          "lines": 51,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第038回",
+          "asset": "mixread/classics/honglou/038.txt",
+          "xhtml": "OPS/c38_hong_lou_meng_di038hui.xhtml",
+          "xhtmlSha256": "db8f633b83bc0813aac830950b99f5d9f174271b9a8c516651bebeb6b7bf34c4",
+          "textSha256": "e51a696753b7ef1f94a80bfc124fca1fd61fa6063c0ce72fab719e410fc3fbba",
+          "bytes": 17116,
+          "lines": 97,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第039回",
+          "asset": "mixread/classics/honglou/039.txt",
+          "xhtml": "OPS/c39_hong_lou_meng_di039hui.xhtml",
+          "xhtmlSha256": "92a70d0ffcf1ea61699c7232a9c6d817b5d35b94ccd0a94c7438fe22cd80065c",
+          "textSha256": "1d8746e9e39d10e3d87678d496e6d8d44f559e61b565de64c9ab676a9c3cae9b",
+          "bytes": 18742,
+          "lines": 10,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第040回",
+          "asset": "mixread/classics/honglou/040.txt",
+          "xhtml": "OPS/c40_hong_lou_meng_di040hui.xhtml",
+          "xhtmlSha256": "4c6b933d163c7068c1488592bc80fd2284ed7b18df9c1fc5075a68aec889e646",
+          "textSha256": "d58084dc84d18618432cfd784e5b83a2fc394648f5b30de9ff9d68a1168c43b2",
+          "bytes": 28165,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第041回",
+          "asset": "mixread/classics/honglou/041.txt",
+          "xhtml": "OPS/c41_hong_lou_meng_di041hui.xhtml",
+          "xhtmlSha256": "97a545be63cc64f3119aa052326872a35d2bb75c50369d67ded9f38b28b261a7",
+          "textSha256": "84e9c518e959cfa7cd353aeba27785a0e01f5d726dd8978dcc12739166ca4ed0",
+          "bytes": 19475,
+          "lines": 13,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第042回",
+          "asset": "mixread/classics/honglou/042.txt",
+          "xhtml": "OPS/c42_hong_lou_meng_di042hui.xhtml",
+          "xhtmlSha256": "472b906cb0e90e38e59f8e1692a309b5c6ec3dd831d386730acfe80c0d368757",
+          "textSha256": "4411a9dbbb39b7e3951d048472c8006ebbecf1fde401c6b0ae03d8907734afb9",
+          "bytes": 22574,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第043回",
+          "asset": "mixread/classics/honglou/043.txt",
+          "xhtml": "OPS/c43_hong_lou_meng_di043hui.xhtml",
+          "xhtmlSha256": "9c46d7e2b0e5789a8cee68f117d72ac36abe6283017ed8ab0e835b16490f4836",
+          "textSha256": "271861e6dabb9dc983775ae41ec3fa64753705821e5e2b99b56dc5e31dddf989",
+          "bytes": 20002,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第044回",
+          "asset": "mixread/classics/honglou/044.txt",
+          "xhtml": "OPS/c44_hong_lou_meng_di044hui.xhtml",
+          "xhtmlSha256": "137e05e360163f639a75cc6d9902656f41c338c6e99a1d8ddd8ba072d3f8fa82",
+          "textSha256": "061d2cb71d58626c3d8071067e67ff1ecd7f0aaa45241da395a9e8cc5d3a7a66",
+          "bytes": 19995,
+          "lines": 15,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第045回",
+          "asset": "mixread/classics/honglou/045.txt",
+          "xhtml": "OPS/c45_hong_lou_meng_di045hui.xhtml",
+          "xhtmlSha256": "a795123de85fa835bb6a3c796f611cabf5213b816cb2d863d5f686951ceb8d99",
+          "textSha256": "e61962f85e91bc5bb2686483763293dab207c6fd4cc0d6ea5174aead50398dcc",
+          "bytes": 23144,
+          "lines": 25,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第046回",
+          "asset": "mixread/classics/honglou/046.txt",
+          "xhtml": "OPS/c46_hong_lou_meng_di046hui.xhtml",
+          "xhtmlSha256": "d99bbcb6dd0d4d93c1106b6f1ecd639bf1dca92a00913cd35b032b1335e0a84e",
+          "textSha256": "2bef620d0e82183b52287ed151585b9f7cbf6a0f526aa3314c88d603affc9b80",
+          "bytes": 24640,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第047回",
+          "asset": "mixread/classics/honglou/047.txt",
+          "xhtml": "OPS/c47_hong_lou_meng_di047hui.xhtml",
+          "xhtmlSha256": "6f4c65e6e9c58677ed6f75c842534aea613e29ce0afb344bc2ce7d6475bcf194",
+          "textSha256": "c9a655f31a0475fc06c9e6bbf4cf35609b92d8d5ecca2cd7f496f1e4fee795d2",
+          "bytes": 21769,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第048回",
+          "asset": "mixread/classics/honglou/048.txt",
+          "xhtml": "OPS/c48_hong_lou_meng_di048hui.xhtml",
+          "xhtmlSha256": "c928caf2bfe039c356f0c5c749138f3dcc4bb52637183a46853b27da474ef409",
+          "textSha256": "d150ef8ff3733c47f285e1077e3b4d67a561c5da4909efd041e84b3530692e00",
+          "bytes": 19868,
+          "lines": 26,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第049回",
+          "asset": "mixread/classics/honglou/049.txt",
+          "xhtml": "OPS/c49_hong_lou_meng_di049hui.xhtml",
+          "xhtmlSha256": "e77af8b4d1a5d999d0b8ff935f2311ae9c0fa4068384bb61752724129f815178",
+          "textSha256": "d34950c6516f473e55db5278639d674f5989085821b803536d13124e64a5d27f",
+          "bytes": 21882,
+          "lines": 24,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第050回",
+          "asset": "mixread/classics/honglou/050.txt",
+          "xhtml": "OPS/c50_hong_lou_meng_di050hui.xhtml",
+          "xhtmlSha256": "97b710a34a373c52587c9c914db26a1057ca3c0986a3f43db53b13671d8ff44a",
+          "textSha256": "7d017093ab500f61c4dbbf7b59186725a34fc0bdc75e8262591e26144c3e5bca",
+          "bytes": 21366,
+          "lines": 139,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第051回",
+          "asset": "mixread/classics/honglou/051.txt",
+          "xhtml": "OPS/c51_hong_lou_meng_di051hui.xhtml",
+          "xhtmlSha256": "e56c96f9e356ee9c21e9caebc262247422b046b7e9c6aa9b8000704e5e3e6c48",
+          "textSha256": "73d99796d7b35b57288195246fbffe5bbfd15bc948eb303f53ee25bac27c574f",
+          "bytes": 20735,
+          "lines": 47,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第052回",
+          "asset": "mixread/classics/honglou/052.txt",
+          "xhtml": "OPS/c52_hong_lou_meng_di052hui.xhtml",
+          "xhtmlSha256": "419142ec5d2ec543b7d23fc0e4a95edd011f78a217787b8ec74aea134c22d113",
+          "textSha256": "2a78ffef19456103ddb26c8410893c9bc34e350b620baa8b23526609f378a111",
+          "bytes": 24840,
+          "lines": 21,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第053回",
+          "asset": "mixread/classics/honglou/053.txt",
+          "xhtml": "OPS/c53_hong_lou_meng_di053hui.xhtml",
+          "xhtmlSha256": "f4b7695a915686057cabe1729c63e081676e1514300f03d9af9b4674aed445d3",
+          "textSha256": "fe511c5d7bb62452bf87247b67973ebfc588f961216ce9d7866c39cb433c107c",
+          "bytes": 24331,
+          "lines": 23,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第054回",
+          "asset": "mixread/classics/honglou/054.txt",
+          "xhtml": "OPS/c54_hong_lou_meng_di054hui.xhtml",
+          "xhtmlSha256": "08a4bed45fb1772445f1b2536b269c64638257c022878082b1d027c2fa9abedd",
+          "textSha256": "f789999fca0cfb9997ed4b36199caf6abb3de4959fd42485c8a316db3c938e54",
+          "bytes": 26177,
+          "lines": 15,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第055回",
+          "asset": "mixread/classics/honglou/055.txt",
+          "xhtml": "OPS/c55_hong_lou_meng_di055hui.xhtml",
+          "xhtmlSha256": "a10433d68c7fdcc36852d55943bc8c4dcad7b7189d735413cb699e5a96bd4bc0",
+          "textSha256": "3fb1f0f551c5a1831866e1357dd4da33360215252091a23ec90c3dc95c9cc753",
+          "bytes": 24366,
+          "lines": 21,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第056回",
+          "asset": "mixread/classics/honglou/056.txt",
+          "xhtml": "OPS/c56_hong_lou_meng_di056hui.xhtml",
+          "xhtmlSha256": "99e64af5eaf5b0da4a6d60f8de8c073de3c385622086bb359c11391ce03b37f3",
+          "textSha256": "64e4b394982e2a32500b51ac558752615670bf202a3d86e772c7c79f7ecbe209",
+          "bytes": 26055,
+          "lines": 15,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第057回",
+          "asset": "mixread/classics/honglou/057.txt",
+          "xhtml": "OPS/c57_hong_lou_meng_di057hui.xhtml",
+          "xhtmlSha256": "e246610704bb431a21cf275afa38eb098312bb5549bc9bd4e0bf051cc6b5770f",
+          "textSha256": "f822bee57beb6c3d4798f114d19b5501e2d133b347cff6c0c454c7283ddbba31",
+          "bytes": 33461,
+          "lines": 23,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第058回",
+          "asset": "mixread/classics/honglou/058.txt",
+          "xhtml": "OPS/c58_hong_lou_meng_di058hui.xhtml",
+          "xhtmlSha256": "54fcebac1afc05dbb8776195a77553af76bbce143eb579da399de8ed5f41ec95",
+          "textSha256": "0607e0fff4f5e5a521dd6f379cba7eced7bf592a96238cb1c77d37e40502e74c",
+          "bytes": 20911,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第059回",
+          "asset": "mixread/classics/honglou/059.txt",
+          "xhtml": "OPS/c59_hong_lou_meng_di059hui.xhtml",
+          "xhtmlSha256": "15a7ddfd1c19adcbafcb6d336f09b5622c376e2ca0ec035f330a99475c6afe00",
+          "textSha256": "194ceaa99a58074c49d842ed162035433eae12060d52b5e00503456e535220c0",
+          "bytes": 14949,
+          "lines": 15,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第060回",
+          "asset": "mixread/classics/honglou/060.txt",
+          "xhtml": "OPS/c60_hong_lou_meng_di060hui.xhtml",
+          "xhtmlSha256": "85e6c91ab6a4da349dca0a8fc1d4fa494b66f07b19213d31471dbe71f61137b2",
+          "textSha256": "fe00ba6fa8ce328cac3fa6143f273295500939fe8154901af66ac9af63b15379",
+          "bytes": 22430,
+          "lines": 26,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第061回",
+          "asset": "mixread/classics/honglou/061.txt",
+          "xhtml": "OPS/c61_hong_lou_meng_di061hui.xhtml",
+          "xhtmlSha256": "39c4d3d7b225e45c7c59caefeff3cfc0bb9ced477d7121ecb9ee86e31f05d011",
+          "textSha256": "f18f48de687117ea2831dbaf8c4bf58e5c26395dae690c31b04935a80e16c57a",
+          "bytes": 19660,
+          "lines": 7,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第062回",
+          "asset": "mixread/classics/honglou/062.txt",
+          "xhtml": "OPS/c62_hong_lou_meng_di062hui.xhtml",
+          "xhtmlSha256": "1afb0db01bdabce0f462f32e309915ed3d57995505e6f0645052b7aeeab9f397",
+          "textSha256": "1ec2b25a5966c6e735d687c040eeee22176ce2aa8d014984d88ec44f37f64ca0",
+          "bytes": 35407,
+          "lines": 28,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第063回",
+          "asset": "mixread/classics/honglou/063.txt",
+          "xhtml": "OPS/c63_hong_lou_meng_di063hui.xhtml",
+          "xhtmlSha256": "3d6e150a9f911e5cb763b1be3fd0cbfdc1f72ff484ecd36d291817f155a2d8a9",
+          "textSha256": "7b646c0ac80674d50c900f3b47ca265a5f04bcc0d4a30779e05c898d3d5a58cf",
+          "bytes": 33305,
+          "lines": 35,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第064回",
+          "asset": "mixread/classics/honglou/064.txt",
+          "xhtml": "OPS/c64_hong_lou_meng_di064hui.xhtml",
+          "xhtmlSha256": "767405ccd8f5ad2525d49d57272eded66da2505b1e3a2d2d4520ab31705de07c",
+          "textSha256": "e36df0b27969f3c38cb037a340afe4cadde280e61500d57bb7c3900fda57c476",
+          "bytes": 28979,
+          "lines": 38,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第065回",
+          "asset": "mixread/classics/honglou/065.txt",
+          "xhtml": "OPS/c65_hong_lou_meng_di065hui.xhtml",
+          "xhtmlSha256": "2abddb120be991d1ebfcb135fc86ff4f2cdd08aeade2afcc2687fe33376551f7",
+          "textSha256": "da2c5672bda9fdcf66861a54f1e674dad0680e07df0e561f6c8124350ef12741",
+          "bytes": 20488,
+          "lines": 7,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第066回",
+          "asset": "mixread/classics/honglou/066.txt",
+          "xhtml": "OPS/c66_hong_lou_meng_di066hui.xhtml",
+          "xhtmlSha256": "6c6de5aa28e7d61e841970f522fd4b30027be4a57cb3dfa51d48547771466a13",
+          "textSha256": "8762219caa05571320bce3558828f33bc84a3e103176507429f23905e678ab92",
+          "bytes": 15188,
+          "lines": 8,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第067回",
+          "asset": "mixread/classics/honglou/067.txt",
+          "xhtml": "OPS/c67_hong_lou_meng_di067hui.xhtml",
+          "xhtmlSha256": "ae6e9fee71188d402d9757a392b87d4cc1b384db1ba8c014277df4d458b60613",
+          "textSha256": "c3abd19fd72c23752dad3e4acdd0f3f948139af970d8478528cef546d8922a88",
+          "bytes": 27390,
+          "lines": 18,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第068回",
+          "asset": "mixread/classics/honglou/068.txt",
+          "xhtml": "OPS/c68_hong_lou_meng_di068hui.xhtml",
+          "xhtmlSha256": "f134b4757cdb88dd1d647ddc92bfeb6639b8cab6668db807209daa5cc267c127",
+          "textSha256": "0d6ee509cbbca96af68b8ea7ac8162079b5a66eee941f0ba5b18a0a8c332a643",
+          "bytes": 22185,
+          "lines": 15,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第069回",
+          "asset": "mixread/classics/honglou/069.txt",
+          "xhtml": "OPS/c69_hong_lou_meng_di069hui.xhtml",
+          "xhtmlSha256": "3f9f58ebe788d2b2f64ff6262b0c7e5d32fe3d90f53e1d02d8615376ec48bdb7",
+          "textSha256": "ecbb4a57372f93fb110cd2484890a0055a1ccba1dd08f0020008fe4041e36460",
+          "bytes": 21492,
+          "lines": 12,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第070回",
+          "asset": "mixread/classics/honglou/070.txt",
+          "xhtml": "OPS/c70_hong_lou_meng_di070hui.xhtml",
+          "xhtmlSha256": "866b4ce4c3dabfb87c3e250b7459c504d38e6949fde973d80be701b4bc9a0517",
+          "textSha256": "7e3265bc617b7cf598d2d862bd2c32e5f606c8c33f8ac4ee88c0f39ad53cba0b",
+          "bytes": 19222,
+          "lines": 49,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第071回",
+          "asset": "mixread/classics/honglou/071.txt",
+          "xhtml": "OPS/c71_hong_lou_meng_di071hui.xhtml",
+          "xhtmlSha256": "667ba162a845c676e14b15eaf609208f8bf1b2383c462739e7d02bb321bc3920",
+          "textSha256": "809e9444f8cbf83a00cceb0cd54595b6dd1fb436abc60e1d1b8334bbb0f17752",
+          "bytes": 26779,
+          "lines": 13,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第072回",
+          "asset": "mixread/classics/honglou/072.txt",
+          "xhtml": "OPS/c72_hong_lou_meng_di072hui.xhtml",
+          "xhtmlSha256": "ecb0b441a9b49af12000962baf4a9b6dca0696fe512b93c3ddcafa957a49cf29",
+          "textSha256": "1fcb9909c0679f7c21b3498247c283e45b879f88929946432f00bb1308e1a51b",
+          "bytes": 22442,
+          "lines": 8,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第073回",
+          "asset": "mixread/classics/honglou/073.txt",
+          "xhtml": "OPS/c73_hong_lou_meng_di073hui.xhtml",
+          "xhtmlSha256": "13dab5c4b3818ec117352126c0bca049670eedcd3265d98f0d0281103263298d",
+          "textSha256": "534a3c20a747470a713338e0972e41068259c213be2dedca923658f696d9163f",
+          "bytes": 22281,
+          "lines": 9,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第074回",
+          "asset": "mixread/classics/honglou/074.txt",
+          "xhtml": "OPS/c74_hong_lou_meng_di074hui.xhtml",
+          "xhtmlSha256": "313ea8c077b3835acd830dcabef6936de91457a70e09ce69de90b693b0ddb8c0",
+          "textSha256": "03ab1fbfe178a56654ef0d6810a25c09e5e4ca229555bd8fa0c47db257d49eb2",
+          "bytes": 32876,
+          "lines": 11,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第075回",
+          "asset": "mixread/classics/honglou/075.txt",
+          "xhtml": "OPS/c75_hong_lou_meng_di075hui.xhtml",
+          "xhtmlSha256": "fbb1db93be708e81e876238800a5f38cfcbaba769874b4c135061888a4971005",
+          "textSha256": "5a4eaf65fd2b52249f7110900317b8dcfda7e4eb174b3e642c54265fd7b5fc16",
+          "bytes": 28550,
+          "lines": 11,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第076回",
+          "asset": "mixread/classics/honglou/076.txt",
+          "xhtml": "OPS/c76_hong_lou_meng_di076hui.xhtml",
+          "xhtmlSha256": "77c0f18a54cb97ed3e77a061ff9f32a01660708321a384d50dfbaadaa214360b",
+          "textSha256": "d6a240cf7f3640032e0c95f4a9869bc858f77561e6ddc85eda7a86d2e34c43c4",
+          "bytes": 22620,
+          "lines": 69,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第077回",
+          "asset": "mixread/classics/honglou/077.txt",
+          "xhtml": "OPS/c77_hong_lou_meng_di077hui.xhtml",
+          "xhtmlSha256": "70dcef94ebd2218438eeffe16c220092aa0f4230d9368f56d328302f0700f5bf",
+          "textSha256": "f8237f5905f99627025f4a446c9aee181476b26571d7cdeb76b855eaf7861024",
+          "bytes": 31476,
+          "lines": 9,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第078回",
+          "asset": "mixread/classics/honglou/078.txt",
+          "xhtml": "OPS/c78_hong_lou_meng_di078hui.xhtml",
+          "xhtmlSha256": "b6226effc6b0f7b1bbf7a18aef34007b0fe01179f6f1f9b79b4fab93fe777015",
+          "textSha256": "b96d83473d860c83ec5b136cf544a068ff2cb0a4c7701c62f72a635a05a8b334",
+          "bytes": 32430,
+          "lines": 78,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第079回",
+          "asset": "mixread/classics/honglou/079.txt",
+          "xhtml": "OPS/c79_hong_lou_meng_di079hui.xhtml",
+          "xhtmlSha256": "f9c88b1b9ac6726832e3a8f9978804e86390b8e3e8f0d2fd666ad15aa573665c",
+          "textSha256": "87f98b447014fd5f2148d88bd9ba8c7ff5440e962f2d81188b4fcd60323cf623",
+          "bytes": 14238,
+          "lines": 9,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第080回",
+          "asset": "mixread/classics/honglou/080.txt",
+          "xhtml": "OPS/c80_hong_lou_meng_di080hui.xhtml",
+          "xhtmlSha256": "688bfdaa6333b26e598dd0eca85db2fb5653854d6a69cf9302b2d0e2b42b1886",
+          "textSha256": "38225812cbad1cb23d1d8ec0cfb98abafae05b0f38f955d838423a24c35a880c",
+          "bytes": 20438,
+          "lines": 8,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 1,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第081回",
+          "asset": "mixread/classics/honglou/081.txt",
+          "xhtml": "OPS/c81_hong_lou_meng_di081hui.xhtml",
+          "xhtmlSha256": "b399358a9cedc57dba427062258031dbfb6f935ba6ff13eceb4f17d2c101b05b",
+          "textSha256": "b059eac9d2ce620f0f9805f14d49968f2998abdcf92a4f835eceeea6e6af40ac",
+          "bytes": 20547,
+          "lines": 12,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第082回",
+          "asset": "mixread/classics/honglou/082.txt",
+          "xhtml": "OPS/c82_hong_lou_meng_di082hui.xhtml",
+          "xhtmlSha256": "3d21ab0f7e62e63865197976191f0cbbbc5a8d510d56aeca4408a2eb73d60b0c",
+          "textSha256": "8ca70f17ce7f34fa51c9874e9ca76441eb6b592daa3883bed7445808cbcdbcca",
+          "bytes": 25291,
+          "lines": 12,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第083回",
+          "asset": "mixread/classics/honglou/083.txt",
+          "xhtml": "OPS/c83_hong_lou_meng_di083hui.xhtml",
+          "xhtmlSha256": "a796abb055461668157239c3abfd40ae9c34e35b5b5cc9f9ebb7eb14e3e119ad",
+          "textSha256": "58e8276254e4ed177271b5b4b0bccd4a1bcb19a8b4a5277d050f2b57358ec7a0",
+          "bytes": 24175,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第084回",
+          "asset": "mixread/classics/honglou/084.txt",
+          "xhtml": "OPS/c84_hong_lou_meng_di084hui.xhtml",
+          "xhtmlSha256": "860e8d2e3dba53f6594d213e1d897d9f7bdf9622f0afd5fcfe50f9c39d403cfa",
+          "textSha256": "177af8c73a468f704ba1d153c4b1d0ee919ed60cd00ca039cae62c92ac66375b",
+          "bytes": 23023,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第085回",
+          "asset": "mixread/classics/honglou/085.txt",
+          "xhtml": "OPS/c85_hong_lou_meng_di085hui.xhtml",
+          "xhtmlSha256": "4f8cd00783dc8ac4c2a40b5f0159986ad3ff731f82030d1cd9aab2b6c4e495e8",
+          "textSha256": "8aa7ea6589edc1ceebc1509f6b6ed2541e95a1f910bbb391067fe0adf82a0bcd",
+          "bytes": 23991,
+          "lines": 21,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第086回",
+          "asset": "mixread/classics/honglou/086.txt",
+          "xhtml": "OPS/c86_hong_lou_meng_di086hui.xhtml",
+          "xhtmlSha256": "a401f842172632d8799de64ede8a4f4bbf4dae6050666c787d8b7038d438efd1",
+          "textSha256": "ba866f43d600b817bbb36521a778b62cb715cae0674b4ea7f2e77822dce86da8",
+          "bytes": 20051,
+          "lines": 14,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第087回",
+          "asset": "mixread/classics/honglou/087.txt",
+          "xhtml": "OPS/c87_hong_lou_meng_di087hui.xhtml",
+          "xhtmlSha256": "5a558d47756ab1e9b4323c08a0ac96526a4abd1f047cda04e8e4164ede04a762",
+          "textSha256": "22ebf41b6c3a972202be0d9c18b7137ff13f0cc17098f75d7906e6b442005eb9",
+          "bytes": 19867,
+          "lines": 28,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第088回",
+          "asset": "mixread/classics/honglou/088.txt",
+          "xhtml": "OPS/c88_hong_lou_meng_di088hui.xhtml",
+          "xhtmlSha256": "8e8e281f20a67791191b4ff0d409dd4566d256028f844ae1322b6b23ca6021d9",
+          "textSha256": "75f37ddb7d4e78642cbf7e8719d23dfabb757d46e2e28c2f17a378b14c6feade",
+          "bytes": 20021,
+          "lines": 11,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第089回",
+          "asset": "mixread/classics/honglou/089.txt",
+          "xhtml": "OPS/c89_hong_lou_meng_di089hui.xhtml",
+          "xhtmlSha256": "3f4c099fab51c967d2ced88b78a23edcc28b91f0cdcee99084dba44b5a2836a1",
+          "textSha256": "9a013bf29ce5c7be0813c97284272097a31991f9dcfdc781687cd6d1a5db2252",
+          "bytes": 18115,
+          "lines": 19,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第090回",
+          "asset": "mixread/classics/honglou/090.txt",
+          "xhtml": "OPS/c90_hong_lou_meng_di090hui.xhtml",
+          "xhtmlSha256": "fb37e10eddfcacdb21ff2561d41b325d375d8f84d8472c8af17c96bdbe472422",
+          "textSha256": "2210189dacecf6e75a5c3f373ae5b5e3b8f8d707a9fe43d4168ba4558d256b36",
+          "bytes": 18516,
+          "lines": 15,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第091回",
+          "asset": "mixread/classics/honglou/091.txt",
+          "xhtml": "OPS/c91_hong_lou_meng_di091hui.xhtml",
+          "xhtmlSha256": "38d8ac1468beac1da4b885ca4b6b4f21dff605818aa6679d37c74d849b5f5c69",
+          "textSha256": "e1028dc5955d289142fd8bafb12d99fcc6cde9356111e0072ecdfc3c1388bbe7",
+          "bytes": 16127,
+          "lines": 11,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第092回",
+          "asset": "mixread/classics/honglou/092.txt",
+          "xhtml": "OPS/c92_hong_lou_meng_di092hui.xhtml",
+          "xhtmlSha256": "ad324ccf7ce909d1eef1a5df4560135123aa8d39a81062eb092f0f0e12371bce",
+          "textSha256": "0e9ff30fe6e80be59daa8ea90cd8beba5b8730be947e344a7cd70f2db45ff614",
+          "bytes": 21049,
+          "lines": 10,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第093回",
+          "asset": "mixread/classics/honglou/093.txt",
+          "xhtml": "OPS/c93_hong_lou_meng_di093hui.xhtml",
+          "xhtmlSha256": "0c0da243173e97ef6bcd44522ee37295c1f12b0d6c3a18199b252536a09dd63a",
+          "textSha256": "32c724fa6d73090a97949a928b25a2d579a39f8d1496518ff0c9462b2d87995e",
+          "bytes": 19438,
+          "lines": 19,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第094回",
+          "asset": "mixread/classics/honglou/094.txt",
+          "xhtml": "OPS/c94_hong_lou_meng_di094hui.xhtml",
+          "xhtmlSha256": "e44e04915e57e8e1adaa01cfbfd1dc85d56d85cc45da43a401888b0b030b217d",
+          "textSha256": "4f48e2928a9647844a27bf35153cc45aa736b1b1be2d88b49c76b1e1006b9ffc",
+          "bytes": 24719,
+          "lines": 25,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第095回",
+          "asset": "mixread/classics/honglou/095.txt",
+          "xhtml": "OPS/c95_hong_lou_meng_di095hui.xhtml",
+          "xhtmlSha256": "1634abcd26e0c407738f8736b80dbebc79de072148004787596bcdd78f27dbca",
+          "textSha256": "b6334022f9b42fef04d463cb9ea7a2aa359328c8c7259c3252019dbf5a18151c",
+          "bytes": 19704,
+          "lines": 15,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第096回",
+          "asset": "mixread/classics/honglou/096.txt",
+          "xhtml": "OPS/c96_hong_lou_meng_di096hui.xhtml",
+          "xhtmlSha256": "d7d54bbfb54616005de84c6879992490fe13a0757f2b3642cc10090e1263379a",
+          "textSha256": "dd1ff90f88219c023546473a40af63c7bd9ee9047905fb88c767bb9d49b2e31e",
+          "bytes": 20077,
+          "lines": 10,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第097回",
+          "asset": "mixread/classics/honglou/097.txt",
+          "xhtml": "OPS/c97_hong_lou_meng_di097hui.xhtml",
+          "xhtmlSha256": "cfa58d408201c38fa3c0f031d0827cc5f2a9f1752b665c38b187a0e41951cd39",
+          "textSha256": "80aebba2443c9fd2ca3a2058e97f17716bbb561eebf41019b820da1fe37fd625",
+          "bytes": 29535,
+          "lines": 21,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第098回",
+          "asset": "mixread/classics/honglou/098.txt",
+          "xhtml": "OPS/c98_hong_lou_meng_di098hui.xhtml",
+          "xhtmlSha256": "93792e803476ea761be76a1250b38fb16a91eae2f8faf155f5e677a8904de013",
+          "textSha256": "1e2eef4f6e801f9d0edc56a5a7803bfa2e8793823c22f6a2b5a3b53494957462",
+          "bytes": 17605,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第099回",
+          "asset": "mixread/classics/honglou/099.txt",
+          "xhtml": "OPS/c99_hong_lou_meng_di099hui.xhtml",
+          "xhtmlSha256": "9d4cf95ab65b4a99b2a7291d5f86e779070aaeb7ec9095ca4d6b78de008f8995",
+          "textSha256": "af8e9396be2f520b476fe31584dfd7d31e05a56656e68428397a4b7976c9aab5",
+          "bytes": 17869,
+          "lines": 13,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第100回",
+          "asset": "mixread/classics/honglou/100.txt",
+          "xhtml": "OPS/c100_hong_lou_meng_di100hui.xhtml",
+          "xhtmlSha256": "88c9a193f7c9db7a69a27717b60040a99e1a8e43c78fdc101396fc15cad7b067",
+          "textSha256": "b24984488c7c40cc7f472be131fb2e6ed0cf03bbbdccbcd77733dd028799db5a",
+          "bytes": 16756,
+          "lines": 7,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第101回",
+          "asset": "mixread/classics/honglou/101.txt",
+          "xhtml": "OPS/c101_hong_lou_meng_di101hui.xhtml",
+          "xhtmlSha256": "ab55576936c17dc0501398ee9d8dcf3d4c099a3c93013a59d54e3307672b3958",
+          "textSha256": "fcf9150241f12aa236be5394963c45b99632185904325fc337d71a3c8c71119f",
+          "bytes": 23773,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第102回",
+          "asset": "mixread/classics/honglou/102.txt",
+          "xhtml": "OPS/c102_hong_lou_meng_di102hui.xhtml",
+          "xhtmlSha256": "23b406e9e173502216248c908abd59e278505bd901f4e2138dd14d5750243e8f",
+          "textSha256": "0bfe29e26443cb52fdd33bf5710e0ec5d82304fa65ef15ec383f082fba669a99",
+          "bytes": 14694,
+          "lines": 11,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第103回",
+          "asset": "mixread/classics/honglou/103.txt",
+          "xhtml": "OPS/c103_hong_lou_meng_di103hui.xhtml",
+          "xhtmlSha256": "95c16f26e37e76941a456cc94ff2a3ba5fb34533d6aa5f5f1143ec823366af99",
+          "textSha256": "048ccce2b94ec9c18eafa56eec6617049a0a2416ec3887adedf8ead9fa196038",
+          "bytes": 20602,
+          "lines": 13,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第104回",
+          "asset": "mixread/classics/honglou/104.txt",
+          "xhtml": "OPS/c104_hong_lou_meng_di104hui.xhtml",
+          "xhtmlSha256": "00ca729d35bf2a3551de86fc3a013d97c3ccf0fa28d94ef6825ca6b24f492de1",
+          "textSha256": "a2c9011fa6d1d65861d7af49d2b8d91ee9d739a4dd78a51a4c0aea671b2c7be8",
+          "bytes": 18640,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第105回",
+          "asset": "mixread/classics/honglou/105.txt",
+          "xhtml": "OPS/c105_hong_lou_meng_di105hui.xhtml",
+          "xhtmlSha256": "c838f1bc84a90ea8450cc9499d1fc53de7777215273a61a1272aa08cf398fb48",
+          "textSha256": "192c7f581e8d16fa8f31ee0b86cefe30fb1f6b1b8f18de9c3494caed18d4848e",
+          "bytes": 16167,
+          "lines": 9,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第106回",
+          "asset": "mixread/classics/honglou/106.txt",
+          "xhtml": "OPS/c106_hong_lou_meng_di106hui.xhtml",
+          "xhtmlSha256": "40302401da223559d2402a6dd3f0185f011e86ceb7f7746b4593bbe2e940167e",
+          "textSha256": "64682c287a8d6114c22f0a026dac7bd744d95b65babdfc990e1bf1c6f4a20551",
+          "bytes": 17066,
+          "lines": 8,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第107回",
+          "asset": "mixread/classics/honglou/107.txt",
+          "xhtml": "OPS/c107_hong_lou_meng_di107hui.xhtml",
+          "xhtmlSha256": "544c9410637f6175c320f005de7f53862618dcf4e5fef895c129f29df603733b",
+          "textSha256": "55009df946e722ff7306e62edb2b4d8f876a6763adda7a9871f952aa440c6720",
+          "bytes": 18668,
+          "lines": 8,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第108回",
+          "asset": "mixread/classics/honglou/108.txt",
+          "xhtml": "OPS/c108_hong_lou_meng_di108hui.xhtml",
+          "xhtmlSha256": "28fffdb8cff0b2a25850fcbcc50490e69f4d97e895d100cfad82caf707d80563",
+          "textSha256": "a6c9680e4a30fb2fd4bcd71676a5d08b15cbe3ecf422672cc0358fe370d9d687",
+          "bytes": 21003,
+          "lines": 9,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第109回",
+          "asset": "mixread/classics/honglou/109.txt",
+          "xhtml": "OPS/c109_hong_lou_meng_di109hui.xhtml",
+          "xhtmlSha256": "d2f3fd6b5adeaa9da89fc518b81b31730af51ef60f665cec78b89314a1edcd09",
+          "textSha256": "e21f45cbae986dfc0feaada3bd8167ec0e8eca613a0d2371960be25646ca7e23",
+          "bytes": 27169,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第110回",
+          "asset": "mixread/classics/honglou/110.txt",
+          "xhtml": "OPS/c110_hong_lou_meng_di110hui.xhtml",
+          "xhtmlSha256": "f7ca3e58a701fc0a43f604bd06b88d9a9a9ccfdde64132e2e68cadb33df245dc",
+          "textSha256": "98498239fd1133b3496c5a5d262e2190a7612c08b142e8f4571f88b8f12f4118",
+          "bytes": 20005,
+          "lines": 10,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第111回",
+          "asset": "mixread/classics/honglou/111.txt",
+          "xhtml": "OPS/c111_hong_lou_meng_di111hui.xhtml",
+          "xhtmlSha256": "677036e54167aaf7244755e17f44ca5a8b4fa2d01c58ccac208f44a2515bdb8d",
+          "textSha256": "02a2f48a14683fbf4c84f5ff2290f57e3a91de1bf79c7a10be70594bbec82953",
+          "bytes": 21743,
+          "lines": 11,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第112回",
+          "asset": "mixread/classics/honglou/112.txt",
+          "xhtml": "OPS/c112_hong_lou_meng_di112hui.xhtml",
+          "xhtmlSha256": "0520592f362387f037e8190ddb26303698527a264e7ae3595c78a1209c8a8835",
+          "textSha256": "071885ae2b275e7b89da1f38a111ccd67be1423514729d65161cd76cdc4e5f16",
+          "bytes": 20972,
+          "lines": 23,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第113回",
+          "asset": "mixread/classics/honglou/113.txt",
+          "xhtml": "OPS/c113_hong_lou_meng_di113hui.xhtml",
+          "xhtmlSha256": "cb2c9d1e941f78282a1e79ea3307f908322427a11495eec02af1ecf0ca1352c1",
+          "textSha256": "dd84cf5a668d02c7a09dbcf3f3de87ebd6d742ac513591728e70b7bf8610b446",
+          "bytes": 20781,
+          "lines": 12,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第114回",
+          "asset": "mixread/classics/honglou/114.txt",
+          "xhtml": "OPS/c114_hong_lou_meng_di114hui.xhtml",
+          "xhtmlSha256": "2f73567e84c4d6dcc2de6c9ca88d3958ae666e28c4a11346ce134bc37bed5a79",
+          "textSha256": "a233c668b28629ab1c37bf4d5ba0bb85f2b5e585ca9c6c38ada7ff81acfdb090",
+          "bytes": 14810,
+          "lines": 8,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第115回",
+          "asset": "mixread/classics/honglou/115.txt",
+          "xhtml": "OPS/c115_hong_lou_meng_di115hui.xhtml",
+          "xhtmlSha256": "6e3406e5e1ccabe8b6b3c61eaa32c3c706eba55fe96c093a05cd39f5e774ee2b",
+          "textSha256": "c43879e5f0a6db804663432b5713efd4de4994296148b6f2fab4378c2a70aa92",
+          "bytes": 20743,
+          "lines": 16,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第116回",
+          "asset": "mixread/classics/honglou/116.txt",
+          "xhtml": "OPS/c116_hong_lou_meng_di116hui.xhtml",
+          "xhtmlSha256": "4fe3cb44ef2d92aa071ef2eefb7840f5a3e5af81aa278ef0eadbf8c8191fe20f",
+          "textSha256": "19fd0597e3a765c5195036a87302671a5410339583ced0d2bdbac9de222c8904",
+          "bytes": 20495,
+          "lines": 17,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第117回",
+          "asset": "mixread/classics/honglou/117.txt",
+          "xhtml": "OPS/c117_hong_lou_meng_di117hui.xhtml",
+          "xhtmlSha256": "b6d6df435b81bb0a87954e31188c20e79f58c3a86b8edba3617aa5533a9690d5",
+          "textSha256": "1c579c9211febf9441564a1230fe8902158af3026ffbd87435e2904c24e3ade6",
+          "bytes": 22854,
+          "lines": 9,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第118回",
+          "asset": "mixread/classics/honglou/118.txt",
+          "xhtml": "OPS/c118_hong_lou_meng_di118hui.xhtml",
+          "xhtmlSha256": "41f92a0a41078ace0a9950de8f05bf29684545f09135a297a1e2df012d2a38fb",
+          "textSha256": "8320dd8a17f19618c8bc27111ad91909e363c6d3b8f8c2a73b52f0f270a974a8",
+          "bytes": 22527,
+          "lines": 18,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第119回",
+          "asset": "mixread/classics/honglou/119.txt",
+          "xhtml": "OPS/c119_hong_lou_meng_di119hui.xhtml",
+          "xhtmlSha256": "9ab40c2a7c5ee7a7bfa3a31da4b8a8cdd02f70717bfa32d6ce76cb5317c25e90",
+          "textSha256": "fef2749e6e446f967a0faf9d540fc2898ecbbcdf28c395d55ccdc5a57a88d7c4",
+          "bytes": 28465,
+          "lines": 22,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        },
+        {
+          "path": "第120回",
+          "asset": "mixread/classics/honglou/120.txt",
+          "xhtml": "OPS/c120_hong_lou_meng_di120hui.xhtml",
+          "xhtmlSha256": "a62eba15971034935016776bb6cbb034806bd2f5379986231d242fbe0c3feca0",
+          "textSha256": "a6bdb86418a590fd97d1d0dab19a3ccb3b5ba481fcd96f9d2f19d78216e37b66",
+          "bytes": 23326,
+          "lines": 25,
+          "discardedMetadataBlocks": {
+            "chapterNavigation": 2,
+            "chapterHeading": 1
+          }
+        }
+      ]
+    }
+  ]
+}

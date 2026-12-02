@@ -1,5 +1,9 @@
 package io.legado.app.di
 
+import io.legado.app.data.mixread.MixReadRepository
+import io.legado.app.domain.mixread.MixReadSettingsGateway
+import io.legado.app.feature.mixread.MixReadViewModel
+
 import android.os.Build
 import coil3.ImageLoader
 import coil3.gif.AnimatedImageDecoder
@@ -344,6 +348,9 @@ import org.koin.dsl.module
 import kotlin.time.Clock
 
 val appModule = module {
+
+    single<MixReadSettingsGateway> { MixReadRepository }
+    viewModelOf(::MixReadViewModel)
 
     single { get<AppDatabase>().readRecordDao }
     single { get<AppDatabase>().bookDao }

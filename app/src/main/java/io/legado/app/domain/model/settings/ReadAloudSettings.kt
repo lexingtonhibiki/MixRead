@@ -81,6 +81,8 @@ data class ReadAloudSettings(
     val timerMode: String = ReadAloudTimerMode.Minute.storageValue,
     /** 章节定时：还剩几章；0 表示未开启。 */
     val timerChapters: Int = 0,
+    /** Identity of the most recent explicit timer selection, including same-value reselection. */
+    val timerRevision: String = "",
     val ttsFollowSys: Boolean = true,
     val ttsSpeechRate: Int = 5,
     val speechAnalysisMode: String = "rule",

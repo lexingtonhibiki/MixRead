@@ -23,7 +23,7 @@ data class ReadSettings(
     val brightnessAuto: Boolean = true,
     val useUnderline: Boolean = false,
     val readSliderMode: String = "0",
-    val doubleHorizontalPage: String = "0",
+    val doubleHorizontalPage: String = DEFAULT_PAGE_LAYOUT,
     val progressBarBehavior: String = "page",
     val mouseWheelPage: Boolean = true,
     val volumeKeyPage: Boolean = true,
@@ -116,4 +116,8 @@ data class ReadSettings(
     val showMenuIcon: Boolean = false,
     val titleBarCompact: Boolean = false,
     val moreActionsConfig: String = "",
-)
+) {
+    companion object {
+        const val DEFAULT_PAGE_LAYOUT = "4"
+    }
+}

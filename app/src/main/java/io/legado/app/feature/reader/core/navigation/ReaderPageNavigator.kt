@@ -228,7 +228,7 @@ object ReaderPageNavigator {
             text = page.text,
             contentStartPosition = firstBodyParagraph?.minOf { it.chapterPosition },
             anchorText = firstBodyParagraph
-                ?.joinToString(separator = "") { it.value }
+                ?.joinToString(separator = "") { it.originalText ?: it.value }
                 ?.trim()
                 ?.takeIf(String::isNotEmpty),
         )
@@ -245,7 +245,7 @@ object ReaderPageNavigator {
 
     private fun elementRange(element: ReaderElement): IntRange? = when (element) {
         is ReaderElement.Text -> if (element.emphasized) null else element.chapterPosition until
-            (element.chapterPosition + element.value.length.coerceAtLeast(1))
+            (element.chapterPosition + element.semanticLength.coerceAtLeast(1))
         is ReaderElement.Image -> element.chapterPosition..element.chapterPosition
         is ReaderElement.Spacer -> element.chapterPosition..element.chapterPosition
         else -> null

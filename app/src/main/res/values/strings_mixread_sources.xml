@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mixread_built_in_source_restore">Restore Built-in Source</string>
+    <string name="mixread_built_in_source_restore_success">Built-in source restored</string>
+    <string name="mixread_built_in_source_restore_existing">Built-in source already exists</string>
+    <string name="mixread_built_in_source_restore_failed">Could not restore the built-in source</string>
+</resources>

@@ -165,7 +165,53 @@ fun BackupConfigScreen(
                 bottom = 120.dp,
             ),
         ) {
-            item {
+            item(key = "backupRestore") {
+                SplicedColumnGroup(title = stringResource(R.string.backup_restore)) {
+                    ClickableSettingItem(
+                        title = stringResource(R.string.backup_path),
+                        description = settings.backupPath ?: stringResource(R.string.select_backup_path),
+                        onClick = {
+                            onIntent(BackupConfigIntent.OpenSheet(BackupConfigSheet.ChooseBackupPath))
+                        },
+                    )
+                    ClickableSettingItem(
+                        title = stringResource(R.string.backup),
+                        description = stringResource(R.string.backup_summary),
+                        onClick = {
+                            onIntent(BackupConfigIntent.OpenSheet(BackupConfigSheet.BackupOptions))
+                        },
+                    )
+                    ClickableSettingItem(
+                        title = stringResource(R.string.restore),
+                        description = stringResource(R.string.restore_summary),
+                        onClick = {
+                            onIntent(BackupConfigIntent.OpenSheet(BackupConfigSheet.RestoreOptions))
+                        },
+                    )
+                    ClickableSettingItem(
+                        title = stringResource(R.string.restore_ignore),
+                        description = stringResource(R.string.restore_ignore_summary),
+                        onClick = { onIntent(BackupConfigIntent.OpenIgnoreDialog) },
+                    )
+                    ClickableSettingItem(
+                        title = stringResource(R.string.backup_ignore),
+                        description = stringResource(R.string.backup_ignore_summary),
+                        onClick = { onIntent(BackupConfigIntent.OpenBackupIgnoreDialog) },
+                    )
+                    ClickableSettingItem(
+                        title = stringResource(R.string.menu_import_old_version),
+                        description = stringResource(R.string.import_old_summary),
+                        onClick = { onIntent(BackupConfigIntent.RequestImportOldData) },
+                    )
+                    SwitchSettingItem(
+                        title = stringResource(R.string.only_latest_backup_t),
+                        description = stringResource(R.string.only_latest_backup_s),
+                        checked = settings.onlyLatestBackup,
+                        onCheckedChange = { onIntent(BackupConfigIntent.SetOnlyLatestBackup(it)) },
+                    )
+                }
+            }
+            item(key = "webDavSettings") {
                 SplicedColumnGroup(title = stringResource(R.string.web_dav_set)) {
                     InputSettingItem(
                         title = stringResource(R.string.web_dav_url),
@@ -227,50 +273,6 @@ fun BackupConfigScreen(
                         displayEntries = stringArrayResource(R.array.backup_sync_mode),
                         entryValues = stringArrayResource(R.array.backup_sync_mode_value),
                         onValueChange = { onIntent(BackupConfigIntent.SetBackupSyncMode(it)) },
-                    )
-                }
-                SplicedColumnGroup(title = stringResource(R.string.backup_restore)) {
-                    ClickableSettingItem(
-                        title = stringResource(R.string.backup_path),
-                        description = settings.backupPath ?: stringResource(R.string.select_backup_path),
-                        onClick = {
-                            onIntent(BackupConfigIntent.OpenSheet(BackupConfigSheet.ChooseBackupPath))
-                        },
-                    )
-                    ClickableSettingItem(
-                        title = stringResource(R.string.backup),
-                        description = stringResource(R.string.backup_summary),
-                        onClick = {
-                            onIntent(BackupConfigIntent.OpenSheet(BackupConfigSheet.BackupOptions))
-                        },
-                    )
-                    ClickableSettingItem(
-                        title = stringResource(R.string.restore),
-                        description = stringResource(R.string.restore_summary),
-                        onClick = {
-                            onIntent(BackupConfigIntent.OpenSheet(BackupConfigSheet.RestoreOptions))
-                        },
-                    )
-                    ClickableSettingItem(
-                        title = stringResource(R.string.restore_ignore),
-                        description = stringResource(R.string.restore_ignore_summary),
-                        onClick = { onIntent(BackupConfigIntent.OpenIgnoreDialog) },
-                    )
-                    ClickableSettingItem(
-                        title = stringResource(R.string.backup_ignore),
-                        description = stringResource(R.string.backup_ignore_summary),
-                        onClick = { onIntent(BackupConfigIntent.OpenBackupIgnoreDialog) },
-                    )
-                    ClickableSettingItem(
-                        title = stringResource(R.string.menu_import_old_version),
-                        description = stringResource(R.string.import_old_summary),
-                        onClick = { onIntent(BackupConfigIntent.RequestImportOldData) },
-                    )
-                    SwitchSettingItem(
-                        title = stringResource(R.string.only_latest_backup_t),
-                        description = stringResource(R.string.only_latest_backup_s),
-                        checked = settings.onlyLatestBackup,
-                        onCheckedChange = { onIntent(BackupConfigIntent.SetOnlyLatestBackup(it)) },
                     )
                 }
             }

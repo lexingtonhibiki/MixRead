@@ -8,6 +8,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.google.gson.JsonParser
 import io.legado.app.constant.AppConst
+import io.legado.app.constant.AppLog
 import io.legado.app.constant.AppPattern
 import io.legado.app.data.entities.BookSource
 import io.legado.app.data.entities.BookSourcePart
@@ -25,7 +26,6 @@ import io.legado.app.help.http.decompressed
 import io.legado.app.help.http.newCallResponseBody
 import io.legado.app.help.http.okHttpClient
 import io.legado.app.help.http.text
-import io.legado.app.help.source.SourceHelp
 import io.legado.app.ui.widget.components.importComponents.BaseImportUiState
 import io.legado.app.ui.widget.components.importComponents.ImportItemWrapper
 import io.legado.app.ui.widget.components.importComponents.ImportStatus
@@ -41,7 +41,9 @@ import io.legado.app.utils.isUri
 import io.legado.app.utils.splitNotBlank
 import kotlinx.collections.immutable.toImmutableList
 import kotlinx.collections.immutable.toImmutableSet
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -52,6 +54,13 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+internal fun skipEmptyBookSourceUrls(sources: List<BookSource>): Pair<List<BookSource>, Int> {
+    // Imported Gson fields can be null even when the declared Kotlin property is non-null.
+    val validSources = sources.filterNot { it.bookSourceUrl.isNullOrBlank() }
+    return validSources to (sources.size - validSources.size)
+}
 
 class BookSourceViewModel(
     private val application: Application,
@@ -82,6 +91,8 @@ class BookSourceViewModel(
     private val enabledOverrides = MutableStateFlow<Map<String, Boolean>>(emptyMap())
     private val importState =
         MutableStateFlow<BaseImportUiState<BookSource>>(BaseImportUiState.Idle)
+    private var importPreviewJob: Job? = null
+    private var importPreviewId = 0L
     private val _effects = MutableSharedFlow<BookSourceEffect>(extraBufferCapacity = 16)
     val effects = _effects.asSharedFlow()
 
@@ -312,6 +323,7 @@ class BookSourceViewModel(
 
             BookSourceIntent.CancelCheck -> _effects.tryEmit(BookSourceEffect.CancelCheck)
             is BookSourceIntent.Import -> importSources(intent.text)
+            BookSourceIntent.RestoreBuiltInSource -> restoreBuiltInSource()
             is BookSourceIntent.Export -> exportSources(intent.uri, intent.ids)
             is BookSourceIntent.Upload -> uploadSources(intent.ids)
             is BookSourceIntent.ToggleImportItem -> updateImportItems { items ->
@@ -351,7 +363,10 @@ class BookSourceViewModel(
                 )
             }
 
-            BookSourceIntent.CancelImport -> importState.value = BaseImportUiState.Idle
+            BookSourceIntent.CancelImport -> if (importState.value !is BaseImportUiState.Saving) {
+                importPreviewJob?.cancel()
+                importState.value = BaseImportUiState.Idle
+            }
             BookSourceIntent.SaveImportedSources -> saveImportedSources()
         }
     }
@@ -434,57 +449,86 @@ class BookSourceViewModel(
             items.subList(positions.min(), positions.max() + 1).map { it.id }.toSet()
     }
 
+    private fun restoreBuiltInSource() = launch {
+        val messageId = try {
+            if (repository.restoreBuiltInClassics()) {
+                io.legado.app.R.string.mixread_built_in_source_restore_success
+            } else {
+                io.legado.app.R.string.mixread_built_in_source_restore_existing
+            }
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            AppLog.put("Unable to restore built-in book source", error)
+            io.legado.app.R.string.mixread_built_in_source_restore_failed
+        }
+        _effects.tryEmit(BookSourceEffect.ShowSnackbar(application.getString(messageId)))
+    }
+
     private fun importSources(input: String) {
+        if (importState.value is BaseImportUiState.Saving) return
+        importPreviewJob?.cancel()
+        val previewId = (++importPreviewId).toString()
         importState.value = BaseImportUiState.Loading
-        launch {
-            runCatching {
-                val text = if (input.isAbsUrl()) {
-                    okHttpClient.newCallResponseBody {
-                        if (input.endsWith("#requestWithoutUA")) {
-                            url(input.substringBeforeLast("#requestWithoutUA")); header(
-                                AppConst.UA_NAME,
-                                "null"
+        importPreviewJob = viewModelScope.launch {
+            try {
+                importState.value = withContext(Dispatchers.IO) {
+                    val text = if (input.isAbsUrl()) {
+                        readImportUrl(input)
+                    } else if (input.isUri()) {
+                        input.toUri().inputStream(application).getOrThrow()
+                            .bufferedReader()
+                            .use { it.readText() }
+                    } else input
+                    val (sources, skipped) = skipEmptyBookSourceUrls(parseImportSources(text))
+                    require(sources.isNotEmpty()) {
+                        if (skipped == 0) application.getString(io.legado.app.R.string.book_source_invalid_source)
+                        else application.getString(io.legado.app.R.string.book_source_import_no_valid_url, skipped)
+                    }
+                    if (skipped > 0) AppLog.put("Book source import: skipped $skipped entries with an empty URL")
+                    val existing = repository.findExistingForImport(sources)
+                    val settings = otherSettingsGateway.currentSettings
+                    BaseImportUiState.Success(
+                        source = previewId,
+                        items = sources.map { source ->
+                            val old = existing[source.bookSourceUrl]
+                            val status = when {
+                                old == null -> ImportStatus.New
+                                source.lastUpdateTime > old.lastUpdateTime -> ImportStatus.Update
+                                else -> ImportStatus.Existing
+                            }
+                            ImportItemWrapper(
+                                data = source,
+                                oldData = old,
+                                isSelected = status != ImportStatus.Existing,
+                                status = status,
                             )
-                        } else url(input)
-                    }.decompressed().text("utf-8")
-                } else if (input.isUri()) {
-                    input.toUri().inputStream(application).getOrThrow()
-                        .bufferedReader()
-                        .use { it.readText() }
-                } else input
-                val sources = parseImportSources(text)
-                val settings = otherSettingsGateway.currentSettings
-                BaseImportUiState.Success(
-                    source = input,
-                    items = sources.map { source ->
-                        val old = repository.getBookSource(source.bookSourceUrl)
-                        val status = when {
-                            old == null -> ImportStatus.New
-                            source.lastUpdateTime > old.lastUpdateTime -> ImportStatus.Update
-                            else -> ImportStatus.Existing
-                        }
-                        ImportItemWrapper(
-                            data = source,
-                            oldData = old,
-                            isSelected = status != ImportStatus.Existing,
-                            status = status,
-                        )
-                    },
-                    keepOriginalName = settings.importKeepName,
-                    keepOriginalGroup = settings.importKeepGroup,
-                    keepOriginalEnable = settings.importKeepEnable,
-                )
-            }.onSuccess { importState.value = it }
-                .onFailure {
-                    importState.value = BaseImportUiState.Error(
-                        it.localizedMessage
-                            ?: application.getString(io.legado.app.R.string.book_source_import_failed)
+                        },
+                        keepOriginalName = settings.importKeepName,
+                        keepOriginalGroup = settings.importKeepGroup,
+                        keepOriginalEnable = settings.importKeepEnable,
+                        skippedEmptyUrls = skipped,
                     )
                 }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                importState.value = BaseImportUiState.Error(
+                    error.localizedMessage ?: application.getString(io.legado.app.R.string.book_source_import_failed),
+                )
+            }
         }
     }
 
-    private suspend fun parseImportSources(text: String): List<BookSource> {
+    private suspend fun readImportUrl(input: String): String = okHttpClient.newCallResponseBody {
+        if (input.endsWith("#requestWithoutUA")) {
+            url(input.substringBeforeLast("#requestWithoutUA"))
+            header(AppConst.UA_NAME, "null")
+        } else url(input)
+    }.decompressed().text("utf-8")
+
+    private suspend fun parseImportSources(input: String): List<BookSource> {
+        val text = input.trim().removePrefix("\uFEFF").trimStart()
         val sources = when {
             text.isJsonArray() -> GSON.fromJsonArray<BookSource>(text).getOrThrow()
             text.isJsonObject() -> {
@@ -492,24 +536,12 @@ class BookSourceViewModel(
                 val sourceUrls = objectValue.getAsJsonArray("sourceUrls")
                 if (sourceUrls != null) {
                     sourceUrls.flatMap { element ->
-                        val url = element.asString
-                        val sourceText = okHttpClient.newCallResponseBody {
-                            if (url.endsWith("#requestWithoutUA")) {
-                                url(url.substringBeforeLast("#requestWithoutUA")); header(
-                                    AppConst.UA_NAME,
-                                    "null"
-                                )
-                            } else url(url)
-                        }.decompressed().text("utf-8")
-                        parseImportSources(sourceText)
+                        parseImportSources(readImportUrl(element.asString))
                     }
                 } else listOf(GSON.fromJsonObject<BookSource>(text).getOrThrow())
             }
 
             else -> error(application.getString(io.legado.app.R.string.invalid_format))
-        }
-        require(sources.all { it.bookSourceUrl.isNotBlank() }) {
-            application.getString(io.legado.app.R.string.book_source_invalid_source)
         }
         return sources
     }
@@ -547,38 +579,53 @@ class BookSourceViewModel(
 
     private fun saveImportedSources() {
         val state = importState.value as? BaseImportUiState.Success<BookSource> ?: return
-        launch {
-            val sources = state.items.filter { it.isSelected }.map { wrapper ->
-                wrapper.data.copy().apply {
-                    wrapper.oldData?.let { old ->
-                        if (state.keepOriginalName) bookSourceName = old.bookSourceName
-                        if (state.keepOriginalGroup) bookSourceGroup = old.bookSourceGroup
-                        if (state.keepOriginalEnable) {
-                            enabled = old.enabled
-                            enabledExplore = old.enabledExplore
+        if (state.items.none { it.isSelected }) return
+        importState.value = BaseImportUiState.Saving
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    val sources = state.items.asSequence().filter { it.isSelected }.map { wrapper ->
+                        wrapper.data.copy().apply {
+                            wrapper.oldData?.let { old ->
+                                if (state.keepOriginalName) bookSourceName = old.bookSourceName
+                                if (state.keepOriginalGroup) bookSourceGroup = old.bookSourceGroup
+                                if (state.keepOriginalEnable) {
+                                    enabled = old.enabled
+                                    enabledExplore = old.enabledExplore
+                                }
+                                customOrder = old.customOrder
+                            }
+                            state.customGroup?.let { group ->
+                                bookSourceGroup = if (state.isAddGroup) {
+                                    linkedSetOf<String>().apply {
+                                        bookSourceGroup?.splitNotBlank(AppPattern.splitGroupRegex)
+                                            ?.let(::addAll)
+                                        add(group)
+                                    }.joinToString(",")
+                                } else group
+                            }
                         }
-                        customOrder = old.customOrder
-                    }
-                    state.customGroup?.let { group ->
-                        bookSourceGroup = if (state.isAddGroup) {
-                            linkedSetOf<String>().apply {
-                                bookSourceGroup?.splitNotBlank(AppPattern.splitGroupRegex)
-                                    ?.let(::addAll)
-                                add(group)
-                            }.joinToString(",")
-                        } else group
-                    }
+                    }.toList()
+                    repository.importSources(sources)
+                    ContentProcessor.upReplaceRules()
                 }
-            }
-            SourceHelp.insertBookSource(*sources.toTypedArray())
-            ContentProcessor.upReplaceRules()
-            importState.value = BaseImportUiState.Idle
-            _effects.tryEmit(BookSourceEffect.ImportFinished)
-            _effects.tryEmit(
-                BookSourceEffect.ShowSnackbar(
-                    application.getString(io.legado.app.R.string.book_source_import_success)
+                importState.value = BaseImportUiState.Idle
+                _effects.tryEmit(BookSourceEffect.ImportFinished)
+                _effects.tryEmit(
+                    BookSourceEffect.ShowSnackbar(
+                        if (state.skippedEmptyUrls > 0) {
+                            application.getString(io.legado.app.R.string.book_source_import_success_with_skipped, state.skippedEmptyUrls)
+                        } else application.getString(io.legado.app.R.string.book_source_import_success)
+                    )
                 )
-            )
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                AppLog.put("Unable to save imported book sources", error)
+                importState.value = BaseImportUiState.Error(
+                    error.localizedMessage ?: application.getString(io.legado.app.R.string.book_source_import_failed),
+                )
+            }
         }
     }
 

@@ -12,6 +12,7 @@ import io.legado.app.help.config.ThemeConfigStore
 import io.legado.app.help.config.ReadBookConfig
 import io.legado.app.help.coroutine.Coroutine
 import io.legado.app.model.BookCover
+import io.legado.app.model.webBook.WikisourceClassics
 import io.legado.app.utils.GSON
 import io.legado.app.utils.fromJsonArray
 import io.legado.app.utils.fromJsonObject
@@ -21,7 +22,17 @@ import java.io.File
 
 object DefaultData {
 
+    private const val classicsInstalled = "mixReadClassicsInstalled"
+
     fun upVersion() {
+        if (!LocalConfig.getBoolean(classicsInstalled, false)) {
+            Coroutine.async {
+                appDb.bookSourceDao.appendIfAbsent(WikisourceClassics.newSource())
+                check(LocalConfig.edit().putBoolean(classicsInstalled, true).commit())
+            }.onError {
+                it.printOnDebug()
+            }
+        }
         if (LocalConfig.versionCode < AppConst.appInfo.versionCode) {
             Coroutine.async {
                 if (LocalConfig.needUpHttpTTS) {

@@ -7,6 +7,7 @@ import io.legado.app.data.entities.BookSource
 import io.legado.app.data.entities.BookSourcePart
 import io.legado.app.data.entities.SearchBook
 import io.legado.app.exception.NoStackTraceException
+import io.legado.app.help.book.BookHelp
 import io.legado.app.help.book.addType
 import io.legado.app.help.book.removeAllBookType
 import io.legado.app.help.coroutine.Coroutine
@@ -55,6 +56,9 @@ object WebBook {
         shouldBreak: ((size: Int) -> Boolean)? = null
     ): ArrayList<SearchBook> {
         val searchUrl = bookSource.searchUrl
+        if (WikisourceClassics.isCatalog(bookSource, searchUrl)) {
+            return WikisourceClassics.findBooks(bookSource, key, page, filter, shouldBreak)
+        }
         if (searchUrl.isNullOrBlank()) {
             throw NoStackTraceException("搜索url不能为空")
         }
@@ -112,6 +116,9 @@ object WebBook {
         key: String? = null,
         isSearch: Boolean = false,
     ): ArrayList<SearchBook> {
+        if (WikisourceClassics.isCatalog(bookSource, url)) {
+            return WikisourceClassics.findBooks(bookSource, key.orEmpty(), page)
+        }
         val analyzeUrl = AnalyzeUrl(
             mUrl = url,
             key = key,
@@ -248,6 +255,7 @@ object WebBook {
             book.removeAllBookType()
             book.addType(bookSource.getBookType())
         }
+        if (WikisourceClassics.fillBookInfo(bookSource, book)) return book
         if (!book.infoHtml.isNullOrEmpty()) {
             BookInfo.analyzeBookInfo(
                 bookSource = bookSource,
@@ -324,6 +332,9 @@ object WebBook {
             book.addType(bookSource.getBookType())
         }
         return kotlin.runCatching {
+            WikisourceClassics.chapters(bookSource, book)?.let {
+                return@runCatching BookChapterList.finishChapterList(book, it)
+            }
             if (runPerJs) {
                 runPreUpdateJs(bookSource, book).getOrThrow()
             }
@@ -397,6 +408,11 @@ object WebBook {
         nextChapterUrl: String? = null,
         needSave: Boolean = true
     ): String {
+        if (WikisourceClassics.ownsBook(bookSource, book.bookUrl)) {
+            val text = WikisourceClassics.readChapter(bookSource, bookChapter)
+            if (needSave) BookHelp.saveContent(bookSource, book, bookChapter, text)
+            return text
+        }
         if (bookSource.getContentRule().content.isNullOrEmpty()) {
             Debug.log(bookSource.bookSourceUrl, "⇒正文规则为空,使用章节链接:${bookChapter.url}")
             return bookChapter.url
@@ -429,11 +445,9 @@ object WebBook {
                 jsStr = bookSource.getContentRule().webJs,
                 sourceRegex = bookSource.getContentRule().sourceRegex
             )
-            //检测书源是否已登录
-            bookSource.loginCheckJs?.let { checkJs ->
-                if (checkJs.isNotBlank()) {
-                    res = analyzeUrl.evalJS(checkJs, result = res) as StrResponse
-                }
+            val checkJs = bookSource.loginCheckJs
+            if (!checkJs.isNullOrBlank()) {
+                res = analyzeUrl.evalJS(checkJs, result = res) as StrResponse
             }
             checkRedirect(bookSource, res)
             BookContent.analyzeContent(

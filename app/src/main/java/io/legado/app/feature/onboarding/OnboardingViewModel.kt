@@ -74,7 +74,10 @@ class OnboardingViewModel(
     }
 
     fun onIntent(intent: OnboardingIntent) {
+        if (_uiState.value.isComplete) return
         when (intent) {
+            OnboardingIntent.Agree -> agree(setUp = false)
+            OnboardingIntent.AgreeAndSetUp -> agree(setUp = true)
             OnboardingIntent.Next -> nextPage()
             OnboardingIntent.Prev -> previousPage()
             is OnboardingIntent.UpdateWebDavUrl ->
@@ -132,15 +135,21 @@ class OnboardingViewModel(
         }
     }
 
-    private fun nextPage() {
-        val state = _uiState.value
-        if (state.page == 0) {
-            LocalConfig.privacyPolicyOk = true
+    private fun agree(setUp: Boolean) {
+        if (_uiState.value.page != 0) return
+        LocalConfig.privacyPolicyOk = true
+        _uiState.update {
+            if (setUp) it.copy(page = 1) else it.copy(isComplete = true)
         }
-        if (state.page >= state.pageCount - 1) {
-            _effects.tryEmit(OnboardingEffect.NavigateHome)
-        } else {
-            _uiState.update { it.copy(page = it.page + 1) }
+    }
+
+    private fun nextPage() {
+        _uiState.update {
+            when {
+                it.page == 0 -> it
+                it.page >= it.pageCount - 1 -> it.copy(isComplete = true)
+                else -> it.copy(page = it.page + 1)
+            }
         }
     }
 

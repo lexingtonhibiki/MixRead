@@ -223,6 +223,20 @@ class ReaderPageNavigatorTest {
     }
 
     @Test
+    fun adjacentPagesKeepNumericOrderAndOriginalPositionsPastOneHundred() {
+        val pages = (0..105).map { page(index = it, start = it * 20, chapterIndex = 4) }
+        var index = 0
+        val visited = mutableListOf<Int>()
+        repeat(pages.size) {
+            val window = ReaderPageNavigator.window(pages, index)
+            visited += window.current!!.id.pageIndex
+            assertEquals(index, ReaderPageNavigator.locate(pages, 4, index * 20))
+            if (index < pages.lastIndex) index = ReaderPageNavigator.move(pages, index, 1).pageIndex
+        }
+        assertEquals((0..105).toList(), visited)
+    }
+
+    @Test
     fun windowAndMovementRemainContinuousAcrossChapterBoundary() {
         val pages = listOf(
             page(index = 0, start = 20, chapterIndex = 3),

@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="mixread_language_choices">
+        <item>跟隨系統</item>
+        <item>简体中文</item>
+        <item>繁體中文</item>
+        <item>English</item>
+    </string-array>
+    <string name="mixread_speech_slow">慢速（0.7×）</string>
+    <string name="mixread_speech_normal">一般（1.0×）</string>
+    <string name="mixread_speech_fast">快速（1.5×）</string>
+    <string name="mixread_speech_custom">自訂（%1$s×）</string>
+    <string name="mixread_system_engine">預設朗讀引擎</string>
+    <string name="mixread_system_engine_summary">選擇已安裝的系統引擎。個別書籍可使用自己的設定。切換引擎時會停止朗讀，音色可在下方管理。</string>
+    <string name="mixread_speech_other_engine">其他或無法使用的引擎</string>
+    <string name="cast_bgm_master_volume">背景音樂總音量</string>
+    <string name="capsule_auto_collapse">自動收合膠囊</string>
+    <string name="capsule_auto_collapse_summary">3 秒未操作後收合成迷你膠囊</string>
+    <string name="read_aloud_player_background">播放器背景</string>
+    <string name="read_aloud_bg_solid">純色</string>
+    <string name="read_aloud_bg_blur">模糊</string>
+    <string name="read_aloud_bg_flowing_light">流光</string>
+    <string name="read_aloud_bg_transparent">透明</string>
+    <string name="capsule_style_title">朗讀膠囊樣式</string>
+    <string name="capsule_style_hub_summary">調整正文中膠囊的圓角、背景與頭像位置</string>
+</resources>

@@ -2,14 +2,17 @@ package io.legado.app.service
 
 import android.app.Application
 import android.app.PendingIntent
+import android.os.Looper
 import io.legado.app.data.appDb
 import io.legado.app.data.entities.Book
 import io.legado.app.domain.gateway.ReadAloudSettingsGateway
 import io.legado.app.domain.model.settings.ReadAloudSettings
+import io.legado.app.domain.model.settings.ReadAloudTimerMode
 import io.legado.app.feature.reader.core.readaloud.ReaderReadAloudChapter
 import io.legado.app.model.ReadAloudSessionStore
 import io.legado.app.model.ReadBook
 import io.legado.app.support.InMemoryAppDatabaseFixture
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -38,6 +41,7 @@ class ReadAloudChapterStopProgressTest {
     private lateinit var book: Book
     private lateinit var databaseFixture: InMemoryAppDatabaseFixture
     private val sessionStore = ReadAloudSessionStore()
+    private val timerSettings = TestReadAloudSettingsGateway()
     private var renderCount = 0
 
     @Before
@@ -47,7 +51,7 @@ class ReadAloudChapterStopProgressTest {
         startKoin {
             modules(module {
                 single { sessionStore }
-                single<ReadAloudSettingsGateway> { TestReadAloudSettingsGateway() }
+                single<ReadAloudSettingsGateway> { timerSettings }
             })
         }
         setServiceFlag("isRun", false)
@@ -138,6 +142,29 @@ class ReadAloudChapterStopProgressTest {
     }
 
     @Test
+    fun chapterTimerStopsServiceAfterPersistingConsumedQuota() {
+        val writeGate = CompletableDeferred<Unit>()
+        timerSettings.writeGate = writeGate
+        timerSettings.settings.value = ReadAloudSettings(
+            timerMode = ReadAloudTimerMode.Chapter.storageValue,
+            timerChapters = 1,
+        )
+        setTimerField("chapterQuota", 1)
+
+        service.finishChapter()
+        assertFalse(BaseReadAloudService.isRun)
+        assertFalse(Shadows.shadowOf(service).isStoppedBySelf)
+        assertEquals(1, timerSettings.currentSettings.timerChapters)
+
+        writeGate.complete(Unit)
+        Shadows.shadowOf(Looper.getMainLooper()).idle()
+        awaitProgressSave()
+
+        assertEquals(0, timerSettings.currentSettings.timerChapters)
+        assertStoppedAtChapterEnd()
+    }
+
+    @Test
     fun detachedReaderKeepsItsManuallySelectedPositionWhenTimerStops() {
         sessionStore.detachReadAloudFollow()
         setTimerField("finishChapterAtIndex", 5)
@@ -210,8 +237,15 @@ class ReadAloudChapterStopProgressTest {
     private class TestReadAloudSettingsGateway : ReadAloudSettingsGateway {
         override val settings = MutableStateFlow(ReadAloudSettings())
         override val currentSettings get() = settings.value
+        var writeGate: CompletableDeferred<Unit>? = null
+
         override suspend fun update(transform: (ReadAloudSettings) -> ReadAloudSettings) {
             settings.value = transform(settings.value)
+        }
+
+        override suspend fun updateAndAwait(transform: (ReadAloudSettings) -> ReadAloudSettings) {
+            writeGate?.await()
+            update(transform)
         }
     }
 }

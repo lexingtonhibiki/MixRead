@@ -11,6 +11,7 @@ import io.legado.app.domain.model.readaloud.ReadAloudSplitSymbol
 import io.legado.app.domain.model.settings.ReadAloudSettings
 import io.legado.app.domain.model.settings.ReadAloudTimerMode
 import io.legado.app.domain.model.settings.ReadSettings
+import io.legado.app.domain.model.readaloud.TtsEngineDescriptor
 import io.legado.app.help.config.AppConfigStore
 import io.legado.app.help.config.compatDsInt
 import io.legado.app.service.BaseReadAloudService
@@ -22,8 +23,10 @@ import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch
 
 class ReadAloudPlayerViewModel(
@@ -33,6 +36,16 @@ class ReadAloudPlayerViewModel(
 ) : ViewModel() {
 
     private val activeSheet = MutableStateFlow<ReadAloudPlayerSheet?>(null)
+    private val _systemTtsEngines = MutableStateFlow<List<TtsEngineDescriptor>>(emptyList())
+    val systemTtsEngines = _systemTtsEngines.asStateFlow()
+
+    fun loadSystemTtsEngines() {
+        viewModelScope.launch { _systemTtsEngines.value = coordinator.systemTtsEngines() }
+    }
+
+    fun selectSystemTtsEngine(id: String, label: String) {
+        viewModelScope.launch { coordinator.selectSystemTtsEngine(id, label) }
+    }
 
     /**
      * 朗读设置快照。
@@ -88,14 +101,14 @@ class ReadAloudPlayerViewModel(
             is ReadAloudPlayerIntent.SetSpeed -> viewModelScope.launch {
                 coordinator.setSpeed(intent.value)
             }
-            is ReadAloudPlayerIntent.SetTimer -> viewModelScope.launch {
+            is ReadAloudPlayerIntent.SetTimer -> viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
                 coordinator.setTimer(intent.minutes)
             }
-            is ReadAloudPlayerIntent.SetTimerMode -> viewModelScope.launch {
+            is ReadAloudPlayerIntent.SetTimerMode -> viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
                 coordinator.setTimerMode(ReadAloudTimerMode.fromStorage(intent.value))
             }
 
-            is ReadAloudPlayerIntent.SetTimerChapters -> viewModelScope.launch {
+            is ReadAloudPlayerIntent.SetTimerChapters -> viewModelScope.launch(start = CoroutineStart.UNDISPATCHED) {
                 coordinator.setTimerChapters(intent.value)
             }
             is ReadAloudPlayerIntent.SetFinishCurrentChapterAfterTimer ->
@@ -199,6 +212,10 @@ class ReadAloudPlayerViewModel(
                 }
             }
         }
+    }
+
+    fun setFollowSystemSpeechRate(value: Boolean) {
+        viewModelScope.launch { coordinator.setFollowSystemSpeechRate(value) }
     }
 
     internal fun resetCapsulePosition() {
@@ -326,6 +343,9 @@ private fun toReadAloudSettingsUiState(
     readAloudContentSplitSymbols = aloud.contentSplitSymbols,
     preDownloadNum = read.preDownloadNum,
     preSynthesisConcurrency = aloud.ttsPreSynthesisConcurrency,
+    readAloudTtsFollowSys = aloud.ttsFollowSys,
+    readAloudTtsSpeechRate = aloud.ttsSpeechRate,
+    ttsEngine = aloud.ttsEngine,
     readAloudParagraphInterval = aloud.ttsParagraphInterval,
     audioCacheCleanTime = aloud.audioCacheCleanTime,
 )

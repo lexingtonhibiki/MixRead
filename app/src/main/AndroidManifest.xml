@@ -31,8 +31,8 @@
 
     <application
         android:name=".App"
-        android:allowBackup="true"
-        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="false"
+        android:icon="@drawable/mixread_icon"
         android:label="${app_name}"
         android:networkSecurityConfig="@xml/network_security_config"
         android:requestLegacyExternalStorage="true"
@@ -51,7 +51,7 @@
             android:enabled="false"
             android:configChanges="locale|layoutDirection|uiMode|screenLayout"
             android:exported="true"
-            android:icon="@mipmap/launcherw">
+            android:icon="@drawable/mixread_icon">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />

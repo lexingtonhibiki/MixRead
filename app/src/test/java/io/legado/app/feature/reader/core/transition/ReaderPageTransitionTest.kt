@@ -173,7 +173,7 @@ class ReaderPageTransitionTest {
 
     @Test
     fun `all legacy page animation values map to their Canvas modes`() {
-        assertEquals(ReaderTransitionMode.COVER, ReaderTransitionMode.fromPageAnim(PageAnim.coverPageAnim))
+        assertEquals(ReaderTransitionMode.SLIDE, ReaderTransitionMode.fromPageAnim(PageAnim.coverPageAnim))
         assertEquals(ReaderTransitionMode.SLIDE, ReaderTransitionMode.fromPageAnim(PageAnim.slidePageAnim))
         assertEquals(ReaderTransitionMode.SIMULATION, ReaderTransitionMode.fromPageAnim(PageAnim.simulationPageAnim))
         assertEquals(ReaderTransitionMode.SCROLL, ReaderTransitionMode.fromPageAnim(PageAnim.scrollPageAnim))

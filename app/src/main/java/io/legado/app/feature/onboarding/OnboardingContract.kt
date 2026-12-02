@@ -5,7 +5,7 @@ import io.legado.app.domain.model.settings.ThemeSettings
 import kotlinx.collections.immutable.ImmutableList
 
 /**
- * 欢迎引导流程（隐私 → WebDav → 书籍文件夹 → 主题）的 Compose 契约。
+ * 欢迎引导流程（隐私，随后可选备份恢复、书籍文件夹与主题）的 Compose 契约。
  * 页面文案见 strings.xml 的 onboarding_* 资源。
  */
 @Stable
@@ -24,10 +24,13 @@ data class OnboardingUiState(
     val busyText: String? = null,
     val backupNames: ImmutableList<String>? = null,
     val restoreErrorMessage: String? = null,
+    val isComplete: Boolean = false,
 )
 
 /** 用户动作；与 Android Intent 无关，命名见 skill 约定。 */
 sealed interface OnboardingIntent {
+    data object Agree : OnboardingIntent
+    data object AgreeAndSetUp : OnboardingIntent
     data object Next : OnboardingIntent
     data object Prev : OnboardingIntent
     data class UpdateWebDavUrl(val value: String) : OnboardingIntent
@@ -51,8 +54,6 @@ sealed interface OnboardingIntent {
 }
 
 sealed interface OnboardingEffect {
-    data object NavigateHome : OnboardingEffect
-
     /** 首页按返回键：直接结束引导（不进入主界面），保持旧行为 */
     data object Finish : OnboardingEffect
     data object OpenBookFolderPicker : OnboardingEffect

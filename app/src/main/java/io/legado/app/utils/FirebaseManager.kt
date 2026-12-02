@@ -1,6 +1,7 @@
 package io.legado.app.utils
 
 import android.content.Context
+import io.legado.app.BuildConfig
 import com.google.firebase.FirebaseApp
 import com.google.firebase.analytics.FirebaseAnalytics
 import io.legado.app.domain.gateway.OtherSettingsGateway
@@ -12,7 +13,7 @@ object FirebaseManager {
         get() = GlobalContext.get().get<OtherSettingsGateway>()
 
     val isEnabled: Boolean
-        get() = otherSettingsGateway.currentSettings.firebaseEnable
+        get() = BuildConfig.MIXREAD_ANALYTICS_SUPPORTED && otherSettingsGateway.currentSettings.firebaseEnable
 
     fun init(context: Context) {
         applyState(context, isEnabled)
@@ -23,6 +24,7 @@ object FirebaseManager {
     }
 
     private fun applyState(context: Context, enabled: Boolean) {
+        if (!BuildConfig.MIXREAD_ANALYTICS_SUPPORTED) return
         if (enabled) {
             if (FirebaseApp.getApps(context).isEmpty()) {
                 FirebaseApp.initializeApp(context)

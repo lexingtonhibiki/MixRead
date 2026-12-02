@@ -39,6 +39,7 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.ToggleButton
 import androidx.compose.material3.ToggleButtonDefaults
@@ -55,11 +56,14 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.constraintlayout.compose.ConstraintLayout
 import io.legado.app.R
+import io.legado.app.domain.model.settings.MixReadAppearance
 import io.legado.app.domain.model.settings.ThemeSettings
 import io.legado.app.domain.model.settings.isEyeProtectionConfigured
 import io.legado.app.ui.theme.LegadoTheme
@@ -72,8 +76,6 @@ import io.legado.app.ui.widget.components.FontSelectSheet
 import io.legado.app.ui.widget.components.SplicedColumnGroup
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
-import io.legado.app.ui.widget.components.button.series.SmallPlainButton
-import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.dialog.ColorPickerSheet
 import io.legado.app.ui.widget.components.dialog.TimePickerDialog
 import io.legado.app.ui.widget.components.icon.AppIcons
@@ -130,8 +132,9 @@ fun ThemeConfigScreen(
                     ThemeResolver.isMiuixEngine(composeEngine)
                 }
                 val isDarkTheme = LegadoTheme.isDark
+                val appearance = MixReadAppearance.fromValue(theme.appTheme)
 
-                if (!isMiuixEngine) {
+                if (!isMiuixEngine && appearance == null) {
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         modifier = Modifier.fillMaxWidth()
@@ -152,37 +155,16 @@ fun ThemeConfigScreen(
 
                 val themeItems = stringArrayResource(R.array.themes_item)
                 val themeValues = stringArrayResource(R.array.themes_value)
-                val themes = remember(themeItems, themeValues) {
-                    themeItems.zip(themeValues).toList()
+                val themes = themeItems.zip(themeValues) + MixReadAppearance.entries.map { preset ->
+                    stringResource(preset.titleRes()) to preset.value
                 }
-
-                AnimatedVisibility(visible = theme.showRefactorTip) {
-                    GlassCard(
-                        cornerRadius = 16.dp,
-                        modifier = Modifier.padding(bottom = 16.dp)
-                    ) {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            modifier = Modifier.padding(16.dp)
-                        ) {
-                            AppText(
-                                text = "仍有部分界面未用Compose重构，这些界面会与大部分界面有较大差异。",
-                                style = LegadoTheme.typography.labelLargeEmphasized,
-                                modifier = Modifier.weight(1f)
-                            )
-                            SmallPlainButton(
-                                icon = AppIcons.Close,
-                                contentDescription = stringResource(R.string.close),
-                                onClick = {
-                                    onIntent(ThemeConfigIntent.DismissRefactorTip)
-                                }
-                            )
-                        }
-                    }
-                }
-
 
                 SplicedColumnGroup(title = stringResource(R.string.theme)) {
+                    MixReadAppearanceOptions(
+                        appearance = appearance,
+                        darkTheme = isDarkTheme,
+                        onSelect = { onIntent(ThemeConfigIntent.SelectTheme(it.value)) },
+                    )
                     if (isMiuixEngine) {
                         DropdownListSettingItem(
                             title = stringResource(R.string.theme_mode),
@@ -205,7 +187,7 @@ fun ThemeConfigScreen(
                             }
                         )
 
-                        if (theme.useMiuixMonet) {
+                        if (theme.useMiuixMonet || appearance != null) {
                             val visibleThemes = themes.filter { (_, value) ->
                                 value != "4" || state.showEInkTheme
                             }
@@ -945,6 +927,70 @@ fun ThemeConfigScreen(
         emptyText = stringResource(R.string.theme_config_no_font_files),
     )
 
+}
+
+@Composable
+private fun MixReadAppearanceOptions(
+    appearance: MixReadAppearance?,
+    darkTheme: Boolean,
+    onSelect: (MixReadAppearance) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        for (preset in MixReadAppearance.entries) {
+            val palette = preset.palette(darkTheme)
+            val accent = Color(palette.accent)
+            val chosen = appearance == preset
+            val family = when (preset) {
+                MixReadAppearance.XuanPaper -> FontFamily.Serif
+                MixReadAppearance.Terminal -> FontFamily.Monospace
+            }
+            Surface(
+                onClick = { onSelect(preset) },
+                modifier = Modifier.weight(1f).semantics {
+                    role = Role.RadioButton
+                    selected = chosen
+                },
+                shape = RoundedCornerShape(14.dp),
+                color = Color(palette.background),
+                contentColor = Color(palette.ink),
+                border = BorderStroke(if (chosen) 2.dp else 1.dp, if (chosen) accent else Color(palette.outline)),
+            ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    ) {
+                        AppText(
+                            text = stringResource(preset.titleRes()),
+                            color = accent,
+                            style = LegadoTheme.typography.titleSmall.copy(fontFamily = family),
+                            modifier = Modifier.weight(1f),
+                        )
+                        if (chosen) {
+                            Icon(Icons.Default.Check, null, Modifier.size(16.dp), tint = accent)
+                        }
+                    }
+                    AppText(
+                        text = stringResource(R.string.mixread_theme_excerpt),
+                        color = Color(palette.ink),
+                        style = LegadoTheme.typography.bodySmall.copy(fontFamily = family),
+                    )
+                }
+            }
+        }
+    }
+}
+
+private fun MixReadAppearance.titleRes(): Int = when (this) {
+    MixReadAppearance.XuanPaper -> R.string.mixread_theme_xuan_paper
+    MixReadAppearance.Terminal -> R.string.mixread_theme_terminal
 }
 
 @Composable

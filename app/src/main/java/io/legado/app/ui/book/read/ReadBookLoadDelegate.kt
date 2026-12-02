@@ -32,7 +32,9 @@ import io.legado.app.service.BaseReadAloudService
 import io.legado.app.utils.mapParallelSafe
 import io.legado.app.utils.postEvent
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.collect
@@ -43,6 +45,7 @@ import kotlinx.coroutines.flow.onEmpty
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.take
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import java.io.FileNotFoundException
 import kotlin.coroutines.coroutineContext
 
@@ -72,6 +75,7 @@ class ReadBookLoadDelegate(
 ) {
 
     interface Host {
+        fun onSourceBookCommitted(bookUrl: String)
         /** 刚 initData 完的一次性标记：此时不再弹进度冲突确认。 */
         var justInitData: Boolean
 
@@ -143,21 +147,42 @@ class ReadBookLoadDelegate(
             success?.invoke()
         }.onError {
             val msg = "初始化数据失败\n${it.localizedMessage}"
-            ReadBook.upMsg(msg)
+            ReadBook.upLoadFailure(msg)
             AppLog.put(msg, it)
         }
     }
 
+    fun refreshCurrentChapter(forceDownload: Boolean = true) {
+        val book = ReadBook.book ?: return
+        val bookUrl = book.bookUrl
+        val index = ReadBook.durChapterIndex
+        val entry = if (forceDownload) "refresh" else "retry"
+        Coroutine.async(scope, Dispatchers.IO, start = CoroutineStart.LAZY) {
+            val chapter = bookRepository.getChapter(bookUrl, index)
+            if (!ReadBook.isCurrentBook(bookUrl) || ReadBook.durChapterIndex != index) return@async
+            if (chapter == null) {
+                initBook(ReadBook.book ?: return@async, entry)
+            } else {
+                ReadBook.loadContent(index, forceDownload = forceDownload, entry = entry)
+            }
+        }.onError {
+            if (ReadBook.isCurrentBook(bookUrl) && ReadBook.durChapterIndex == index) {
+                ReadBook.upLoadFailure(context.getString(R.string.error_load_msg, it.localizedMessage.orEmpty()))
+            }
+        }.start()
+    }
+
     /** 换书/重装目录后重走开书流程。VM 的「模拟阅读切换」和目录权限回来后也调它。 */
-    suspend fun initBook(book: Book) = ReaderPerfTrace.suspendSection("open.book") {
+    suspend fun initBook(book: Book, entry: String = "open") = ReaderPerfTrace.suspendSection("open.book") {
         val isSameBook = ReadBook.book?.bookUrl == book.bookUrl
         if (isSameBook) {
             ReadBook.upData(book)
         } else {
             ReadBook.resetData(book)
         }
+        ReadBook.upMsg(null)
         host.setInitFinish()
-        if (!book.isLocal && book.tocUrl.isEmpty() && !loadBookInfo(book)) {
+        if (!book.isLocal && ReadBook.chapterSize == 0 && book.tocUrl.isEmpty() && !loadBookInfo(book)) {
             return@suspendSection
         }
         if (book.isLocal && !checkLocalBookFileExist(book)) {
@@ -170,7 +195,7 @@ class ReadBookLoadDelegate(
         host.checkReadRecordAlias(book)
 
         if (!isSameBook) {
-            ReadBook.loadInitialContent(resetPageOffset = true) {
+            ReadBook.loadInitialContent(resetPageOffset = true, entry = entry) {
                 ReadBook.bookSource?.let {
                     SourceCallBack.callBackBook(
                         SourceCallBack.START_READ,
@@ -181,7 +206,7 @@ class ReadBookLoadDelegate(
                 }
             }
         } else {
-            ReadBook.loadOrUpContent {
+                ReadBook.loadOrUpContent(entry = entry) {
                 ReadBook.bookSource?.let {
                     SourceCallBack.callBackBook(
                         SourceCallBack.START_READ,
@@ -212,7 +237,7 @@ class ReadBookLoadDelegate(
             LocalBook.getBookInputStream(book)
             return true
         } catch (e: Throwable) {
-            ReadBook.upMsg("打开本地书籍出错: ${e.localizedMessage}")
+            ReadBook.upLoadFailure("打开本地书籍出错: ${e.localizedMessage}")
             if (e is SecurityException || e is FileNotFoundException) {
                 host.requestBooksDirPicker(reloadChapterList = false)
             }
@@ -223,11 +248,15 @@ class ReadBookLoadDelegate(
     private suspend fun loadBookInfo(book: Book): Boolean {
         val source = ReadBook.bookSource ?: return true
         try {
-            WebBook.getBookInfoAwait(source, book, canReName = false)
+            withTimeout(SOURCE_LOAD_TIMEOUT_MS) {
+                WebBook.getBookInfoAwait(source, book, canReName = false)
+            }
             return true
         } catch (e: Throwable) {
             coroutineContext.ensureActive()
-            ReadBook.upMsg("详情页出错: ${e.localizedMessage}")
+            if (ReadBook.isCurrentBook(book.bookUrl)) {
+                ReadBook.upLoadFailure(sourceLoadError(e, "详情页出错: ${e.localizedMessage}"))
+            }
             return false
         }
     }
@@ -254,41 +283,60 @@ class ReadBookLoadDelegate(
                     is SecurityException, is FileNotFoundException -> {
                         // 只弹目录选择时阅读页会一直停在占位页、看不出原因；把失败原因也写成
                         // 消息，用户重选目录并重载成功后由 initBook 的 upMsg(null) 清掉。
-                        ReadBook.upMsg(
+                        ReadBook.upLoadFailure(
                             context.getString(R.string.error_load_msg, it.localizedMessage)
                         )
                         host.requestBooksDirPicker(reloadChapterList = true)
                     }
                     else -> {
                         AppLog.put("LoadTocError:${it.localizedMessage}", it)
-                        ReadBook.upMsg("LoadTocError:${it.localizedMessage}")
+                        ReadBook.upLoadFailure("LoadTocError:${it.localizedMessage}")
                     }
                 }
                 return false
             }
         } else {
-            ReadBook.bookSource?.let {
-                val oldBook = book.copy()
-                WebBook.getChapterListAwait(it, book, true)
+            ReadBook.bookSource?.let { source ->
+                val updatedBook = book.copy().also {
+                    it.infoHtml = book.infoHtml
+                    it.tocHtml = book.tocHtml
+                }
+                val result = try {
+                    withTimeout(SOURCE_LOAD_TIMEOUT_MS) {
+                        WebBook.getChapterListAwait(source, updatedBook, true)
+                    }
+                } catch (error: TimeoutCancellationException) {
+                    Result.failure(error)
+                }
+                result.mapCatching {
+                    if (it.isEmpty()) throw NoStackTraceException("目录为空")
+                    it
+                }
                     .onSuccess { cList ->
-                        if (oldBook.bookUrl == book.bookUrl) {
-                            bookRepository.update(book)
-                        } else {
-                            bookRepository.replace(oldBook, book)
-                            BookHelp.updateCacheFolder(oldBook, book)
+                        if (!ReadBook.isCurrentBook(book.bookUrl)) return false
+                        if (book.bookUrl != updatedBook.bookUrl) {
+                            bookRepository.replace(book, updatedBook)
+                            BookHelp.updateCacheFolder(book, updatedBook)
+                            bookRepository.deleteChaptersByBook(book.bookUrl)
                         }
-                        bookRepository.deleteChaptersByBook(oldBook.bookUrl)
-                        bookRepository.insertChapters(*cList.toTypedArray())
-                        ReadBook.onChapterListUpdated(book)
+                        bookRepository.replaceChaptersAndUpdateBook(updatedBook, cList)
+                        ReadBook.onChapterListUpdated(updatedBook, previousBookUrl = book.bookUrl)
                         return true
                     }.onFailure {
                         coroutineContext.ensureActive()
-                        ReadBook.upMsg(context.getString(R.string.error_load_toc))
+                        AppLog.put("获取目录失败", it)
+                        if (ReadBook.isCurrentBook(book.bookUrl) && ReadBook.chapterSize == 0) {
+                            ReadBook.upLoadFailure(
+                                sourceLoadError(it, context.getString(R.string.error_load_toc))
+                            )
+                        }
                         return false
                     }
             }
         }
-        return true
+        if (ReadBook.chapterSize > 0) return true
+        ReadBook.upLoadFailure(context.getString(R.string.error_no_source))
+        return false
     }
 
     fun syncBookProgress(
@@ -344,55 +392,93 @@ class ReadBookLoadDelegate(
     )
 
     fun changeTo(book: Book, toc: List<BookChapter>) {
-        changeSourceCoroutine?.cancel()
-        changeSourceCoroutine = Coroutine.async(scope, Dispatchers.IO) {
-            ReadBook.upMsg(context.getString(R.string.loading))
-            applyChangeSource(book, toc)
-        }.onSuccess {
-            postEvent(EventBus.SOURCE_CHANGED, book.bookUrl)
-        }.onError {
-            AppLog.put("换源失败\n$it", it, true)
-            ReadBook.upMsg(null)
-        }
+        changeTo(book) { book to toc }
     }
 
     fun changeTo(book: Book) {
-        changeSourceCoroutine?.cancel()
-        changeSourceCoroutine = Coroutine.async(scope, Dispatchers.IO) {
-            ReadBook.upMsg(context.getString(R.string.loading))
-            val source = bookSourceRepository.getBookSource(book.origin)
-                ?: throw NoStackTraceException("书源不存在")
-            if (book.tocUrl.isEmpty()) {
-                WebBook.getBookInfoAwait(source, book)
+        changeTo(book) loadDestination@{
+            val savedBook = bookRepository.getBook(book.bookUrl)
+                ?.takeIf { it.origin == book.origin }
+            if (savedBook != null) {
+                val savedToc = bookRepository.getChapters(savedBook.bookUrl)
+                if (savedToc.isNotEmpty()) return@loadDestination savedBook to savedToc
             }
-            val toc = WebBook.getChapterListAwait(source, book).getOrThrow()
-            applyChangeSource(book, toc)
-        }.onSuccess {
-            postEvent(EventBus.SOURCE_CHANGED, book.bookUrl)
-        }.onError {
-            AppLog.put("换源失败\n$it", it, true)
-            ReadBook.upMsg(null)
+            try {
+                withTimeout(SOURCE_LOAD_TIMEOUT_MS) {
+                    val source = bookSourceRepository.getBookSource(book.origin)
+                        ?: throw NoStackTraceException("书源不存在")
+                    val onlineBook = book.copy().also {
+                        it.infoHtml = book.infoHtml
+                        it.tocHtml = book.tocHtml
+                    }
+                    if (onlineBook.tocUrl.isEmpty()) WebBook.getBookInfoAwait(source, onlineBook)
+                    val toc = WebBook.getChapterListAwait(source, onlineBook).getOrThrow()
+                    if (toc.isEmpty()) throw NoStackTraceException("换源目录为空")
+                    onlineBook to toc
+                }
+            } catch (error: TimeoutCancellationException) {
+                coroutineContext.ensureActive()
+                throw NoStackTraceException(context.getString(R.string.load_over_time))
+            }
         }
     }
 
-    private suspend fun applyChangeSource(book: Book, toc: List<BookChapter>) {
+    private fun changeTo(book: Book, loadDestination: suspend () -> Pair<Book, List<BookChapter>>) {
+        val oldBookUrl = ReadBook.book?.bookUrl ?: return
+        changeSourceCoroutine?.cancel()
+        changeSourceCoroutine = Coroutine.async(scope, Dispatchers.IO, start = CoroutineStart.LAZY) {
+            if (!ReadBook.isCurrentBook(oldBookUrl)) return@async null
+            if (ReadBook.readerChapterInputWindow.current == null) {
+                ReadBook.upMsg(context.getString(R.string.loading))
+            }
+            val (destination, toc) = loadDestination()
+            val oldBook = ReadBook.book?.takeIf { it.bookUrl == oldBookUrl } ?: return@async null
+            applyChangeSource(oldBook, destination, toc)
+            destination.bookUrl
+        }.onSuccess {
+            if (it != null) postEvent(EventBus.SOURCE_CHANGED, it)
+        }.onError {
+            AppLog.put("换源失败\n$it", it, true)
+            if (ReadBook.isCurrentBook(oldBookUrl) || ReadBook.isCurrentBook(book.bookUrl)) {
+                val message = sourceLoadError(it, "换源失败\n${it.localizedMessage}")
+                if (ReadBook.readerChapterInputWindow.current != null) {
+                    host.emitEffect(ReadBookEffect.LongToast(message))
+                } else {
+                    ReadBook.upLoadFailure(message)
+                }
+            }
+        }
+        changeSourceCoroutine?.start()
+    }
+
+    private suspend fun applyChangeSource(oldBook: Book, book: Book, toc: List<BookChapter>) {
         if (toc.isEmpty()) {
             throw NoStackTraceException("换源目录为空")
         }
-        val oldBook = ReadBook.book ?: throw NoStackTraceException("书籍不存在")
         changeBookSourceUseCase.changeTo(
             oldBook = oldBook,
             newBook = book,
             chapters = toc,
             options = changeSourceSettingsGateway.currentSettings.migrationOptions(),
+            updateReader = false,
         )
-        ReadBook.resetData(book)
-        ReadBook.upMsg(null)
-        ReadBook.loadContent(resetPageOffset = true)
+        if (ReadBook.isCurrentBook(oldBook.bookUrl)) {
+            host.onSourceBookCommitted(book.bookUrl)
+            initBook(book, entry = "source-switch")
+        }
+    }
+
+    private fun sourceLoadError(error: Throwable, message: String): String =
+        if (error is TimeoutCancellationException) context.getString(R.string.load_over_time) else message
+
+    private companion object {
+        const val SOURCE_LOAD_TIMEOUT_MS = 45_000L
     }
 
     private fun autoChangeSource(name: String, author: String) {
         if (!readSettingsRepository.currentSettings.autoChangeSource) return
+        val bookUrl = ReadBook.book?.bookUrl ?: return
+        val autoChanging = context.getString(R.string.source_auto_changing)
         Coroutine.async(scope, Dispatchers.IO) {
             val sources = bookSourceRepository.getAllTextEnabledPart()
             flow {
@@ -402,7 +488,7 @@ class ReadBookLoadDelegate(
                     }
                 }
             }.onStart {
-                ReadBook.upMsg(context.getString(R.string.source_auto_changing))
+                if (ReadBook.isCurrentBook(bookUrl)) ReadBook.upMsg(autoChanging)
             }.mapParallelSafe(downloadCacheSettingsGateway.currentSettings.threadCount) { source ->
                 val book = WebBook.preciseSearchAwait(source, name, author).getOrThrow()
                 if (book.tocUrl.isEmpty()) {
@@ -423,11 +509,11 @@ class ReadBookLoadDelegate(
                 )
                 book to toc
             }.take(1).onEach { (book, toc) ->
-                changeTo(book, toc)
+                if (ReadBook.isCurrentBook(bookUrl) && ReadBook.msg == autoChanging) changeTo(book, toc)
             }.onEmpty {
                 throw NoStackTraceException("没有合适书源")
             }.onCompletion {
-                ReadBook.upMsg(null)
+                if (ReadBook.isCurrentBook(bookUrl)) ReadBook.clearLoadMessage(autoChanging)
             }.catch {
                 AppLog.put("自动换源失败\n${it.localizedMessage}", it)
                 host.emitEffect(ReadBookEffect.ShowToast("自动换源失败\n${it.localizedMessage}"))

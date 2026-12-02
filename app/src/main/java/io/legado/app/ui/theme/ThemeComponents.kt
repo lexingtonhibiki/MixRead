@@ -1,5 +1,7 @@
 package io.legado.app.ui.theme
 
+import io.legado.app.domain.model.settings.MixReadAppearance
+
 import android.content.Context
 import android.graphics.Typeface
 import android.net.Uri
@@ -75,7 +77,8 @@ fun MiuixThemeWrapper(
 ) {
     val configuration = LocalAppUiConfiguration.current
     val themeSettings = configuration.theme
-    val useMiuixMonet = themeSettings.useMiuixMonet
+    val useAppearance = MixReadAppearance.fromValue(themeSettings.appTheme) != null
+    val useMiuixMonet = themeSettings.useMiuixMonet || useAppearance
     val paletteStyleValue = themeSettings.paletteStyle
     val materialVersion = themeSettings.materialVersion
     val darkTheme = themeColors.isDark
@@ -150,7 +153,7 @@ fun MiuixThemeWrapper(
         // MiuixTheme keeps one Colors instance and updates its state-backed fields in place.
         // Caching by miuixColorScheme would therefore retain an obsolete LegadoColorScheme
         // after a light/dark change.
-        val mappedColorScheme = run {
+        val mappedColorScheme = if (useAppearance) themeColors.colorScheme.toLegadoColorScheme() else run {
             val customBgColor = if (isDeepPersonalizationActive && customColors.background != 0) {
                 Color(customColors.background)
             } else {

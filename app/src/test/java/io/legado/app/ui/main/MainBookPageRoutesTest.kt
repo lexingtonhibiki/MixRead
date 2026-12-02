@@ -60,6 +60,30 @@ class MainBookPageRoutesTest {
     }
 
     @Test
+    fun `reader restoration follows committed sources while the navigation key stays stable`() {
+        val tracker = MainNavRouteTracker()
+        val reader = MainRouteReadBook("original", readAloud = true)
+        val readerStack = listOf(MainRouteHome, reader)
+        val toc = MainRouteToc("replacement")
+        tracker.onBackStackChanged(readerStack)
+        tracker.onReaderSourceCommitted(reader, "replacement")
+        assertEquals(reader, tracker.currentRoute)
+        assertEquals(reader.copy(bookUrl = "replacement"), tracker.lastReadBookRoute())
+
+        tracker.onBackStackChanged(readerStack + toc)
+        assertNull(tracker.lastReadBookRoute())
+        assertEquals(reader.copy(bookUrl = "replacement"), tracker.readerRestoreRoute(reader))
+        tracker.onBackStackChanged(readerStack)
+        tracker.onReaderSourceCommitted(reader, "latest")
+        assertEquals(reader.copy(bookUrl = "latest"), tracker.lastReadBookRoute())
+
+        tracker.onBackStackChanged(listOf(MainRouteHome))
+        tracker.onReaderSourceCommitted(reader, "late")
+        tracker.onBackStackChanged(readerStack)
+        assertEquals(reader, tracker.lastReadBookRoute())
+    }
+
+    @Test
     fun `results stay with their parent until consumed and are cleared when parent leaves`() {
         val tracker = MainNavRouteTracker()
         val reader = MainRouteReadBook("book")

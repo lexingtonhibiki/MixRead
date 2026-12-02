@@ -6,6 +6,7 @@ import io.legado.app.feature.reader.core.source.ReaderChapterInlineSource
 import io.legado.app.feature.reader.core.source.ReaderChapterSource
 import io.legado.app.feature.reader.core.source.ReaderChapterSourceBlock
 import io.legado.app.feature.reader.core.source.ReaderInlineSourceStyle
+import io.legado.app.feature.reader.core.source.ReaderMixReadTransformer
 import io.legado.app.feature.reader.core.style.ReaderCharacterStyle
 import io.legado.app.feature.reader.core.style.ReaderCharacterStyleResolver
 import io.legado.app.feature.reader.core.style.ReaderCompiledStyleRanges
@@ -212,6 +213,18 @@ class ReaderChapterBlockMeasurer(
         fun shaper(textStyle: ReaderTextStyle) = shapers.getOrPut(textStyle) {
             textShaperFactory.create(textStyle)
         }
+        val chapterHasHints = source.mixReadReplacements.any { !it.hint.isNullOrBlank() }
+        val chapterHintSpacing by lazy {
+            source.mixReadReplacements.filter { !it.hint.isNullOrBlank() }
+                .maxOfOrNull { style.bodyStyle.fontSizePx * it.hintSpacingEm } ?: 0f
+        }
+        val chapterHintBand by lazy {
+            source.mixReadReplacements.filter { !it.hint.isNullOrBlank() }.maxOfOrNull { replacement ->
+                val hintSize = style.bodyStyle.fontSizePx * replacement.hintScale
+                val hintMetrics = shaper(style.bodyStyle.copy(fontSizePx = hintSize)).fontLineMetrics
+                (hintMetrics?.heightPx ?: hintSize) + style.bodyStyle.fontSizePx * replacement.hintSpacingEm
+            } ?: 0f
+        }
         val bodyIndentText = style.bodyIndentText ?: "　".repeat(style.bodyIndentCharacters.coerceAtLeast(0))
         val bodyIndentWidth by lazy {
             val bodyShaper = shaper(style.bodyStyle)
@@ -309,6 +322,8 @@ class ReaderChapterBlockMeasurer(
                     decorations = decorations,
                     // 旧 HTML 块才有整行补空格与附加行距。
                     justifyAtWordBoundaries = fromHtmlBlock,
+                    hintBandHeightPx = if (!isTitle && chapterHasHints) chapterHintBand else 0f,
+                    hintSpacingPx = if (!isTitle && chapterHasHints) chapterHintSpacing else 0f,
                     alignment = alignmentOverride ?: if (isTitle) style.titleAlignment else style.bodyAlignment,
                     lineHeightPx = lineHeight ?: baseStyle.fontSizePx,
                     baselineOffsetPx = baselineOffset ?: baseStyle.fontSizePx,
@@ -321,10 +336,87 @@ class ReaderChapterBlockMeasurer(
                 inline.clear()
                 emittedContent = true
             }
-            items.forEach { item ->
+            items.forEach { sourceItem ->
+                // A replacement is atomic, but an existing highlight can begin/end inside
+                // its Chinese span. Keep those glyphs instead of losing or enlarging the mark.
+                val item = if (sourceItem is ReaderChapterInlineSource.Text &&
+                    sourceItem.mixTokenId != null && sourceItem.originalText != null &&
+                    compiledStyleRanges != null
+                ) {
+                    val firstStyle = compiledStyleRanges.resolve(sourceItem.chapterPosition, isTitle)
+                    val changesInside = (1 until sourceItem.semanticLength).any { offset ->
+                        compiledStyleRanges.resolve(sourceItem.chapterPosition + offset, isTitle) != firstStyle
+                    }
+                    if (changesInside) sourceItem.copy(
+                        value = sourceItem.originalText,
+                        mixTokenId = null,
+                        hint = null,
+                        originalText = null,
+                        semanticLength = sourceItem.originalText.length,
+                    ) else sourceItem
+                } else sourceItem
                 when (item) {
                     is ReaderChapterInlineSource.Text -> {
                         val htmlStyle = baseStyle.merge(item.style)
+                        if (item.mixTokenId != null) {
+                            val rangeStyle = compiledStyleRanges?.resolve(item.chapterPosition, isTitle)
+                            var tokenStyle = htmlStyle.merge(rangeStyle)
+                            var tokenShaper = shaper(tokenStyle)
+                            var tokenShape = metrics?.shape(tokenShaper, item.value)
+                                ?: tokenShaper.shape(item.value)
+                            val hint = item.hint?.takeIf { it.isNotBlank() }
+                            var hintSize = tokenStyle.fontSizePx * item.hintScale
+                            var hintShaper = hint?.let { shaper(tokenStyle.copy(fontSizePx = hintSize)) }
+                            var hintWidth = hint?.let {
+                                (metrics?.shape(hintShaper!!, it) ?: hintShaper!!.shape(it))
+                                    .widthsPx.sum()
+                            } ?: 0f
+                            // Side bearings are measured with the word, so wrapping,
+                            // centered drawing and the lookup hit rectangle stay aligned.
+                            val naturalWidth = maxOf(tokenShape.widthsPx.sum(), hintWidth) + tokenStyle.fontSizePx * 0.28f
+                            val availableWidth = style.imageAvailableWidthPx
+                            if (availableWidth != null && availableWidth > 0f && naturalWidth > availableWidth) {
+                                // An atomic phrase must still fit a narrow column at large reader font sizes.
+                                tokenStyle = tokenStyle.copy(fontSizePx = tokenStyle.fontSizePx * availableWidth / naturalWidth)
+                                tokenShaper = shaper(tokenStyle)
+                                tokenShape = metrics?.shape(tokenShaper, item.value) ?: tokenShaper.shape(item.value)
+                                hintSize = tokenStyle.fontSizePx * item.hintScale
+                                hintShaper = hint?.let { shaper(tokenStyle.copy(fontSizePx = hintSize)) }
+                                hintWidth = hint?.let {
+                                    (metrics?.shape(hintShaper!!, it) ?: hintShaper!!.shape(it)).widthsPx.sum()
+                                } ?: 0f
+                            }
+                            val hintHeight = if (hint != null) {
+                                (hintShaper?.fontLineMetrics?.heightPx ?: hintSize) +
+                                    tokenStyle.fontSizePx * item.hintSpacingEm
+                            } else 0f
+                            val tokenMetrics = tokenShaper.fontLineMetrics
+                            val baseHeight = tokenMetrics?.heightPx ?: lineHeight ?: tokenStyle.fontSizePx
+                            val baseBaseline = tokenMetrics?.baselineOffsetPx ?: baselineOffset
+                                ?: tokenStyle.fontSizePx * 0.8f
+                            inline += ReaderMeasuredInlineItem.Text(
+                                value = item.value,
+                                widthPx = maxOf(tokenShape.widthsPx.sum(), hintWidth) + tokenStyle.fontSizePx * 0.28f,
+                                style = tokenStyle,
+                                chapterPosition = item.chapterPosition,
+                                markingId = rangeStyle?.markingId,
+                                lineHeightPx = baseHeight + hintHeight,
+                                baselineOffsetPx = baseBaseline + hintHeight,
+                                mixTokenId = item.mixTokenId,
+                                hint = hint,
+                                originalText = item.originalText,
+                                semanticLength = item.semanticLength,
+                                hintFontSizePx = hintSize,
+                                hintHeightPx = hintHeight,
+                                hintOpacity = item.hintOpacity,
+                                hintSpacingPx = tokenStyle.fontSizePx * item.hintSpacingEm,
+                            )
+                            // Quote ordinals remain in original text, even when a word is displayed in English.
+                            if (castTracker != null && !isTitle && castFeed) {
+                                (item.originalText ?: item.value).forEach { castTracker.feed(it) }
+                            }
+                            return@forEach
+                        }
                         // 多角色分配：按标记切段；无标记时单段，行为与原版一致
                         val castActive = castTracker != null && !isTitle && castFeed
                         val castPieces: List<Pair<String, CastMarkers.Match?>> =
@@ -593,7 +685,9 @@ class ReaderChapterBlockMeasurer(
                         ?: fallbackHtmlParagraphs(source, block)
                     paragraphs.forEach { paragraph ->
                         addStyledParagraph(
-                            items = paragraph.items,
+                            items = ReaderMixReadTransformer.transformItems(
+                                paragraph.items, source.mixReadReplacements,
+                            ),
                             isTitle = false,
                             applyBodyIndent = false,
                             firstLineMarginPx = paragraph.firstLineMarginPx,

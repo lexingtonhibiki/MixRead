@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
@@ -41,6 +42,7 @@ import io.legado.app.ui.config.themeConfig.ThemeModeSelector
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.widget.components.AppTextField
 import io.legado.app.ui.widget.components.alert.AppAlertDialog
+import io.legado.app.ui.widget.components.button.series.MediumPlainButton
 import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.card.GlassCard
 import io.legado.app.ui.widget.components.progressIndicator.AppCircularProgressIndicator
@@ -122,16 +124,28 @@ fun OnboardingScreen(
             }
         }
 
-        Box(
+        FlowRow(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            contentAlignment = Alignment.CenterEnd
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
         ) {
+            val isPrivacyPage = state.page == 0
+            if (isPrivacyPage) {
+                MediumPlainButton(
+                    onClick = { onIntent(OnboardingIntent.AgreeAndSetUp) },
+                    text = stringResource(R.string.onboarding_agree_and_setup),
+                    enabled = !state.isComplete,
+                )
+            }
             MediumTonalButton(
-                onClick = { onIntent(OnboardingIntent.Next) },
+                onClick = {
+                    onIntent(if (isPrivacyPage) OnboardingIntent.Agree else OnboardingIntent.Next)
+                },
                 text = nextButtonText(state.page, state.pageCount),
-                icon = Icons.AutoMirrored.Filled.ArrowForward
+                icon = Icons.AutoMirrored.Filled.ArrowForward,
+                enabled = !state.isComplete,
             )
         }
     }
@@ -241,6 +255,11 @@ private fun WebDavPage(state: OnboardingUiState, onIntent: (OnboardingIntent) ->
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
+        MediumTonalButton(
+            onClick = { onIntent(OnboardingIntent.StartLocalRestore) },
+            text = stringResource(R.string.restore_from_local),
+            modifier = Modifier.fillMaxWidth(),
+        )
         AppTextField(
             value = state.webDavUrl,
             onValueChange = { onIntent(OnboardingIntent.UpdateWebDavUrl(it)) },
@@ -265,7 +284,7 @@ private fun WebDavPage(state: OnboardingUiState, onIntent: (OnboardingIntent) ->
         ) {
             MediumTonalButton(
                 onClick = { onIntent(OnboardingIntent.FetchBackups) },
-                text = stringResource(R.string.restore),
+                text = stringResource(R.string.restore_from_network),
                 modifier = Modifier.weight(1f)
             )
             MediumTonalButton(

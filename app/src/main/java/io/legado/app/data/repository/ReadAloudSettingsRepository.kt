@@ -38,6 +38,14 @@ class ReadAloudSettingsRepository : ReadAloudSettingsGateway {
         )
     }
 
+    override suspend fun updateAndAwait(transform: (ReadAloudSettings) -> ReadAloudSettings) {
+        AppConfigStore.atomicUpdateAndAwait(
+            read = Preferences::toReadAloudSettings,
+            toPrefMap = ReadAloudSettings::toPrefMap,
+            transform = transform,
+        )
+    }
+
     /** 悬浮胶囊位置；两个分量同批写入，避免只落一个导致胶囊跳位。 */
     suspend fun putCapsulePosition(x: Float, y: Float) {
         AppConfigStore.putAllAndAwait(
@@ -109,6 +117,7 @@ internal fun Preferences.toReadAloudSettings(): ReadAloudSettings = ReadAloudSet
     timerChapters = PlaybackTimer.normalizeChapters(
         compatDsValue(ReadAloudKeys.TimerChapters, 0)
     ),
+    timerRevision = compatDsValue(ReadAloudKeys.TimerRevision, ""),
     ttsFollowSys = compatDsValue(ReadAloudKeys.TtsFollowSys, true),
     ttsSpeechRate = compatDsValue(ReadAloudKeys.TtsSpeechRate, 5),
     speechAnalysisMode = compatDsValue(ReadAloudKeys.SpeechAnalysisMode, "rule"),
@@ -176,6 +185,7 @@ internal fun ReadAloudSettings.toPrefMap(): Map<String, Any?> = mapOf(
     PreferKey.finishCurrentChapterAfterTimer to finishCurrentChapterAfterTimer,
     PreferKey.readAloudTimerMode to timerMode,
     PreferKey.readAloudTimerChapters to timerChapters,
+    ReadAloudKeys.TimerRevision.name to timerRevision,
     PreferKey.ttsFollowSys to ttsFollowSys,
     PreferKey.ttsSpeechRate to ttsSpeechRate,
     PreferKey.speechAnalysisMode to speechAnalysisMode,
@@ -222,6 +232,7 @@ private object ReadAloudKeys {
         booleanPreferencesKey(PreferKey.finishCurrentChapterAfterTimer)
     val TimerMode = stringPreferencesKey(PreferKey.readAloudTimerMode)
     val TimerChapters = intPreferencesKey(PreferKey.readAloudTimerChapters)
+    val TimerRevision = stringPreferencesKey("readAloudTimerRevision")
     val TtsFollowSys = booleanPreferencesKey(PreferKey.ttsFollowSys)
     val TtsSpeechRate = intPreferencesKey(PreferKey.ttsSpeechRate)
     val SpeechAnalysisMode = stringPreferencesKey(PreferKey.speechAnalysisMode)

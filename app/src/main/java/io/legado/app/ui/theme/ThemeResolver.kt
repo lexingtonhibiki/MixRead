@@ -3,6 +3,7 @@ package io.legado.app.ui.theme
 import com.materialkolor.Contrast
 import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamiccolor.ColorSpec
+import io.legado.app.domain.model.settings.MixReadAppearance
 import top.yukonga.miuix.kmp.theme.ColorSchemeMode
 import top.yukonga.miuix.kmp.theme.ThemeColorSpec as MiuixThemeColorSpec
 import top.yukonga.miuix.kmp.theme.ThemePaletteStyle as MiuixPaletteStyle
@@ -27,6 +28,8 @@ object ThemeResolver {
         "11" to AppThemeMode.Mujika,
         "12" to AppThemeMode.Custom,
         "13" to AppThemeMode.Transparent,
+        MixReadAppearance.XuanPaper.value to AppThemeMode.XuanPaper,
+        MixReadAppearance.Terminal.value to AppThemeMode.Terminal,
     )
 
     private val materialPaletteStyles = mapOf(

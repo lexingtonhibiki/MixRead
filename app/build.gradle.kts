@@ -1,5 +1,6 @@
 import java.io.FileInputStream
 import java.util.Properties
+import org.gradle.api.tasks.testing.Test
 
 plugins {
     alias(libs.plugins.compose.compiler)
@@ -8,7 +9,6 @@ plugins {
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.room)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.google.services)
     alias(libs.plugins.baselineprofile)
 }
 
@@ -25,8 +25,8 @@ val versionProps = Properties().apply {
 val versionMajor = versionProps["VERSION_MAJOR"]?.toString()?.toInt() ?: 0
 val versionMinor = versionProps["VERSION_MINOR"]?.toString()?.toInt() ?: 0
 val versionPatch = versionProps["VERSION_PATCH"]?.toString()?.toInt() ?: 0
-val appName = "legado"
-val projectVersionName = "$versionMajor.$versionMinor.$versionPatch"
+val appName = "mixread"
+val projectVersionName = "0.5.0"
 val enableAbiSplits = providers.gradleProperty("enableAbiSplits")
     .map(String::toBoolean)
     .getOrElse(true)
@@ -53,12 +53,13 @@ android {
     }
 
     defaultConfig {
-        applicationId = "io.legato.kazusa"
+        applicationId = "io.mixread.reader"
         minSdk = 26
         targetSdk = 37
-        versionCode = System.getenv("COMMIT_NUMBER")?.toInt()?.let { 10000 + it } ?: 32640
+        versionCode = System.getenv("COMMIT_NUMBER")?.toInt()?.let { 10000 + it } ?: 32643
         versionName = System.getenv("APP_VERSION_NAME") ?: projectVersionName
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("boolean", "MIXREAD_ANALYTICS_SUPPORTED", "false")
 
         buildConfigField("String", "Cronet_Version", "\"${project.findProperty("CronetVersion")}\"")
         buildConfigField(
@@ -89,7 +90,7 @@ android {
             if (project.hasProperty("RELEASE_STORE_FILE")) {
                 signingConfig = signingConfigs.getByName("myConfig")
             }
-            manifestPlaceholders["app_name"] = "@string/app_name"
+            manifestPlaceholders["app_name"] = "MixRead"
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(
@@ -106,12 +107,12 @@ android {
             versionNameSuffix = "-noR8"
         }
         getByName("debug") {
-            applicationIdSuffix = ".debug"
+            applicationIdSuffix = ""
             if (project.hasProperty("RELEASE_STORE_FILE")) {
                 signingConfig = signingConfigs.getByName("myConfig")
             }
-            manifestPlaceholders["app_name"] = "@string/app_name"
-            versionNameSuffix = "_debug"
+            manifestPlaceholders["app_name"] = "MixRead"
+            versionNameSuffix = "-preview"
             isMinifyEnabled = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
@@ -186,6 +187,13 @@ ksp {
     arg("room.incremental", "true")
     arg("room.expandProjection", "true")
     arg("room.generateKotlin", "false")
+}
+
+tasks.withType<Test>().configureEach {
+    providers.gradleProperty("mixreadMavenBridge").orNull?.let { repository ->
+        systemProperty("robolectric.dependency.repo.url", repository)
+        systemProperty("robolectric.dependency.repo.id", "mixread-local-maven")
+    }
 }
 
 dependencies {

@@ -9,6 +9,7 @@ import io.legado.app.domain.gateway.ExploreBooksGateway
 import io.legado.app.help.source.SourceHelp
 import io.legado.app.help.source.exploreKinds
 import io.legado.app.model.webBook.WebBook
+import io.legado.app.model.webBook.WikisourceClassics
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
@@ -75,6 +76,9 @@ class ExploreRepositoryImpl(
     override suspend fun getBookSource(sourceUrl: String): BookSource? {
         return appDb.bookSourceDao.getBookSource(sourceUrl)
     }
+
+    override fun canPaginate(bookSource: BookSource, url: String): Boolean =
+        !WikisourceClassics.isCatalog(bookSource, url)
 
     override suspend fun exploreBooks(
         bookSource: BookSource,

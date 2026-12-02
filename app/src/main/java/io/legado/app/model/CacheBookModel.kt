@@ -5,6 +5,8 @@ import io.legado.app.data.entities.Book
 import io.legado.app.data.entities.BookChapter
 import io.legado.app.data.entities.BookSource
 import io.legado.app.exception.ConcurrentException
+import io.legado.app.exception.NoStackTraceException
+import io.legado.app.utils.DebugLog
 import io.legado.app.help.book.BookHelp
 import io.legado.app.help.coroutine.CompositeCoroutine
 import io.legado.app.help.coroutine.Coroutine
@@ -23,6 +25,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.withTimeout
 import java.util.concurrent.ConcurrentHashMap
 import kotlin.coroutines.CoroutineContext
 
@@ -63,6 +66,7 @@ class CacheBookModel(
     private val canceledDownloadSet = hashSetOf<Int>()
     private val pausedChapterSet = linkedSetOf<Int>()
     private val pendingReadRequestMap = hashMapOf<Int, PendingReadRequest>()
+    private val contentWhileCachingImages = hashMapOf<Int, String>()
     private val chapterTasks = hashMapOf<Int, Coroutine<*>>()
     private val tasks = CompositeCoroutine()
     private val repository = CacheDownloadRepository()
@@ -219,6 +223,7 @@ class CacheBookModel(
             host.stateStore.clearChapterProgress(book.bookUrl, index)
         }
         onDownloadSet.clear()
+        contentWhileCachingImages.clear()
         for (index in queue.waitingIndices()) {
             queue.removeChapter(index)
             pausedChapterSet.add(index)
@@ -253,6 +258,7 @@ class CacheBookModel(
         pausedChapterSet.clear()
         chapterTasks.clear()
         pendingReadRequestMap.clear()
+        contentWhileCachingImages.clear()
         tasks.clear()
         retryCountMap.clear()
         isStopped = true
@@ -342,6 +348,7 @@ class CacheBookModel(
         synchronized(this) {
             onDownloadSet.remove(chapter.index)
             chapterTasks.remove(chapter.index)
+            contentWhileCachingImages.remove(chapter.index)
             host.incrementSuccessCount()
             retryCountMap.remove(chapter.index)
             host.stateStore.markSuccess(book.bookUrl, chapter.index)
@@ -360,6 +367,7 @@ class CacheBookModel(
             }
             onDownloadSet.remove(chapter.index)
             chapterTasks.remove(chapter.index)
+            contentWhileCachingImages.remove(chapter.index)
         }
     }
 
@@ -386,6 +394,7 @@ class CacheBookModel(
         synchronized(this) {
             onDownloadSet.remove(index)
             chapterTasks.remove(index)
+            contentWhileCachingImages.remove(index)
             val wasCanceled = canceledDownloadSet.remove(index)
             if (requeue && !isStopped && !wasCanceled) {
                 queue.enqueue(ChapterSelection.Single(index))
@@ -577,8 +586,8 @@ class CacheBookModel(
 
     @Synchronized
     private fun onSkipped(index: Int) {
+        if (chapterTasks.containsKey(index)) return
         onDownloadSet.remove(index)
-        chapterTasks.remove(index)
         notifyDownloadSetChanged()
         if (queue.waitingCount() == 0 && onDownloadSet.isEmpty() && pausedChapterSet.isEmpty() && !isLoading) {
             host.onTaskRemoved(book.bookUrl)
@@ -604,6 +613,7 @@ class CacheBookModel(
             }
             return false
         }
+        if (chapterTasks.containsKey(chapterIndex)) return false
         attachCallbacks(task, chapter, chapterIndex, scope, context, chainImagesAfterContent)
         chapterTasks[chapterIndex] = task
         tasks.add(task)
@@ -656,7 +666,13 @@ class CacheBookModel(
 
     private fun completeChapterCache(chapter: BookChapter, content: String?) {
         onSuccess(chapter)
-        content?.let { emitPendingReadContent(chapter, it) }
+        val request = consumePendingReadRequest(chapter.index) ?: return
+        val body = content ?: BookHelp.getContent(book, chapter)
+        if (body == null) {
+            ReadBook.finishChapterLoadWithError(chapter.bookUrl, chapter.index, NoStackTraceException("无内容"))
+        } else {
+            deliverReadContent(chapter, body, request)
+        }
     }
 
     @Synchronized
@@ -693,6 +709,8 @@ class CacheBookModel(
         )
         attachCallbacks(imageTask, chapter, chapterIndex, scope, context, content = content)
         chapterTasks[chapterIndex] = imageTask
+        contentWhileCachingImages[chapterIndex] = content
+        emitPendingReadContent(chapter, content)
         tasks.add(imageTask)
         imageTask.start()
     }
@@ -751,7 +769,9 @@ class CacheBookModel(
             notifyDownloadSetChanged()
         }
         try {
-            val content = repository.downloadContentAwait(bookSource, book, chapter)
+            val content = withTimeout(DOWNLOAD_TIMEOUT_MS) {
+                repository.downloadContentAwait(bookSource, book, chapter)
+            }
             ensureChapterImagesCached(chapter)
             onSuccess(chapter)
             ReadBook.downloadedChapters.add(chapter.index)
@@ -760,53 +780,41 @@ class CacheBookModel(
         } catch (e: Exception) {
             if (e is CancellationException) {
                 onCancel(chapter.index, requeue = false)
-                return "download canceled"
+                throw e
             }
             onError(chapter, e)
             ReadBook.downloadFailChapters[chapter.index] =
                 (ReadBook.downloadFailChapters[chapter.index] ?: 0) + 1
-            return "获取正文失败\n${e.localizedMessage}"
+            throw e
         } finally {
             host.onTaskQueuesChanged(book.bookUrl)
         }
     }
 
+    @Synchronized
     fun download(
         scope: CoroutineScope,
         chapter: BookChapter,
         semaphore: Semaphore?,
         resetPageOffset: Boolean = false,
         preserveReadAloudPosition: Boolean = false,
-    ): Boolean {
-        if (!markChapterDownloadStarted(chapter.index)) {
-            // Chapter is already in onDownloadSet. Check if the task is actually alive.
-            val hasLiveTask = synchronized(this) {
-                chapterTasks.containsKey(chapter.index)
-            }
-            if (!hasLiveTask) {
-                // Stale entry: onDownloadSet has the index but no live task.
-                // Clean up and retry.
-                synchronized(this) {
-                    onDownloadSet.remove(chapter.index)
-                }
-                notifyDownloadSetChanged()
-                if (!markChapterDownloadStarted(chapter.index)) {
-                    markPendingReadRequest(
-                        chapter.index,
-                        resetPageOffset,
-                        preserveReadAloudPosition,
-                    )
-                    return false
-                }
-            } else {
-                markPendingReadRequest(
-                    chapter.index,
-                    resetPageOffset,
-                    preserveReadAloudPosition,
-                )
-                return true
-            }
+        success: (() -> Unit)? = null,
+    ) {
+        val cachedBody = contentWhileCachingImages[chapter.index]
+        if (cachedBody != null) {
+            deliverReadContent(
+                chapter, cachedBody,
+                mergePendingReadRequest(null, resetPageOffset, preserveReadAloudPosition, success)
+            )
+            return
         }
+        markPendingReadRequest(chapter.index, resetPageOffset, preserveReadAloudPosition, success)
+        if (chapterTasks.containsKey(chapter.index)) return
+
+        // Replace queued or stale reservations. The reader starts its own producer.
+        onDownloadSet.add(chapter.index)
+        queue.removeChapter(chapter.index)
+        notifyDownloadSetChanged()
         val task = repository.downloadContentTask(
             scope = scope,
             bookSource = bookSource,
@@ -819,13 +827,10 @@ class CacheBookModel(
         ).timeout(DOWNLOAD_TIMEOUT_MS)
         task.onSuccess { content ->
             // 正文先交给阅读器；缓存成功态等图片完成后再标记
-            downloadFinish(
-                chapter,
-                content,
-                resetPageOffset,
-                preserveReadAloudPosition = preserveReadAloudPosition,
-            )
-            emitPendingReadContent(chapter, content)
+            synchronized(this@CacheBookModel) {
+                contentWhileCachingImages[chapter.index] = content
+                emitPendingReadContent(chapter, content)
+            }
             try {
                 ensureChapterImagesCached(chapter)
                 onSuccess(chapter)
@@ -837,48 +842,23 @@ class CacheBookModel(
                 onError(chapter, e)
                 ReadBook.downloadFailChapters[chapter.index] =
                     (ReadBook.downloadFailChapters[chapter.index] ?: 0) + 1
-                // 不覆盖已展示的正文
             }
         }.onError {
             onError(chapter, it)
             ReadBook.downloadFailChapters[chapter.index] =
                 (ReadBook.downloadFailChapters[chapter.index] ?: 0) + 1
-            downloadFinish(
-                chapter,
-                "获取正文失败\n${it.localizedMessage}",
-                resetPageOffset,
-                preserveReadAloudPosition = preserveReadAloudPosition,
-            )
             emitPendingReadError(chapter, it)
         }.onCancel {
             onCancel(chapter.index, requeue = false)
-            downloadFinish(
-                chapter,
-                "download canceled",
-                resetPageOffset,
-                canceled = true,
-                preserveReadAloudPosition = preserveReadAloudPosition,
-            )
+            emitPendingReadCanceled(chapter)
         }.onFinally {
             if (chapterTasks[chapter.index] === task) {
                 chapterTasks.remove(chapter.index)
             }
             host.onTaskQueuesChanged(book.bookUrl)
         }
+        chapterTasks[chapter.index] = task
         task.start()
-        synchronized(this) {
-            chapterTasks[chapter.index] = task
-        }
-        return true
-    }
-
-    @Synchronized
-    private fun markChapterDownloadStarted(index: Int): Boolean {
-        if (onDownloadSet.contains(index)) return false
-        onDownloadSet.add(index)
-        queue.removeChapter(index)
-        notifyDownloadSetChanged()
-        return true
     }
 
     @Synchronized
@@ -886,11 +866,13 @@ class CacheBookModel(
         index: Int,
         resetPageOffset: Boolean,
         preserveReadAloudPosition: Boolean,
+        success: (() -> Unit)?,
     ) {
         pendingReadRequestMap[index] = mergePendingReadRequest(
             previous = pendingReadRequestMap[index],
             resetPageOffset = resetPageOffset,
             preserveReadAloudPosition = preserveReadAloudPosition,
+            success = success,
         )
     }
 
@@ -901,32 +883,40 @@ class CacheBookModel(
 
     private fun emitPendingReadContent(chapter: BookChapter, content: String) {
         val request = consumePendingReadRequest(chapter.index) ?: return
+        deliverReadContent(chapter, content, request)
+    }
+
+    private fun deliverReadContent(chapter: BookChapter, content: String, request: PendingReadRequest) {
+        if (content.isBlank() && !chapter.isVolume) {
+            ReadBook.finishChapterLoadWithError(chapter.bookUrl, chapter.index, NoStackTraceException("无内容"))
+            return
+        }
         downloadFinish(
             chapter,
             content,
             request.resetPageOffset,
             preserveReadAloudPosition = request.preserveReadAloudPosition,
+            success = { request.successCallbacks.forEach { it() } },
         )
     }
 
     private fun emitPendingReadError(chapter: BookChapter, error: Throwable) {
         val request = consumePendingReadRequest(chapter.index) ?: return
-        downloadFinish(
-            chapter,
-            "获取正文失败\n${error.localizedMessage}",
-            request.resetPageOffset,
-            preserveReadAloudPosition = request.preserveReadAloudPosition,
-        )
+        val cachedBody = BookHelp.getContent(book, chapter)
+        if (cachedBody.isNullOrBlank()) {
+            ReadBook.finishChapterLoadWithError(chapter.bookUrl, chapter.index, error)
+        } else {
+            DebugLog.d(
+                "ReaderChapterLoad",
+                "source=${book.origin.hashCode()} index=${chapter.index} " +
+                        "chapter=${chapter.url.hashCode()} result=${error.javaClass.simpleName} cache=fallback"
+            )
+            deliverReadContent(chapter, cachedBody, request)
+        }
     }
 
     private fun emitPendingReadCanceled(chapter: BookChapter) {
-        val request = consumePendingReadRequest(chapter.index) ?: return
-        downloadFinish(
-            chapter,
-            "download canceled",
-            request.resetPageOffset,
-            preserveReadAloudPosition = request.preserveReadAloudPosition,
-        )
+        emitPendingReadError(chapter, NoStackTraceException("正文加载已取消"))
     }
 
     private fun downloadFinish(
@@ -935,6 +925,7 @@ class CacheBookModel(
         resetPageOffset: Boolean = false,
         canceled: Boolean = false,
         preserveReadAloudPosition: Boolean = false,
+        success: (() -> Unit)? = null,
     ) {
         if (ReadBook.book?.bookUrl == book.bookUrl) {
             ReadBook.contentLoadFinish(
@@ -944,6 +935,7 @@ class CacheBookModel(
                 resetPageOffset = resetPageOffset,
                 canceled = canceled,
                 preserveReadAloudPosition = preserveReadAloudPosition,
+                success = success,
             )
         }
     }
@@ -952,14 +944,17 @@ class CacheBookModel(
 internal data class PendingReadRequest(
     val resetPageOffset: Boolean,
     val preserveReadAloudPosition: Boolean,
+    val successCallbacks: List<() -> Unit> = emptyList(),
 )
 
 internal fun mergePendingReadRequest(
     previous: PendingReadRequest?,
     resetPageOffset: Boolean,
     preserveReadAloudPosition: Boolean,
+    success: (() -> Unit)? = null,
 ): PendingReadRequest = PendingReadRequest(
     resetPageOffset = previous?.resetPageOffset == true || resetPageOffset,
     preserveReadAloudPosition =
         (previous?.preserveReadAloudPosition ?: true) && preserveReadAloudPosition,
+    successCallbacks = previous?.successCallbacks.orEmpty() + listOfNotNull(success),
 )

@@ -37,6 +37,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -82,6 +83,7 @@ import io.legado.app.ui.book.read.sheet.TypographySection
 import io.legado.app.ui.book.readaloud.ReadAloudTimerConfig
 import io.legado.app.ui.book.readaloud.ReadAloudTimerSheet
 import io.legado.app.ui.theme.LegadoTheme
+import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.button.series.SmallTonalButton
 import io.legado.app.ui.widget.components.reader.ReaderMenuAnimatedBottom
 import io.legado.app.ui.widget.components.reader.ReaderMenuAnimatedTop
@@ -112,6 +114,8 @@ fun ReadBookMenuBar(
     backdrop: Backdrop? = null,
     hazeState: HazeState? = null,
     seekState: StateFlow<ReadSeekUiState>,
+    mixReadLevel: Int?,
+    onOpenMixRead: () -> Unit,
 ) {
     val context = LocalContext.current
     val currentRoute = state.menuState.currentRoute
@@ -123,8 +127,6 @@ fun ReadBookMenuBar(
     } else {
         ReadBookMenuContent.Route(currentRoute)
     }
-    val dialogLikeRoute = currentRoute == ReadBookMenuRoute.InformationConfig ||
-            currentRoute == ReadBookMenuRoute.PaddingConfig
     var readStylePage by remember { mutableIntStateOf(0) }
     val sliderDragState = remember { SliderDragState() }
     LaunchedEffect(currentRoute) {
@@ -133,7 +135,7 @@ fun ReadBookMenuBar(
         }
         sliderDragState.stopDragging()
     }
-    val hideTopBar = dialogLikeRoute
+    val hideTopBar = currentRoute == ReadBookMenuRoute.PaddingConfig
     val menuColors = readMenuColors(preferences.readBarStyle)
 
     CompositionLocalProvider(LocalSliderDragState provides sliderDragState) {
@@ -301,6 +303,8 @@ fun ReadBookMenuBar(
                     progressBarBehavior = preferences.progressBarBehavior,
                     onBrightnessPreview = onBrightnessPreview,
                     seekState = seekState,
+                    mixReadLevel = mixReadLevel,
+                    onOpenMixRead = onOpenMixRead,
                 )
             }
         }
@@ -329,14 +333,15 @@ private fun ReadBookMenuSurface(
     progressBarBehavior: String,
     onBrightnessPreview: (Int) -> Unit,
     seekState: StateFlow<ReadSeekUiState>,
+    mixReadLevel: Int?,
+    onOpenMixRead: () -> Unit,
 ) {
     val route = when (contentTarget) {
         ReadBookMenuContent.Search -> ReadBookMenuRoute.Main
         is ReadBookMenuContent.Route -> contentTarget.route
     }
     val expanded = route != ReadBookMenuRoute.Main
-    val dialogLikeRoute = route == ReadBookMenuRoute.InformationConfig ||
-            route == ReadBookMenuRoute.PaddingConfig
+    val dialogLikeRoute = route == ReadBookMenuRoute.PaddingConfig
     val density = LocalDensity.current
     val windowSize = LocalWindowInfo.current.containerSize
     var surfaceHeightPx by remember { mutableIntStateOf(0) }
@@ -584,21 +589,28 @@ private fun ReadBookMenuSurface(
 
                 is ReadBookMenuContent.Route -> when (val targetRoute = target.route) {
                     ReadBookMenuRoute.Main -> {
-                    MenuBottomBar(
-                        state = state,
-                        eyeProtectionEnabled = eyeProtectionActive,
-                        colors = colors,
-                        onIntent = onIntent,
-                        context = context,
-                        bottomPadding = if (extendSurfaceToNavigationBar) navBarHeight + 16.dp else 16.dp,
-                        buttonGlassEnabled = useBottomBarButtonGlass,
-                        backdrop = backdrop,
-                        labelColor = bottomBarTextColor,
-                        progressBarBehavior = progressBarBehavior,
-                        onBrightnessPreview = onBrightnessPreview,
-                        seekState = seekState,
-                    )
-                }
+                        Column {
+                            ReaderMixReadButton(
+                                level = mixReadLevel,
+                                onClick = onOpenMixRead,
+                                modifier = Modifier.align(Alignment.End).padding(end = 16.dp, top = 8.dp),
+                            )
+                            MenuBottomBar(
+                                state = state,
+                                eyeProtectionEnabled = eyeProtectionActive,
+                                colors = colors,
+                                onIntent = onIntent,
+                                context = context,
+                                bottomPadding = if (extendSurfaceToNavigationBar) navBarHeight + 16.dp else 16.dp,
+                                buttonGlassEnabled = useBottomBarButtonGlass,
+                                backdrop = backdrop,
+                                labelColor = bottomBarTextColor,
+                                progressBarBehavior = progressBarBehavior,
+                                onBrightnessPreview = onBrightnessPreview,
+                                seekState = seekState,
+                            )
+                        }
+                    }
 
                     ReadBookMenuRoute.ReadStyle -> {
                         ReadBookMenuRoutePage(
@@ -607,6 +619,7 @@ private fun ReadBookMenuSurface(
                             bottomPadding = if (extendSurfaceToNavigationBar) navBarHeight else 0.dp,
                             animateSize = false,
                             onBack = { onIntent(ReadBookIntent.ReadMenuBack) },
+                            trailingContent = { ReaderMixReadButton(mixReadLevel, onOpenMixRead) },
                         ) {
                             ReadStyleContent(
                                 onOpenInformationConfig = {
@@ -817,6 +830,7 @@ private fun ReadBookMenuRoutePage(
     bottomPadding: Dp = 0.dp,
     animateSize: Boolean = true,
     onBack: () -> Unit,
+    trailingContent: (@Composable () -> Unit)? = null,
     content: @Composable () -> Unit,
 ) {
     Column(
@@ -846,7 +860,7 @@ private fun ReadBookMenuRoutePage(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Spacer(Modifier.width(48.dp))
+            if (trailingContent == null) Spacer(Modifier.width(48.dp)) else trailingContent()
         }
 
         if (scrollContent) {
@@ -862,6 +876,18 @@ private fun ReadBookMenuRoutePage(
             content()
         }
     }
+}
+
+@Composable
+private fun ReaderMixReadButton(level: Int?, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    MediumTonalButton(
+        onClick = onClick,
+        modifier = modifier,
+        selected = level != null,
+        icon = Icons.Default.MenuBook,
+        text = if (level == null) stringResource(R.string.mixread_shortcut_off)
+        else stringResource(R.string.mixread_shortcut_level, level),
+    )
 }
 
 private fun readMenuBottomBarButtonLiquidGlassEnabled(

@@ -21,6 +21,7 @@ data class ExploreShowUiState(
     val isLoading: Boolean = false,
     val isRefreshing: Boolean = false,
     val isEnd: Boolean = false,
+    val canForceLoad: Boolean = true,
     val errorMsg: String? = null,
     val sheet: ExploreShowSheet = ExploreShowSheet.None,
     val filterStateId: Int = 0,

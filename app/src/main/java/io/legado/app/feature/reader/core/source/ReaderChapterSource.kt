@@ -39,6 +39,13 @@ sealed interface ReaderChapterInlineSource {
         val value: String,
         override val chapterPosition: Int,
         val style: ReaderInlineSourceStyle = ReaderInlineSourceStyle(),
+        val mixTokenId: String? = null,
+        val hint: String? = null,
+        val originalText: String? = null,
+        val semanticLength: Int = value.length,
+        val hintOpacity: Float = 1f,
+        val hintScale: Float = 0.40f,
+        val hintSpacingEm: Float = 0.02f,
     ) : ReaderChapterInlineSource
     data class Image(
         val source: String,
@@ -98,6 +105,8 @@ data class ReaderChapterSource(
     val characterCount: Int,
     /** Body text in the exact character-position space used by Canvas selection/navigation. */
     val semanticContent: String = "",
+    /** Display replacements keep all source offsets in the original UTF-16 coordinate space. */
+    val mixReadReplacements: List<ReaderMixReadReplacement> = emptyList(),
 ) {
     /** Rebuild presentation-only titles without changing body anchors or reloading content. */
     fun withTitleVisibility(

@@ -25,7 +25,7 @@ class ReaderOpenBookIsolationTest {
 
         assertTrue(
             "路由要把 bookUrl 随构造交给控制器，LaunchedEffect 跑在组合之后，赶不上首帧",
-            construction.contains("routeBookUrl = route.bookUrl"),
+            construction.contains("routeBookUrl = entryBookUrl"),
         )
         assertFalse(
             "绑定必须写在 remember 里，不能放进 LaunchedEffect",
@@ -64,6 +64,20 @@ class ReaderOpenBookIsolationTest {
             "比对的是会话当前书与路由要开的书",
             gate.contains("ReadBook.book?.bookUrl != expected"),
         )
+    }
+
+    @Test
+    fun `committed source takes over the gate before its chapter is loaded`() {
+        val controller = mainSourceFile("io/legado/app/ui/book/read/ReadBookController.kt").readText()
+        val gate = section(controller, "private fun isReaderSessionStale()")
+        assertTrue(gate.contains("viewModel.committedSourceBookUrl.value ?: routeBookUrl"))
+
+        val delegate = mainSourceFile("io/legado/app/ui/book/read/ReadBookLoadDelegate.kt").readText()
+        val change = section(delegate, "private suspend fun applyChangeSource(")
+        val commit = change.indexOf("changeBookSourceUseCase.changeTo(")
+        val retarget = change.indexOf("host.onSourceBookCommitted(book.bookUrl)")
+        val load = change.indexOf("initBook(book,")
+        assertTrue(commit >= 0 && retarget > commit && load > retarget)
     }
 
     private companion object {

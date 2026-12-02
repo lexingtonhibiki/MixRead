@@ -1,0 +1,15 @@
+<resources>
+    <string-array name="mixread_language_choices">
+        <item>System default</item>
+        <item>简体中文</item>
+        <item>繁體中文</item>
+        <item>English</item>
+    </string-array>
+    <string name="mixread_speech_slow">Slow (0.7×)</string>
+    <string name="mixread_speech_normal">Normal (1.0×)</string>
+    <string name="mixread_speech_fast">Fast (1.5×)</string>
+    <string name="mixread_speech_custom">Custom (%1$s×)</string>
+    <string name="mixread_system_engine">Default speech engine</string>
+    <string name="mixread_system_engine_summary">Installed system engines; book-specific choices can override this default. Changing engines stops playback. Manage voices below.</string>
+    <string name="mixread_speech_other_engine">Other or unavailable engine</string>
+</resources>

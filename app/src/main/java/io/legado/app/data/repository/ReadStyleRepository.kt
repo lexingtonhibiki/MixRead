@@ -35,6 +35,7 @@ class ReadStyleRepository(
         if (configFile.exists()) {
             try {
                 return GSON.fromJsonArray<ReadBookConfig.Config>(configFile.readText()).getOrThrow()
+                    .map(::upgradeMixReadDefault)
             } catch (e: Exception) {
                 AppLog.put("读取排版配置文件出错", e)
             }
@@ -46,13 +47,18 @@ class ReadStyleRepository(
         val configFile = File(shareConfigFilePath)
         if (configFile.exists()) {
             try {
-                return GSON.fromJsonObject<ReadBookConfig.Config>(configFile.readText()).getOrThrow()
+                return upgradeMixReadDefault(
+                    GSON.fromJsonObject<ReadBookConfig.Config>(configFile.readText()).getOrThrow()
+                )
             } catch (e: Exception) {
                 e.printOnDebug()
             }
         }
         return fallbackConfig
     }
+
+    private fun upgradeMixReadDefault(config: ReadBookConfig.Config): ReadBookConfig.Config =
+        MixReadStyleUpgrade.upgrade(config, DefaultData.readConfigs.first())
 
     fun save(
         configs: List<ReadBookConfig.Config>,

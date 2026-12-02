@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mixread_classics_network">这章尚未缓存。请检查网络连接后重试。</string>
+    <string name="mixread_classics_busy">维基文库暂时繁忙。请稍后重试，或打开已缓存的章节。</string>
+    <string name="mixread_classics_unavailable">维基文库暂时无法加载这章（HTTP %1$d），请稍后重试。</string>
+    <string name="mixread_classics_invalid_chapter">章节链接已变化。请刷新目录后重新打开。</string>
+    <string name="mixread_classics_unreadable">维基文库返回了无法读取的章节。请稍后重试，或打开已缓存的章节。</string>
+</resources>

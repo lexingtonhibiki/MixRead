@@ -21,6 +21,10 @@ class ReadAloudSessionStore {
         _state.update { it.copy(playback = playback) }
     }
 
+    fun updatePlaybackPosition(position: Int) {
+        _state.update { it.copy(playback = it.playback.copy(chapterPosition = position.coerceAtLeast(0))) }
+    }
+
     fun updateTimer(minutes: Int) {
         _state.update { it.copy(timerMinutes = minutes) }
     }

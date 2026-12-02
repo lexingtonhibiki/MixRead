@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <!--App-->
-    <string name="app_name">Legado</string>
-    <string name="app_name_a">Legado·A</string>
+    <string name="app_name">MixRead</string>
+    <string name="app_name_a">MixRead</string>
     <string name="receiving_shared_label">Legado·search</string>
     <string name="tip_perm_request_storage">Legado needs storage access to find and read books. Please go "App Settings" to allow "Storage Permission".</string>
 
@@ -466,6 +466,9 @@
     <string name="book_source_check_item_cancelled">Check cancelled</string>
     <string name="book_source_check_default_keyword">My</string>
     <string name="book_source_import_success">Import completed</string>
+    <string name="book_source_import_skipped_empty_url">Skipped %1$d entries with an empty source URL.</string>
+    <string name="book_source_import_success_with_skipped">Import complete. Skipped %1$d entries with an empty source URL.</string>
+    <string name="book_source_import_no_valid_url">Skipped %1$d entries with an empty source URL. There are no sources to import.</string>
     <string name="book_source_import_failed">Import failed</string>
     <string name="book_source_invalid_source">Not a book source</string>
     <string name="book_source_export_open_failed">Unable to open export file</string>
@@ -668,6 +671,7 @@
     <string name="error_get_web_content">Failed to access website:%s</string>
     <string name="error_read_file">Failed to read file</string>
     <string name="error_load_toc">Failed to load chapters list</string>
+    <string name="error_refresh_toc_cached_available">Couldn’t refresh the online chapter list. The saved chapter list is still available.</string>
     <string name="error_get_data">Failed to get data</string>
     <string name="error_load_msg">Failed to load\n%s</string>
     <string name="net_error_10001">No network</string>
@@ -1029,13 +1033,13 @@
     <string name="text_alignment">Alignment</string>
     <string name="auto_page_speed">Auto scroll speed</string>
     <string name="sort_by_url">Sort by URL</string>
-    <string name="backup_summary">Backup the local and WebDAV simultaneously</string>
+    <string name="backup_summary">Choose local storage, WebDAV, or both.</string>
     <string name="backup_sync_mode">Auto Backup Sync</string>
     <string name="backup_sync_mode_summary">Choose sync behavior for automatic backup</string>
     <string name="backup_to_local_and_network">Backup to Local &amp; Network</string>
     <string name="backup_to_local">Backup to Local</string>
     <string name="backup_to_network">Backup to Network</string>
-    <string name="restore_summary">Choose to restore from local or network backup</string>
+    <string name="restore_summary">Restore from a local ZIP or WebDAV.</string>
     <string name="import_old_summary">Select a legacy backup folder</string>
     <string name="enabled">Enabled</string>
     <string name="disabled">Disabled</string>
@@ -1280,7 +1284,8 @@
     <string name="disable_source">disable source</string>
     <string name="delete_source">delete source</string>
     <string name="chapter_pay">pay</string>
-    <string name="double_page_horizontal">Tablet/Landscape Dual Page</string>
+    <string name="double_page_horizontal">Page layout</string>
+    <string name="read_page_layout_auto">Auto on wide screens</string>
     <string name="open_in_browser">open in browser</string>
     <string name="copy_url">copy URL</string>
     <string name="full_screen">full screen</string>
@@ -1840,10 +1845,11 @@
     <string name="onboarding_title_book_folder">Book Folder</string>
     <string name="onboarding_title_theme">Theme Style</string>
     <string name="onboarding_summary_welcome">Please read the terms of service and user agreement first.</string>
-    <string name="onboarding_summary_backup">Set up cloud sync and restore app backups here.</string>
+    <string name="onboarding_summary_backup">Restore a local backup or set up WebDAV.</string>
     <string name="onboarding_summary_book_folder">Choose the folder for saving local books.</string>
     <string name="onboarding_summary_theme">Set up your favorite style here.</string>
     <string name="onboarding_next_agree">Agree &amp; Continue</string>
+    <string name="onboarding_agree_and_setup">Agree &amp; Set Up</string>
     <string name="onboarding_next_step">Next</string>
     <string name="onboarding_next_done">Done</string>
     <string name="onboarding_restoring">Restoring…</string>

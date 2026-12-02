@@ -7,4 +7,5 @@ interface ReadAloudSettingsGateway {
     val currentSettings: ReadAloudSettings
     val settings: Flow<ReadAloudSettings>
     suspend fun update(transform: (ReadAloudSettings) -> ReadAloudSettings)
+    suspend fun updateAndAwait(transform: (ReadAloudSettings) -> ReadAloudSettings) = update(transform)
 }

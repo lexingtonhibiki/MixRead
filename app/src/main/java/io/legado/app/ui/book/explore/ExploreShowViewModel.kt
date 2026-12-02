@@ -32,6 +32,7 @@ private data class ExploreShowLoadState(
     val isLoading: Boolean = false,
     val isRefreshing: Boolean = false,
     val isEnd: Boolean = false,
+    val canForceLoad: Boolean = true,
     val errorMsg: String? = null,
 )
 
@@ -238,6 +239,7 @@ class ExploreShowViewModel(
                     isLoading = loadState.isLoading,
                     isRefreshing = loadState.isRefreshing,
                     isEnd = loadState.isEnd,
+                    canForceLoad = loadState.canForceLoad,
                     errorMsg = loadState.errorMsg,
                     sheet = displayState.sheet,
                     filterStateId = coverSettings.exploreFilterState,
@@ -345,7 +347,8 @@ class ExploreShowViewModel(
         val source = sourceUrl
         val url = exploreUrl
         val loadState = _loadState.value
-        if (source == null || loadState.isLoading || (loadState.isEnd && !isRefresh && !forceLoad)) return
+        if (source == null || loadState.isLoading) return
+        if (loadState.isEnd && !isRefresh && !(forceLoad && loadState.canForceLoad)) return
         val generation = ++loadGeneration
 
         _loadState.update {
@@ -387,13 +390,15 @@ class ExploreShowViewModel(
                 saveSearchBooksUseCase.save(result.books)
             }
 
-            if (uniqueNewBooks.isEmpty()) {
+            if (uniqueNewBooks.isEmpty() && result.canPaginate) {
                 fetchNextAutoPageOrFinish(sourceUrl, url, generation)
             } else {
                 _rawBooks.value = currentList + uniqueNewBooks
                 page++
                 autoPageCount = 0
-                _loadState.update { it.copy(isEnd = false) }
+                _loadState.update {
+                    it.copy(isEnd = !result.canPaginate, canForceLoad = result.canPaginate)
+                }
                 finishLoading()
             }
         }.onFailure { throwable ->

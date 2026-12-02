@@ -1,6 +1,7 @@
 package io.legado.app.feature.reader.legacy
 
 import android.os.Build
+import io.legado.app.data.entities.Book
 import io.legado.app.domain.gateway.ReadSettingsGateway
 import io.legado.app.domain.gateway.ThemeSettingsGateway
 import io.legado.app.feature.reader.core.layout.ReaderColumnMode
@@ -24,6 +25,7 @@ import splitties.init.appCtx
 
 /** Builds the direct renderer's shaping snapshot from persisted reader settings. */
 object LegacyReaderPaginationStyleFactory : KoinComponent {
+    private const val WIDE_READER_WIDTH_DP = 840
     private val readSettings: ReadSettingsGateway by inject()
     private val themeSettings: ThemeSettingsGateway by inject()
     fun create(): ReaderAndroidPaginationStyle {
@@ -57,10 +59,14 @@ object LegacyReaderPaginationStyleFactory : KoinComponent {
         val letterSpacing = ReadBookConfig.letterSpacing
         val bodyPaint = ReaderAndroidPaintFactory.createTextPaint(bodyStyle).apply { this.letterSpacing = letterSpacing }
         val titlePaint = ReaderAndroidPaintFactory.createTextPaint(titleStyle).apply { this.letterSpacing = letterSpacing }
+        val book = ReadBook.book
+        val singleImageBook = book?.isImage == true ||
+            book?.getImageStyle().equals(Book.imgStyleSingle, ignoreCase = true)
         return ReaderAndroidPaginationStyle(
             columnMode = ReaderColumnMode.fromPreference(settings.doubleHorizontalPage),
             isTablet = appCtx.isPad,
             isScroll = ReadBook.pageAnim() == 3,
+            adaptiveMinViewportWidthPx = if (singleImageBook) Int.MAX_VALUE else WIDE_READER_WIDTH_DP.dpToPx(),
             textBottomJustify = settings.textBottomJustify,
             pageUnderline = ReadBookConfig.underline
                 .takeIf { it && ReadBook.book?.isImage != true }

@@ -16,6 +16,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.AnimatedVisibilityScope
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.ExperimentalSharedTransitionApi
 import androidx.compose.animation.SharedTransitionScope
@@ -25,9 +26,13 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -53,10 +58,11 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.IntSize
+import androidx.compose.ui.unit.dp
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
@@ -73,6 +79,8 @@ import io.legado.app.constant.AppLog
 import io.legado.app.constant.BookType
 import io.legado.app.constant.ReadMenuBlurMode
 import io.legado.app.feature.reader.ReaderBackgroundSurface
+import io.legado.app.feature.reader.ReaderBatteryIndicator
+import io.legado.app.feature.reader.ReaderBatteryStripHeight
 import io.legado.app.feature.reader.ReaderCanvasSurface
 import io.legado.app.feature.reader.core.gesture.ReaderTapActionGrid
 import io.legado.app.feature.reader.core.model.readerBackgroundAlpha
@@ -97,6 +105,8 @@ import io.legado.app.ui.main.readerSharedBounds
 import io.legado.app.ui.replace.ReplaceEditRoute
 import io.legado.app.ui.theme.LegadoTheme
 import io.legado.app.ui.theme.LocalAppUiConfiguration
+import io.legado.app.ui.widget.components.button.series.MediumPlainButton
+import io.legado.app.ui.widget.components.button.series.MediumTonalButton
 import io.legado.app.ui.widget.components.text.AppText
 import io.legado.app.utils.takePersistablePermissionSafely
 import io.legado.app.utils.toastOnUi
@@ -168,10 +178,37 @@ fun ReadBookRouteScreen(
     // begin 之前的空档，说明那部分耗时在本屏之外（导航宿主 / 共享转场层）。
     ReaderPerfTrace.marker("compose.screen.begin")
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val mixReadViewModel = org.koin.androidx.compose.koinViewModel<io.legado.app.feature.mixread.MixReadViewModel>()
+    val mixReadState by mixReadViewModel.uiState.collectAsStateWithLifecycle()
     val readPreferences by viewModel.readPreferences.collectAsStateWithLifecycle()
     val markingState by viewModel.markingState.collectAsStateWithLifecycle()
     val readerRenderState by readerSessionViewModel.uiState.collectAsStateWithLifecycle()
     val readerPageWindow = readerRenderState.pageWindow
+    var mixReadVisiblePages by remember { mutableStateOf<(() -> List<io.legado.app.feature.reader.core.gesture.ReaderPagePlacement>)?>(null) }
+    val mixReadPageTracker = remember { io.legado.app.platform.mixread.MixReadPageTracker() }
+    var mixReadLastInteraction by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
+    val mixReadCanCount by rememberUpdatedState(isTopRoute && !state.menuVisible && state.activeSheet == null &&
+        mixReadState.word == null && !mixReadState.settingsVisible && !mixReadState.reviewVisible &&
+        !state.isAutoPage && !state.isShowingSearchResult)
+    val mixReadLifecycleOwner = LocalLifecycleOwner.current
+    LaunchedEffect(mixReadLifecycleOwner, mixReadViewModel) {
+        mixReadLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            var lastSample = SystemClock.elapsedRealtime()
+            try {
+                while (isActive) {
+                    delay(500)
+                    val now = SystemClock.elapsedRealtime()
+                    val seconds = ((now - lastSample) / 1000.0).coerceAtMost(1.0)
+                    lastSample = now
+                    val pages = mixReadVisiblePages?.invoke().orEmpty()
+                    val bookKey = ReadBook.book?.bookUrl.orEmpty()
+                    val count = mixReadCanCount && now - mixReadLastInteraction < 60000
+                    mixReadPageTracker.sample(bookKey, pages, if (count) seconds else 0.0)
+                        .forEach(mixReadViewModel::onIntent)
+                }
+            } finally { mixReadPageTracker.flush().forEach(mixReadViewModel::onIntent) }
+        }
+    }
     val readerPaginationError = readerRenderState.paginationError
     val readerBackground = readerRenderState.background
     val localDensity = LocalDensity.current
@@ -179,13 +216,31 @@ fun ReadBookRouteScreen(
     // 正文避让是配置驱动的（ReaderContentAvoidancePolicy，对照原版 PageView 占位 View）：
     // 菜单开关翻转系统栏可见性时，本 padding 保持恒定，正文不随 overlay 重排。
     val readerSystemBarInsets = rememberReaderSystemBarInsets()
-    val readerContentPadding = ReaderContentAvoidancePolicy.padding(
+    val baseReaderContentPadding = ReaderContentAvoidancePolicy.padding(
         insets = readerSystemBarInsets,
         hideStatusBar = readPreferences.hideStatusBar,
         hideNavigationBar = readPreferences.hideNavigationBar,
         paddingDisplayCutouts = readPreferences.paddingDisplayCutouts,
         inMultiWindow = controller.isInMultiWindowModeCompat,
     )
+    val showImmersiveBattery = readPreferences.hideStatusBar && !controller.isInMultiWindowModeCompat
+    val batteryStripHeight = if (showImmersiveBattery) {
+        with(localDensity) { (ReaderBatteryStripHeight * fontScale.coerceAtLeast(1f)).roundToPx() }
+    } else 0
+    val readerContentPadding = baseReaderContentPadding.copy(
+        top = baseReaderContentPadding.top + batteryStripHeight,
+    )
+    var readerViewportSize by remember { mutableStateOf(IntSize.Zero) }
+    LaunchedEffect(controller, readerViewportSize, density, readerContentPadding) {
+        if (readerViewportSize.width > 0 && readerViewportSize.height > 0) {
+            controller.onComposeReaderViewportChanged(
+                widthPx = readerViewportSize.width,
+                heightPx = readerViewportSize.height,
+                density = density,
+                contentPadding = readerContentPadding,
+            )
+        }
+    }
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     val appUiConfiguration = LocalAppUiConfiguration.current
@@ -230,20 +285,56 @@ fun ReadBookRouteScreen(
 
     BackHandler(enabled = canHandleBack) {
         when {
+            mixReadState.word != null -> mixReadViewModel.onIntent(io.legado.app.feature.mixread.MixReadIntent.DismissWord)
+            mixReadState.settingsVisible -> mixReadViewModel.onIntent(io.legado.app.feature.mixread.MixReadIntent.DismissSettings)
+            mixReadState.reviewVisible -> mixReadViewModel.onIntent(io.legado.app.feature.mixread.MixReadIntent.SkipReview)
             state.activeSheet != null -> viewModel.onIntent(ReadBookIntent.DismissSheet)
+            controller.textMenuState.value != null -> viewModel.onIntent(ReadBookIntent.CancelSelect)
             state.isShowingSearchResult -> viewModel.onIntent(ReadBookIntent.ExitSearch)
+            state.menuVisible -> viewModel.onIntent(ReadBookIntent.ReadMenuBack)
             state.isAutoPage -> viewModel.onIntent(ReadBookIntent.StopAutoPage)
-            state.menuState.canNavigateBack -> viewModel.onIntent(ReadBookIntent.ReadMenuBack)
             else -> requestClose()
         }
     }
 
-    DisposableEffect(controller) {
+    DisposableEffect(controller, mixReadViewModel) {
+        controller.onMixReadWordClick = { id, context, offset ->
+            mixReadViewModel.onIntent(io.legado.app.feature.mixread.MixReadIntent.OpenWord(id, context, offset))
+        }
         controller.onComposeRendererAttached()
         onDispose {
             controller.onComposeRendererDetached()
             controller.clearAppThemeOverride()
         }
+    }
+
+    LaunchedEffect(mixReadViewModel, controller, lifecycleOwner, isTopRoute) {
+        lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
+            mixReadViewModel.effects.collect { effect ->
+                if (!isTopRoute) return@collect
+                when (effect) {
+                    is io.legado.app.feature.mixread.MixReadEffect.Speak -> {
+                        controller.speakMixReadWord(effect.english) { unavailable ->
+                            mixReadViewModel.onIntent(io.legado.app.feature.mixread.MixReadIntent.SpeechFailed(unavailable))
+                        }
+                    }
+                    io.legado.app.feature.mixread.MixReadEffect.StopSpeech -> controller.stopMixReadSpeech()
+                }
+            }
+        }
+    }
+    // Renderer requests remain state until applied, so a paused host cannot lose a save.
+    LaunchedEffect(mixReadState.relayoutRevision, mixReadState.appliedRelayoutRevision, controller, lifecycleOwner, isTopRoute) {
+        if (isTopRoute && mixReadState.relayoutRevision > mixReadState.appliedRelayoutRevision) {
+            lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                controller.refreshMixReadContent()
+                mixReadViewModel.onIntent(io.legado.app.feature.mixread.MixReadIntent.RelayoutApplied(mixReadState.relayoutRevision))
+            }
+        }
+    }
+
+    LaunchedEffect(isTopRoute, controller) {
+        if (!isTopRoute) controller.stopMixReadSpeech()
     }
 
     LaunchedEffect(viewModel, controller, lifecycleOwner) {
@@ -606,8 +697,9 @@ fun ReadBookRouteScreen(
             readerSnackbarHostState.showSnackbar(message, duration = SnackbarDuration.Short)
         }
     }
-    LaunchedEffect(readerPageWindow.current?.id, readerPageWindow.current?.layoutRevision) {
-        if (readerPageWindow.current != null) {
+    val firstContentPage = readerPageWindow.current?.takeUnless { it.isPlaceholder }
+    LaunchedEffect(firstContentPage?.id, firstContentPage?.layoutRevision) {
+        if (firstContentPage != null) {
             withFrameNanos { }
             contentFrameTracker.report(ReaderStartupFramePhase.CONTENT)
         }
@@ -660,10 +752,11 @@ fun ReadBookRouteScreen(
     // 消息页（chrome 保留），所以画布不再因为 msg 隐藏。保留的上一窗只用于跨章瞬间；
     // 真正的排版失败仍要让位给可重试的错误态，不能留着过期正文。
     val hasReadablePage = displayedReaderPageWindow?.current != null &&
-            readerPaginationError == null
+            readerPaginationError == null && state.loadFailure == null
     var firstReadablePageTraced by remember { mutableStateOf(false) }
-    LaunchedEffect(hasReadablePage) {
-        if (hasReadablePage && !firstReadablePageTraced) {
+    val displaysContent = hasReadablePage && displayedReaderPageWindow?.current?.isPlaceholder == false
+    LaunchedEffect(displaysContent) {
+        if (displaysContent && !firstReadablePageTraced) {
             firstReadablePageTraced = true
             ReaderPerfTrace.marker("surface.page-ready")
         }
@@ -693,14 +786,7 @@ fun ReadBookRouteScreen(
         Box(
             Modifier
                 .fillMaxSize()
-                .onSizeChanged { size ->
-                    controller.onComposeReaderViewportChanged(
-                        widthPx = size.width,
-                        heightPx = size.height,
-                        density = density,
-                        contentPadding = readerContentPadding,
-                    )
-                }
+                .onSizeChanged { readerViewportSize = it }
         ) {
             // 背景由画布自己负责：滚动模式是画布内的固定层，分页模式是每页自绘的不透明底色
             // 与背景图（`readerSurfaceColor` 不透明，根层这一遍会被整屏遮住）。画布可见时
@@ -722,7 +808,8 @@ fun ReadBookRouteScreen(
             }
             AnimatedVisibility(
                 visible = readerCanvasVisible,
-                enter = fadeIn(animationSpec = tween(400)),
+                // Once pagination is ready, draw legible text on the first frame.
+                enter = EnterTransition.None,
                 exit = fadeOut(animationSpec = tween(450)),
             ) {
                 ReaderPerfTrace.marker("compose.canvas.begin")
@@ -767,7 +854,9 @@ fun ReadBookRouteScreen(
                 cachedImage = controller::cachedReaderImage,
                 loadImage = controller::loadReaderImage,
                 autoPageActive = state.isAutoPage,
-                autoPagePaused = state.menuVisible,
+                autoPagePaused = !isTopRoute || state.menuVisible || state.activeSheet != null ||
+                    state.activeDialog != null || state.pendingBookmarkTarget != null ||
+                    mixReadState.settingsVisible || mixReadState.word != null || mixReadState.reviewVisible,
                 autoReadSpeedSeconds = readPreferences.autoReadSpeed,
                 isEInkMode = isEInkMode,
                 onAutoPageStop = controller::stopAutoPage,
@@ -789,13 +878,14 @@ fun ReadBookRouteScreen(
                     readPreferences.clickActionBR,
                 ),
                 onTapAction = controller::onComposeTapAction,
-                onReaderInteraction = controller::screenOffTimerStart,
+                onReaderInteraction = { mixReadLastInteraction = SystemClock.elapsedRealtime(); controller.screenOffTimerStart() },
                 configuredTouchSlopPx = readPreferences.pageTouchSlop,
                 noAnimationScrollPage = readPreferences.noAnimScrollPage,
                 externalPageTurns = controller.composePageTurns,
                 externalSelectionCancels = controller.composeSelectionCancels,
                     externalSelections = controller.composeSelections,
                     onVisibleBodyTextPositionProvider = controller::setComposeVisibleBodyTextPositionProvider,
+                    onMixReadVisiblePagesProvider = { mixReadVisiblePages = it },
                 )
                 ReaderPerfTrace.marker("compose.canvas.end")
             }
@@ -803,35 +893,38 @@ fun ReadBookRouteScreen(
                 // 旧 View 把消息画成页（chrome 保留）；只有画布无从成页（还没有窗口/视口）
                 // 或排版失败需要重试入口时，才退回外层浮层。
                 visible = readerEntranceSettled && (
-                        readerPaginationError != null || (state.msg != null && !hasReadablePage)
+                        state.loadFailure != null || readerPaginationError != null ||
+                            (state.msg != null && !hasReadablePage)
                         ),
                 enter = fadeIn(animationSpec = tween(300)),
                 exit = fadeOut(animationSpec = tween(300)),
             ) {
-                val message = state.msg ?: stringResource(R.string.load_error_retry)
-                val retryable = state.msg == null && readerPaginationError != null
-                val retryLabel = stringResource(R.string.dynamic_click_retry)
                 Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .then(
-                            if (retryable) {
-                                Modifier.clickable(
-                                    role = Role.Button,
-                                    onClickLabel = retryLabel,
-                                    onClick = controller::retryComposeReaderPagination,
-                                )
-                            } else {
-                                Modifier
-                            }
-                        ),
+                    modifier = Modifier.fillMaxSize().padding(24.dp),
                     contentAlignment = Alignment.Center,
                 ) {
-                    AppText(
-                        text = if (retryable) "$message\n$retryLabel" else message,
-                        color = LegadoTheme.colorScheme.onSurface,
-                        textAlign = TextAlign.Center,
-                    )
+                    val failure = state.loadFailure
+                    if (failure != null || readerPaginationError != null) {
+                        val retry = if (failure != null) {
+                            { viewModel.onIntent(ReadBookIntent.RetryCurrentChapter) }
+                        } else {
+                            controller::retryComposeReaderPagination
+                        }
+                        ReaderLoadRecovery(
+                            message = failure ?: stringResource(R.string.error_get_content),
+                            onRetry = retry,
+                            onOpenToc = { viewModel.onIntent(ReadBookIntent.OpenChapterList) },
+                            onChangeSource = if (state.book != null && !state.isLocalBook) {
+                                { viewModel.onIntent(ReadBookIntent.MenuChangeSource) }
+                            } else null,
+                        )
+                    } else {
+                        AppText(
+                            text = state.msg.orEmpty(),
+                            color = LegadoTheme.colorScheme.onSurface,
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                 }
             }
             // 触边界提示：对照旧 `PageDelegate` 的 Snackbar（LENGTH_SHORT），不再用 Toast，
@@ -839,6 +932,20 @@ fun ReadBookRouteScreen(
             SnackbarHost(
                 hostState = readerSnackbarHostState,
                 modifier = Modifier.align(Alignment.BottomCenter),
+            )
+        }
+        if (showImmersiveBattery && !state.menuVisible && hasReadablePage &&
+            !mixReadState.settingsVisible && state.activeSheet !is ReadBookSheet.BookNavigation
+        ) {
+            ReaderBatteryIndicator(
+                batteryLevel = viewModel.readerBatteryLevel,
+                background = readerSurfaceColor,
+                modifier = Modifier
+                    .align(Alignment.TopEnd)
+                    .padding(
+                        top = with(localDensity) { baseReaderContentPadding.top.toDp() } + 3.dp,
+                        end = with(localDensity) { baseReaderContentPadding.right.toDp() } + 16.dp,
+                    ),
             )
         }
         ReaderPerfTrace.marker("compose.chrome.begin")
@@ -862,8 +969,20 @@ fun ReadBookRouteScreen(
                 backdrop = menuBackdrop,
                 hazeState = if (useMenuHazeSource) menuHazeState else null,
                 seekState = viewModel.seekState,
+                mixReadLevel = mixReadState.draft.level.takeIf { mixReadState.draft.enabled },
+                onOpenMixRead = {
+                    viewModel.onIntent(ReadBookIntent.HideMenu)
+                    mixReadViewModel.onIntent(io.legado.app.feature.mixread.MixReadIntent.OpenSettings)
+                },
             )
             ReadBookSearchBar(state = state, onIntent = viewModel::onIntent)
+            if (isTopRoute) {
+                io.legado.app.feature.mixread.MixReadOverlays(
+                    mixReadState.copy(reviewAllowed = mixReadState.reviewAllowed &&
+                        !state.menuVisible && state.activeSheet == null && !state.isShowingSearchResult),
+                    mixReadViewModel::onIntent,
+                )
+            }
             ReadBookFloatingActionBar(
                 state = state,
                 onIntent = viewModel::onIntent,
@@ -985,6 +1104,36 @@ fun ReadBookRouteScreen(
         ReaderPerfTrace.marker("compose.chrome.end")
     }
     ReaderPerfTrace.marker("compose.screen.end")
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ReaderLoadRecovery(
+    message: String,
+    onRetry: () -> Unit,
+    onOpenToc: () -> Unit,
+    onChangeSource: (() -> Unit)?,
+) {
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        AppText(
+            text = message,
+            textAlign = TextAlign.Center,
+            style = LegadoTheme.typography.bodyLarge,
+        )
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            MediumTonalButton(text = stringResource(R.string.retry), onClick = onRetry)
+            MediumPlainButton(text = stringResource(R.string.view_toc), onClick = onOpenToc)
+            if (onChangeSource != null) {
+                MediumPlainButton(text = stringResource(R.string.change_origin), onClick = onChangeSource)
+            }
+        }
+    }
 }
 
 /**

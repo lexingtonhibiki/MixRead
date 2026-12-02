@@ -1,7 +1,7 @@
 <resources>
     <!--App-->
-    <string name="app_name">閲讀</string>
-    <string name="app_name_a">閲讀·A</string>
+    <string name="app_name">MixRead</string>
+    <string name="app_name_a">MixRead</string>
     <string name="receiving_shared_label">閲讀·搜尋</string>
     <string name="tip_perm_request_storage">閲讀需要訪問存儲卡權限，請前往「設定」—「應用程式權限」—開啟所需要的權限</string>
 
@@ -375,6 +375,9 @@
     <string name="book_source_check_item_cancelled">校驗已取消</string>
     <string name="book_source_check_default_keyword">我的</string>
     <string name="book_source_import_success">導入完成</string>
+    <string name="book_source_import_skipped_empty_url">已跳過 %1$d 條書源網址為空的記錄</string>
+    <string name="book_source_import_success_with_skipped">導入完成，已跳過 %1$d 條書源網址為空的記錄</string>
+    <string name="book_source_import_no_valid_url">已跳過 %1$d 條書源網址為空的記錄，沒有可導入的書源</string>
     <string name="book_source_import_failed">導入失敗</string>
     <string name="book_source_invalid_source">不是書源</string>
     <string name="book_source_export_open_failed">無法打開導出文件</string>
@@ -567,6 +570,7 @@
     <string name="error_get_web_content">訪問網站失敗: %s</string>
     <string name="error_read_file">文件讀取失敗</string>
     <string name="error_load_toc">加載目錄失敗</string>
+    <string name="error_refresh_toc_cached_available">網上目錄更新失敗，仍可查看本機目錄</string>
     <string name="error_get_data">獲取數據失敗！</string>
     <string name="error_load_msg">加載失敗\n%s</string>
     <string name="net_error_10001">沒有網絡</string>
@@ -849,13 +853,13 @@
     <string name="select_backup_path">請選擇備份路徑</string>
     <string name="other">其它</string>
     <string name="official_account">legado-top</string>
-    <string name="backup_summary">本地和WebDav壹起備份</string>
+    <string name="backup_summary">選擇備份到本機、WebDAV 或兩者</string>
     <string name="backup_sync_mode">自動備份同步</string>
     <string name="backup_sync_mode_summary">選擇自動備份時的同步行為</string>
     <string name="backup_to_local_and_network">備份至本地與網絡</string>
     <string name="backup_to_local">備份至本地</string>
     <string name="backup_to_network">備份至網絡</string>
-    <string name="restore_summary">選擇從本地或網絡恢復備份</string>
+    <string name="restore_summary">從本機 ZIP 檔案或 WebDAV 還原</string>
     <string name="import_old_summary">選擇舊版備份文件夾</string>
     <string name="enabled">已啓用</string>
     <string name="disabled">已禁用</string>
@@ -1055,7 +1059,8 @@
     <string name="disable_source">禁用源</string>
     <string name="delete_source">刪除源</string>
     <string name="chapter_pay">購買</string>
-    <string name="double_page_horizontal">平板/橫屏雙頁</string>
+    <string name="double_page_horizontal">頁面版面</string>
+    <string name="read_page_layout_auto">寬屏自動雙頁</string>
     <string name="open_in_browser">瀏覽器打開</string>
     <string name="copy_url">複製url</string>
     <string name="full_screen">全屏</string>
@@ -1241,7 +1246,7 @@
     <string name="tip_divider_color">分隔线颜色</string>
     <string name="tip_divider_color_shared_desc">页眉与页脚共用</string>
     <string name="same_title_removed">移除重复标题</string>
-    <string name="update_book_fail">更新失败</string>
+    <string name="update_book_fail">更新失敗</string>
     <string name="notification_permission_rationale">阅读需要发送通知来显示朗读控制和下载进度</string>
     <string name="webdav_after_local_restore_confirm">webDav书源比本地新,是否恢复</string>
     <string name="c_whitelist">白名单(contentWhitelist)</string>
@@ -1371,8 +1376,8 @@
     <string name="beta_releaseA_version">共存版</string>
     <string name="stream_read_aloud_audio">流式播放音频</string>
     <string name="stream_read_aloud_audio_summary">即边下边播，网络不好时播放会断断续续，仅TTS源有效</string>
-    <string name="pause_read_aloud_while_phone_calls_title">来电期间暂停朗读</string>
-    <string name="pause_read_aloud_while_phone_calls_summary">在通话期间暂停朗读，需要读取手机状态权限</string>
+    <string name="pause_read_aloud_while_phone_calls_title">通話期間暫停朗讀</string>
+    <string name="pause_read_aloud_while_phone_calls_summary">通話時暫停朗讀，需要讀取手機狀態的權限</string>
     <string name="read_aloud_read_phone_state_permission_rationale">阅读需要读取手机状态实现来电期间暂停朗读功能</string>
     <string name="read_aloud_by_media_button_title">耳机按键启动朗读</string>
     <string name="read_aloud_by_media_button_summary">通过耳机按键来启动朗读</string>
@@ -1417,10 +1422,11 @@
     <string name="onboarding_title_book_folder">书籍文件夹</string>
     <string name="onboarding_title_theme">主题样式</string>
     <string name="onboarding_summary_welcome">请先阅读应用的服务条款与用户协议。</string>
-    <string name="onboarding_summary_backup">此处可设置云同步与恢复应用备份。</string>
+    <string name="onboarding_summary_backup">可還原本機備份或設定 WebDAV。</string>
     <string name="onboarding_summary_book_folder">请选择保存本地书籍的文件夹。</string>
     <string name="onboarding_summary_theme">在这里设置您喜爱的样式。</string>
     <string name="onboarding_next_agree">阅读并同意</string>
+    <string name="onboarding_agree_and_setup">同意並設定</string>
     <string name="onboarding_next_step">下一步</string>
     <string name="onboarding_next_done">完成</string>
     <string name="onboarding_restoring">恢复中…</string>

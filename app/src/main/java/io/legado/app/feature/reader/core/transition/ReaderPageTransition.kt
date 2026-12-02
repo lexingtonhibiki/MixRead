@@ -12,7 +12,7 @@ enum class ReaderTransitionMode {
 
     companion object {
         fun fromPageAnim(value: Int): ReaderTransitionMode = when (value) {
-            0 -> COVER
+            0 -> SLIDE // Legacy cover preference uses the sequential slide transition.
             1 -> SLIDE
             2 -> SIMULATION
             3 -> SCROLL

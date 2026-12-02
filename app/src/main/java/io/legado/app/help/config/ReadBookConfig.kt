@@ -1,5 +1,7 @@
 package io.legado.app.help.config
 
+import io.legado.app.domain.model.settings.MixReadAppearance
+
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import androidx.annotation.Keep
@@ -951,6 +953,19 @@ object ReadBookConfig {
 
         fun withCurBg(bgType: Int, bg: String): Config =
             ReadStyleResolver.withCurrentBackground(this, bgType, bg)
+
+        fun withAppearance(preset: MixReadAppearance): Config = copy(
+            bgType = 0,
+            bgTypeNight = 0,
+            bgStr = "#${preset.light.background.toInt().hexString}",
+            bgStrNight = "#${preset.dark.background.toInt().hexString}",
+            darkStatusIcon = true,
+            darkStatusIconNight = false,
+            textColor = "#${preset.light.ink.toInt().hexString}",
+            textColorNight = "#${preset.dark.ink.toInt().hexString}",
+            textAccentColor = "#${preset.light.accent.toInt().hexString}",
+            textAccentColorNight = "#${preset.dark.accent.toInt().hexString}",
+        )
 
         fun curBgStr(): String {
             return ReadStyleResolver.currentBackground(this).value

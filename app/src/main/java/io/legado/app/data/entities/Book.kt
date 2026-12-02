@@ -278,7 +278,7 @@ data class Book(
         if (pageAnim < 0) {
             pageAnim = ReadBookConfig.pageAnim
         }
-        return pageAnim
+        return if (pageAnim == PageAnim.coverPageAnim) PageAnim.slidePageAnim else pageAnim
     }
 
     fun setImageStyle(imageStyle: String?) {

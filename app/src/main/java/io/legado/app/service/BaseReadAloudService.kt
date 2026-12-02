@@ -38,6 +38,7 @@ import io.legado.app.constant.NotificationId
 import io.legado.app.constant.PreferKey
 import io.legado.app.constant.Status
 import io.legado.app.domain.gateway.PlaybackCapsuleGateway
+import io.legado.app.domain.gateway.ReadAloudSettingsGateway
 import io.legado.app.domain.model.AiReasoningLevel
 import io.legado.app.domain.model.PlaybackCapsuleSource
 import io.legado.app.domain.model.PlaybackTimer
@@ -53,6 +54,8 @@ import io.legado.app.domain.model.readaloud.SpeechPlanItem
 import io.legado.app.domain.model.readaloud.resolveReadAloudStartPosition
 import io.legado.app.domain.model.settings.ReadAloudContentSplitMode
 import io.legado.app.domain.model.settings.ReadAloudTimerMode
+import io.legado.app.domain.model.settings.consumeChapterTimerSetting
+import io.legado.app.domain.model.settings.consumeMinuteTimerSetting
 import io.legado.app.domain.usecase.PrepareChapterSpeechPlanUseCase
 import io.legado.app.feature.reader.core.cast.CastMarkers
 import io.legado.app.feature.reader.core.readaloud.ReaderReadAloudChapter
@@ -81,6 +84,9 @@ import io.legado.app.utils.toastOnUi
 import kotlinx.coroutines.Dispatchers.IO
 import kotlinx.coroutines.Dispatchers.Main
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.merge
@@ -197,6 +203,14 @@ abstract class BaseReadAloudService : BaseService(),
         get(ReadAloudSessionStore::class.java)
     }
 
+    private val timerSettings: ReadAloudSettingsGateway by lazy {
+        get(ReadAloudSettingsGateway::class.java)
+    }
+    // A completed timer must finish its settings write even if the service is destroyed.
+    private val timerWriteScope = CoroutineScope(SupervisorJob() + Main.immediate)
+    @Volatile private var activeTimerRevision = ""
+    @Volatile private var latestPlayStartId = 0
+
     private val useWakeLock = ReadConfig.readAloudWakeLock
     private val wakeLock by lazy {
         powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "legado:ReadAloudService")
@@ -229,6 +243,7 @@ abstract class BaseReadAloudService : BaseService(),
     internal var nowSpeak: Int = 0
     internal var readAloudNumber: Int = 0
     internal var readerReadAloudChapter: ReaderReadAloudChapter? = null
+    private var speechBookUrl: String = ""
     internal var pageIndex = 0
     private var needResumeOnAudioFocusGain = false
     private var needResumeOnCallStateIdle = false
@@ -391,6 +406,13 @@ abstract class BaseReadAloudService : BaseService(),
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        if (intent?.action == IntentAction.play) latestPlayStartId = startId
+        if (intent?.action == IntentAction.play && stopRequested) {
+            // A new play can arrive while the previous timer's durable write is finishing.
+            stopRequested = false
+            isRun = true
+            applyPersistedTimer()
+        }
         when (intent?.action) {
             IntentAction.play -> newReadAloud(
                 intent.getBooleanExtra("play", true),
@@ -409,9 +431,20 @@ abstract class BaseReadAloudService : BaseService(),
             IntentAction.prev -> prevChapter()
             IntentAction.next -> nextChapter()
             IntentAction.addTimer -> addTimer()
-            IntentAction.setTimer -> setTimer(intent.getIntExtra("minute", 0))
-            IntentAction.setTimerChapters ->
-                setTimerChapters(intent.getIntExtra("chapters", 0))
+            IntentAction.setTimer -> {
+                val revision = intent.getStringExtra("timerRevision")
+                if (revision != null && revision == timerSettings.currentSettings.timerRevision) {
+                    activeTimerRevision = revision
+                    setTimer(intent.getIntExtra("minute", 0))
+                }
+            }
+            IntentAction.setTimerChapters -> {
+                val revision = intent.getStringExtra("timerRevision")
+                if (revision != null && revision == timerSettings.currentSettings.timerRevision) {
+                    activeTimerRevision = revision
+                    setTimerChapters(intent.getIntExtra("chapters", 0))
+                }
+            }
             IntentAction.stop -> stopReadAloudService()
         }
         return super.onStartCommand(intent, flags, startId)
@@ -578,6 +611,7 @@ abstract class BaseReadAloudService : BaseService(),
             if (generation != prepareReadAloudGeneration) return@execute
             this@BaseReadAloudService.pageIndex = pageIndex
             readerReadAloudChapter = preparedChapter
+            speechBookUrl = input.book.bookUrl
             // 变声器快照：每章准备时刷一次，写库后版本号变了才真的重取
             io.legado.app.help.readaloud.effect.VoiceEffectStore.refresh()
             readAloudBgm.onChapter(
@@ -787,6 +821,7 @@ abstract class BaseReadAloudService : BaseService(),
                 ReadAloudPlaybackInfo(
                     chapterTitle = readerReadAloudChapter?.title.orEmpty(),
                     chapterIndex = readerReadAloudChapter?.chapterIndex ?: -1,
+                    bookUrl = speechBookUrl,
                     chapterPosition = chapterPosition,
                     chapterLength = chapterLength.coerceAtLeast(1),
                     text = contentList.getOrNull(nowSpeak).orEmpty(),
@@ -857,6 +892,11 @@ abstract class BaseReadAloudService : BaseService(),
         readAloudBgm.syncTo(chapterPosition, onTitle = isChapterTitleAt(nowSpeak))
     }
 
+
+    protected fun publishRangeProgress(progress: Int) {
+        updateReadAloudProgressSnapshot(progress)
+        sessionStore.updatePlaybackPosition(progress)
+    }
 
     protected fun updateReadAloudProgressSnapshot(progress: Int) {
         currentChapterIndex = readerReadAloudChapter?.chapterIndex ?: currentChapterIndex
@@ -1080,6 +1120,7 @@ abstract class BaseReadAloudService : BaseService(),
         sessionStore.updatePlayback(ReadAloudPlaybackInfo(
             chapterTitle = readerReadAloudChapter?.title.orEmpty(),
             chapterIndex = readerReadAloudChapter?.chapterIndex ?: -1,
+            bookUrl = speechBookUrl,
             chapterPosition = cue.chapterStart + cursor.offset,
             chapterLength = playbackQueue.cues.lastOrNull()?.chapterEnd ?: cue.chapterEnd,
             // 这一份是给人看的，标记整段去掉（通知栏/悬浮窗里都不该出现 <<…>> 或一串空格）
@@ -1100,9 +1141,12 @@ abstract class BaseReadAloudService : BaseService(),
      * [completeCurrentChapter] 消费），因此这里不需要清另一侧的臂标。
      */
     private fun applyPersistedTimer() {
-        when (ReadAloudTimerMode.fromStorage(ReadConfig.readAloudTimerMode)) {
+        val settings = timerSettings.currentSettings
+        activeTimerRevision = settings.timerRevision
+        when (ReadAloudTimerMode.fromStorage(settings.timerMode)) {
             ReadAloudTimerMode.Minute -> {
-                val minutes = PlaybackTimer.normalize(ReadConfig.ttsTimer)
+                val minutes = PlaybackTimer.normalize(settings.ttsTimer)
+                clearFinishChapterTimer()
                 timeMinute = minutes
                 doDs()
                 if (minutes > 0) {
@@ -1111,9 +1155,13 @@ abstract class BaseReadAloudService : BaseService(),
             }
 
             ReadAloudTimerMode.Chapter -> {
-                val chapters = PlaybackTimer.normalizeChapters(ReadConfig.readAloudTimerChapters)
-                synchronized(finishChapterTimerLock) { chapterQuota = chapters.takeIf { it > 0 } }
-                sessionStore.updateTimer(PlaybackTimer.MIN_MINUTES)
+                val chapters = PlaybackTimer.normalizeChapters(settings.timerChapters)
+                synchronized(finishChapterTimerLock) {
+                    finishChapterAtIndex = NO_FINISH_CHAPTER
+                    chapterQuota = chapters.takeIf { it > 0 }
+                }
+                timeMinute = PlaybackTimer.MIN_MINUTES
+                doDs()
                 if (chapters > 0) {
                     toastOnUi(appCtx.getString(R.string.timer_chapters, chapters))
                 }
@@ -1124,31 +1172,43 @@ abstract class BaseReadAloudService : BaseService(),
     /**
      * 设置分钟倒计时。
      *
-     * 只清章节配额（两种模式互斥），**不碰** [finishChapterAtIndex]：「读完本章再停」是
-     * 分钟模式的修饰项，用户调分钟数不应顺手取消一个已经在等的章末停读。
+     * 新计时替换旧计时，包括已经到期等待章末的臂标。
      */
     private fun setTimer(minute: Int) {
-        synchronized(finishChapterTimerLock) { chapterQuota = null }
-        timeMinute = minute
+        clearFinishChapterTimer()
+        timeMinute = PlaybackTimer.normalize(minute)
         doDs()
     }
 
     private fun addTimer() {
-        synchronized(finishChapterTimerLock) { chapterQuota = null }
-        timeMinute = PlaybackTimer.addIncrement(timeMinute)
-        doDs()
+        val minutes = PlaybackTimer.addIncrement(timeMinute)
+        val revision = java.util.UUID.randomUUID().toString()
+        timerWriteScope.launch(start = CoroutineStart.UNDISPATCHED) {
+            timerSettings.update {
+                it.copy(
+                    ttsTimer = minutes,
+                    timerMode = ReadAloudTimerMode.Minute.storageValue,
+                    timerChapters = 0,
+                    timerRevision = revision,
+                )
+            }
+            activeTimerRevision = revision
+            setTimer(minutes)
+        }
     }
 
     /**
      * 章节定时剩余章数。
      *
-     * 只动配额、不清 [finishChapterAtIndex]：章节模式的语义是「再读 N 章就停」，
-     * 换章不算取消。用户改用分钟模式时才交给 [setTimer] 一起清。
+     * 替换分钟倒计时及其章末臂标，章节配额只在自然完成时消耗。
      */
     private fun setTimerChapters(chapters: Int) {
         synchronized(finishChapterTimerLock) {
+            finishChapterAtIndex = NO_FINISH_CHAPTER
             chapterQuota = PlaybackTimer.normalizeChapters(chapters).takeIf { it > 0 }
         }
+        timeMinute = PlaybackTimer.MIN_MINUTES
+        doDs()
     }
 
     /**
@@ -1166,16 +1226,18 @@ abstract class BaseReadAloudService : BaseService(),
         dsJob?.cancel()
         dsJob = null
         if (timeMinute == PlaybackTimer.MIN_MINUTES) return
+        val revision = activeTimerRevision
         dsJob = lifecycleScope.launch {
             while (isActive) {
                 delay(60000)
-                if (timeMinute == PlaybackTimer.MIN_MINUTES) break
+                if (timeMinute == PlaybackTimer.MIN_MINUTES ||
+                    timerSettings.currentSettings.timerRevision != revision
+                ) break
                 if (!pause) {
                     val finishChapter = synchronized(finishChapterTimerLock) {
                         timeMinute--
-                        if (timeMinute == PlaybackTimer.MIN_MINUTES &&
-                            ReadConfig.finishCurrentChapterAfterTimer
-                        ) {
+                        if (timeMinute != PlaybackTimer.MIN_MINUTES) return@synchronized false
+                        val finishCurrent = if (ReadConfig.finishCurrentChapterAfterTimer) {
                             // 臂标锚定正在朗读的章节：脱离（手动翻到后章）时 durChapterIndex
                             // 已领先，"读完本章"指正在读的这章，不是页面停留的章节
                             finishChapterAtIndex = BaseReadAloudService.currentChapterIndex
@@ -1185,14 +1247,26 @@ abstract class BaseReadAloudService : BaseService(),
                         } else {
                             false
                         }
+                        // A concurrent chapter completion must see the stop before the disk wait.
+                        if (!finishCurrent) requestStop()
+                        finishCurrent
                     }
                     if (timeMinute == PlaybackTimer.MIN_MINUTES) {
-                        if (!finishChapter) {
-                            ReadAloud.stop(this@BaseReadAloudService)
+                        val expiryPlayStartId = latestPlayStartId
+                        // Commit expiry independently of the service lifecycle. A later explicit
+                        // selection, including the same value, has a different revision.
+                        val timerWrite = timerWriteScope.launch(start = CoroutineStart.UNDISPATCHED) {
+                            runCatching {
+                                timerSettings.updateAndAwait { consumeMinuteTimerSetting(it, revision) }
+                            }.onFailure { LogUtils.e("ReadAloudTimer", "Failed to persist minute timer: $it") }
                         }
                         sessionStore.updateTimer(timeMinute)
                         postEvent(EventBus.READ_ALOUD_DS, timeMinute)
                         upReadAloudNotification()
+                        if (!finishChapter) {
+                            timerWrite.join()
+                            if (stopRequested && latestPlayStartId == expiryPlayStartId) stopSelf()
+                        }
                         break
                     }
                 }
@@ -1747,12 +1821,22 @@ abstract class BaseReadAloudService : BaseService(),
     /** Handles a playback engine's natural chapter boundary atomically with timer expiry. */
     protected fun completeCurrentChapter() {
         synchronized(finishChapterTimerLock) {
+            if (stopRequested) return
             val chapterIndex = readerReadAloudChapter?.chapterIndex ?: currentChapterIndex
+            val completionPlayStartId = latestPlayStartId
+            val revision = activeTimerRevision
+            // A newer selection may be committed before its service command is delivered.
+            // Its timer must not be consumed by a completion from the previous selection.
+            if (timerSettings.currentSettings.timerRevision != revision) {
+                chapterQuota = null
+                finishChapterAtIndex = NO_FINISH_CHAPTER
+            }
+            val previousQuota = chapterQuota
             val decision = decideChapterCompletion(
                 durChapterIndex = ReadBook.durChapterIndex,
                 finishedChapterIndex = chapterIndex,
                 finishChapterAtIndex = finishChapterAtIndex,
-                chapterQuota = chapterQuota,
+                chapterQuota = previousQuota,
             )
             if (decision.clearTimer) {
                 finishChapterAtIndex = NO_FINISH_CHAPTER
@@ -1760,6 +1844,18 @@ abstract class BaseReadAloudService : BaseService(),
             if (decision.remainingChapters != null) {
                 chapterQuota = decision.remainingChapters
             }
+            val remaining = decision.remainingChapters
+            // Enqueue the conditional write immediately, before a later explicit selection can
+            // replace it. The independent scope lets the DataStore write outlive this service.
+            val timerWrite = if (previousQuota != null && remaining != null) {
+                timerWriteScope.launch(start = CoroutineStart.UNDISPATCHED) {
+                    runCatching {
+                        timerSettings.updateAndAwait {
+                            consumeChapterTimerSetting(it, revision, previousQuota, remaining)
+                        }
+                    }.onFailure { LogUtils.e("ReadAloudTimer", "Failed to persist chapter timer: $it") }
+                }
+            } else null
             when (decision.action) {
                 ChapterCompletionAction.STOP -> {
                     // 先标记停止，避免提交末页触发重排时重新启动朗读。章末不是最后一次
@@ -1773,7 +1869,16 @@ abstract class BaseReadAloudService : BaseService(),
                             )
                         }
                     }
-                    stopSelf()
+                    if (timerWrite == null) {
+                        stopSelf()
+                    } else {
+                        timerWriteScope.launch {
+                            timerWrite.join()
+                            // Configuration or layout commands can also start the service.
+                            // Only a new playback request supersedes this pending stop.
+                            if (stopRequested && latestPlayStartId == completionPlayStartId) stopSelf()
+                        }
+                    }
                 }
 
                 ChapterCompletionAction.ADVANCE -> {
