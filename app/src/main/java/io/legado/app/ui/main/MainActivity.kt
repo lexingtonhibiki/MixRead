@@ -352,7 +352,6 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
     }
     private var shouldApplyDefaultToRead = true
     private var restoredReadBookRoute: MainRouteReadBook? = null
-    private var deferBookshelfCoverPreload = false
     internal var activeReadBookInputHandler: ReadBookInputHandler? = null
     internal var activeReadBookRoute: MainRouteReadBook? = null
     internal var activeMangaKeyHandler: ((Int) -> Boolean)? = null
@@ -362,9 +361,6 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
         shouldApplyDefaultToRead = savedInstanceState == null
         restoredReadBookRoute = savedInstanceState?.restoreReadBookRoute()
             ?: navRouteTracker.lastReadBookRoute()
-        deferBookshelfCoverPreload = restoredReadBookRoute != null &&
-            intent?.hasExplicitStartRoute() != true &&
-            !MainIntent.shouldOpenRouteWithHomeParent(intent)
         super.onCreate(savedInstanceState)
 
         if (checkStartupRoute()) return
@@ -401,16 +397,6 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
             }
             if (shouldAutoCheckUpdate) {
                 checkUpdateOnStart()
-            }
-        }
-
-        // 书架封面预热：必须早于书架首帧发起。卡片请求带了 placeholderMemoryCacheKey，
-        // 内存缓存里已有同一键时 Coil 会在真实加载之前就把缓存图交给 target，于是进入书架
-        // 的第一帧更可能显示封面，而不是"灰底 → 稍后出现"；恢复阅读时延后到返回书架。
-        // 预热失败对 UI 无影响（卡片自己的请求会照常决定成功/错误态）。
-        if (!deferBookshelfCoverPreload) {
-            lifecycleScope.launch {
-                runCatching { bookshelfCoverPreloader.preloadCurrentGroupFirstScreen() }
             }
         }
     }
@@ -521,16 +507,14 @@ open class MainActivity : BaseComposeActivity(), AudioPlay.CallBack {
         val backStack = rememberNavBackStack(*startRoutes)
         SideEffect { navRouteTracker.onBackStackChanged(backStack) }
         LaunchedEffect(backStack) {
-            if (deferBookshelfCoverPreload) {
-                // 恢复阅读时不要与首章争用数据库和图片解码；回到书架后仍执行预热。
-                snapshotFlow { backStack.lastOrNull() }.first { it == MainRouteHome }
-                try {
-                    bookshelfCoverPreloader.preloadCurrentGroupFirstScreen()
-                } catch (error: CancellationException) {
-                    throw error
-                } catch (_: Exception) {
-                    // 卡片自身仍会加载封面。
-                }
+            // 直达正文、默认继续阅读和任务恢复都等真正进入书架再预热。
+            snapshotFlow { backStack.lastOrNull() }.first { it == MainRouteHome }
+            try {
+                bookshelfCoverPreloader.preloadCurrentGroupFirstScreen()
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // 卡片自身仍会加载封面。
             }
         }
 

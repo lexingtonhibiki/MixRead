@@ -1,73 +1,134 @@
 package io.legado.app.platform.mixread
 
 import io.legado.app.feature.mixread.MixReadIntent
+import io.legado.app.feature.mixread.MixReadReviewPolicy
 import io.legado.app.feature.mixread.MixReadVisibleWord
 import io.legado.app.feature.reader.core.gesture.ReaderPagePlacement
 import io.legado.app.feature.reader.core.model.ReaderElement
+import io.legado.app.feature.reader.core.model.ReaderPage
+import io.legado.app.feature.reader.core.model.ReaderPageId
+import java.time.LocalDate
 
-/** Samples the renderer's actual viewport; no background or overlay time enters this adapter. */
+/** Records time only between consecutive observations of the same laid-out page and words. */
 class MixReadPageTracker {
-    private data class Dwell(val key: String, val chars: Int, var seconds: Double = 0.0,
-        val words: MutableMap<String, MixReadVisibleWord> = linkedMapOf())
-    private val pages = linkedMapOf<String, Dwell>()
+    private data class Token(val id: String, val top: Float, val bottom: Float, val contextOffset: Int) {
+        fun isVisible(page: ReaderPage, offsetY: Float): Boolean =
+            top + offsetY >= page.contentTopPx && bottom + offsetY <= page.contentBottomPx
+    }
 
-    fun sample(book: String, placements: List<ReaderPagePlacement>, seconds: Double): List<MixReadIntent.RecordPageReading> {
-        val visible = placements.filter { !it.page.isPlaceholder &&
-            it.offsetY < it.page.contentBottomPx && it.offsetY + it.page.scrollExtentPx > it.page.contentTopPx }
-        val keys = visible.map { placement ->
-            val page = placement.page
-            val start = page.elements.filterIsInstance<ReaderElement.Text>().filterNot { it.emphasized }
-                .minOfOrNull { it.chapterPosition } ?: 0
-            "$book:${page.id.chapterIndex}:$start:${java.time.LocalDate.now()}"
-        }
-        val finished = pages.keys.filterNot { it in keys }.map { key -> reading(pages.remove(key)!!, true) }
-        if (visible.isEmpty() || seconds <= 0) return finished
-        // Allocate each interval in proportion to each page's qualification cost.
-        // The 4-second minimum matters for very short pages too.
-        val weights = visible.map { placement ->
-            val chars = placement.page.elements.filterIsInstance<ReaderElement.Text>()
-                .filterNot { it.emphasized }.sumOf { element ->
-                    (element.originalText ?: element.value).count { it in '\u3400'..'\u9fff' }
+    private class Dwell(val book: String, val date: LocalDate, val page: ReaderPage) {
+        val key: String
+        val chars: Int
+        val context: String
+        val tokens: List<Token>
+        val weight: Double
+        var seconds = 0.0
+        var lastOffsetY: Float? = null
+        val words = linkedMapOf<String, MixReadVisibleWord>()
+
+        init {
+            val body = StringBuilder()
+            val tokens = mutableListOf<Token>()
+            var start = Int.MAX_VALUE
+            var chars = 0
+            for (element in page.elements) {
+                if (element !is ReaderElement.Text || element.emphasized) continue
+                start = minOf(start, element.chapterPosition)
+                val original = element.originalText ?: element.value
+                chars += original.count { it in '\u3400'..'\u9fff' }
+                element.mixTokenId?.let {
+                    tokens += Token(it, element.bounds.top, element.bounds.bottom, body.length)
                 }
-            maxOf(4.0, chars / 15.0)
+                body.append(original)
+            }
+            key = "$book:${page.id.chapterIndex}:${if (start == Int.MAX_VALUE) 0 else start}:$date"
+            this.chars = chars
+            context = if (tokens.isEmpty()) "" else body.toString()
+            this.tokens = tokens
+            weight = MixReadReviewPolicy.qualificationSeconds(chars)
         }
-        val allocatedSeconds = allocateMixReadDwell(weights, seconds)
+
+        fun observe(offsetY: Float, elapsed: Double) {
+            val previous = lastOffsetY
+            lastOffsetY = offsetY
+            if (previous == null || elapsed <= 0.0) return
+            seconds += elapsed
+            if (tokens.isEmpty()) return
+
+            val counted = hashSetOf<String>()
+            for (token in tokens) {
+                if (token.isVisible(page, previous) && token.isVisible(page, offsetY) && counted.add(token.id)) {
+                    words[token.id] = MixReadVisibleWord(
+                        token.id, context, (words[token.id]?.visibleSeconds ?: 0.0) + elapsed, token.contextOffset,
+                    )
+                }
+            }
+        }
+
+        fun reading(prompt: Boolean) = MixReadIntent.RecordPageReading(
+            key, chars, seconds, words.values.toList(), allowReviewPrompt = prompt,
+        )
+    }
+
+    private var pages = emptyMap<ReaderPageId, Dwell>()
+
+    fun sample(
+        book: String,
+        placements: List<ReaderPagePlacement>,
+        seconds: Double,
+    ): List<MixReadIntent.RecordPageReading> {
+        val date = LocalDate.now()
+        val current = linkedMapOf<ReaderPageId, Dwell>()
+        val visible = placements.filter {
+            !it.page.isPlaceholder && it.offsetY < it.page.contentBottomPx &&
+                it.offsetY + it.page.scrollExtentPx > it.page.contentTopPx
+        }.distinctBy { it.page.id }
+        for ((page, _) in visible) {
+            current[page.id] = pages[page.id]?.takeIf {
+                it.book == book && it.date == date && it.page.elements === page.elements &&
+                    it.page.contentTopPx == page.contentTopPx && it.page.contentBottomPx == page.contentBottomPx
+            } ?: Dwell(book, date, page)
+        }
+
+        val elapsed = seconds.takeIf { it.isFinite() && it > 0.0 } ?: 0.0
+        val finished = pages.values.mapNotNull {
+            if (it.seconds <= 0.0 || current[it.page.id] === it) {
+                null
+            } else {
+                it.reading(elapsed > 0.0 && visible.isNotEmpty() && it.book == book &&
+                    it.date == date && it.page.id !in current)
+            }
+        }
+        val allocated = allocateMixReadDwell(current.values.map { it.weight }, elapsed)
         visible.forEachIndexed { index, placement ->
-            val page = placement.page
-            val body = page.elements.filterIsInstance<ReaderElement.Text>().filterNot { it.emphasized }
-            val key = keys[index]
-            val dwell = pages.getOrPut(key) { Dwell(key, body.sumOf { element ->
-                (element.originalText ?: element.value).count { it in '\u3400'..'\u9fff' }
-            }) }
-            // Divide simultaneous page time instead of counting the same second twice.
-            dwell.seconds += allocatedSeconds[index]
-            // Keep context in the original body's UTF-16 coordinate space. The
-            // page's aggregate text can include a title and earlier occurrences.
-            val context = StringBuilder()
-            val contextOffsets = IntArray(body.size)
-            body.forEachIndexed { bodyIndex, element ->
-                contextOffsets[bodyIndex] = context.length
-                context.append(element.originalText ?: element.value)
-            }
-            body.withIndex().filter { (_, token) ->
-                token.mixTokenId != null && token.bounds.top + placement.offsetY >= page.contentTopPx &&
-                    token.bounds.bottom + placement.offsetY <= page.contentBottomPx
-            }
-                // Repeated occurrences are one word's visibility during the same elapsed interval.
-                .distinctBy { it.value.mixTokenId }.forEach { (bodyIndex, token) ->
-                val id = token.mixTokenId!!
-                val old = dwell.words[id]
-                dwell.words[id] = MixReadVisibleWord(id, context.toString(),
-                    (old?.visibleSeconds ?: 0.0) + allocatedSeconds[index], contextOffsets[bodyIndex])
-            }
+            current.getValue(placement.page.id).observe(placement.offsetY, allocated[index])
         }
+        pages = current
         return finished
     }
 
-    fun flush(): List<MixReadIntent.RecordPageReading> = pages.values.map { reading(it, false) }.also { pages.clear() }
-    private fun reading(dwell: Dwell, prompt: Boolean) = MixReadIntent.RecordPageReading(
-        dwell.key, dwell.chars, dwell.seconds, dwell.words.values.toList(), allowReviewPrompt = prompt,
-    )
+    /** Checkpoint complete pages and keep partial dwell while this reader remains in memory. */
+    fun pause(): List<MixReadIntent.RecordPageReading> {
+        val completed = mutableListOf<MixReadIntent.RecordPageReading>()
+        pages = pages.filterValues { dwell ->
+            dwell.lastOffsetY = null
+            // Once a page key is saved, later words on that page cannot earn exposure.
+            val allWordsSeen = dwell.tokens.all { token ->
+                (dwell.words[token.id]?.visibleSeconds ?: 0.0) >= MixReadReviewPolicy.MIN_WORD_VISIBLE_SECONDS
+            }
+            if (MixReadReviewPolicy.qualifiedPage(dwell.chars, dwell.seconds) && allWordsSeen) {
+                completed += dwell.reading(prompt = false)
+                false
+            } else {
+                true
+            }
+        }
+        return completed
+    }
+
+    fun flush(): List<MixReadIntent.RecordPageReading> =
+        pages.values.mapNotNull { it.takeIf { dwell -> dwell.seconds > 0.0 }?.reading(prompt = false) }
+            .also { pages = emptyMap() }
 }
 
 /** Weight by qualification time while conserving the observed wall-clock interval. */

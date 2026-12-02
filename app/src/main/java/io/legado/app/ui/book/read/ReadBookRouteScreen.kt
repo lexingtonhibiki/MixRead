@@ -47,6 +47,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -113,6 +114,7 @@ import io.legado.app.utils.toastOnUi
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.onSubscription
 import kotlinx.coroutines.isActive
 import java.util.concurrent.atomic.AtomicReference
@@ -187,26 +189,44 @@ fun ReadBookRouteScreen(
     var mixReadVisiblePages by remember { mutableStateOf<(() -> List<io.legado.app.feature.reader.core.gesture.ReaderPagePlacement>)?>(null) }
     val mixReadPageTracker = remember { io.legado.app.platform.mixread.MixReadPageTracker() }
     var mixReadLastInteraction by remember { mutableStateOf(SystemClock.elapsedRealtime()) }
-    val mixReadCanCount by rememberUpdatedState(isTopRoute && !state.menuVisible && state.activeSheet == null &&
-        mixReadState.word == null && !mixReadState.settingsVisible && !mixReadState.reviewVisible &&
-        !state.isAutoPage && !state.isShowingSearchResult)
+    val mixReadCanCount = mixReadState.persistedEnabled && isTopRoute && !state.menuVisible &&
+        state.activeSheet == null && state.activeDialog == null && mixReadState.word == null &&
+        !mixReadState.settingsVisible && !mixReadState.reviewVisible &&
+        !state.isAutoPage && !state.isShowingSearchResult
     val mixReadLifecycleOwner = LocalLifecycleOwner.current
-    LaunchedEffect(mixReadLifecycleOwner, mixReadViewModel) {
+    LaunchedEffect(mixReadLifecycleOwner, mixReadViewModel, mixReadCanCount, mixReadState.persistedEnabled) {
+        if (!mixReadCanCount) {
+            if (!mixReadState.persistedEnabled) mixReadPageTracker.flush()
+            return@LaunchedEffect
+        }
         mixReadLifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
-            var lastSample = SystemClock.elapsedRealtime()
+            mixReadLastInteraction = SystemClock.elapsedRealtime()
+            var lastSample: Long? = null
             try {
                 while (isActive) {
-                    delay(500)
                     val now = SystemClock.elapsedRealtime()
-                    val seconds = ((now - lastSample) / 1000.0).coerceAtMost(1.0)
+                    val lastInteraction = mixReadLastInteraction
+                    if (now - lastInteraction >= 60_000L) {
+                        mixReadPageTracker.pause().forEach(mixReadViewModel::onIntent)
+                        snapshotFlow { mixReadLastInteraction }.first { it != lastInteraction }
+                        lastSample = null
+                        continue
+                    }
+                    val seconds = lastSample?.let { ((now - it) / 1000.0).coerceAtMost(1.0) } ?: 0.0
                     lastSample = now
                     val pages = mixReadVisiblePages?.invoke().orEmpty()
                     val bookKey = ReadBook.book?.bookUrl.orEmpty()
-                    val count = mixReadCanCount && now - mixReadLastInteraction < 60000
-                    mixReadPageTracker.sample(bookKey, pages, if (count) seconds else 0.0)
-                        .forEach(mixReadViewModel::onIntent)
+                    mixReadPageTracker.sample(bookKey, pages, seconds).forEach(mixReadViewModel::onIntent)
+                    delay(500)
                 }
-            } finally { mixReadPageTracker.flush().forEach(mixReadViewModel::onIntent) }
+            } finally {
+                mixReadPageTracker.pause().forEach(mixReadViewModel::onIntent)
+            }
+        }
+    }
+    DisposableEffect(mixReadViewModel, mixReadPageTracker) {
+        onDispose {
+            mixReadPageTracker.flush().forEach(mixReadViewModel::onIntent)
         }
     }
     val readerPaginationError = readerRenderState.paginationError

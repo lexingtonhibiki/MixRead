@@ -771,6 +771,7 @@ fun ReaderCanvasSurface(
             if (!ReaderProgrammaticTurnPolicy.shouldAccept(pageMotionJob?.isActive == true)) {
                 return@collect
             }
+            latestReaderInteraction()
             clearSelectionForPageChange(ReaderPageChangeOrigin.PROGRAMMATIC)
             displayOffset = 0f
             applyTransition(ReaderPageTransition())

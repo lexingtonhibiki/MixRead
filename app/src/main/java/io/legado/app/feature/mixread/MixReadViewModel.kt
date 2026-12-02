@@ -210,7 +210,7 @@ class MixReadViewModel(private val settingsGateway: MixReadSettingsGateway) : Vi
         var review = settingsGateway.reviewState.value
         if (reading.pageKey in review.creditedPageKeys) return
         val visible = reading.visibleWords.distinctBy { it.wordId }.filter { entry ->
-            entry.visibleSeconds.isFinite() && entry.visibleSeconds >= 2.0 &&
+            entry.visibleSeconds.isFinite() && entry.visibleSeconds >= MixReadReviewPolicy.MIN_WORD_VISIBLE_SECONDS &&
                 entry.visibleSeconds <= reading.foregroundSeconds &&
                 MixReadLexicon.byId[entry.wordId]?.let {
                     MixReadLexicon.includes(vocabulary, it) && it.level <= settings.level

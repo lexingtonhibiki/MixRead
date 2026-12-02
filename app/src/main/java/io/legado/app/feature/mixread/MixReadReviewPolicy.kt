@@ -10,10 +10,13 @@ internal object MixReadReviewPolicy {
     const val MAX_PAGE_KEYS = 256
     const val GROUP_SIZE = 3
     const val SPEED_LIMIT = 15.0
+    const val MIN_WORD_VISIBLE_SECONDS = 2.0
     const val DAY = 86_400_000L
 
+    fun qualificationSeconds(chars: Int): Double = max(4.0, chars / SPEED_LIMIT)
+
     fun qualifiedPage(chars: Int, seconds: Double): Boolean = chars > 0 &&
-        seconds.isFinite() && seconds >= max(4.0, chars / SPEED_LIMIT)
+        seconds.isFinite() && seconds >= qualificationSeconds(chars)
 
     fun grade(
         current: MixReadWordState,

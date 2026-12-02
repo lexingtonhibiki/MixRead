@@ -192,7 +192,6 @@ class ReadBookLoadDelegate(
             return@suspendSection
         }
         ReadBook.upMsg(null)
-        host.checkReadRecordAlias(book)
 
         if (!isSameBook) {
             ReadBook.loadInitialContent(resetPageOffset = true, entry = entry) {
@@ -206,7 +205,7 @@ class ReadBookLoadDelegate(
                 }
             }
         } else {
-                ReadBook.loadOrUpContent(entry = entry) {
+            ReadBook.loadOrUpContent(entry = entry) {
                 ReadBook.bookSource?.let {
                     SourceCallBack.callBackBook(
                         SourceCallBack.START_READ,
@@ -217,6 +216,7 @@ class ReadBookLoadDelegate(
                 }
             }
         }
+        host.checkReadRecordAlias(book)
         if (ReadBook.chapterChanged) {
             ReadBook.chapterChanged = false
         } else if (!(isSameBook && BaseReadAloudService.isRun) && ReadBook.inBookshelf) {
@@ -234,7 +234,7 @@ class ReadBookLoadDelegate(
 
     private fun checkLocalBookFileExist(book: Book): Boolean {
         try {
-            LocalBook.getBookInputStream(book)
+            LocalBook.getBookInputStream(book).close()
             return true
         } catch (e: Throwable) {
             ReadBook.upLoadFailure("打开本地书籍出错: ${e.localizedMessage}")
