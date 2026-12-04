@@ -1,0 +1,54 @@
+[
+  {
+    "dex": "classes.dex",
+    "declared_classes": 7887,
+    "classes": 7887,
+    "output_bytes": 141386808,
+    "exit": 0,
+    "seconds": 8.87,
+    "code_sections": 49887,
+    "insns_size_headers": 49887,
+    "declared_encoded_methods": 53308,
+    "declared_methods_with_code": 49887,
+    "code_sections_match": true
+  },
+  {
+    "dex": "classes2.dex",
+    "declared_classes": 775,
+    "classes": 775,
+    "output_bytes": 9053292,
+    "exit": 0,
+    "seconds": 0.57,
+    "code_sections": 4595,
+    "insns_size_headers": 4595,
+    "declared_encoded_methods": 5073,
+    "declared_methods_with_code": 4595,
+    "code_sections_match": true
+  },
+  {
+    "dex": "classes3.dex",
+    "declared_classes": 7788,
+    "classes": 7788,
+    "output_bytes": 142892795,
+    "exit": 0,
+    "seconds": 9.64,
+    "code_sections": 54232,
+    "insns_size_headers": 54232,
+    "declared_encoded_methods": 56286,
+    "declared_methods_with_code": 54232,
+    "code_sections_match": true
+  },
+  {
+    "dex": "classes4.dex",
+    "declared_classes": 1569,
+    "classes": 1569,
+    "output_bytes": 38602381,
+    "exit": 0,
+    "seconds": 2.73,
+    "code_sections": 13812,
+    "insns_size_headers": 13812,
+    "declared_encoded_methods": 14596,
+    "declared_methods_with_code": 13812,
+    "code_sections_match": true
+  }
+]

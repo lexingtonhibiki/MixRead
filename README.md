@@ -1,3 +1,7 @@
+# MixRead Android
+
+[云端构建与开发](docs/mixread/CLOUD.md) · [程序猿小说逆向资料](docs/mixread/competitor/README.md)
+
 # Legado with MD3
 
 <p align="left">
