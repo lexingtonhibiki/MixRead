@@ -1,0 +1,1095 @@
+package io.mixread.app.ui.main
+
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.os.SystemClock
+import android.widget.Toast
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.compose.setContent
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import io.mixread.app.MixReadApp
+import io.mixread.app.data.db.BookEntity
+import io.mixread.app.data.db.BookSourceEntityCodec
+import io.mixread.app.data.db.ChapterEntity
+import io.mixread.app.data.db.PurifyRuleEntity
+import io.mixread.app.data.db.WordStateEntity
+import io.mixread.app.data.db.toModel
+import io.mixread.app.ui.bookshelf.BookshelfBookItem
+import io.mixread.app.ui.bookshelf.BookshelfScreen
+import io.mixread.app.ui.bookshelf.BuiltInClassicBooks
+import io.mixread.app.ui.bookshelf.ClassicBookItem
+import io.mixread.app.ui.learn.FootprintWordUi
+import io.mixread.app.ui.learn.LearningHubScreen
+import io.mixread.app.ui.learn.StudySwipeQuizScreen
+import io.mixread.app.ui.mixread.MixReadPackChip
+import io.mixread.app.ui.mixread.MixReadReadingReceiptCard
+import io.mixread.app.ui.mixread.MixReadSettingsSheet
+import io.mixread.app.ui.onboarding.OnboardingScreen
+import io.mixread.app.ui.packs.CustomPackCardUi
+import io.mixread.app.ui.packs.CustomPackManagerScreen
+import io.mixread.app.ui.packs.CustomPackPreviewErrorUi
+import io.mixread.app.ui.packs.CustomPackPreviewUi
+import io.mixread.app.ui.reader.MixReadNightSummaryHolder
+import io.mixread.app.ui.reader.ReaderActivity
+import io.mixread.app.ui.reader.toEntity
+import io.mixread.app.ui.reader.toWordProgress
+import io.mixread.app.ui.search.BookSearchScreen
+import io.mixread.app.ui.search.BookSearchUiState
+import io.mixread.app.ui.search.ConcurrentBookSearcher
+import io.mixread.app.ui.search.SearchBookDetailState
+import io.mixread.app.ui.search.SearchResultItem
+import io.mixread.app.ui.settings.SettingsHubScreen
+import io.mixread.app.ui.sources.PurifyRuleManageScreen
+import io.mixread.app.ui.sources.SourceManageScreen
+import io.mixread.app.ui.theme.MixReadTheme
+import io.mixread.core.lexicon.CustomImportPreview
+import io.mixread.core.lexicon.MixReadCustomPackParser
+import io.mixread.core.lexicon.MixReadLexicon
+import io.mixread.core.lexicon.MixReadLocaleMapper
+import io.mixread.core.review.MixReadReviewPolicy
+import io.mixread.core.review.MixReadWordProgress
+import io.mixread.core.review.ReviewWordEntry
+import io.mixread.core.review.StudyQuizCard
+import io.mixread.core.review.StudyQuizSnippet
+import io.mixread.core.review.StudyQuizWordCandidate
+import io.mixread.core.review.StudySwipeAction
+import io.mixread.core.review.StudySwipeQuizEngine
+import io.mixread.reader.eyecare.EyeCareViewEffect
+import io.mixread.reader.eyecare.EyeProtectionPreviewState
+import io.mixread.reader.speech.MixReadSpeech
+import io.mixread.source.local.LocalBookImporter
+import io.mixread.source.model.BookSource
+import io.mixread.source.model.SearchBook
+import io.mixread.source.web.MixReadWebBook
+import io.mixread.source.web.SourceSearchEvent
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+
+private sealed interface MainOverlay {
+    data object None : MainOverlay
+    data object Search : MainOverlay
+    data object Sources : MainOverlay
+    data object PurifyRules : MainOverlay
+    data object Packs : MainOverlay
+    data object StudyQuiz : MainOverlay
+}
+
+class MainActivity : ComponentActivity() {
+
+    private var speech: MixReadSpeech? = null
+    private val pendingRouteState = mutableStateOf<String?>(null)
+
+    private fun ensureSpeech(): MixReadSpeech {
+        return speech ?: MixReadSpeech(this).also { speech = it }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val container = (application as MixReadApp).container
+        pendingRouteState.value = intent?.getStringExtra(ReaderActivity.EXTRA_OPEN_MAIN_ROUTE)
+
+        setContent {
+            val prefs by container.prefs.state.collectAsState()
+            val previewKelvin by EyeProtectionPreviewState.previewKelvin.collectAsState()
+
+            // Real-time pure color-temperature eye-care overlay on Window DecorView.
+            LaunchedEffect(prefs.eyeCareEnabled, prefs.eyeCareKelvin, previewKelvin) {
+                EyeCareViewEffect.applyFromKelvin(
+                    view = window.decorView,
+                    enabled = prefs.eyeCareEnabled,
+                    kelvin = prefs.eyeCareKelvin,
+                    previewKelvin = previewKelvin,
+                )
+            }
+
+            MixReadTheme(
+                themeId = prefs.themeId,
+                darkTheme = prefs.isDark,
+            ) {
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    MixReadRoot(
+                        activity = this,
+                        pendingRoute = pendingRouteState.value,
+                        onRouteConsumed = { pendingRouteState.value = null },
+                        ensureSpeech = ::ensureSpeech,
+                    )
+                }
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        intent.getStringExtra(ReaderActivity.EXTRA_OPEN_MAIN_ROUTE)?.let { route ->
+            pendingRouteState.value = route
+        }
+    }
+
+    override fun onDestroy() {
+        speech?.close()
+        speech = null
+        super.onDestroy()
+    }
+
+    fun openReader(
+        bookUrl: String,
+        chapterIndex: Int = 0,
+        charOffset: Int = 0,
+    ) {
+        val intent = ReaderActivity.createIntent(
+            context = this,
+            bookUrl = bookUrl,
+            chapterIndex = chapterIndex.coerceAtLeast(0),
+            charOffset = charOffset.coerceAtLeast(0),
+            firstFrameStartedAtNanos = SystemClock.elapsedRealtimeNanos(),
+        )
+        startActivity(intent)
+    }
+
+    companion object {
+        const val EXTRA_BOOK_URL = ReaderActivity.EXTRA_BOOK_URL
+        const val EXTRA_CHAPTER_INDEX = ReaderActivity.EXTRA_CHAPTER_INDEX
+        const val EXTRA_CHAR_OFFSET = ReaderActivity.EXTRA_CHAR_OFFSET
+    }
+}
+
+@Composable
+private fun MixReadRoot(
+    activity: MainActivity,
+    pendingRoute: String?,
+    onRouteConsumed: () -> Unit,
+    ensureSpeech: () -> MixReadSpeech,
+) {
+    val container = (activity.application as MixReadApp).container
+    val prefs by container.prefs.state.collectAsState()
+    val shelfEntities by container.bookRepository.observeShelf().collectAsState(initial = emptyList())
+    val sourceEntities by container.bookSourceRepository.observeAll().collectAsState(initial = emptyList())
+    val purifyEntities by container.purifyRuleRepository.observeAll().collectAsState(initial = emptyList())
+    val wordStateEntities by container.learningRepository.observeWordStates().collectAsState(initial = emptyList())
+    val receiptEntities by container.learningRepository.observeRecentReceipts().collectAsState(initial = emptyList())
+    val dailyStatEntities by container.learningRepository.observeDailyStats().collectAsState(initial = emptyList())
+    val nightSummary by MixReadNightSummaryHolder.pending.collectAsState()
+    val externalPackRevision by MixReadLexicon.externalRevision.collectAsState()
+
+    val scope = rememberCoroutineScope()
+    val webBook = remember(container) {
+        MixReadWebBook(
+            httpClient = container.httpClient,
+            classics = container.classics,
+        )
+    }
+
+    var selectedTab by remember { mutableStateOf(MainTab.BOOKSHELF) }
+    var overlay by remember { mutableStateOf<MainOverlay>(MainOverlay.None) }
+    var isGridView by remember { mutableStateOf(true) }
+    var showMixReadSheet by remember { mutableStateOf(false) }
+    var quizCards by remember { mutableStateOf<List<StudyQuizCard>>(emptyList()) }
+    var quizLoading by remember { mutableStateOf(false) }
+    var cachedClassicSentences by remember { mutableStateOf<List<StudyQuizSnippet>>(emptyList()) }
+
+    fun launchSwipeQuiz() {
+        overlay = MainOverlay.StudyQuiz
+        quizLoading = true
+        quizCards = emptyList()
+        scope.launch {
+            val deck = withContext(Dispatchers.Default) {
+                val sentencePool = cachedClassicSentences.ifEmpty {
+                    buildClassicSentencePool(container.classics).also { cachedClassicSentences = it }
+                }
+                val activePair = prefs.languagePair
+                val activePackIds = MixReadLexicon.availablePacks(activePair).map { it.id }.toSet()
+                val isZhEn = MixReadLocaleMapper.isChineseToEnglishPair(activePair)
+                val stateMap = wordStateEntities.associateBy { it.wordId }
+                val activeEntries = MixReadLexicon.entries.filter { entry ->
+                    val pairMatch = if (isZhEn) {
+                        entry.effectivePackId in activePackIds || !entry.effectivePackId.startsWith("custom-")
+                    } else {
+                        entry.effectivePackId in activePackIds
+                    }
+                    val tierOk = entry.tier in prefs.vocabFloorTier..prefs.vocabCeilingTier
+                    pairMatch && (tierOk || (stateMap[entry.id]?.exposures ?: 0) > 0)
+                }
+                val sourceEntries = if (activeEntries.isNotEmpty()) activeEntries else MixReadLexicon.entries
+                val reviewEntries = sourceEntries.map { e ->
+                    ReviewWordEntry(
+                        id = e.id,
+                        source = e.source,
+                        target = e.target,
+                        meaning = e.meaning,
+                        pos = e.pos,
+                        domain = e.domain,
+                        reading = e.reading,
+                        ipaUk = e.ipaUk,
+                        tier = e.tier,
+                    )
+                }
+                val candidates = reviewEntries.map { entry ->
+                    val st = stateMap[entry.id]
+                    StudyQuizWordCandidate(
+                        entry = entry,
+                        exposures = st?.exposures ?: 0,
+                        familiar = st?.familiar ?: false,
+                        muted = st?.muted ?: false,
+                        dueMillis = st?.dueMillis ?: Long.MAX_VALUE,
+                        lastSeenMillis = st?.lastReviewedMillis ?: st?.firstSeenMillis ?: 0L,
+                        snippet = st?.firstSnippet?.takeIf { it.isNotBlank() }?.let { snip ->
+                            StudyQuizSnippet(
+                                text = snip,
+                                bookTitle = st.firstBookTitle,
+                                chapterTitle = st.firstChapterTitle,
+                            )
+                        },
+                    )
+                }
+                val allReviewForDistractors = MixReadLexicon.entries.map { e ->
+                    ReviewWordEntry(
+                        id = e.id,
+                        source = e.source,
+                        target = e.target,
+                        meaning = e.meaning,
+                        pos = e.pos,
+                        domain = e.domain,
+                        reading = e.reading,
+                        ipaUk = e.ipaUk,
+                        tier = e.tier,
+                    )
+                }
+                val distractorIndex = MixReadReviewPolicy.distractorIndex(
+                    entries = allReviewForDistractors,
+                    revision = externalPackRevision,
+                )
+                StudySwipeQuizEngine.buildDeck(
+                    candidates = candidates,
+                    distractorIndex = distractorIndex,
+                    deckSize = StudySwipeQuizEngine.DEFAULT_DECK_SIZE,
+                    nowMillis = System.currentTimeMillis(),
+                    englishAccent = prefs.englishAccent,
+                    fallbackSnippetProvider = { src ->
+                        if (src.isBlank()) null
+                        else sentencePool.firstOrNull { src in it.text }
+                    },
+                )
+            }
+            quizCards = deck
+            quizLoading = false
+        }
+    }
+
+    LaunchedEffect(pendingRoute) {
+        when (pendingRoute) {
+            "packs" -> {
+                overlay = MainOverlay.Packs
+                onRouteConsumed()
+            }
+            "learn" -> {
+                overlay = MainOverlay.None
+                selectedTab = MainTab.LEARN
+                onRouteConsumed()
+            }
+            null -> Unit
+            else -> onRouteConsumed()
+        }
+    }
+
+    // Concurrent streaming search state
+    var searchState by remember { mutableStateOf(BookSearchUiState()) }
+    var searchJob by remember { mutableStateOf<Job?>(null) }
+    var searchDetailJob by remember { mutableStateOf<Job?>(null) }
+    var lastSearchCache by remember { mutableStateOf<Map<String, Pair<BookSource, SearchBook>>>(emptyMap()) }
+
+    val enabledSourceCount = remember(sourceEntities) { sourceEntities.count { it.enabled } }
+    LaunchedEffect(enabledSourceCount) {
+        searchState = searchState.copy(enabledSourceCount = enabledSourceCount)
+    }
+
+    // Custom pack cards synchronized with installed directory + lexicon revision
+    var customPackCards by remember { mutableStateOf<List<CustomPackCardUi>>(emptyList()) }
+    LaunchedEffect(externalPackRevision, prefs.enabledPacks) {
+        val summaries = withContext(Dispatchers.IO) { container.customPackStore.listPackSummaries() }
+        customPackCards = summaries.map { summary ->
+            CustomPackCardUi(
+                id = summary.id,
+                displayName = summary.displayName,
+                description = summary.description,
+                languagePair = summary.languagePair,
+                entryCount = summary.entryCount,
+                ruleCount = summary.ruleCount,
+                enabled = summary.id in prefs.enabledPacks,
+            )
+        }
+    }
+
+    val availablePacks = remember(externalPackRevision, prefs.languagePair) {
+        MixReadLexicon.availablePacks(prefs.languagePair).map { meta ->
+            MixReadPackChip(
+                id = meta.id,
+                displayName = meta.displayName,
+                wordCount = meta.wordCount,
+                languagePair = meta.languagePair,
+                isBuiltIn = meta.isBuiltIn,
+            )
+        }
+    }
+    val availableLanguagePairs = remember(externalPackRevision) {
+        val pairs = linkedSetOf("zh-en")
+        MixReadLexicon.availablePacks(null).forEach { pairs.add(it.languagePair) }
+        pairs.toList()
+    }
+
+    // Local TXT / EPUB importer via SAF
+    val importLocalLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri: Uri? ->
+        uri ?: return@rememberLauncherForActivityResult
+        scope.launch {
+            runCatching {
+                val imported = LocalBookImporter.importFromUri(
+                    context = activity,
+                    uri = uri,
+                    targetDir = container.localBooksDir,
+                )
+                val meta = imported.meta
+                val bookUrl = "local://${meta.sha256}"
+                val book = BookEntity(
+                    bookUrl = bookUrl,
+                    tocUrl = meta.localFilePath,
+                    origin = "local://${meta.format.extension}",
+                    originName = "本地 ${meta.format.name}",
+                    name = meta.title,
+                    author = meta.author,
+                    intro = meta.description.ifBlank { null },
+                    charset = meta.charsetName,
+                    type = BookEntity.TYPE_LOCAL,
+                    isSample = false,
+                    latestChapterTitle = meta.chapters.lastOrNull()?.title,
+                    totalChapterNum = meta.chapters.size,
+                    durChapterTitle = meta.chapters.firstOrNull()?.title,
+                    durChapterTime = System.currentTimeMillis(),
+                    canUpdate = false,
+                )
+                val chapters = meta.chapters.map { ch ->
+                    ChapterEntity(
+                        bookUrl = bookUrl,
+                        chapterIndex = ch.index,
+                        title = ch.title,
+                        url = ch.href ?: "txt://${ch.startOffset}-${ch.endOffset}",
+                        baseUrl = meta.localFilePath,
+                        startOffset = ch.startOffset,
+                        endOffset = ch.endOffset,
+                        wordCount = ch.wordCount,
+                    )
+                }
+                withContext(Dispatchers.IO) {
+                    container.bookRepository.saveBook(book)
+                    container.bookRepository.replaceChapters(bookUrl, chapters)
+                }
+                if (imported.deduplicated) {
+                    Toast.makeText(activity, "已打开本地已有书籍《${meta.title}》", Toast.LENGTH_SHORT).show()
+                }
+                activity.openReader(bookUrl = bookUrl, chapterIndex = 0, charOffset = 0)
+            }.onFailure { err ->
+                Toast.makeText(activity, "导入失败：${err.message ?: "格式不支持"}", Toast.LENGTH_LONG).show()
+            }
+        }
+    }
+
+    fun cancelSearch() {
+        searchJob?.cancel()
+        searchJob = null
+        searchState = searchState.copy(isSearching = false)
+    }
+
+    fun startSearch(rawQuery: String) {
+        val query = rawQuery.trim()
+        if (query.isEmpty()) {
+            cancelSearch()
+            searchState = searchState.copy(
+                query = "",
+                searchedSourceCount = 0,
+                results = emptyList(),
+                errorMessage = null,
+            )
+            return
+        }
+
+        searchJob?.cancel()
+        val enabledModels = sourceEntities.filter { it.enabled }.map { it.toModel() }
+        if (enabledModels.isEmpty()) {
+            searchState = searchState.copy(
+                query = query,
+                isSearching = false,
+                enabledSourceCount = 0,
+                searchedSourceCount = 0,
+                results = emptyList(),
+                errorMessage = null,
+            )
+            return
+        }
+
+        searchState = searchState.copy(
+            query = query,
+            isSearching = true,
+            enabledSourceCount = enabledModels.size,
+            searchedSourceCount = 0,
+            results = emptyList(),
+            errorMessage = null,
+        )
+        val cachedLookup = HashMap<String, Pair<BookSource, SearchBook>>()
+        lastSearchCache = emptyMap()
+
+        searchJob = scope.launch {
+            var completedCount = 0
+            var merged = emptyList<SearchResultItem>()
+            webBook.searchBooksFlow(
+                sources = enabledModels,
+                key = query,
+                page = 1,
+                sortByPriority = true,
+            ).catch { err ->
+                if (err !is CancellationException) {
+                    searchState = searchState.copy(
+                        isSearching = false,
+                        errorMessage = "搜书异常：${err.message ?: "请重试"}",
+                    )
+                }
+            }.collect { event ->
+                completedCount++
+                when (event) {
+                    is SourceSearchEvent.Results -> {
+                        val incoming = event.books.map { book ->
+                            val id = "${event.source.bookSourceUrl}|${book.bookUrl}"
+                            cachedLookup[id] = event.source to book
+                            SearchResultItem(
+                                id = id,
+                                bookUrl = book.bookUrl,
+                                name = book.name,
+                                author = book.author,
+                                latestChapterTitle = book.latestChapterTitle.orEmpty(),
+                                intro = book.intro.orEmpty(),
+                                sourceUrl = event.source.bookSourceUrl,
+                                sourceName = event.source.bookSourceName,
+                                respondTimeMs = event.elapsedMs.coerceAtLeast(1L),
+                                kind = book.kind.orEmpty(),
+                                wordCount = book.wordCount.orEmpty(),
+                            )
+                        }
+                        if (incoming.isNotEmpty()) {
+                            merged = ConcurrentBookSearcher.mergeSorted(merged, incoming)
+                            lastSearchCache = cachedLookup.toMap()
+                        }
+                        // Persist measured response time asynchronously to speed up future searches.
+                        launch(Dispatchers.IO) {
+                            runCatching {
+                                container.bookSourceRepository.updateRespondTime(
+                                    url = event.source.bookSourceUrl,
+                                    respondTimeMs = event.elapsedMs,
+                                )
+                            }
+                        }
+                    }
+                    is SourceSearchEvent.Failure -> {
+                        // Individual source failures are isolated to keep fast sources streaming.
+                    }
+                }
+                searchState = searchState.copy(
+                    searchedSourceCount = completedCount,
+                    results = merged,
+                )
+            }
+            searchState = searchState.copy(
+                isSearching = false,
+                searchedSourceCount = completedCount,
+            )
+        }
+    }
+
+    fun loadSearchDetail(item: SearchResultItem) {
+        val pair = lastSearchCache[item.id] ?: return
+        val (source, searchBook) = pair
+        searchDetailJob?.cancel()
+        searchState = searchState.copy(
+            selectedDetail = SearchBookDetailState(item = item, loading = true),
+        )
+        searchDetailJob = scope.launch {
+            runCatching {
+                withContext(Dispatchers.IO) {
+                    val info = webBook.getBookInfo(source, searchBook.toSourceBook())
+                    val chapters = webBook.getChapterList(source, info)
+                    info to chapters
+                }
+            }.onSuccess { (info, chapters) ->
+                searchState = searchState.copy(
+                    selectedDetail = SearchBookDetailState(
+                        item = item,
+                        loading = false,
+                        intro = info.intro?.takeIf { it.isNotBlank() } ?: item.intro,
+                        chapters = chapters.map { it.title },
+                    ),
+                )
+            }.onFailure { err ->
+                if (err is CancellationException) return@onFailure
+                searchState = searchState.copy(
+                    selectedDetail = SearchBookDetailState(
+                        item = item,
+                        loading = false,
+                        errorMessage = "详情加载失败：${err.message ?: "可尝试直接加入书架"}",
+                    ),
+                )
+            }
+        }
+    }
+
+    suspend fun saveSearchBookToShelf(item: SearchResultItem): BookEntity {
+        val pair = lastSearchCache[item.id]
+        val existing = withContext(Dispatchers.IO) { container.bookRepository.findBook(item.bookUrl) }
+        val entity = existing?.copy(durChapterTime = System.currentTimeMillis()) ?: BookEntity(
+            bookUrl = item.bookUrl,
+            tocUrl = pair?.second?.tocUrl?.ifBlank { item.bookUrl } ?: item.bookUrl,
+            origin = item.sourceUrl,
+            originName = item.sourceName,
+            name = item.name,
+            author = item.author,
+            kind = item.kind.ifBlank { null },
+            coverUrl = pair?.second?.coverUrl,
+            intro = item.intro.ifBlank { null },
+            type = BookEntity.TYPE_WEB,
+            isSample = false,
+            latestChapterTitle = item.latestChapterTitle.ifBlank { null },
+            durChapterTime = System.currentTimeMillis(),
+            wordCount = item.wordCount.ifBlank { null },
+            canUpdate = true,
+        )
+        withContext(Dispatchers.IO) { container.bookRepository.saveBook(entity) }
+        return entity
+    }
+
+    fun openClassic(classic: ClassicBookItem) {
+        MixReadNightSummaryHolder.consume()
+        scope.launch {
+            withContext(Dispatchers.IO) { container.seedBuiltInClassicsIfNeeded() }
+            activity.openReader(bookUrl = classic.bookUrl, chapterIndex = 0, charOffset = 0)
+        }
+    }
+
+    // First-run onboarding with fixed FlowRow baseline alignment and 1-step vocab floor choice.
+    if (!prefs.onboardingDone) {
+        OnboardingScreen(
+            initialFloorTier = prefs.vocabFloorTier,
+            onTryGuxiang = { floorTier ->
+                container.prefs.update {
+                    it.copy(onboardingDone = true, vocabFloorTier = floorTier)
+                }
+                openClassic(BuiltInClassicBooks.first())
+            },
+            onEnterBookshelf = { floorTier ->
+                container.prefs.update {
+                    it.copy(onboardingDone = true, vocabFloorTier = floorTier)
+                }
+            },
+        )
+        return
+    }
+
+    // Back handling without Navigation library overhead
+    BackHandler(enabled = overlay != MainOverlay.None || selectedTab != MainTab.BOOKSHELF) {
+        when {
+            overlay == MainOverlay.Search -> {
+                cancelSearch()
+                searchDetailJob?.cancel()
+                searchState = searchState.copy(selectedDetail = null)
+                overlay = MainOverlay.None
+            }
+            overlay != MainOverlay.None -> overlay = MainOverlay.None
+            else -> selectedTab = MainTab.BOOKSHELF
+        }
+    }
+
+    when (overlay) {
+        MainOverlay.Search -> {
+            BookSearchScreen(
+                state = searchState,
+                onQueryChange = { q -> searchState = searchState.copy(query = q) },
+                onSubmitSearch = ::startSearch,
+                onCancelSearch = ::cancelSearch,
+                onBack = {
+                    searchDetailJob?.cancel()
+                    searchState = searchState.copy(selectedDetail = null)
+                    overlay = MainOverlay.None
+                },
+                onSelectResult = ::loadSearchDetail,
+                onDismissDetail = {
+                    searchDetailJob?.cancel()
+                    searchState = searchState.copy(selectedDetail = null)
+                },
+                onAddToShelf = { item ->
+                    scope.launch {
+                        saveSearchBookToShelf(item)
+                        searchState = searchState.copy(selectedDetail = null)
+                        Toast.makeText(activity, "已加入书架：《${item.name}》", Toast.LENGTH_SHORT).show()
+                    }
+                },
+                onAddAndRead = { item ->
+                    scope.launch {
+                        val saved = saveSearchBookToShelf(item)
+                        cancelSearch()
+                        searchDetailJob?.cancel()
+                        searchState = searchState.copy(selectedDetail = null)
+                        overlay = MainOverlay.None
+                        activity.openReader(
+                            bookUrl = saved.bookUrl,
+                            chapterIndex = saved.durChapterIndex,
+                            charOffset = saved.durChapterPos,
+                        )
+                    }
+                },
+            )
+        }
+
+        MainOverlay.Sources -> {
+            SourceManageScreen(
+                sources = sourceEntities,
+                onBack = { overlay = MainOverlay.None },
+                onImportJsonText = { rawJson ->
+                    withContext(Dispatchers.IO) {
+                        val decoded = BookSourceEntityCodec.decodeArray(rawJson)
+                        if (decoded.sources.isEmpty()) {
+                            val firstErr = decoded.errors.firstOrNull()?.reason ?: "未识别到有效书源"
+                            Result.failure(IllegalArgumentException(firstErr))
+                        } else {
+                            container.bookSourceRepository.upsertAll(decoded.sources)
+                            val errNote = if (decoded.errors.isNotEmpty()) {
+                                "（跳过 ${decoded.errors.size} 条异常）"
+                            } else {
+                                ""
+                            }
+                            Result.success("已导入 ${decoded.sources.size} 个书源$errNote")
+                        }
+                    }
+                },
+                onToggleEnabled = { url, enabled ->
+                    scope.launch(Dispatchers.IO) {
+                        container.bookSourceRepository.setEnabled(url, enabled)
+                    }
+                },
+                onDeleteSource = { url ->
+                    scope.launch(Dispatchers.IO) {
+                        container.bookSourceRepository.deleteByUrl(url)
+                    }
+                },
+                onRestoreBuiltInClassics = {
+                    withContext(Dispatchers.IO) {
+                        container.seedBuiltInClassicsIfNeeded()
+                        "已恢复内置「维基文库 · 公版小说」及 4 本名著"
+                    }
+                },
+            )
+        }
+
+        MainOverlay.PurifyRules -> {
+            PurifyRuleManageScreen(
+                rules = purifyEntities,
+                onBack = { overlay = MainOverlay.None },
+                onAddRule = { name, pattern, replacement, isRegex ->
+                    scope.launch(Dispatchers.IO) {
+                        container.purifyRuleRepository.save(
+                            PurifyRuleEntity(
+                                name = name,
+                                pattern = pattern,
+                                replacement = replacement,
+                                isRegex = isRegex,
+                                enabled = true,
+                            ),
+                        )
+                    }
+                },
+                onToggleEnabled = { id, enabled ->
+                    scope.launch(Dispatchers.IO) {
+                        container.purifyRuleRepository.setEnabled(id, enabled)
+                    }
+                },
+                onDeleteRule = { id ->
+                    scope.launch(Dispatchers.IO) {
+                        container.purifyRuleRepository.delete(id)
+                    }
+                },
+            )
+        }
+
+        MainOverlay.Packs -> {
+            CustomPackManagerScreen(
+                packs = customPackCards,
+                japaneseTemplateJson = remember { MixReadCustomPackParser.japaneseTemplateJson() },
+                onBack = { overlay = MainOverlay.None },
+                onParsePreview = { rawBytes, fileName, packName, targetLang ->
+                    withContext(Dispatchers.IO) {
+                        val existingIds = container.customPackStore.listPackSummaries().map { it.id }.toSet()
+                        val existingCustomSources = container.customPackStore.existingSourcesByPack()
+                        val builtInSources = MixReadLexicon.entries.map { it.source }.toSet()
+                        val preview = MixReadCustomPackParser.parse(
+                            rawBytes = rawBytes,
+                            fileNameHint = fileName,
+                            overridePackName = packName,
+                            overrideTargetLanguage = targetLang,
+                            existingBuiltInSources = builtInSources,
+                            existingCustomPackIds = existingIds,
+                            existingCustomSources = existingCustomSources,
+                        )
+                        val sampleLines = (preview.pack.entries + preview.pack.rules)
+                            .take(6)
+                            .map { "${it.source} → ${it.target}" }
+                        CustomPackPreviewUi(
+                            detectedFormatLabel = preview.detectedFormat.label,
+                            packId = preview.pack.id,
+                            packName = preview.pack.displayName,
+                            sourceLanguage = preview.pack.sourceLanguage,
+                            targetLanguage = preview.pack.targetLanguage,
+                            entryCount = preview.entryCount,
+                            ruleCount = preview.ruleCount,
+                            skippedLines = preview.skippedEmptyOrCommentLines,
+                            errors = preview.errors.map { CustomPackPreviewErrorUi(it.line, it.reason) },
+                            warnings = preview.warnings,
+                            sampleLines = sampleLines,
+                            packIdConflict = preview.packIdConflict,
+                            payloadTag = preview,
+                        )
+                    }
+                },
+                onCommitImport = { previewUi, overwriteExisting, switchLanguage ->
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            val parsed = previewUi.payloadTag as? CustomImportPreview
+                                ?: error("预览数据已失效，请重新解析")
+                            container.customPackStore.savePackAtomic(parsed.pack, overwriteExisting)
+                            container.customPackStore.refreshLexicon()
+                            val pair = "${parsed.pack.sourceLanguage}-${parsed.pack.targetLanguage}"
+                            container.prefs.update { state ->
+                                state.copy(
+                                    enabledPacks = state.enabledPacks + parsed.pack.id,
+                                    languagePair = if (switchLanguage) pair else state.languagePair,
+                                )
+                            }
+                            "已导入「${parsed.pack.displayName}」（${parsed.validCount} 条）"
+                        }
+                    }
+                },
+                onTogglePackEnabled = { packId, enabled ->
+                    container.prefs.update { state ->
+                        val next = if (enabled) state.enabledPacks + packId else state.enabledPacks - packId
+                        state.copy(enabledPacks = next)
+                    }
+                },
+                onDeletePack = { packId ->
+                    withContext(Dispatchers.IO) {
+                        val deleted = container.customPackStore.deletePack(packId)
+                        if (deleted) {
+                            container.customPackStore.refreshLexicon()
+                            container.prefs.update { state ->
+                                state.copy(enabledPacks = state.enabledPacks - packId)
+                            }
+                        }
+                        deleted
+                    }
+                },
+                onExportPackJson = { packId ->
+                    withContext(Dispatchers.IO) {
+                        container.customPackStore.readPackJson(packId)
+                    }
+                },
+                englishAccent = prefs.englishAccent,
+                mutedWordIds = remember(wordStateEntities) {
+                    wordStateEntities.asSequence().filter { it.muted }.map { it.wordId }.toSet()
+                },
+                onSpeakWord = { wordId, target ->
+                    val locale = MixReadLexicon.ttsLocaleForWordId(wordId, prefs.englishAccent)
+                    ensureSpeech().speak(
+                        word = target,
+                        targetLocale = locale,
+                        quietMode = false,
+                        userInitiated = true,
+                    )
+                },
+            )
+        }
+
+        MainOverlay.StudyQuiz -> {
+            StudySwipeQuizScreen(
+                cards = quizCards,
+                loading = quizLoading,
+                onSpeakWord = { wordId, target, userInitiated ->
+                    val locale = MixReadLexicon.ttsLocaleForWordId(wordId, prefs.englishAccent)
+                    ensureSpeech().speak(
+                        word = target,
+                        targetLocale = locale,
+                        quietMode = EyeCareViewEffect.isNightQuietActive(),
+                        userInitiated = userInitiated,
+                    )
+                },
+                onDecision = { card, action ->
+                    val nowMs = System.currentTimeMillis()
+                    scope.launch(Dispatchers.IO) {
+                        val existing = container.learningRepository.findWordState(card.wordId)
+                        val prev = existing?.toWordProgress() ?: MixReadWordProgress()
+                        val (nextProg, shouldMute) = StudySwipeQuizEngine.applyDecision(
+                            current = prev,
+                            action = action,
+                            attemptId = card.attemptId,
+                            nowMillis = nowMs,
+                            isReinforcement = card.isReinforcement,
+                        )
+                        val skipFirstAttemptUpdate = card.isReinforcement &&
+                            action != StudySwipeAction.SWIPE_RIGHT_TOO_EASY
+                        if (!skipFirstAttemptUpdate) {
+                            container.learningRepository.upsertWordState(
+                                nextProg.toEntity(card.wordId, existing).copy(
+                                    muted = if (shouldMute) true else nextProg.muted,
+                                    stage = if (shouldMute) 3 else nextProg.toEntity(card.wordId, existing).stage,
+                                    firstBookTitle = existing?.firstBookTitle?.ifBlank { card.bookTitle } ?: card.bookTitle,
+                                    firstChapterTitle = existing?.firstChapterTitle?.ifBlank { card.chapterTitle } ?: card.chapterTitle,
+                                    firstSnippet = existing?.firstSnippet?.ifBlank { card.novelSnippet } ?: card.novelSnippet,
+                                ),
+                            )
+                            if (shouldMute) {
+                                container.learningRepository.setWordMuted(card.wordId, true)
+                            }
+                            val isCorrect = action == StudySwipeAction.CHOICE_CORRECT ||
+                                action == StudySwipeAction.SWIPE_RIGHT_TOO_EASY
+                            container.learningRepository.updateDailyStat { stat ->
+                                stat.copy(
+                                    reviewsAttempted = stat.reviewsAttempted + 1,
+                                    reviewsCorrect = stat.reviewsCorrect + if (isCorrect) 1 else 0,
+                                    consolidatedWords = stat.consolidatedWords + if (isCorrect) 1 else 0,
+                                )
+                            }
+                        }
+                    }
+                },
+                onStartAnotherRound = { launchSwipeQuiz() },
+                onExit = { overlay = MainOverlay.None },
+                voiceEnabled = prefs.reviewVoice,
+                onToggleVoice = {
+                    container.prefs.update { it.copy(reviewVoice = !it.reviewVoice) }
+                },
+            )
+        }
+
+        MainOverlay.None -> {
+            val bookshelfItems = remember(shelfEntities) {
+                shelfEntities.map { it.toShelfItem() }
+            }
+
+            MainScreen(
+                selectedTab = selectedTab,
+                onSelectTab = {
+                    MixReadNightSummaryHolder.consume()
+                    selectedTab = it
+                },
+                bookshelfContent = {
+                    BookshelfScreen(
+                        books = bookshelfItems,
+                        isGridView = isGridView,
+                        nightSummaryBanner = nightSummary?.let { summary ->
+                            {
+                                Box(
+                                    modifier = Modifier.padding(top = 2.dp),
+                                    contentAlignment = Alignment.Center,
+                                ) {
+                                    MixReadReadingReceiptCard(
+                                        receipt = summary,
+                                        onDismiss = { MixReadNightSummaryHolder.consume() },
+                                    )
+                                }
+                            }
+                        },
+                        onToggleViewMode = { isGridView = !isGridView },
+                        onSearchClick = { overlay = MainOverlay.Search },
+                        onImportLocalClick = {
+                            importLocalLauncher.launch(
+                                arrayOf("text/plain", "application/epub+zip", "application/octet-stream"),
+                            )
+                        },
+                        onOpenBook = { item ->
+                            MixReadNightSummaryHolder.consume()
+                            val entity = shelfEntities.firstOrNull { it.bookUrl == item.bookUrl }
+                            activity.openReader(
+                                bookUrl = item.bookUrl,
+                                chapterIndex = entity?.durChapterIndex ?: item.currentChapterIndex,
+                                charOffset = entity?.durChapterPos ?: 0,
+                            )
+                        },
+                        onOpenClassic = ::openClassic,
+                        onTogglePin = { item ->
+                            scope.launch(Dispatchers.IO) {
+                                container.bookRepository.setPinned(item.bookUrl, !item.pinned)
+                            }
+                        },
+                        onClearCache = { item ->
+                            scope.launch(Dispatchers.IO) {
+                                container.chapterDiskCache.deleteBook(item.name, item.bookUrl)
+                            }
+                            Toast.makeText(activity, "已清理《${item.name}》缓存", Toast.LENGTH_SHORT).show()
+                        },
+                        onDeleteBook = { item ->
+                            scope.launch(Dispatchers.IO) {
+                                container.bookRepository.deleteBook(item.bookUrl)
+                                container.chapterDiskCache.deleteBook(item.name, item.bookUrl)
+                            }
+                        },
+                    )
+                },
+                learnContent = {
+                    LearningHubScreen(
+                        dailyStats = dailyStatEntities,
+                        receipts = receiptEntities,
+                        wordStates = wordStateEntities,
+                        wordDisplayResolver = { state -> state.toFootprintUi() },
+                        onOpenMixReadSettings = { showMixReadSheet = true },
+                        onOpenManagePacks = { overlay = MainOverlay.Packs },
+                        onStartSwipeQuiz = { launchSwipeQuiz() },
+                        onSpeakWord = { wordId, target ->
+                            val locale = MixReadLexicon.ttsLocaleForWordId(wordId, prefs.englishAccent)
+                            ensureSpeech().speak(
+                                word = target,
+                                targetLocale = locale,
+                                quietMode = EyeCareViewEffect.isNightQuietActive(),
+                                userInitiated = true,
+                            )
+                        },
+                        onToggleMute = { wordId, muted ->
+                            scope.launch(Dispatchers.IO) {
+                                container.learningRepository.setWordMuted(wordId, muted)
+                            }
+                        },
+                    )
+                },
+                profileContent = {
+                    SettingsHubScreen(
+                        prefs = prefs,
+                        sourceCount = sourceEntities.size,
+                        updater = container.updater,
+                        onUpdatePrefs = { transform -> container.prefs.update(transform) },
+                        onOpenMixReadSettings = { showMixReadSheet = true },
+                        onOpenManagePacks = { overlay = MainOverlay.Packs },
+                        onOpenSourceManage = { overlay = MainOverlay.Sources },
+                        onOpenPurifyRules = { overlay = MainOverlay.PurifyRules },
+                    )
+                },
+            )
+        }
+    }
+
+    MixReadSettingsSheet(
+        show = showMixReadSheet,
+        prefs = prefs,
+        availablePacks = availablePacks,
+        availableLanguagePairs = availableLanguagePairs,
+        onDismiss = { showMixReadSheet = false },
+        onUpdatePrefs = { transform -> container.prefs.update(transform) },
+        onPreviewAccent = { accent, sampleWord ->
+            val locale = MixReadLocaleMapper.normalizeEnglishAccent(accent)
+            ensureSpeech().speak(
+                word = sampleWord,
+                targetLocale = locale,
+                quietMode = false,
+                userInitiated = true,
+            )
+        },
+        onOpenManagePacks = {
+            showMixReadSheet = false
+            overlay = MainOverlay.Packs
+        },
+        onOpenLearningStats = {
+            showMixReadSheet = false
+            selectedTab = MainTab.LEARN
+        },
+        mutedWordIds = remember(wordStateEntities) {
+            wordStateEntities.asSequence().filter { it.muted }.map { it.wordId }.toSet()
+        },
+        onSpeakWord = { wordId, target ->
+            val locale = MixReadLexicon.ttsLocaleForWordId(wordId, prefs.englishAccent)
+            ensureSpeech().speak(
+                word = target,
+                targetLocale = locale,
+                quietMode = false,
+                userInitiated = true,
+            )
+        },
+    )
+}
+
+private fun BookEntity.toShelfItem(): BookshelfBookItem = BookshelfBookItem(
+    bookUrl = bookUrl,
+    name = name,
+    author = author,
+    originName = originName,
+    currentChapterTitle = durChapterTitle.orEmpty(),
+    currentChapterIndex = durChapterIndex,
+    totalChapters = totalChapterNum,
+    lastReadTimeMillis = durChapterTime,
+    pinned = pinned,
+    isLocal = type == BookEntity.TYPE_LOCAL,
+    isSample = isSample || type == BookEntity.TYPE_SAMPLE,
+)
+
+private fun WordStateEntity.toFootprintUi(): FootprintWordUi {
+    val entry = MixReadLexicon.byId[wordId]
+    return FootprintWordUi(
+        wordId = wordId,
+        target = entry?.target ?: wordId,
+        reading = entry?.reading.orEmpty(),
+        meaning = entry?.meaning.orEmpty(),
+        stage = stage,
+        exposures = exposures,
+        familiar = familiar,
+        muted = muted,
+        firstBookTitle = firstBookTitle,
+        firstChapterTitle = firstChapterTitle,
+        firstSnippet = firstSnippet,
+    )
+}
+
+private fun buildClassicSentencePool(
+    classics: io.mixread.source.classics.WikisourceClassics,
+): List<StudyQuizSnippet> {
+    val result = ArrayList<StudyQuizSnippet>(400)
+    val sentenceSplit = Regex("[。！？；\\n]+")
+    val editions = runCatching { classics.catalog }.getOrNull().orEmpty()
+    for (edition in editions) {
+        val chapterLimit = if (edition.chapters.size <= 2) edition.chapters.size else 2
+        for (i in 0 until chapterLimit) {
+            val raw = runCatching { classics.readOfflineChapterByIndex(edition.url, i) }.getOrNull().orEmpty()
+            if (raw.isBlank()) continue
+            val chapterTitle = edition.chapters.getOrNull(i)?.title.orEmpty()
+            for (part in sentenceSplit.split(raw)) {
+                val cleaned = part.trim()
+                if (cleaned.length in 10..62) {
+                    result.add(StudyQuizSnippet(cleaned + "。", edition.title, chapterTitle))
+                    if (result.size >= 500) return result
+                }
+            }
+        }
+    }
+    return result
+}

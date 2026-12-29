@@ -1,0 +1,40 @@
+*.iml
+.gradle
+local.properties
+.DS_Store
+/build
+build/
+/captures
+.externalNativeBuild
+/release
+/tmp
+node_modules/
+/app/app
+/app/google
+/app/gradle.properties
+/package-lock.json
+.idea/
+# Kotlin 2.0
+.kotlin/
+/.vscode/settings.json
+/.codex/skills
+/.workbuddy/
+/.debug-runs/
+__pycache__/
+*.py[cod]
+# JVM / Gradle daemon 崩溃产物（多 JVM 构建时可能落在仓库根目录）
+hs_err_pid*.log
+replay_pid*.log
+*.hprof
+
+# Signing secrets & build artifacts (never commit)
+*.jks
+*.keystore
+*.p12
+signing.properties
+*.apk
+*.log
+
+# Local user fixtures (e.g. 2,380 real book sources — NEVER commit to Git)
+/local-fixtures/
+bookSource_*.json

@@ -1,0 +1,206 @@
+# Dialogue, voice, tone, facial expression, and gesture (~200 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+voice	声音	voice	1	n.	声音；嗓音	/vɔɪs/	word-boundary	
+tone	语气	tone	1	n.	语气；口吻	/toʊn/	word-boundary	ba=词
+intonation	语调	intonation	2	n.	语调；腔调	/ˌɪntəˈneɪʃən/	word-boundary	
+accent	口音	accent	2	n.	口音；乡音	/ˈæksent/	word-boundary	
+throat-voice	嗓音	voice	1	n.	嗓音；音色	/vɔɪs/	word-boundary	
+echo	回声	echo	1	n.	回声；回响	/ˈekoʊ/	word-boundary	ba=壁
+laughter	笑声	laughter	1	n.	笑声	/ˈlæftər/	word-boundary	
+sobbing	哭声	sobbing	1	n.	哭声；抽泣声	/ˈsɑbɪŋ/	word-boundary	
+sigh-sound	叹息	sigh	2	n.	叹息；长叹	/saɪ/	word-boundary	ba=声
+whisper	低语	whisper	2	v.	低语；小声说	/ˈwɪspər/	word-boundary	
+murmur	呢喃	murmur	3	v.	呢喃；轻声嘟囔	/ˈmɜrmər/	word-boundary	
+hoarse	沙哑	hoarse	2	adj.	沙哑的；嘶哑的	/hɔrs/	word-boundary	
+raspy	嘶哑	raspy	3	adj.	嘶哑的；刺耳的	/ˈræspi/	word-boundary	
+crisp-voice	清脆	crisp	2	adj.	清脆的；脆亮的	/krɪsp/	word-boundary	
+deep-voice	低沉	deep	2	adj.	低沉的；沉郁的	/dip/	word-boundary	
+mild	温和	mild	1	adj.	温和的；平缓的	/maɪld/	word-boundary	
+cold-tone	冷淡语气	cold tone	2	名词短语	冷淡的语气	/koʊld toʊn/	word-boundary	
+harsh	严厉	stern	2	adj.	严厉的；严肃的	/stɜrn/	word-boundary	
+urgent	急促	urgent	2	adj.	急促的；紧急的	/ˈɜrdʒənt/	word-boundary	
+slow-adj	缓慢	slow	1	adj.	缓慢的	/sloʊ/	word-boundary	
+rapid	迅速	rapid	1	adj.	迅速的；飞快的	/ˈræpɪd/	word-boundary	ba=发展
+interrupt	打断	interrupt	1	v.	打断；插话	/ˌɪntəˈrʌpt/	word-boundary	
+cut-in	插嘴	chime in	2	v.	插嘴；抢话	/tʃaɪm ɪn/	word-boundary	
+add-on	补充	add	1	v.	补充；补上一句	/æd/	word-boundary	ba=剂,包
+refute	反驳	refute	2	v.	反驳；辩驳	/rɪˈfjut/	word-boundary	
+argue	争论	argue	1	v.	争论；争辩	/ˈɑrɡju/	word-boundary	
+quarrel	吵架	quarrel	1	v.	吵架；争吵	/ˈkwɔrəl/	word-boundary	
+discuss	商量	discuss	1	v.	商量；商议	/dɪˈskʌs/	word-boundary	
+debate	讨论	discussion	1	v.	讨论；探讨	/dɪˈskʌʃən/	word-boundary	ba=区,组,会
+report	汇报	report	1	v.	汇报；禀报	/rɪˈpɔrt/	word-boundary	ba=会
+announce	宣布	announce	1	v.	宣布；宣告	/əˈnaʊns/	word-boundary	
+declare	声明	statement	2	n.	声明；表态	/ˈsteɪtmənt/	word-boundary	
+promise	承诺	promise	1	n.	承诺；许诺	/ˈprɑmɪs/	word-boundary	ba=书
+swear	发誓	swear	2	v.	发誓；起誓	/swer/	word-boundary	
+lie-v	撒谎	lie	1	v.	撒谎；说谎	/laɪ/	word-boundary	
+boast	吹牛	brag	2	v.	吹牛；夸口	/bræɡ/	word-boundary	
+praise	夸奖	praise	1	v.	夸奖；赞许	/preɪz/	word-boundary	
+compliment	表扬	compliment	2	v.	表扬；称赞	/ˈkɑmpləmənt/	word-boundary	
+criticize	批评	criticize	1	v.	批评；指正	/ˈkrɪtɪˌsaɪz/	word-boundary	
+blame	指责	blame	2	v.	指责；责备	/bleɪm/	word-boundary	
+complain	抱怨	complain	1	v.	抱怨；埋怨	/kəmˈpleɪn/	word-boundary	
+encourage	鼓励	encourage	1	v.	鼓励；勉励	/ɪnˈkɜrɪdʒ/	word-boundary	
+persuade	劝说	persuade	2	v.	劝说；说服	/pərˈsweɪd/	word-boundary	
+urge	催促	urge	2	v.	催促；催促说	/ɜrdʒ/	word-boundary	
+advise	叮嘱	advise	2	v.	叮嘱；嘱咐	/ədˈvaɪz/	word-boundary	
+instruct	吩咐	instruct	2	v.	吩咐；交代	/ɪnˈstrʌkt/	word-boundary	
+greet-words	问候	greet	1	v.	问候；打招呼	/ɡrit/	word-boundary	ba=语
+farewell	告别	farewell	1	v.	告别；辞别	/ˌferˈwel/	word-boundary	ba=宴,赛
+small-talk	寒暄	small talk	3	v.	寒暄；客套	/smɔl tɔk/	word-boundary	
+tease	调侃	tease	2	v.	调侃；打趣	/tiz/	word-boundary	
+mock	讽刺	mock	2	v.	讽刺；挖苦	/mɑk/	word-boundary	
+joke	玩笑	joke	1	n.	玩笑；戏言	/dʒoʊk/	word-boundary	
+funny-story	笑话	joke	1	n.	笑话；趣闻	/dʒoʊk/	word-boundary	
+topic	话题	topic	1	n.	话题；话头	/ˈtɑpɪk/	word-boundary	
+meaning-word	意思	meaning	1	n.	意思；含义	/ˈminɪŋ/	word-boundary	
+hint	暗示	hint	2	n.	暗示；提示	/hɪnt/	word-boundary	ba=音
+stance	立场	stance	2	n.	立场；站队	/stæns/	word-boundary	
+comment	评价	comment	1	n.	评价；评语	/ˈkɑment/	word-boundary	ba=表,员
+expression	表情	expression	1	n.	表情；神情	/ɪkˈspreʃən/	word-boundary	ba=包
+countenance	神色	expression	2	n.	神色；脸色	/ɪkˈspreʃən/	word-boundary	
+complexion	脸色	complexion	1	n.	脸色；面色	/kəmˈplekʃən/	word-boundary	
+gaze-n	眼神	look	1	n.	眼神；眼色	/lʊk/	word-boundary	
+eyesight	目光	gaze	1	n.	目光；视域	/ɡeɪz/	word-boundary	
+line-of-sight	视线	sight	1	n.	视线；视界	/saɪt/	word-boundary	
+grin	笑容	smile	1	n.	笑容；笑意	/smaɪl/	word-boundary	
+blank-smile	傻笑	silly grin	2	n.	傻笑；憨笑	/ˈsɪli ɡrɪn/	word-boundary	
+corner-mouth	嘴角	corner of mouth	1	n.	嘴角	/ˈkɔrnər əv maʊθ/	word-boundary	
+eyebrow	眉毛	eyebrow	1	n.	眉毛；眉梢	/ˈaɪbraʊ/	word-boundary	ba=笔,刀
+eye-corner	眼角	corner of eye	2	n.	眼角	/ˈkɔrnər əv aɪ/	word-boundary	
+forehead	额头	forehead	1	n.	额头；前额	/ˈfɔrhed/	word-boundary	
+chin	下巴	chin	1	n.	下巴；下颌	/tʃɪn/	word-boundary	
+cheek	脸颊	cheek	1	n.	脸颊；面颊	/tʃik/	word-boundary	
+nose-tip	鼻尖	tip of the nose	2	n.	鼻尖	/tɪp əv ðə noʊz/	word-boundary	
+pupil	瞳孔	pupil	2	n.	瞳孔；眼眸	/ˈpjupəl/	word-boundary	
+teardrop	泪水	tears	1	n.	泪水；眼泪	/tɪrz/	word-boundary	
+sweat-drop	汗水	sweat	1	n.	汗水	/swet/	word-boundary	
+heartbeat	心跳	heartbeat	1	n.	心跳；脉动	/ˈhɑrtbit/	word-boundary	ba=包
+pulse	脉搏	pulse	2	n.	脉搏；跳动	/pʌls/	word-boundary	
+posture	姿势	posture	1	n.	姿势；身姿	/ˈpɑstʃər/	word-boundary	
+bearing	姿态	bearing	2	n.	姿态；举止	/ˈberɪŋ/	word-boundary	
+aura	气场	presence	3	n.	气场；气质场	/ˈprezəns/	word-boundary	
+temperament	气质	temperament	2	n.	气质；风度	/ˈtempərəmənt/	word-boundary	
+charm	魅力	charm	2	n.	魅力；吸引力	/tʃɑrm/	word-boundary	ba=值
+momentum	气势	momentum	2	n.	气势；威势	/moʊˈmentəm/	word-boundary	
+manner	举止	manner	2	n.	举止；言行	/ˈmænər/	word-boundary	
+action	动作	action	1	n.	动作；举动	/ˈækʃən/	word-boundary	ba=片
+rhythm	节奏	rhythm	2	n.	节奏；韵律	/ˈrɪðəm/	word-boundary	ba=感
+reaction	反应	reaction	1	n.	反应；回应	/riˈækʃən/	word-boundary	ba=堆,器
+answer-reply	回应	response	1	n.	回应；答复	/rɪˈspɑns/	word-boundary	
+question-n	疑问	question	1	n.	疑问；疑虑	/ˈkwestʃən/	word-boundary	ba=句,词
+confusion	疑惑	doubt	2	n.	疑惑；迷惑	/daʊt/	word-boundary	
+silent-pause	话音	words	2	n.	话音；话声	/wɜrdz/	word-boundary	
+reply-soft	轻声	softly	1	adv.	轻声地；小声地	/ˈsɔftli/	word-boundary	
+whisper-adv	低声	in a low voice	1	adv.	低声地	/ɪn ə loʊ vɔɪs/	word-boundary	
+shout	大声	loudly	1	adv.	大声地；高声	/ˈlaʊdli/	word-boundary	
+scream	尖叫	scream	1	v.	尖叫；惊叫	/skrim/	word-boundary	
+yell	喊叫	shout	1	v.	喊叫；大喊	/ʃaʊt/	word-boundary	
+call-out	呼喊	call out	2	v.	呼喊；叫喊	/kɔl aʊt/	word-boundary	
+roar	咆哮	roar	2	v.	咆哮；怒吼	/rɔr/	word-boundary	
+growl	低吼	growl	3	v.	低吼；嘶吼	/ɡraʊl/	word-boundary	
+mutter	嘟囔	mutter	2	v.	嘟囔；嘀咕	/ˈmʌtər/	word-boundary	
+chatter	闲聊	chat	1	v.	闲聊；聊天	/tʃæt/	word-boundary	
+say-goodbye	道别	say goodbye	2	v.	道别；挥别	/seɪ ˌɡʊdˈbaɪ/	word-boundary	
+greet-nod	打招呼	say hello	1	短语	打招呼；致意	/seɪ həˈloʊ/	word-boundary	
+interject	接口	chime in	3	v.	接口；顺话头接	/tʃaɪm ɪn/	word-boundary	bb=数据,网络,API|ba=协议
+silence-fall	冷场	awkward silence	2	n.	冷场；尴尬安静	/ˈɔkwərd ˈsaɪləns/	word-boundary	
+awkward-laugh	干笑	forced laugh	3	n.	干笑；尴尬笑	/fɔrst læf/	word-boundary	
+chuckle	轻笑	chuckle	2	v.	轻笑；低笑	/ˈtʃʌkəl/	word-boundary	
+giggle	窃笑	snicker	3	v.	窃笑；暗笑	/ˈsnɪkər/	word-boundary	
+smirk	坏笑	smirk	2	v.	坏笑；得意笑	/smɜrk/	word-boundary	
+grin-wide	咧嘴笑	grin	2	短语	咧嘴笑	/ɡrɪn/	word-boundary	
+sigh-deep	长叹	deep sigh	2	v.	长叹；沉沉一叹	/dip saɪ/	word-boundary	
+gasp-shock	惊呼	gasp	2	v.	惊呼；失声喊	/ɡæsp/	word-boundary	
+blurted	脱口而出	blurt out	3	短语	脱口而出	/blɜrt aʊt/	word-boundary	
+stammer	结巴	stammer	2	v.	结巴；结结巴巴	/ˈstæmər/	word-boundary	
+hesitant-tone	支吾	falter	3	v.	支吾；含糊其辞	/ˈfɔltər/	word-boundary	
+retort	冷哼	snort	3	v.	冷哼；哼了一声	/snɔrt/	word-boundary	
+scoff-sound	嗤笑	scoff	3	v.	嗤笑；轻嗤	/skɔf/	word-boundary	
+plead	恳求	plead	2	v.	恳求；哀求	/plid/	word-boundary	
+beg	哀求	beg	2	v.	哀求；求饶	/beɡ/	word-boundary	
+console-words	好言	kind words	3	n.	好言；好话	/kaɪnd wɜrdz/	word-boundary	
+flatter	奉承	flatter	3	v.	奉承；阿谀	/ˈflætər/	word-boundary	
+scold	训斥	scold	2	v.	训斥；呵斥	/skoʊld/	word-boundary	
+rebuke	斥责	rebuke	3	v.	斥责；严词责备	/rɪˈbjuk/	word-boundary	
+curse-word	咒骂	curse	2	v.	咒骂；谩骂	/kɜrs/	word-boundary	
+vow-promise	誓言	vow	2	n.	誓言；誓约	/vaʊ/	word-boundary	
+pledge	保证	guarantee	1	v.	保证；担保	/ˌɡærənˈti/	word-boundary	ba=金,人,书
+swear-oath	起誓	swear an oath	3	短语	起誓；宣誓	/swer ən oʊθ/	word-boundary	
+apology	歉意	apology	2	n.	歉意；愧意	/əˈpɑlədʒi/	word-boundary	
+gratitude	谢意	gratitude	3	n.	谢意；感恩	/ˈɡrætɪˌtud/	word-boundary	
+blessing	祝福	blessing	1	n.	祝福；祝愿	/ˈblesɪŋ/	word-boundary	
+wish-well	祝愿	wish	2	n.	祝愿；美意	/wɪʃ/	word-boundary	
+confession	告解	confession	3	n.	告解；倾吐	/kənˈfeʃən/	word-boundary	
+rumor	流言	rumor	2	n.	流言；蜚语	/ˈrumər/	word-boundary	
+gossip	八卦	gossip	2	n.	八卦；闲话	/ˈɡɑsəp/	word-boundary	
+chitchat	闲话	idle talk	2	n.	闲话；碎语	/ˈaɪdəl tɔk/	word-boundary	
+argument	争执	dispute	2	n.	争执；争议	/dɪˈspjut/	word-boundary	
+dialogue	对话	dialogue	1	n.	对话；对白	/ˈdaɪəˌlɔɡ/	word-boundary	ba=框
+conversation	谈话	conversation	1	n.	谈话；交谈	/ˌkɑnvərˈseɪʃən/	word-boundary	
+chat-n	聊天	chat	1	n.	聊天；闲谈	/tʃæt/	word-boundary	ba=室,框
+speech	演讲	speech	1	n.	演讲；演说	/spitʃ/	word-boundary	ba=稿,家
+statement	发言	remarks	2	n.	发言；言辞	/rɪˈmɑrks/	word-boundary	ba=人,稿
+words-remark	话语	words	1	n.	话语；言辞	/wɜrdz/	word-boundary	
+wording	措辞	wording	3	n.	措辞；用词	/ˈwɜrdɪŋ/	word-boundary	
+excuse	借口	excuse	1	n.	借口；托词	/ɪkˈskjus/	word-boundary	
+pretext	托辞	pretext	3	n.	托辞；理由	/ˈpriˌtekst/	word-boundary	
+alibi-talk	解释清楚	clear up	2	短语	解释清楚	/klɪr ʌp/	word-boundary	
+speak-up	开口	speak up	1	v.	开口；出声	/spik ʌp/	word-boundary	
+shut-up	闭嘴	shut up	2	v.	闭嘴；住口	/ʃʌt ʌp/	word-boundary	
+keep-quiet	安静	quiet	1	adj.	安静；肃静	/ˈkwaɪət/	word-boundary	bb=不
+silence-order	住口	be quiet	2	v.	住口；别说了	/bi ˈkwaɪət/	word-boundary	
+whisper-ear	附耳	lean close	3	v.	附耳；凑近耳边	/lin kloʊs/	word-boundary	
+eye-contact	眼神交流	eye contact	3	短语	眼神交流	/aɪ ˈkɑntækt/	word-boundary	
+glanced-side	斜眼	side-eye	2	adv.	斜眼；斜睨	/saɪd aɪ/	word-boundary	
+cold-eye	冷眼	cold stare	2	n.	冷眼；冷视	/koʊld ster/	word-boundary	
+kind-eye	目光柔和	gentle gaze	3	短语	目光柔和	/ˈdʒentəl ɡeɪz/	word-boundary	
+sharp-gaze	目光锐利	sharp gaze	3	短语	目光锐利	/ʃɑrp ɡeɪz/	word-boundary	
+stern-face	板着脸	straight face	3	短语	板着脸；严肃脸	/streɪt feɪs/	word-boundary	
+pale-face	脸色苍白	turned pale	3	短语	脸色苍白	/tɜrnd peɪl/	word-boundary	
+dark-face	脸色一沉	face darkened	3	短语	脸色一沉	/feɪs ˈdɑrkənd/	completed-action	
+eyes-lit	眼睛一亮	eyes lit up	3	短语	眼睛一亮	/aɪz lɪt ʌp/	completed-action	
+eyes-narrow	眼神微眯	narrowed eyes	3	短语	眼神微眯	/ˈnæroʊd aɪz/	completed-action	
+brow-knit	眉头紧锁	brows furrowed	3	短语	眉头紧锁	/braʊz ˈfɜroʊd/	word-boundary	
+lip-bite	咬着嘴唇	bit lip	3	短语	咬着嘴唇	/bɪt lɪp/	word-boundary	
+head-shake	连连摇头	shook head repeatedly	4	短语	连连摇头	/ʃʊk hed rɪˈpitɪdli/	completed-action	
+smile-nod	笑着点头	nodded with a smile	3	短语	笑着点头	/ˈnɑdɪd wɪð ə smaɪl/	completed-action	
+wave-dismiss	挥手示意	gestured	3	短语	挥手示意	/ˈdʒestʃərd/	completed-action	
+beckon	招手	beckon	2	v.	招手；示意靠近	/ˈbekən/	word-boundary	
+gesture	手势	gesture	1	n.	手势；手语	/ˈdʒestʃər/	word-boundary	
+wink	眨了眼	wink	2	v.	眨了眼；使眼色	/wɪŋk/	word-boundary	
+signal	示意	signal	2	v.	示意；打手势	/ˈsɪɡnəl/	word-boundary	ba=灯
+hint-at	点明	point out	2	v.	点明；戳破	/pɔɪnt aʊt/	word-boundary	
+tone-down	缓和	soften	2	v.	缓和；缓口气	/ˈsɔfən/	word-boundary	ba=剂
+interrupt-pause	顿了顿	paused briefly	3	短语	顿了顿；停顿片刻	/pɔzd ˈbrifli/	completed-action	
+clear-voice	嗓音清朗	clear voice	3	短语	嗓音清朗	/klɪr vɔɪs/	word-boundary	
+soft-voice	声音轻柔	gentle voice	3	短语	声音轻柔	/ˈdʒentəl vɔɪs/	word-boundary	
+firm-voice	声音坚定	firm voice	3	短语	声音坚定	/fɜrm vɔɪs/	word-boundary	
+cold-voice	冷冷地说	said coldly	3	短语	冷冷地说	/sed ˈkoʊldli/	completed-action	
+low-voice-say	低声道	murmured	3	短语	低声道；轻声说	/ˈmɜrmərd/	completed-action	
+sigh-say	叹息道	sighed out	3	短语	叹息道；感叹说	/saɪd aʊt/	completed-action	
+laugh-say	笑道	said with a laugh	3	短语	笑道；笑着说	/sed wɪð ə læf/	completed-action	
+cold-laugh-say	冷笑道	sneered	3	短语	冷笑道	/snɪrd/	completed-action	
+whisper-say	耳语道	whispered	3	短语	耳语道	/ˈwɪspərd/	completed-action	
+faint-smile	浅笑	faint smile	2	n.	浅笑；淡淡一笑	/feɪnt smaɪl/	word-boundary	
+bright-smile	灿烂笑容	bright smile	3	短语	灿烂笑容	/braɪt smaɪl/	word-boundary	
+cold-gaze	冷冷看去	cold look	3	短语	冷冷看去	/koʊld lʊk/	word-boundary	
+speech-flow	口吻	tone of voice	2	n.	口吻；说话语气	/toʊn əv vɔɪs/	word-boundary	
+fluent	流利	fluent	1	adj.	流利的；顺畅的	/ˈfluənt/	word-boundary	
+eloquent	能言善辩	eloquent	4	短语	能言善辩	/ˈeləkwənt/	word-boundary	
+taciturn	寡言	taciturn	3	adj.	寡言的；沉默少语的	/ˈtæsɪˌtɜrn/	word-boundary	
+talkative	健谈	talkative	2	adj.	健谈的；爱说话的	/ˈtɔkətɪv/	word-boundary	
+blunt	直率	blunt	2	adj.	直率的；直言不讳的	/blʌnt/	word-boundary	
+polite-address	客气	polite	1	adj.	客气；客套	/pəˈlaɪt/	word-boundary	bb=不
+humorous	幽默	humorous	1	adj.	幽默的；风趣的	/ˈhjumərəs/	word-boundary	ba=感
+witty	风趣	witty	2	adj.	风趣的；机智的	/ˈwɪti/	word-boundary	
+solemn-tone	郑重	solemnly	2	adj.	郑重的；严肃的	/ˈsɑləmli/	word-boundary	
+casual	随意	casual	1	adj.	随意的；漫不经心的	/ˈkæʒuəl/	word-boundary	
+nonchalant	漫不经心	nonchalant	3	短语	漫不经心	/ˌnɑnʃəˈlɑnt/	word-boundary	
+evasive	含糊其辞	evasive	3	短语	含糊其辞	/ɪˈveɪsɪv/	word-boundary	
+plain-words	直言	speak plainly	3	v.	直言；直说	/spik ˈpleɪnli/	word-boundary	
+gently-speak	柔声	softly	2	adv.	柔声地；温柔地	/ˈsɔftli/	word-boundary	
+chide	打趣	banter	3	v.	打趣；逗乐	/ˈbæntər/	word-boundary	
+comfort-talk	宽慰道	reassured	3	短语	宽慰道	/ˌriəˈʃʊrd/	completed-action	
+warn-say	沉声道	said gravely	3	短语	沉声道；语气沉重	/sed ˈɡreɪvli/	completed-action	

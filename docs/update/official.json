@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "channel": "official",
+  "tagName": "v1.0.5-v2",
+  "versionName": "1.0.5-v2",
+  "versionCode": 32666,
+  "publishedAt": "2026-12-29T12:06:34Z",
+  "minAndroidSdk": 26,
+  "signingCertSha256": [
+    "c7f4e0edf08ca7efae0c8d26b4f3f4123fbb7b6f07388e836d8d442032313b5a"
+  ],
+  "notes": "MixRead Android 1.0.5-v2 (MIT 净室开源版，仅 arm64-v8a)：彻底移除 GPL Rhino 封装与旧版素材，开放公开更新清单接口，包含 HUD 返回书架修复、非阻塞阅读微收据与升级版复习卡片。",
+  "assets": [
+    {
+      "abi": "arm64-v8a",
+      "fileName": "MixRead-Android-1.0.5-v2-arm64-v8a.apk",
+      "downloadUrl": "https://github.com/lexingtonhibiki/MixRead/releases/download/v1.0.5-v2/MixRead-Android-1.0.5-v2-arm64-v8a.apk",
+      "sizeBytes": 6823837,
+      "sha256": "c4a1b9d16fbe2aa653fd8919a59bf0ec7c66611163b0aac9b484ce9d9a7acb2e"
+    }
+  ]
+}

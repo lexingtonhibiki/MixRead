@@ -1,0 +1,39 @@
+{
+  "manifestVersion": 1,
+  "resources": [
+    {
+      "file": "wordpacks.json",
+      "bundle": "base"
+    },
+    {
+      "file": "novel-core-ext.json.gz",
+      "bundle": "base",
+      "packId": "novel-core-ext"
+    },
+    {
+      "file": "novel-core-ext-2.json.gz",
+      "bundle": "base",
+      "packId": "novel-core-ext"
+    },
+    {
+      "file": "novel-daily.json",
+      "bundle": "optional",
+      "packId": "novel-daily"
+    },
+    {
+      "file": "exam-practice.json",
+      "bundle": "optional",
+      "packId": "exam-practice"
+    },
+    {
+      "file": "office-tech.json.gz",
+      "bundle": "optional",
+      "packId": "office-tech"
+    },
+    {
+      "file": "novel-genre-ext.json.gz",
+      "bundle": "optional",
+      "packId": "novel-genre"
+    }
+  ]
+}

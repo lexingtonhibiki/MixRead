@@ -1,0 +1,701 @@
+# High-frequency verbs, academic/CET-4/6 discourse, and essay vocabulary (~480 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+believe	认为	believe	1	v.	认为；觉得	/bɪˈliv/	word-boundary	
+assume-v	以为	suppose	1	v.	以为；误以为	/səˈpoʊz/	word-boundary	
+feel-v	觉得	feel	1	v.	觉得；感到	/fil/	word-boundary	
+plan-to	打算	intend	1	v.	打算；意欲	/ɪnˈtend/	word-boundary	
+willing	愿意	willing	1	adj.	愿意；情愿	/ˈwɪlɪŋ/	word-boundary	
+prefer	喜欢	like	1	v.	喜欢；喜爱	/laɪk/	word-boundary	
+remember	记得	remember	1	v.	记得；牢记	/rɪˈmembər/	word-boundary	
+know-well	了解	understand	1	v.	了解；知悉	/ˌʌndərˈstænd/	word-boundary	
+recognize	认识	know	1	v.	认识；结识	/noʊ/	word-boundary	
+familiar-v	熟悉	know well	1	adj.	熟悉；熟稔	/noʊ wel/	word-boundary	
+introduce	介绍	introduce	1	v.	介绍；引荐	/ˌɪntrəˈdus/	word-boundary	
+contact	联系	contact	1	v.	联系；联络	/ˈkɑntækt/	word-boundary	
+charge-of	负责	in charge	1	v.	负责；主管	/ɪn tʃɑrdʒ/	word-boundary	
+provide	提供	provide	1	v.	提供；给予	/prəˈvaɪd/	word-boundary	
+maintain	维护	maintain	2	v.	维护；保持	/meɪnˈteɪn/	word-boundary	
+establish	建立	establish	2	v.	建立；设立	/ɪˈstæblɪʃ/	word-boundary	
+create	创建	create	1	v.	创建；搭建	/kriˈeɪt/	word-boundary	
+form-v	形成	form	2	v.	形成；构成	/fɔrm/	word-boundary	
+generate	产生	produce	1	v.	产生；生出	/prəˈdus/	word-boundary	
+exist	存在	exist	1	v.	存在；存留	/ɪɡˈzɪst/	word-boundary	
+occur	发生	happen	1	v.	发生；出现	/ˈhæpən/	word-boundary	
+cause	引起	cause	1	v.	引起；招致	/kɔz/	word-boundary	
+lead-to	导致	lead to	1	v.	导致；致使	/lid tu/	word-boundary	
+bring-about	造成	bring about	1	v.	造成；酿成	/brɪŋ əˈbaʊt/	word-boundary	
+avoid	避免	avoid	1	v.	避免；避开	/əˈvɔɪd/	word-boundary	
+improve-up	提高	raise	1	v.	提高；提升	/reɪz/	word-boundary	
+lower-down	降低	lower	1	v.	降低；削减	/ˈloʊər/	word-boundary	
+enhance	改善	improve	1	v.	改善；改进	/ɪmˈpruv/	word-boundary	
+perfect-v	完善	refine	2	v.	完善；健全	/rɪˈfaɪn/	word-boundary	
+boost	增强	strengthen	2	v.	增强；强化	/ˈstreŋθən/	word-boundary	
+reinforce-v	加强	fortify	2	v.	加强；巩固	/ˈfɔrtəˌfaɪ/	word-boundary	
+weaken	削弱	weaken	2	v.	削弱；淡化	/ˈwikən/	word-boundary	
+speed-up	加快	speed up	1	v.	加快；提速	/spid ʌp/	word-boundary	
+slow-down	减慢	slow down	1	v.	减慢；放缓	/sloʊ daʊn/	word-boundary	
+promote	促进	promote	2	v.	促进；增进	/prəˈmoʊt/	word-boundary	
+drive-fwd	推动	push forward	2	v.	推动；推进	/pʊʃ ˈfɔrwərd/	word-boundary	
+restrict	限制	limit	1	v.	限制；约束	/ˈlɪmɪt/	word-boundary	
+approve	同意	agree	1	v.	同意；赞同	/əˈɡri/	word-boundary	
+oppose	反对	oppose	1	v.	反对；抵制	/əˈpoʊz/	word-boundary	
+favor	赞成	approve	2	v.	赞成；首肯	/əˈpruv/	word-boundary	
+accept	接受	accept	1	v.	接受；领受	/əkˈsept/	word-boundary	
+bear-up	承受	withstand	2	v.	承受；承担	/wɪðˈstænd/	word-boundary	
+confront	面对	face	1	v.	面对；直面	/feɪs/	word-boundary	
+overcome	克服	overcome	2	v.	克服；战胜	/ˌoʊvərˈkʌm/	word-boundary	
+solve	解决	solve	1	v.	解决；化解	/sɑlv/	word-boundary	
+handle	处理	handle	1	v.	处理；处置	/ˈhændəl/	word-boundary	
+cope	应对	cope with	2	v.	应对；应付	/koʊp wɪð/	word-boundary	
+conform	符合	fit	1	v.	符合；吻合	/fɪt/	word-boundary	
+reach	达到	reach	1	v.	达到；抵达	/ritʃ/	word-boundary	
+achieve	实现	achieve	1	v.	实现；达成	/əˈtʃiv/	word-boundary	
+complete-v	完成	complete	1	v.	完成；办妥	/kəmˈplit/	word-boundary	
+accomplish	达成	accomplish	2	v.	达成；兑现	/əˈkɑmplɪʃ/	word-boundary	
+obtain	取得	obtain	2	v.	取得；获取	/əbˈteɪn/	word-boundary	
+acquire-v	获得	gain	1	v.	获得；赢得	/ɡeɪn/	word-boundary	
+win-v	赢得	win	1	v.	赢得；夺得	/wɪn/	word-boundary	
+lose	失去	lose	1	v.	失去；丧失	/luz/	word-boundary	
+waste	浪费	waste	1	v.	浪费；挥霍	/weɪst/	word-boundary	
+conserve	节省	save	1	v.	节省；节约	/seɪv/	word-boundary	
+utilize	利用	use	1	v.	利用；借助	/juz/	word-boundary	
+exert	发挥	exert	2	v.	发挥；施展	/ɪɡˈzɜrt/	word-boundary	
+reflect	反映	reflect	2	v.	反映；折射	/rɪˈflekt/	word-boundary	
+embody	体现	embody	2	v.	体现；彰显	/ɪmˈbɑdi/	word-boundary	
+indicate	说明	explain	1	v.	说明；阐述	/ɪkˈspleɪn/	word-boundary	
+demonstrate	表明	show	2	v.	表明；显示	/ʃoʊ/	word-boundary	
+emphasize	强调	emphasize	2	v.	强调；着重	/ˈemfəˌsaɪz/	word-boundary	
+point-out	指出	point out	1	v.	指出；点破	/pɔɪnt aʊt/	word-boundary	
+propose-v	提出	put forward	2	v.	提出；建议	/pʊt ˈfɔrwərd/	word-boundary	
+demand-v	要求	require	1	v.	要求；需求	/rɪˈkwaɪər/	word-boundary	
+exhort	敦促	urge	3	v.	敦促；催办	/ɜrdʒ/	word-boundary	
+claim	宣称	claim	2	v.	宣称；声称	/kleɪm/	word-boundary	
+speculate	推测	speculate	2	v.	推测；揣测	/ˈspekjəˌleɪt/	word-boundary	
+assess	衡量	measure	2	v.	衡量；权衡	/ˈmeʒər/	word-boundary	
+compare	比较	compare	1	v.	比较；对照	/kəmˈper/	word-boundary	
+contrast	对比	contrast	2	v.	对比；反差	/ˈkɑntræst/	word-boundary	
+distinguish	区分	distinguish	2	v.	区分；分别	/dɪˈstɪŋɡwɪʃ/	word-boundary	
+identify	识别	identify	1	v.	识别；甄别	/aɪˈdentəˌfaɪ/	word-boundary	
+discern	辨认	recognize	2	v.	辨认；辨识	/ˈrekəɡˌnaɪz/	word-boundary	
+classify	分类	classify	2	v.	分类；归类	/ˈklæsəˌfaɪ/	word-boundary	
+induce	归纳	summarize	3	v.	归纳；归总	/ˈsʌməˌraɪz/	word-boundary	
+summarize	总结	sum up	1	v.	总结；梳理	/sʌm ʌp/	word-boundary	
+generalize	概括	generalize	2	v.	概括；笼统说	/ˈdʒenərəˌlaɪz/	word-boundary	
+analyze	分析	analyze	1	v.	分析；剖析	/ˈænəˌlaɪz/	word-boundary	
+examine	检验	verify	2	v.	检验；查验	/ˈverəˌfaɪ/	word-boundary	
+verify	验证	confirm	2	v.	验证；核实	/kənˈfɜrm/	word-boundary	
+experiment	实验	experiment	1	v.	实验；试验	/ɪkˈsperəmənt/	word-boundary	
+experience-v	体验	experience	1	v.	体验；领略	/ɪkˈspɪriəns/	word-boundary	
+enjoy	享受	enjoy	1	v.	享受；欢享	/ɪnˈdʒɔɪ/	word-boundary	
+appreciate	欣赏	appreciate	1	v.	欣赏；赏识	/əˈpriʃiˌeɪt/	word-boundary	
+extol	赞美	praise	2	v.	赞美；颂扬	/preɪz/	word-boundary	
+reproach	责怪	blame	2	v.	责怪；怪罪	/bleɪm/	word-boundary	
+punish	惩罚	punish	1	v.	惩罚；处分	/ˈpʌnɪʃ/	word-boundary	
+reward-v	奖励	reward	1	v.	奖励；嘉奖	/rɪˈwɔrd/	word-boundary	
+motivate	激励	inspire	2	v.	激励；鼓舞	/ɪnˈspaɪər/	word-boundary	
+enlighten	启发	enlighten	2	v.	启发；启迪	/ɪnˈlaɪtən/	word-boundary	
+guide	引导	guide	1	v.	引导；指引	/ɡaɪd/	word-boundary	
+direct-v	指导	direct	1	v.	指导；指点	/dəˈrekt/	word-boundary	
+teach	教导	teach	1	v.	教导；传授	/titʃ/	word-boundary	
+train-v	培训	train	1	v.	培训；训练	/treɪn/	word-boundary	
+cultivate-v	培养	nurture	2	v.	培养；培育	/ˈnɜrtʃər/	word-boundary	
+educate	教育	educate	1	v.	教育；教化	/ˈedʒəˌkeɪt/	word-boundary	
+empathize	体谅	understand	2	v.	体谅；体恤	/ˌʌndərˈstænd/	word-boundary	
+admire-app	敬佩	respect	2	v.	敬佩；肃然	/rɪˈspekt/	word-boundary	
+deceive	欺骗	deceive	2	v.	欺骗；蒙骗	/dɪˈsiv/	word-boundary	
+expose-v	揭露	uncover	2	v.	揭露；揭发	/ʌnˈkʌvər/	word-boundary	
+restrain	束缚	restrain	3	v.	束缚；羁绊	/rɪˈstreɪn/	word-boundary	
+dominate	支配	dominate	2	v.	支配；主导	/ˈdɑməˌneɪt/	word-boundary	
+manipulate	操纵	manipulate	3	v.	操纵；摆布	/məˈnɪpjəˌleɪt/	word-boundary	
+suspend	暂停	pause	1	v.	暂停；搁置	/pɔz/	word-boundary	
+flinch	退缩	back down	2	v.	退缩；却步	/bæk daʊn/	word-boundary	
+coordinate-v	配合	cooperate	1	v.	配合；协同	/koʊˈɑpəˌreɪt/	word-boundary	
+confront-vs	对抗	confront	2	v.	对抗；抗衡	/kənˈfrʌnt/	word-boundary	
+consult	协商	consult	2	v.	协商；磋商	/kənˈsʌlt/	word-boundary	
+exchange-idea	交流	communicate	1	v.	交流；畅谈	/kəˈmjunəˌkeɪt/	word-boundary	
+communicate	沟通	communicate	1	v.	沟通；通气	/kəˈmjunəˌkeɪt/	word-boundary	
+interact	互动	interact	1	v.	互动；往来	/ˌɪntərˈækt/	word-boundary	
+purchase	购买	buy	1	v.	购买；购入	/baɪ/	word-boundary	
+sell	销售	sell	1	v.	销售；出售	/sel/	word-boundary	
+lease	出租	rent out	2	v.	出租；租赁	/rent aʊt/	word-boundary	
+invest	融资	raise funds	2	v.	融资；募资	/reɪz fʌndz/	word-boundary	
+profit-v	盈利	profit	2	v.	盈利；获利	/ˈprɑfɪt/	word-boundary	
+lose-money	亏损	lose money	2	v.	亏损；亏本	/luz ˈmʌni/	word-boundary	
+unemployed	失业	jobless	2	v.	失业；下岗	/ˈdʒɑbləs/	word-boundary	
+promote-job	晋升	get promoted	2	v.	晋升；升职	/ɡet prəˈmoʊtɪd/	word-boundary	
+resign	辞职	resign	1	v.	辞职；离职	/rɪˈzaɪn/	word-boundary	
+recruit	招聘	hire	1	v.	招聘；录用	/ˈhaɪər/	word-boundary	
+appraise	考核	review	2	v.	考核；考评	/rɪˈvju/	word-boundary	
+install	安装	install	1	v.	安装；装配	/ɪnˈstɔl/	word-boundary	
+uninstall	卸载	uninstall	2	v.	卸载；移除	/ˌʌnɪnˈstɔl/	word-boundary	
+update-v	更新	update	1	v.	更新；翻新	/ˈʌpˌdeɪt/	word-boundary	
+publish	发布	publish	1	v.	发布；刊发	/ˈpʌblɪʃ/	word-boundary	
+spread	传播	spread	2	v.	传播；扩散	/spred/	word-boundary	
+popularize	普及	popularize	2	v.	普及；推广	/ˈpɑpjələˌraɪz/	word-boundary	
+eliminate	淘汰	phase out	2	v.	淘汰；清除	/feɪz aʊt/	word-boundary	
+wither	衰落	decline	2	v.	衰落；式微	/dɪˈklaɪn/	word-boundary	
+revive	复兴	revive	3	v.	复兴；重振	/rɪˈvaɪv/	word-boundary	
+prosper	繁荣	prosper	2	v.	繁荣；昌盛	/ˈprɑspər/	word-boundary	
+turbulence	动荡	turmoil	3	n.	动荡；剧变	/ˈtɜrmɔɪl/	word-boundary	
+resume	恢复如初	recover	2	v.	恢复如初	/rɪˈkʌvər/	word-boundary	
+construct	建造	build	1	v.	建造；兴建	/bɪld/	word-boundary	
+demolish	拆除	tear down	2	v.	拆除；拆毁	/ter daʊn/	word-boundary	
+design-v	设计	design	1	v.	设计；规划	/dɪˈzaɪn/	word-boundary	
+modify	修改	modify	1	v.	修改；改动	/ˈmɑdəˌfaɪ/	word-boundary	
+revise	修订	revise	2	v.	修订；校正	/rɪˈvaɪz/	word-boundary	
+correct-v	纠正	correct	1	v.	纠正；修正	/kəˈrekt/	word-boundary	
+supplement	补充说明	add details	2	v.	补充说明	/æd ˈditeɪlz/	word-boundary	
+omit	省略	omit	2	v.	省略；略去	/oʊˈmɪt/	word-boundary	
+skip	跳过	skip	1	v.	跳过；略过	/skɪp/	word-boundary	
+insert	插入	insert	1	v.	插入；嵌入	/ɪnˈsɜrt/	word-boundary	
+extract	提取	extract	2	v.	提取；抽取	/ɪkˈstrækt/	word-boundary	
+integrate	整合	integrate	2	v.	整合；融合	/ˈɪntəˌɡreɪt/	word-boundary	
+combine	结合	combine	1	v.	结合；合拢	/kəmˈbaɪn/	word-boundary	
+split	拆分	split	1	v.	拆分；分开	/splɪt/	word-boundary	
+transform	转化	transform	2	v.	转化；转变	/trænsˈfɔrm/	word-boundary	
+shift	转移	shift	1	v.	转移；挪移	/ʃɪft/	word-boundary	
+switch-v	切换	switch	1	v.	切换；调换	/swɪtʃ/	word-boundary	
+adjust-fine	微调	tweak	2	v.	微调；细调	/twik/	word-boundary	
+measure-v	测量	measure	1	v.	测量；量度	/ˈmeʒər/	word-boundary	
+weigh	称重	weigh	2	v.	称重；掂量	/weɪ/	word-boundary	
+count	统计	count	1	v.	统计；清点	/kaʊnt/	word-boundary	
+allocate	分配	allocate	2	v.	分配；分拨	/ˈæləˌkeɪt/	word-boundary	
+supply-v	供给	supply	2	v.	供给；供应	/səˈplaɪ/	word-boundary	
+reserve	保留	reserve	1	v.	保留；留存	/rɪˈzɜrv/	word-boundary	
+consume-eat	消费	spend	1	v.	消费；花费	/spend/	word-boundary	
+earn-get	赚取	earn	1	v.	赚取；挣得	/ɜrn/	word-boundary	
+apply	申请	apply	1	v.	申请；申领	/əˈplaɪ/	word-boundary	
+submit-doc	提交	submit	1	v.	提交；呈送	/səbˈmɪt/	word-boundary	
+reject	驳回	reject	2	v.	驳回；拒绝	/rɪˈdʒekt/	word-boundary	
+authorize-v	批准	approve	2	v.	批准；核准	/əˈpruv/	word-boundary	
+execute	执行	execute	2	v.	执行；实行	/ˈeksəˌkjut/	word-boundary	
+implement	落实	implement	2	v.	落实；贯彻	/ˈɪmpləmənt/	word-boundary	
+supervise	监督	supervise	2	v.	监督；督导	/ˈsupərˌvaɪz/	word-boundary	
+violate	违反	violate	2	v.	违反；违背	/ˈvaɪəˌleɪt/	word-boundary	
+comply	遵守	obey	2	v.	遵守；遵循	/oʊˈbeɪ/	word-boundary	
+declare-v	声明立场	state clearly	3	短语	声明立场	/steɪt ˈklɪrli/	word-boundary	
+guarantee	担保	vouch for	2	v.	担保；作保	/vaʊtʃ fɔr/	word-boundary	
+testify	作证	testify	3	v.	作证；证言	/ˈtestəˌfaɪ/	word-boundary	
+accuse	指控	accuse	2	v.	指控；控告	/əˈkjuz/	word-boundary	
+sue	起诉	sue	2	v.	起诉；控诉	/su/	word-boundary	
+defend	辩护	defend	2	v.	辩护；捍卫	/dɪˈfend/	word-boundary	
+acquit	宣判无罪	acquit	3	短语	宣判无罪	/əˈkwɪt/	word-boundary	
+convict	定罪	convict	3	v.	定罪；判刑	/kənˈvɪkt/	word-boundary	
+imprison	囚禁	imprison	2	v.	囚禁；关押	/ɪmˈprɪzən/	word-boundary	
+release-free	释放自由	set free	2	短语	重获自由	/set fri/	word-boundary	
+liberate	解放	liberate	2	v.	解放；解脱	/ˈlɪbəˌreɪt/	word-boundary	
+oppress	压迫	oppress	3	v.	压迫；欺压	/əˈpres/	word-boundary	
+exploit	剥削	exploit	3	v.	剥削；盘剥	/ɪkˈsplɔɪt/	word-boundary	
+dominate-rule	统治着	govern	2	v.	统治；掌管	/ˈɡʌvərn/	word-boundary	
+occupy	占据	occupy	2	v.	占据；占领	/ˈɑkjəˌpaɪ/	word-boundary	
+invade	入侵	invade	2	v.	入侵；进犯	/ɪnˈveɪd/	word-boundary	
+conquer	征服	conquer	2	v.	征服；攻克	/ˈkɑŋkər/	word-boundary	
+withdraw-tr	撤退	withdraw	2	v.	撤退；撤离	/wɪðˈdrɔ/	word-boundary	
+deploy-tr	调动	deploy	2	v.	调动；调遣	/dɪˈplɔɪ/	word-boundary	
+aim-at	瞄准	aim at	2	v.	瞄准；对准	/eɪm æt/	word-boundary	
+fire-gun	开枪	shoot	1	v.	开枪；射击	/ʃut/	word-boundary	
+strike	打击	strike	2	v.	打击；重击	/straɪk/	word-boundary	
+smash	砸碎	smash	1	v.	砸碎；击破	/smæʃ/	word-boundary	
+crush	碾碎	crush	2	v.	碾碎；压垮	/krʌʃ/	word-boundary	
+pierce	刺穿	pierce	2	v.	刺穿；贯穿	/pɪrs/	word-boundary	
+slash	砍下	slash	2	v.	砍下；劈开	/slæʃ/	word-boundary	
+evade	闪避	evade	2	v.	闪避；避让	/ɪˈveɪd/	word-boundary	
+parry	格挡	block	2	v.	格挡；招架	/blɑk/	word-boundary	
+counter-atk	反击	strike back	2	v.	反击；还击	/straɪk bæk/	word-boundary	
+defeat	击败	defeat	1	v.	击败；打败	/dɪˈfit/	word-boundary	
+dominate-win	压制	suppress	2	v.	压制；镇压	/səˈpres/	word-boundary	
+capture	捕获	capture	2	v.	捕获；擒获	/ˈkæptʃər/	word-boundary	
+trap-v	围堵	corner	2	v.	围堵；困住	/ˈkɔrnər/	word-boundary	
+lure	引诱	lure	2	v.	引诱；诱骗	/lʊr/	word-boundary	
+provoke	挑衅	provoke	2	v.	挑衅；激怒	/prəˈvoʊk/	word-boundary	
+taunt	嘲弄	mock	2	v.	嘲弄；戏弄	/mɑk/	word-boundary	
+soothe	平息	calm	2	v.	平息；安抚	/kɑm/	word-boundary	
+conciliate	调解	mediate	3	v.	调解；斡旋	/ˈmidiˌeɪt/	word-boundary	
+unite	团结	unite	1	v.	团结；联合	/juˈnaɪt/	word-boundary	
+divide	分裂	divide	2	v.	分裂；分化	/dəˈvaɪd/	word-boundary	
+isolate	孤立	isolate	2	v.	孤立；隔绝	/ˈaɪsəˌleɪt/	word-boundary	
+exclude	排斥	exclude	2	v.	排斥；排除	/ɪkˈsklud/	word-boundary	
+embrace-inc	接纳	embrace	2	v.	接纳；接受	/ɪmˈbreɪs/	word-boundary	
+tolerate	容忍	tolerate	2	v.	容忍；姑息	/ˈtɑləˌreɪt/	word-boundary	
+endure-pain	忍受	put up with	1	v.	忍受；硬扛	/pʊt ʌp wɪð/	word-boundary	
+resist-tempt	抵御	resist	2	v.	抵御；抗拒	/rɪˈzɪst/	word-boundary	
+recover-body	恢复体力	recharge	2	v.	恢复体力	/riˈtʃɑrdʒ/	word-boundary	
+exhaust-v	耗尽	use up	2	v.	耗尽；用光	/juz ʌp/	word-boundary	
+replenish	补给	resupply	2	v.	补给；添补	/ˌrisəˈplaɪ/	word-boundary	
+store-keep	储藏	store	2	v.	储藏；存放	/stɔr/	word-boundary	
+preserve	保存好	preserve	2	v.	保存好；留驻	/prɪˈzɜrv/	word-boundary	
+discard	丢弃	discard	2	v.	丢弃；抛弃	/dɪˈskɑrd/	word-boundary	
+recycle	回收	recycle	1	v.	回收；复用	/riˈsaɪkəl/	word-boundary	
+transport	运输	transport	2	v.	运输；运送	/ˈtrænspɔrt/	word-boundary	
+deliver	送达	deliver	1	v.	送达；递送	/dɪˈlɪvər/	word-boundary	
+fetch	取回	fetch	2	v.	取回；拿回	/fetʃ/	word-boundary	
+distribute	分发	distribute	2	v.	分发；派发	/dɪˈstrɪbjut/	word-boundary	
+collect	收集	collect	1	v.	收集；采集	/kəˈlekt/	word-boundary	
+assemble	组装	assemble	2	v.	组装；拼装	/əˈsembəl/	word-boundary	
+disassemble	拆解	take apart	2	v.	拆解；拆卸	/teɪk əˈpɑrt/	word-boundary	
+measure-up	达标	qualify	2	v.	达标；合格	/ˈkwɑləˌfaɪ/	word-boundary	
+exceed	超越	surpass	2	v.	超越；超出	/sərˈpæs/	word-boundary	
+lag-behind	落后	fall behind	2	v.	落后；掉队	/fɔl bɪˈhaɪnd/	word-boundary	
+catch-up	追上	catch up	1	v.	追上；赶上	/kætʃ ʌp/	word-boundary	
+break-record	破纪录	break record	2	v.	破纪录	/breɪk ˈrekərd/	word-boundary	
+dominate-all	领先	lead	1	v.	领先；居首	/lid/	word-boundary	
+fade-away	褪去	fade away	2	v.	褪去；消散	/feɪd əˈweɪ/	word-boundary	
+shrink-back	退去	recede	2	v.	退去；消退	/rɪˈsid/	word-boundary	
+linger-on	萦绕	linger	3	v.	萦绕；久留	/ˈlɪŋɡər/	word-boundary	
+penetrate	穿透	penetrate	2	v.	穿透；渗透	/ˈpenəˌtreɪt/	word-boundary	
+permeate	弥漫	permeate	3	v.	弥漫；充盈	/ˈpɜrmiˌeɪt/	word-boundary	
+condense	凝聚	condense	2	v.	凝聚；凝结	/kənˈdens/	word-boundary	
+evaporate	蒸发	evaporate	2	v.	蒸发；消散	/ɪˈvæpəˌreɪt/	word-boundary	
+dissolve	溶解	dissolve	2	v.	溶解；融解	/dɪˈzɑlv/	word-boundary	
+absorb-in	沉浸	immerse	2	v.	沉浸；沉醉	/ɪˈmɜrs/	word-boundary	
+immerse	投入	devote	2	v.	投入；专注投入	/dɪˈvoʊt/	word-boundary	
+indulge	沉溺	indulge	3	v.	沉溺；放纵	/ɪnˈdʌldʒ/	word-boundary	
+awake-enlight	觉醒	awaken	2	v.	觉醒；醒悟	/əˈweɪkən/	word-boundary	
+realize	意识到	realize	1	v.	意识到；觉察	/ˈriəˌlaɪz/	word-boundary	
+perceive	察觉	notice	2	v.	察觉；感知	/ˈnoʊtɪs/	word-boundary	
+sense-v	感知	sense	2	v.	感知；感受	/sens/	word-boundary	
+comprehend-v	领会	grasp	2	v.	领会；悟到	/ɡræsp/	word-boundary	
+master-v	掌握	master	1	v.	掌握；精通	/ˈmæstər/	word-boundary	
+recall-mem	铭记	keep in mind	2	v.	铭记；牢记	/kip ɪn maɪnd/	word-boundary	
+commemorate	纪念	commemorate	2	v.	纪念；追念	/kəˈmeməˌreɪt/	word-boundary	
+worship	崇拜	worship	2	v.	崇拜；膜拜	/ˈwɜrʃəp/	word-boundary	
+revere	敬仰	revere	3	v.	敬仰；尊崇	/rɪˈvɪr/	word-boundary	
+cherish-keep	呵护	cherish	2	v.	呵护；照拂	/ˈtʃerɪʃ/	word-boundary	
+adore	宠爱	adore	2	v.	宠爱；疼爱	/əˈdɔr/	word-boundary	
+envy-admire	艳羡	envy	3	v.	艳羡；羡慕	/ˈenvi/	word-boundary	
+detest	痛恨	detest	2	v.	痛恨；厌恨	/dɪˈtest/	word-boundary	
+abhor	厌烦	fed up with	2	v.	厌烦；腻烦	/fed ʌp wɪð/	word-boundary	
+hesitate-act	踌躇	hesitate	3	v.	踌躇；徘徊	/ˈhezɪteɪt/	word-boundary	
+resolve-v	下定决心	make up mind	2	短语	下定决心	/meɪk ʌp maɪnd/	word-boundary	
+vow-act	发愿	vow	3	v.	发愿；立誓	/vaʊ/	word-boundary	
+regret-deep	懊悔	regret deeply	2	v.	懊悔；悔恨	/rɪˈɡret ˈdipli/	word-boundary	
+reflect-self	反省	reflect on	2	v.	反省；自省	/rɪˈflekt ɑn/	word-boundary	
+repent	忏悔	repent	3	v.	忏悔；悔过	/rɪˈpent/	word-boundary	
+atone	赎罪	atone	3	v.	赎罪；弥补	/əˈtoʊn/	word-boundary	
+redeem	救赎	redeem	3	v.	救赎；挽回	/rɪˈdim/	word-boundary	
+avenge	雪耻	avenge	3	v.	雪耻；洗辱	/əˈvendʒ/	word-boundary	
+retaliate	反噬	backlash	3	v.	反噬；反扑	/ˈbækˌlæʃ/	word-boundary	
+consolidate	巩固	consolidate	2	v.	巩固；稳固	/kənˈsɑləˌdeɪt/	word-boundary	
+stabilize	稳固	stabilize	2	v.	稳固；夯实	/ˈsteɪbəˌlaɪz/	word-boundary	
+accelerate	加速	accelerate	2	v.	加速；催快	/ækˈseləˌreɪt/	word-boundary	
+decelerate	减速	decelerate	2	v.	减速；缓速	/diˈseləˌreɪt/	word-boundary	
+expand-size	膨胀	expand	2	v.	膨胀；胀大	/ɪkˈspænd/	word-boundary	
+contract-size	收缩	contract	2	v.	收缩；收紧	/kənˈtrækt/	word-boundary	
+compress	压缩	compress	2	v.	压缩；挤紧	/kəmˈpres/	word-boundary	
+inflate	充气	inflate	2	v.	充气；吹胀	/ɪnˈfleɪt/	word-boundary	
+tilt	倾斜	tilt	2	v.	倾斜；偏斜	/tɪlt/	word-boundary	
+slant	歪斜	slant	2	adj.	歪斜；斜倾	/slænt/	word-boundary	
+flip	翻转	flip	1	v.	翻转；翻面	/flɪp/	word-boundary	
+roll	翻滚	roll	1	v.	翻滚；滚动	/roʊl/	word-boundary	
+slide	滑行	slide	1	v.	滑行；滑落	/slaɪd/	word-boundary	
+slip-fall	滑倒	slip	1	v.	滑倒；失足	/slɪp/	word-boundary	
+bounce	弹起	bounce	1	v.	弹起；跃弹	/baʊns/	word-boundary	
+swing	摇摆	swing	1	v.	摇摆；摆动	/swɪŋ/	word-boundary	
+dangle	悬垂	dangle	3	v.	悬垂；吊挂	/ˈdæŋɡəl/	word-boundary	
+hover	悬停	hover	2	v.	悬停；盘旋	/ˈhʌvər/	word-boundary	
+soar	翱翔	soar	3	v.	翱翔；高飞	/sɔr/	word-boundary	
+glide	滑翔	glide	2	v.	滑翔；掠过	/ɡlaɪd/	word-boundary	
+dive-in	俯冲	dive	2	v.	俯冲；下潜	/daɪv/	word-boundary	
+plunge	坠入	plunge	2	v.	坠入；跌入	/plʌndʒ/	word-boundary	
+bump	撞上	bump into	1	v.	撞上；碰上	/bʌmp ˈɪntu/	word-boundary	
+collide	碰撞	collide	2	v.	碰撞；相撞	/kəˈlaɪd/	word-boundary	
+scrape	擦伤	scrape	2	v.	擦伤；刮破	/skreɪp/	word-boundary	
+bruise-v	淤伤	bruise	2	n.	淤伤；青紫	/bruz/	word-boundary	
+stitch	缝合	stitch	2	v.	缝合；缝补	/stɪtʃ/	word-boundary	
+carve	刻下	engrave	2	v.	刻下；镌刻	/ɪnˈɡreɪv/	word-boundary	
+polish	打磨	polish	2	v.	打磨；抛光	/ˈpɑlɪʃ/	word-boundary	
+forge	锻造	forge	2	v.	锻造；铸造	/fɔrdʒ/	word-boundary	
+cast-metal	铸就	cast	2	v.	铸就；浇铸	/kæst/	word-boundary	
+melt-pour	熔化	smelt	2	v.	熔化；熔炼	/smelt/	word-boundary	
+rust	生锈	rust	2	v.	生锈；锈蚀	/rʌst/	word-boundary	
+decay	腐烂	rot	2	v.	腐烂；腐朽	/rɑt/	word-boundary	
+wither-plant	枯萎	wither	2	v.	枯萎；凋零	/ˈwɪðər/	word-boundary	
+bloom	绽放	bloom	2	v.	绽放；盛开	/blum/	word-boundary	
+sprout	发芽	sprout	2	v.	发芽；萌芽	/spraʊt/	word-boundary	
+harvest	收获	harvest	1	v.	收获；丰收	/ˈhɑrvəst/	word-boundary	
+sow	播种	sow	2	v.	播种；耕种	/soʊ/	word-boundary	
+irrigate	灌溉	irrigate	3	v.	灌溉；浇灌	/ˈɪrəˌɡeɪt/	word-boundary	
+weed-out	除草	weed	2	v.	除草	/wid/	word-boundary	
+prune	修剪	trim	2	v.	修剪；整枝	/trɪm/	word-boundary	
+weave	织布	weave	2	v.	织布；纺纱	/wiv/	word-boundary	
+dye	染色	dye	2	v.	染色；染布	/daɪ/	word-boundary	
+embroider	刺绣	embroider	3	v.	刺绣；绣花	/ɪmˈbrɔɪdər/	word-boundary	
+grind	研磨	grind	2	v.	研磨；碾磨	/ɡraɪnd/	word-boundary	
+filter	过滤	filter	1	v.	过滤；筛滤	/ˈfɪltər/	word-boundary	
+distill	蒸馏	distill	3	v.	蒸馏；提纯	/dɪˈstɪl/	word-boundary	
+ferment	发酵	ferment	3	v.	发酵；酝酿	/fərˈment/	word-boundary	
+roast	烘烤	roast	2	v.	烘烤；炙烤	/roʊst/	word-boundary	
+steam-cook	蒸煮	steam	1	v.	蒸煮；清蒸	/stim/	word-boundary	
+slice	切片	slice	1	v.	切片；切丝	/slaɪs/	word-boundary	
+chop	剁碎	chop	2	v.	剁碎；切碎	/tʃɑp/	word-boundary	
+peel	剥皮	peel	1	v.	剥皮；削皮	/pil/	word-boundary	
+rinse	冲洗	rinse	2	v.	冲洗；漂洗	/rɪns/	word-boundary	
+soak	浸泡	soak	2	v.	浸泡；浸湿	/soʊk/	word-boundary	
+drip-dry	晾干	air-dry	2	v.	晾干；风干	/ˈerˌdraɪ/	word-boundary	
+iron-cloth	熨烫	iron	2	v.	熨烫	/ˈaɪərn/	word-boundary	
+patch	缝补	mend	2	v.	缝补；补缀	/mend/	word-boundary	
+decorate	装饰	decorate	1	v.	装饰；点缀	/ˈdekəˌreɪt/	word-boundary	
+renovate	装修	renovate	2	v.	装修；翻修	/ˈrenəˌveɪt/	word-boundary	
+layout	布局	layout	2	n.	布局；排布	/ˈleɪˌaʊt/	word-boundary	
+blueprint-2	规划	planning	1	n.	规划；蓝图	/ˈplænɪŋ/	word-boundary	
+draft	草稿	draft	2	n.	草稿；初稿	/dræft/	word-boundary	
+outline-n	提纲	outline	2	n.	提纲；大纲	/ˈaʊtlaɪn/	word-boundary	
+summary-n	摘要	summary	1	n.	摘要；梗概	/ˈsʌməri/	word-boundary	
+preface	前言	preface	2	n.	前言；序言	/ˈprefəs/	word-boundary	
+epilogue	尾声	epilogue	3	n.	尾声；后记	/ˈepəˌlɔɡ/	word-boundary	
+appendix	附录	appendix	2	n.	附录；附注	/əˈpendɪks/	word-boundary	
+index-book	目录	catalog	1	n.	目录；清单	/ˈkætəˌlɔɡ/	word-boundary	
+footnote	脚注	footnote	3	n.	脚注；注释	/ˈfʊtˌnoʊt/	word-boundary	
+quote	引文	quote	2	n.	引文；摘录	/kwoʊt/	word-boundary	
+metaphor	比喻	metaphor	2	n.	比喻；隐喻	/ˈmetəˌfɔr/	word-boundary	
+irony	反讽	irony	3	n.	反讽；讽喻	/ˈaɪrəni/	word-boundary	
+symbol	象征	symbol	1	n.	象征；符号	/ˈsɪmbəl/	word-boundary	
+motif	母题	motif	3	n.	母题；主题元素	/moʊˈtif/	word-boundary	
+foreshadow	伏笔	foreshadow	3	n.	伏笔；铺垫	/fɔrˈʃædoʊ/	word-boundary	
+climax	高潮	climax	2	n.	高潮；顶点	/ˈklaɪˌmæks/	word-boundary	
+suspense	悬念	suspense	2	n.	悬念；悬疑	/səˈspens/	word-boundary	
+twist-plot	反转	plot twist	2	n.	反转；逆转	/plɑt twɪst/	word-boundary	
+logic	逻辑	logic	1	n.	逻辑；条理	/ˈlɑdʒɪk/	word-boundary	
+rationale	理由	rationale	1	n.	理由；依据	/ˌræʃəˈnæl/	word-boundary	
+premise	前提	premise	2	n.	前提；先决条件	/ˈpreməs/	word-boundary	
+hypothesis	假设	hypothesis	2	n.	假设；假说	/haɪˈpɑθəsəs/	word-boundary	
+deduction	推论	deduction	3	n.	推论；演绎	/dɪˈdʌkʃən/	word-boundary	
+inference	推断	inference	2	n.	推断；推演	/ˈɪnfərəns/	word-boundary	
+paradox-2	矛盾点	paradox	3	n.	矛盾点	/ˈperəˌdɑks/	word-boundary	
+fallacy	谬误	fallacy	3	n.	谬误；荒谬论	/ˈfæləsi/	word-boundary	
+concept	概念	concept	1	n.	概念；理念	/ˈkɑnsept/	word-boundary	
+definition	定义	definition	1	n.	定义；释义	/ˌdefəˈnɪʃən/	word-boundary	
+category	类别	category	1	n.	类别；门类	/ˈkætəˌɡɔri/	word-boundary	
+aspect	方面	aspect	1	n.	方面；维度	/ˈæspekt/	word-boundary	
+factor	因素	factor	1	n.	因素；要素	/ˈfæktər/	word-boundary	
+element	元素	element	1	n.	元素；成分	/ˈeləmənt/	word-boundary	
+feature-n	特征	feature	1	n.	特征；特性	/ˈfitʃər/	word-boundary	
+attribute	属性	attribute	2	n.	属性；特质	/ˈætrəˌbjut/	word-boundary	
+phenomenon	现象	phenomenon	2	n.	现象；事象	/fəˈnɑməˌnɑn/	word-boundary	
+mechanism-2	机理	mechanism	2	n.	机理；机制	/ˈmekəˌnɪzəm/	word-boundary	
+scope	范畴	scope	2	n.	范畴；界域	/skoʊp/	word-boundary	
+context	语境	context	2	n.	语境；上下文	/ˈkɑntekst/	word-boundary	
+perspective	视角	perspective	2	n.	视角；切入点	/pərˈspektɪv/	word-boundary	
+framework-2	框架	framework	2	n.	框架；骨架	/ˈfreɪmˌwɜrk/	word-boundary	
+criterion	准则	criterion	3	n.	准则；尺度	/kraɪˈtɪriən/	word-boundary	
+exception	例外	exception	1	n.	例外；破例	/ɪkˈsepʃən/	word-boundary	
+instance	实例	example	1	n.	实例；例证	/ɪɡˈzæmpəl/	word-boundary	
+sample-case	案例	case	1	n.	案例；范例	/keɪs/	word-boundary	
+counter-ex	反例	counterexample	3	n.	反例	/ˌkaʊntərɪɡˈzæmpəl/	word-boundary	
+comparison	对照	comparison	2	n.	对照；比对	/kəmˈperəsən/	word-boundary	
+proportion	比重	proportion	2	n.	比重；占比	/prəˈpɔrʃən/	word-boundary	
+average	平均	average	1	adj.	平均；均值	/ˈævərɪdʒ/	word-boundary	
+maximum	最大	maximum	1	adj.	最大；极值	/ˈmæksəməm/	word-boundary	
+minimum	最小	minimum	1	adj.	最小；底限	/ˈmɪnəməm/	word-boundary	
+total-sum	总计	total	1	n.	总计；总数	/ˈtoʊtəl/	word-boundary	
+peak-value	峰值	peak value	2	n.	峰值；高点	/pik ˈvælju/	word-boundary	
+margin	余量	margin	2	n.	余量；缓冲空间	/ˈmɑrdʒən/	word-boundary	
+threshold-num	阈值	threshold	3	n.	阈值；临界值	/ˈθreʃˌhoʊld/	word-boundary	
+spectrum	光谱	spectrum	3	n.	光谱；谱系	/ˈspektrəm/	word-boundary	
+frequency	频率	frequency	2	n.	频率；频次	/ˈfrikwənsi/	word-boundary	
+cycle	周期	cycle	2	n.	周期；循环	/ˈsaɪkəl/	word-boundary	
+interval	间隔	interval	2	n.	间隔；间歇	/ˈɪntərvəl/	word-boundary	
+duration	时长	duration	2	n.	时长；历时	/dʊˈreɪʃən/	word-boundary	
+density	密度	density	2	n.	密度；浓密程度	/ˈdensəti/	word-boundary	
+velocity	速率	velocity	2	n.	速率；速度值	/vəˈlɑsəti/	word-boundary	
+momentum-phy	动量	momentum	3	n.	动量；冲力	/moʊˈmentəm/	word-boundary	
+inertia	惯性	inertia	3	n.	惯性；惰性	/ɪˈnɜrʃə/	word-boundary	
+friction-phy	摩擦力	friction	2	n.	摩擦力	/ˈfrɪkʃən/	word-boundary	
+pressure-phy	压强	pressure	2	n.	压强；压力	/ˈpreʃər/	word-boundary	
+efficiency-2	功效	efficacy	3	n.	功效；效验	/ˈefəkəsi/	word-boundary	
+capability	职能	function	2	n.	职能；功用	/ˈfʌŋkʃən/	word-boundary	
+impact	冲击	impact	2	n.	冲击；震动	/ˈɪmpækt/	word-boundary	
+side-branch	支线	branch	2	n.	支线；侧枝	/bræntʃ/	word-boundary	
+main-line	主线	mainline	2	n.	主线；脉络	/ˈmeɪnˌlaɪn/	word-boundary	
+origin-src	起源	origin	2	n.	起源；发端	/ˈɔrədʒən/	word-boundary	
+evolution-his	演变	evolution	2	n.	演变；变迁	/ˌevəˈluʃən/	word-boundary	
+heritage-cult	遗产地	relic	3	n.	遗产地；文物	/ˈrelɪk/	word-boundary	
+epoch	纪年	epoch	3	n.	纪年；时期	/ˈepək/	word-boundary	
+generation	世代	generation	1	n.	世代；一代人	/ˌdʒenəˈreɪʃən/	word-boundary	
+ancestor-kin	祖先	ancestor	2	n.	祖先；先祖	/ˈænsestər/	word-boundary	
+descendant	后代	descendant	2	n.	后代；子孙	/dɪˈsendənt/	word-boundary	
+lineage	世系	lineage	3	n.	世系；门第	/ˈlɪniɪdʒ/	word-boundary	
+civil	民间	folk	1	adj.	民间；民俗	/foʊk/	word-boundary	
+legendary	闻名遐迩	legendary	3	短语	闻名遐迩	/ˈledʒənˌderi/	word-boundary	
+eternal-time	历久弥新	timeless	3	短语	历久弥新	/ˈtaɪmləs/	word-boundary	
+universal	普遍	universal	2	adj.	普遍；通行	/ˌjunəˈvɜrsəl/	word-boundary	
+widespread	广泛	widespread	2	adj.	广泛；广布	/ˈwaɪdˌspred/	word-boundary	
+permanent	永久	permanent	2	adj.	永久；常驻	/ˈpɜrmənənt/	word-boundary	
+transient	瞬息	fleeting	3	adj.	瞬息；转瞬即逝	/ˈflitɪŋ/	word-boundary	
+constant	恒定	constant	2	adj.	恒定；持续	/ˈkɑnstənt/	word-boundary	
+volatile	易变	volatile	3	adj.	易变；波荡	/ˈvɑlətəl/	word-boundary	
+fragile-bal	脆弱平衡	delicate balance	3	短语	脆弱平衡	/ˈdelɪkət ˈbæləns/	word-boundary	
+inevitable	必然	inevitable	2	adj.	必然；在所难免	/ɪnˈevətəbəl/	word-boundary	
+unlikely	未必会	unlikely	2	adj.	未必会	/ʌnˈlaɪkli/	word-boundary	
+probable	有可能	probable	2	adj.	有可能	/ˈprɑbəbəl/	word-boundary	
+plausible	合情合理	plausible	3	短语	合情合理	/ˈplɔzəbəl/	word-boundary	
+ambiguous	模棱两可	ambiguous	3	短语	模棱两可	/æmˈbɪɡjuəs/	word-boundary	
+explicit	明确	explicit	2	adj.	明确；清楚明白	/ɪkˈsplɪsət/	word-boundary	
+implicit	隐含	implicit	3	adj.	隐含；潜台词	/ɪmˈplɪsət/	word-boundary	
+neutral	中立	neutral	2	adj.	中立；不偏不倚	/ˈnutrəl/	word-boundary	
+objective	客观	objective	2	adj.	客观；公正	/əbˈdʒektɪv/	word-boundary	
+subjective	主观	subjective	2	adj.	主观；臆断	/səbˈdʒektɪv/	word-boundary	
+partial-bias	片面	one-sided	2	adj.	片面；偏颇	/ˌwʌnˈsaɪdɪd/	word-boundary	
+comprehensive	全面	comprehensive	2	adj.	全面；周全	/ˌkɑmprɪˈhensɪv/	word-boundary	
+concise	简洁	concise	2	adj.	简洁；精炼	/kənˈsaɪs/	word-boundary	
+verbose	冗长	wordy	2	adj.	冗长；啰唆	/ˈwɜrdi/	word-boundary	
+subtle-hint	含蓄	subtle	3	adj.	含蓄；委婉	/ˈsʌtəl/	word-boundary	
+direct-frank	直白	straightforward	2	adj.	直白；干脆	/ˌstreɪtˈfɔrwərd/	word-boundary	
+genuine-adj	纯真	sincere	2	adj.	纯真；真诚	/sɪnˈsɪr/	word-boundary	
+artificial	人造	artificial	2	adj.	人造；人工	/ˌɑrtəˈfɪʃəl/	word-boundary	
+synthetic	合成	synthetic	3	adj.	合成；仿制	/sɪnˈθetɪk/	word-boundary	
+organic	有机	organic	2	adj.	有机；天然	/ɔrˈɡænɪk/	word-boundary	
+raw-mat	原始	primitive	2	adj.	原始；粗糙原生	/ˈprɪmətɪv/	word-boundary	
+refined	精炼	refined	2	adj.	精炼；雅致	/rɪˈfaɪnd/	word-boundary	
+mature-sys	娴熟	skillful	2	adj.	娴熟；老练	/ˈskɪlfəl/	word-boundary	
+rookie-adj	生疏	unfamiliar	2	adj.	生疏；荒疏	/ˌʌnfəˈmɪljər/	word-boundary	
+vital-core	核心要点	essence	2	短语	核心要点	/ˈesəns/	word-boundary	
+crucial	至关重要	crucial	2	短语	至关重要	/ˈkruʃəl/	word-boundary	
+trivial	微不足道	trivial	2	短语	微不足道	/ˈtrɪviəl/	word-boundary	
+urgent-cri	刻不容缓	urgent	3	短语	刻不容缓	/ˈɜrdʒənt/	word-boundary	
+inefficient	低效	inefficient	2	adj.	低效；慢腾腾	/ˌɪnɪˈfɪʃənt/	word-boundary	
+efficient	高效	efficient	1	adj.	高效；利落	/ɪˈfɪʃənt/	word-boundary	
+productive	多产	productive	2	adj.	多产；富有成效	/prəˈdʌktɪv/	word-boundary	
+sustainable	可持续	sustainable	2	adj.	可持续；长久	/səˈsteɪnəbəl/	word-boundary	
+diverse	多元	diverse	2	adj.	多元；多样	/dəˈvɜrs/	word-boundary	
+unified	统一	unified	2	adj.	统一；一致	/ˈjunəˌfaɪd/	word-boundary	
+independent-2	自治	autonomous	3	adj.	自治；自主运行	/ɔˈtɑnəməs/	word-boundary	
+mutual-dep	互补	complementary	3	adj.	互补；相得益彰	/ˌkɑmpləˈmentəri/	word-boundary	
+compatible	兼容	compatible	2	adj.	兼容；相容	/kəmˈpætəbəl/	word-boundary	
+identical-twin	一模一样	identical	2	短语	一模一样	/aɪˈdentɪkəl/	word-boundary	
+equivalent	等价	equivalent	2	adj.	等价；相当	/ɪˈkwɪvələnt/	word-boundary	
+proportionate	相称	balanced	2	adj.	相称；匀称	/ˈbælənst/	word-boundary	
+appropriate	恰当	proper	1	adj.	恰当；合适	/ˈprɑpər/	word-boundary	
+suitable	适合	suitable	1	adj.	适合；合宜	/ˈsutəbəl/	word-boundary	
+relevant	相关	relevant	2	adj.	相关；切题	/ˈreləvənt/	word-boundary	
+irrelevant	无关	irrelevant	2	adj.	无关；风马牛	/ɪˈreləvənt/	word-boundary	
+dominant	主导	dominant	2	adj.	主导；占优	/ˈdɑmənənt/	word-boundary	
+subordinate	从属	subordinate	3	adj.	从属；下属	/səˈbɔrdənət/	word-boundary	
+consecutive	连续	consecutive	2	adj.	连续；接连	/kənˈsekjətɪv/	word-boundary	
+simultaneous	同步	simultaneous	2	adj.	同步；并发进行	/ˌsaɪməlˈteɪniəs/	word-boundary	
+gradual-adj	渐进	progressive	2	adj.	渐进；循序	/prəˈɡresɪv/	word-boundary	
+abrupt	突兀	abrupt	3	adj.	突兀；唐突	/əˈbrʌpt/	word-boundary	
+smooth-flow	顺畅	smooth	1	adj.	顺畅；流畅	/smuð/	word-boundary	
+tough	棘手	tricky	2	adj.	棘手；难办	/ˈtrɪki/	word-boundary	
+formidable	棘手难缠	formidable	3	短语	棘手难缠	/ˈfɔrmədəbəl/	word-boundary	
+seamless	无缝	seamless	2	adj.	无缝；天衣无缝	/ˈsimləs/	word-boundary	
+robust	健壮	robust	2	adj.	健壮；结实耐用	/roʊˈbʌst/	word-boundary	
+vulnerable	脆弱易伤	vulnerable	2	adj.	易受伤害	/ˈvʌlnərəbəl/	word-boundary	
+desperate-sit	危急	critical	2	adj.	危急；紧要	/ˈkrɪtɪkəl/	word-boundary	
+critical	苛刻	critical	2	adj.	苛刻；挑剔	/ˈkrɪtɪkəl/	word-boundary	
+loyal-true	忠实	faithful	2	adj.	忠实；守节	/ˈfeɪθfəl/	word-boundary	
+devoted	虔诚	devout	3	adj.	虔诚；笃信	/dɪˈvaʊt/	word-boundary	
+skeptical	半信半疑	skeptical	3	短语	半信半疑	/ˈskeptɪkəl/	word-boundary	
+indecisive	犹豫不决	indecisive	3	短语	犹豫不决	/ˌɪndɪˈsaɪsɪv/	word-boundary	
+steadfast	坚定不移	steadfast	3	短语	坚定不移	/ˈstedˌfæst/	word-boundary	
+unwavering	不动摇	unwavering	3	adj.	不动摇	/ʌnˈweɪvərɪŋ/	word-boundary	
+relentless	不屈不挠	relentless	3	短语	不屈不挠	/rɪˈlentləs/	word-boundary	
+magnificent-2	宏伟	grand	2	adj.	宏伟；磅礴	/ɡrænd/	word-boundary	
+solemn-maj	庄严	dignified	2	adj.	庄严；肃然	/ˈdɪɡnəˌfaɪd/	word-boundary	
+sacred	神圣	sacred	2	adj.	神圣；崇高	/ˈseɪkrɪd/	word-boundary	
+profane	亵渎	profane	3	v.	亵渎；玷污	/proʊˈfeɪn/	word-boundary	
+noble	高尚	noble	2	adj.	高尚；崇伟	/ˈnoʊbəl/	word-boundary	
+humble-mod	卑微	humble	2	adj.	卑微；渺小	/ˈhʌmbəl/	word-boundary	
+vulgar	粗俗	vulgar	3	adj.	粗俗；庸俗	/ˈvʌlɡər/	word-boundary	
+elegant	典雅	elegant	2	adj.	典雅；风雅	/ˈeləɡənt/	word-boundary	
+rustic	朴实	rustic	2	adj.	朴实；质朴	/ˈrʌstɪk/	word-boundary	
+extravagant	奢华	lavish	3	adj.	奢华；铺张	/ˈlævɪʃ/	word-boundary	
+frugal	节俭	frugal	2	adj.	节俭；省吃俭用	/ˈfruɡəl/	word-boundary	
+generous-gift	慷慨	generous	2	adj.	慷慨；豪爽	/ˈdʒenərəs/	word-boundary	
+greedy	贪婪	greedy	2	adj.	贪婪；贪心	/ˈɡridi/	word-boundary	
+corrupt	腐败	corrupt	2	adj.	腐败；贪腐	/kəˈrʌpt/	word-boundary	
+righteous-adj	正义	righteous	2	adj.	正义；公义	/ˈraɪtʃəs/	word-boundary	
+guilty-law	有罪	guilty	2	adj.	有罪；犯科	/ˈɡɪlti/	word-boundary	
+innocent-law	无辜	innocent	2	adj.	无辜；清白	/ˈɪnəsənt/	word-boundary	
+suspicious-adj	可疑	suspicious	1	adj.	可疑；蹊跷	/səˈspɪʃəs/	word-boundary	
+obvious-clue	明摆着	plainly seen	2	短语	明摆着	/ˈpleɪnli sin/	word-boundary	
+elusive	缥缈	elusive	3	adj.	缥缈；难以捉摸	/ɪˈlusɪv/	word-boundary	
+vivid-clear	真切	vivid	2	adj.	真切；清晰可见	/ˈvɪvɪd/	word-boundary	
+vague-unc	隐晦	cryptic	3	adj.	隐晦；晦涩	/ˈkrɪptɪk/	word-boundary	
+transparent-m	坦荡	candid	3	adj.	坦荡；襟怀磊落	/ˈkændɪd/	word-boundary	
+sincere-warm	诚恳	earnest	2	adj.	诚恳；恳切	/ˈɜrnɪst/	word-boundary	
+polite-warm	殷勤	attentive	2	adj.	殷勤；周到	/əˈtentɪv/	word-boundary	
+courteous	谦恭	courteous	3	adj.	谦恭；彬彬有礼	/ˈkɜrtiəs/	word-boundary	
+hostile	敌对	hostile	2	adj.	敌对；对立	/ˈhɑstəl/	word-boundary	
+friendly	友好	friendly	1	adj.	友好；友善	/ˈfrendli/	word-boundary	
+harmonious	和谐	harmonious	2	adj.	和谐；融洽	/hɑrˈmoʊniəs/	word-boundary	
+tense-rel	紧张关系	strained	2	名词短语	紧张关系	/streɪnd/	word-boundary	
+fragile-rel	脆弱关系	fragile tie	3	名词短语	脆弱关系	/ˈfrædʒəl taɪ/	word-boundary	
+unbreakable	牢不可破	unbreakable	3	短语	牢不可破	/ʌnˈbreɪkəbəl/	word-boundary	
+temporary-2	一时的	brief	2	adj.	一时的；暂时的	/brif/	word-boundary	
+enduring	持久	lasting	2	adj.	持久；长久	/ˈlæstɪŋ/	word-boundary	
+overdue	逾期	overdue	2	adj.	逾期；超期	/ˌoʊvərˈdu/	word-boundary	
+timely	及时	timely	1	adj.	及时；适时	/ˈtaɪmli/	word-boundary	
+premature	过早	premature	2	adj.	过早；操之过急	/ˌpriməˈtʃʊr/	word-boundary	
+belated	姗姗来迟	belated	3	短语	姗姗来迟	/bɪˈleɪtɪd/	word-boundary	
+simultaneous-2	齐声	in unison	3	adv.	齐声；异口同声	/ɪn ˈjunəsən/	word-boundary	
+step-out-2	陆续	one by one	2	adv.	陆续；接连	/wʌn baɪ wʌn/	word-boundary	
+gradually-all	渐渐地	gradually	1	adv.	渐渐地	/ˈɡrædʒuəli/	word-boundary	
+sudden-change	骤变	sudden shift	2	n.	骤变；突变	/ˈsʌdən ʃɪft/	word-boundary	
+subtle-change	微妙	subtle	2	adj.	微妙；耐人寻味	/ˈsʌtəl/	word-boundary	
+drastic	剧烈	drastic	2	adj.	剧烈；激烈变动	/ˈdræstɪk/	word-boundary	
+moderate	适中	moderate	2	adj.	适中；温和适度	/ˈmɑdərət/	word-boundary	
+extreme	极端	extreme	2	adj.	极端；偏激	/ɪkˈstrim/	word-boundary	
+radical	激进	radical	3	adj.	激进；彻底变革	/ˈrædɪkəl/	word-boundary	
+conservative	保守	conservative	2	adj.	保守；守成	/kənˈsɜrvətɪv/	word-boundary	
+progressive	开明	enlightened	3	adj.	开明；进步	/ɪnˈlaɪtənd/	word-boundary	
+idealistic	理想主义	idealistic	3	短语	理想主义	/ˌaɪdiəˈlɪstɪk/	word-boundary	
+realistic	现实主义	realistic	2	短语	现实主义	/ˌriəˈlɪstɪk/	word-boundary	
+cynical-view	愤世嫉俗	cynical	3	短语	愤世嫉俗	/ˈsɪnɪkəl/	word-boundary	
+curious-adj	求知欲	curiosity	2	n.	求知欲	/ˌkjʊriˈɑsəti/	word-boundary	
+creative	有创意	creative	1	adj.	有创意；独具匠心	/kriˈeɪtɪv/	word-boundary	
+imaginative	富于想象	imaginative	3	短语	富于想象	/ɪˈmædʒənətɪv/	word-boundary	
+resourceful	足智多谋	resourceful	3	短语	足智多谋	/rɪˈsɔrsfəl/	word-boundary	
+cautious-wise	老成持重	prudent	3	短语	老成持重	/ˈprudənt/	word-boundary	
+rash	草率	hasty	2	adj.	草率；轻率	/ˈheɪsti/	word-boundary	
+thorough	周密	thorough	2	adj.	周密；详尽	/ˈθɜroʊ/	word-boundary	
+meticulous	一丝不苟	meticulous	3	短语	一丝不苟	/məˈtɪkjələs/	word-boundary	
+sloppy	马虎	sloppy	2	adj.	马虎；潦草	/ˈslɑpi/	word-boundary	
+messy-mind	凌乱不堪	chaotic	3	短语	凌乱不堪	/keɪˈɑtɪk/	word-boundary	
+orderly	有条不紊	methodical	3	短语	有条不紊	/məˈθɑdɪkəl/	word-boundary	
+neat	利落	neat	2	adj.	利落；整齐	/nit/	word-boundary	
+clumsy-move	僵拙	awkward	2	adj.	僵拙；笨重	/ˈɔkwərd/	word-boundary	
+nimble	轻灵	nimble	3	adj.	轻灵；灵动	/ˈnɪmbəl/	word-boundary	
+majestic	巍峨	majestic	3	adj.	巍峨；雄伟	/məˈdʒestɪk/	word-boundary	
+tranquil-scene	静水深流	serene depth	4	短语	静水深流	/səˈrin depθ/	word-boundary	
+boundless	一望无际	boundless	3	短语	一望无际	/ˈbaʊndləs/	word-boundary	
+endless	无尽	endless	1	adj.	无尽；无穷	/ˈendləs/	word-boundary	
+infinite	无限	infinite	2	adj.	无限；无垠	/ˈɪnfənət/	word-boundary	
+finite	有限	finite	2	adj.	有限；有尽	/ˈfaɪnaɪt/	word-boundary	
+scarce	稀缺	scarce	2	adj.	稀缺；紧俏	/skers/	word-boundary	
+plentiful	充沛	abundant	2	adj.	充沛；富余	/əˈbʌndənt/	word-boundary	
+adequate	充足	sufficient	2	adj.	充足；够用	/səˈfɪʃənt/	word-boundary	
+insufficient	不足	short of	2	adj.	不足；欠缺	/ʃɔrt əv/	word-boundary	
+excessive	过度	excessive	2	adj.	过度；过量	/ɪkˈsesɪv/	word-boundary	
+extreme-over	过分	too much	1	adj.	过分；太甚	/tu mʌtʃ/	word-boundary	
+worthwhile	难得	rare gem	2	adj.	难得；稀罕	/rer dʒem/	word-boundary	
+familiar-spot	熟悉感	familiarity	2	n.	熟悉感	/fəˌmɪliˈærəti/	word-boundary	
+sense-belong	归属感	belonging	3	n.	归属感	/bɪˈlɔŋɪŋ/	word-boundary	
+sense-secure	安全感	security	2	n.	安全感	/sɪˈkjʊrəti/	word-boundary	
+sense-achieve	成就感	fulfillment	2	n.	成就感	/fʊlˈfɪlmənt/	word-boundary	
+sense-relief	轻松感	relief	2	n.	轻松感	/rɪˈlif/	word-boundary	
+sense-press	压迫感	oppressiveness	3	n.	压迫感	/əˈpresɪvnəs/	word-boundary	
+sense-dist	距离感	distance	2	n.	距离感	/ˈdɪstəns/	word-boundary	
+sense-ritual	仪式感	ceremony	3	n.	仪式感	/ˈserəˌmoʊni/	word-boundary	
+sense-humor	幽默感	sense of humor	2	n.	幽默感	/sens əv ˈhjumər/	word-boundary	
+sense-resp	责任感	duty	2	n.	责任感	/ˈduti/	word-boundary	
+sense-crisis	危机感	urgency	2	n.	危机感	/ˈɜrdʒənsi/	word-boundary	
+sense-trust	信任感	trust	2	n.	信任感	/trʌst/	word-boundary	
+sense-guilt	负罪感	guilt	3	n.	负罪感	/ɡɪlt/	word-boundary	
+sense-frust	挫败感	frustration	3	n.	挫败感	/frʌˈstreɪʃən/	word-boundary	
+sense-lonely	孤独感	isolation	2	n.	孤独感	/ˌaɪsəˈleɪʃən/	word-boundary	
+sense-fresh	新鲜感	novelty	2	n.	新鲜感	/ˈnɑvəlti/	word-boundary	
+sense-exist	存在感	presence	2	n.	存在感	/ˈprezəns/	word-boundary	
+sense-rythm	节奏感	timing	2	n.	节奏感	/ˈtaɪmɪŋ/	word-boundary	
+sense-direc	方向感	bearings	2	n.	方向感	/ˈberɪŋz/	word-boundary	
+sense-bal	平衡感	balance	2	n.	平衡感	/ˈbæləns/	word-boundary	
+sense-taste	分寸感	tact	3	n.	分寸感	/tækt/	word-boundary	
+sense-bound	边界感	boundaries	3	n.	边界感	/ˈbaʊndəriz/	word-boundary	
+sense-real	真实感	realism	2	n.	真实感	/ˈriəˌlɪzəm/	word-boundary	
+sense-imm	沉浸感	immersion	3	n.	沉浸感	/ɪˈmɜrʒən/	word-boundary	
+sense-warm	温暖感	warmth	2	n.	温暖感	/wɔrmθ/	word-boundary	
+sense-awe	敬畏感	reverence	3	n.	敬畏感	/ˈrevərəns/	word-boundary	
+sense-pride	荣誉心	pride	2	n.	荣誉心	/praɪd/	word-boundary	
+sense-power	掌控感	control	2	n.	掌控感	/kənˈtroʊl/	word-boundary	
+sense-free	松弛感	ease	2	n.	松弛感	/iz/	word-boundary	
+sense-hope	希望感	optimism	2	n.	希望感	/ˈɑptəˌmɪzəm/	word-boundary	
+sense-joy	愉悦感	delight	2	n.	愉悦感	/dɪˈlaɪt/	word-boundary	
+sense-calm	平和感	calmness	2	n.	平和感	/ˈkɑmnəs/	word-boundary	
+sense-focus	专注力	focus	2	n.	专注力	/ˈfoʊkəs/	word-boundary	
+sense-exec	执行力	execution	2	n.	执行力	/ˌeksəˈkjuʃən/	word-boundary	
+sense-infl	影响力	influence	2	n.	影响力	/ˈɪnfluəns/	word-boundary	
+sense-lead	领导力	leadership	2	n.	领导力	/ˈlidərˌʃɪp/	word-boundary	
+sense-comp	竞争力	competitiveness	2	n.	竞争力	/kəmˈpetətɪvnəs/	word-boundary	
+sense-prod	生产力	productivity	2	n.	生产力	/ˌproʊdʌkˈtɪvəti/	word-boundary	
+sense-will	自制力	self-control	2	n.	自制力	/ˌself kənˈtroʊl/	word-boundary	
+sense-obs	观察力	observation	2	n.	观察力	/ˌɑbzərˈveɪʃən/	word-boundary	
+sense-mem	记忆力	memory	1	n.	记忆力	/ˈmeməri/	word-boundary	
+sense-imag	想象力	imagination	2	n.	想象力	/ɪˌmædʒəˈneɪʃən/	word-boundary	
+sense-expr	表达力	articulation	3	n.	表达力	/ɑrˌtɪkjəˈleɪʃən/	word-boundary	
+sense-pers	说服力	persuasiveness	3	n.	说服力	/pərˈsweɪsɪvnəs/	word-boundary	
+sense-coop	凝聚力	cohesion	3	n.	凝聚力	/koʊˈhiʒən/	word-boundary	
+sense-adap	适应力	adaptability	2	n.	适应力	/əˌdæptəˈbɪləti/	word-boundary	
+sense-resil	抗压能力	resilience	2	n.	抗压能力	/rɪˈzɪljəns/	word-boundary	
+sense-insight	判断力	judgment	2	n.	判断力	/ˈdʒʌdʒmənt/	word-boundary	
+sense-logic	逻辑力	reasoning	2	n.	逻辑力	/ˈrizənɪŋ/	word-boundary	
+sense-crea	创造力	creativity	2	n.	创造力	/ˌkrieɪˈtɪvəti/	word-boundary	
+sense-appeal	吸引力	appeal	2	n.	吸引力	/əˈpil/	word-boundary	
+sense-vis	辨识度	distinctiveness	3	n.	辨识度	/dɪˈstɪŋktɪvnəs/	word-boundary	
+sense-conf	可信度	credibility	3	n.	可信度	/ˌkredəˈbɪləti/	word-boundary	
+sense-sat	满意度	satisfaction	2	n.	满意度	/ˌsætəsˈfækʃən/	word-boundary	
+sense-acc	准确度	accuracy	2	n.	准确度	/ˈækjərəsi/	word-boundary	
+sense-stab	稳定性	stability	2	n.	稳定性	/stəˈbɪləti/	word-boundary	
+sense-sec	安全性	security	2	n.	安全性	/sɪˈkjʊrəti/	word-boundary	
+sense-open	开放性	openness	2	n.	开放性	/ˈoʊpənnəs/	word-boundary	
+sense-trans	透明度	transparency	2	n.	透明度	/trænsˈperənsi/	word-boundary	
+sense-flex	灵活性	flexibility	2	n.	灵活性	/ˌfleksəˈbɪləti/	word-boundary	
+sense-relia	可靠性	reliability	2	n.	可靠性	/rɪˌlaɪəˈbɪləti/	word-boundary	
+sense-compl	复杂度	complexity	2	n.	复杂度	/kəmˈpleksəti/	word-boundary	
+sense-clar	清晰度	clarity	2	n.	清晰度	/ˈklerəti/	word-boundary	
+sense-sens	敏感度	sensitivity	2	n.	敏感度	/ˌsensəˈtɪvəti/	word-boundary	
+sense-int	完整度	completeness	2	n.	完整度	/kəmˈplitnəs/	word-boundary	
+sense-prec	精密度	precision	3	n.	精密度	/prɪˈsɪʒən/	word-boundary	
+sense-eff	流畅度	fluency	2	n.	流畅度	/ˈfluənsi/	word-boundary	
+sense-pop	知名度	visibility	2	n.	知名度	/ˌvɪzəˈbɪləti/	word-boundary	
+sense-loy	忠诚度	loyalty	2	n.	忠诚度	/ˈlɔɪəlti/	word-boundary	
+sense-act	活跃度	activity	2	n.	活跃度	/ækˈtɪvəti/	word-boundary	
+sense-ret	留存率	retention rate	3	n.	留存率	/rɪˈtenʃən reɪt/	word-boundary	
+sense-conv	转化率	conversion rate	3	n.	转化率	/kənˈvɜrʒən reɪt/	word-boundary	
+sense-hit	命中率	hit rate	2	n.	命中率	/hɪt reɪt/	word-boundary	
+sense-err	错误率	error rate	2	n.	错误率	/ˈerər reɪt/	word-boundary	
+sense-succ	成功率	success rate	1	n.	成功率	/səkˈses reɪt/	word-boundary	
+sense-grow	增长率	growth rate	2	n.	增长率	/ɡroʊθ reɪt/	word-boundary	
+sense-util	利用率	utilization	3	n.	利用率	/ˌjutələˈzeɪʃən/	word-boundary	
+sense-cap	满载率	load factor	3	n.	满载率	/loʊd ˈfæktər/	word-boundary	
+sense-pass	通过率	pass rate	1	n.	通过率	/pæs reɪt/	word-boundary	
+sense-loss	损耗率	loss rate	2	n.	损耗率	/lɔs reɪt/	word-boundary	
+sense-pay	付费率	conversion	3	n.	付费率	/kənˈvɜrʒən/	word-boundary	
+sense-churn	流失率	churn rate	3	n.	流失率	/tʃɜrn reɪt/	word-boundary	
+sense-yield	产出比	output ratio	3	n.	产出比	/ˈaʊtpʊt ˈreɪʃioʊ/	word-boundary	
+sense-roi	投入产出	ROI	3	短语	投入产出比	/ˌɑrˌoʊˈaɪ/	word-boundary	
+sense-gap	差异化	differentiation	3	n.	差异化	/ˌdɪfəˌrenʃiˈeɪʃən/	word-boundary	
+sense-std	标准化	standardization	3	n.	标准化	/ˌstændərdəˈzeɪʃən/	word-boundary	
+sense-auto	自动化	automation	2	n.	自动化	/ˌɔtəˈmeɪʃən/	word-boundary	
+sense-dig	数字化	digitalization	2	n.	数字化	/ˌdɪdʒətələˈzeɪʃən/	word-boundary	
+sense-intelli	智能化	smartification	3	n.	智能化	/ˌsmɑrtəfəˈkeɪʃən/	word-boundary	
+sense-glob	全球化	globalization	2	n.	全球化	/ˌɡloʊbələˈzeɪʃən/	word-boundary	
+sense-loc	本地化	localization	2	n.	本地化	/ˌloʊkələˈzeɪʃən/	word-boundary	
+sense-norm	常态化	normalization	3	n.	常态化	/ˌnɔrmələˈzeɪʃən/	word-boundary	
+sense-frag	碎片化	fragmentation	3	n.	碎片化	/ˌfræɡmənˈteɪʃən/	word-boundary	
+sense-opt	最优化	optimization	3	n.	最优化	/ˌɑptəməˈzeɪʃən/	word-boundary	
+sense-vis2	可视化	visualization	2	n.	可视化	/ˌvɪʒuələˈzeɪʃən/	word-boundary	
+sense-pers2	个性化	personalization	2	n.	个性化	/ˌpɜrsənələˈzeɪʃən/	word-boundary	
+sense-min	轻量化	lightweight	2	n.	轻量化	/ˈlaɪtˌweɪt/	word-boundary	
+sense-scal	规模化	scaling	3	n.	规模化	/ˈskeɪlɪŋ/	word-boundary	
+sense-plat	平台化	platformization	3	n.	平台化	/ˌplætfɔrməˈzeɪʃən/	word-boundary	
+sense-sys	系统化	systematization	3	n.	系统化	/ˌsɪstəmətəˈzeɪʃən/	word-boundary	
+sense-comm	商业化	monetization	3	n.	商业化	/ˌmɑnətəˈzeɪʃən/	word-boundary	
+sense-prof	专业化	specialization	3	n.	专业化	/ˌspeʃələˈzeɪʃən/	word-boundary	
+sense-rat	理性化	rationalization	3	n.	理性化	/ˌræʃənələˈzeɪʃən/	word-boundary	
+sense-emo	情绪化	emotional	2	adj.	情绪化	/ɪˈmoʊʃənəl/	word-boundary	
+sense-hum	人性化	human-centered	2	adj.	人性化	/ˈhjumən ˈsentərd/	word-boundary	
+sense-simp	简化版	simplified	2	n.	简化版	/ˈsɪmpləˌfaɪd/	word-boundary	
+sense-full	完整版	full version	2	n.	完整版	/fʊl ˈvɜrʒən/	word-boundary	
+sense-beta	测试版	beta version	2	n.	测试版	/ˈbetə ˈvɜrʒən/	word-boundary	
+sense-off	正式版	release version	2	n.	正式版	/rɪˈlis ˈvɜrʒən/	word-boundary	
+sense-old	旧版本	legacy version	2	n.	旧版本	/ˈleɡəsi ˈvɜrʒən/	word-boundary	
+sense-new	新版本	new version	1	n.	新版本	/nu ˈvɜrʒən/	word-boundary	
+sense-open-s	开源	open source	1	adj.	开源	/ˈoʊpən sɔrs/	word-boundary	
+sense-close-s	闭源	closed source	2	adj.	闭源	/kloʊzd sɔrs/	word-boundary	
+sense-cross	跨平台	cross-platform	2	adj.	跨平台	/krɔs ˈplætfɔrm/	word-boundary	
+sense-offline	离线	offline	1	adj.	离线；脱机	/ˌɔfˈlaɪn/	word-boundary	
+sense-online	在线	online	1	adj.	在线；联网	/ˌɑnˈlaɪn/	word-boundary	
+sense-realtime	实时	real-time	1	adj.	实时；即时	/ˈrilˌtaɪm/	word-boundary	
+sense-sync	同步性	sync	2	n.	同步性	/sɪŋk/	word-boundary	
+sense-async	异步化	async	2	n.	异步化	/ˈeɪˌsɪŋk/	word-boundary	
+sense-native	原生	native	2	adj.	原生；本地	/ˈneɪtɪv/	word-boundary	
+sense-hybrid	混合	hybrid	2	adj.	混合；混排	/ˈhaɪbrəd/	word-boundary	
+sense-cloud	云端	cloud	1	n.	云端；云计算	/klaʊd/	word-boundary	
+sense-local	端侧	on-device	3	n.	端侧；本机端	/ɑn dɪˈvaɪs/	word-boundary	
+sense-edge	边缘端	edge node	3	n.	边缘端	/edʒ noʊd/	word-boundary	
+sense-end	终端机	endpoint device	2	n.	终端机	/ˈendˌpɔɪnt dɪˈvaɪs/	word-boundary	
+sense-srv	服务端	server side	2	n.	服务端	/ˈsɜrvər saɪd/	word-boundary	
+sense-cli	客户端	client side	2	n.	客户端	/ˈklaɪənt saɪd/	word-boundary	
+sense-front	前端	frontend	2	n.	前端	/ˈfrʌntˌend/	word-boundary	
+sense-back	后端	backend	2	n.	后端	/ˈbækˌend/	word-boundary	
+sense-full2	全栈	full-stack	2	n.	全栈	/ˈfʊlˌstæk/	word-boundary	

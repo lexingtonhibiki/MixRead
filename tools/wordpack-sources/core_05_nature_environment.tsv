@@ -1,0 +1,275 @@
+# Nature, weather, seasons, geography, buildings, rooms, and materials (~260 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+weather	天气	weather	1	n.	天气；气候状况	/ˈweðər/	word-boundary	ba=预报
+climate	气候	climate	2	n.	气候	/ˈklaɪmət/	word-boundary	
+season	季节	season	1	n.	季节；时节	/ˈsizən/	word-boundary	
+spring	春天	spring	1	n.	春天；春季	/sprɪŋ/	word-boundary	
+summer	夏天	summer	1	n.	夏天；夏季	/ˈsʌmər/	word-boundary	
+autumn	秋天	autumn	1	n.	秋天；秋季	/ˈɔtəm/	word-boundary	
+winter	冬天	winter	1	n.	冬天；冬季	/ˈwɪntər/	word-boundary	
+sunlight	阳光	sunlight	1	n.	阳光；日光	/ˈsʌnlaɪt/	word-boundary	
+morning-light	晨光	morning light	2	n.	晨光；曙光	/ˈmɔrnɪŋ laɪt/	word-boundary	
+sunset	夕阳	sunset	1	n.	夕阳；落日	/ˈsʌnset/	word-boundary	
+afterglow	晚霞	sunset glow	2	n.	晚霞；余晖	/ˈsʌnset ɡloʊ/	word-boundary	
+starry-sky	星空	starry sky	1	n.	星空；夜空	/ˈstɑri skaɪ/	word-boundary	
+star	星星	stars	1	n.	星星；星辰	/stɑrz/	word-boundary	
+moon	月亮	moon	1	n.	月亮；明月	/mun/	word-boundary	
+full-moon	圆月	full moon	2	n.	圆月；满月	/fʊl mun/	word-boundary	
+crescent	残月	crescent moon	3	n.	残月；新月	/ˈkresənt mun/	word-boundary	
+sun	太阳	sun	1	n.	太阳；烈日	/sʌn/	word-boundary	ba=能,穴
+cloud	云彩	clouds	1	n.	云彩；云朵	/klaʊdz/	word-boundary	
+dark-cloud	乌云	dark clouds	1	n.	乌云；阴云	/dɑrk klaʊdz/	word-boundary	
+thunder	雷声	thunder	1	n.	雷声；闷雷	/ˈθʌndər/	word-boundary	
+lightning	闪电	lightning	1	n.	闪电；电光	/ˈlaɪtnɪŋ/	word-boundary	ba=战
+rainbow	彩虹	rainbow	1	n.	彩虹	/ˈreɪnboʊ/	word-boundary	
+snowflake	雪花	snowflake	1	n.	雪花；飞雪	/ˈsnoʊfleɪk/	word-boundary	
+heavy-snow	大雪	heavy snow	1	n.	大雪；暴雪	/ˈhevi snoʊ/	word-boundary	
+ice-snow	冰雪	ice and snow	2	n.	冰雪	/aɪs ænd snoʊ/	word-boundary	
+frost	冰霜	frost	2	n.	冰霜；寒霜	/frɔst/	word-boundary	
+dew	露水	dew	2	n.	露水；朝露	/du/	word-boundary	
+fog-vapor	雾气	fog	2	n.	雾气；水雾	/fɔɡ/	word-boundary	
+thick-fog	迷雾	dense mist	2	n.	迷雾；雾霭	/dens mɪst/	word-boundary	
+heavy-fog	大雾	thick fog	1	n.	大雾；浓雾	/θɪk fɔɡ/	word-boundary	
+gale	狂风	gale	2	n.	狂风；烈风	/ɡeɪl/	word-boundary	
+drizzle	微雨	drizzle	2	n.	微雨；细雨	/ˈdrɪzəl/	word-boundary	
+light-rain	小雨	light rain	1	n.	小雨	/laɪt reɪn/	word-boundary	
+rainstorm	暴雨	rainstorm	1	n.	暴雨；骤雨	/ˈreɪnstɔrm/	word-boundary	
+heavy-rain	大雨	heavy rain	1	n.	大雨；倾盆雨	/ˈhevi reɪn/	word-boundary	
+typhoon	台风	typhoon	1	n.	台风	/taɪˈfun/	word-boundary	
+hurricane	飓风	hurricane	2	n.	飓风	/ˈhɜrɪˌkeɪn/	word-boundary	
+flood	洪水	flood	1	n.	洪水；洪涝	/flʌd/	word-boundary	
+earthquake	地震	earthquake	1	n.	地震；地动	/ˈɜrθkweɪk/	word-boundary	ba=局
+flame	火焰	flames	1	n.	火焰；火光	/fleɪmz/	word-boundary	
+blaze	烈火	blaze	2	n.	烈火；熊熊大火	/bleɪz/	word-boundary	
+thick-smoke	浓烟	thick smoke	1	n.	浓烟；黑烟	/θɪk smoʊk/	word-boundary	
+ashes	灰烬	ashes	2	n.	灰烬；余烬	/ˈæʃɪz/	word-boundary	
+spark	火花	spark	2	n.	火花；火星	/spɑrk/	word-boundary	
+coal	煤炭	coal	1	n.	煤炭	/koʊl/	word-boundary	ba=矿
+charcoal	木炭	charcoal	2	n.	木炭	/ˈtʃɑrkoʊl/	word-boundary	
+desert	沙漠	desert	1	n.	沙漠；戈壁	/ˈdezərt/	word-boundary	
+grassland	草原	grassland	1	n.	草原；旷野	/ˈɡræslænd/	word-boundary	
+forest	森林	forest	1	n.	森林；密林	/ˈfɔrəst/	word-boundary	ba=局
+woods	树林	woods	1	n.	树林；林子	/wʊdz/	word-boundary	
+jungle	丛林	jungle	2	n.	丛林；荒林	/ˈdʒʌŋɡəl/	word-boundary	
+mountain-range	山脉	mountain range	2	n.	山脉；群山	/ˈmaʊntən reɪndʒ/	word-boundary	
+peak	山峰	peak	1	n.	山峰；顶峰	/pik/	word-boundary	
+valley	山谷	valley	1	n.	山谷；幽谷	/ˈvæli/	word-boundary	
+cave	山洞	cave	1	n.	山洞；岩洞	/keɪv/	word-boundary	
+cavern	洞穴	cavern	2	n.	洞穴；地穴	/ˈkævərn/	word-boundary	
+cliff	悬崖	cliff	1	n.	悬崖；峭壁	/klɪf/	word-boundary	
+stream	溪流	stream	2	n.	溪流；山涧	/strim/	word-boundary	
+brook	小河	creek	1	n.	小河；小溪	/krik/	word-boundary	
+river	河流	river	1	n.	河流；江河	/ˈrɪvər/	word-boundary	
+lake	湖泊	lake	1	n.	湖泊；湖水	/leɪk/	word-boundary	
+waterfall	瀑布	waterfall	1	n.	瀑布	/ˈwɔtərˌfɔl/	word-boundary	
+sea	大海	sea	1	n.	大海；海域	/si/	word-boundary	
+ocean	海洋	ocean	1	n.	海洋；大洋	/ˈoʊʃən/	word-boundary	ba=局
+wave	海浪	waves	1	n.	海浪；波涛	/weɪvz/	word-boundary	
+beach	海滩	beach	1	n.	海滩；海滨	/bitʃ/	word-boundary	
+sand-beach	沙滩	sandy beach	1	n.	沙滩	/ˈsændi bitʃ/	word-boundary	
+coast	海岸	coast	1	n.	海岸；岸边	/koʊst/	word-boundary	ba=线
+island	岛屿	island	1	n.	岛屿；海岛	/ˈaɪlənd/	word-boundary	
+harbor	港口	harbor	1	n.	港口；海港	/ˈhɑrbər/	word-boundary	
+pier	码头	dock	1	n.	码头；埠头	/dɑk/	word-boundary	
+bridge	桥梁	bridge	1	n.	桥梁；大桥	/brɪdʒ/	word-boundary	
+road	道路	road	1	n.	道路；大路	/roʊd/	word-boundary	
+path	小路	path	1	n.	小路；小径	/pæθ/	word-boundary	
+street	街道	street	1	n.	街道；大街	/strit/	word-boundary	
+alley	小巷	alley	1	n.	小巷；胡同	/ˈæli/	word-boundary	
+lane	巷子	lane	1	n.	巷子；弄堂	/leɪn/	word-boundary	
+crossroad	十字路口	intersection	1	名词短语	十字路口	/ˌɪntərˈsekʃən/	word-boundary	
+plaza	广场	square	1	n.	广场	/skwer/	word-boundary	
+park	公园	park	1	n.	公园	/pɑrk/	word-boundary	
+garden	花园	garden	1	n.	花园；园圃	/ˈɡɑrdən/	word-boundary	
+yard	院子	yard	1	n.	院子；小院	/jɑrd/	word-boundary	
+courtyard	庭院	courtyard	2	n.	庭院；四合院	/ˈkɔrtjɑrd/	word-boundary	
+balcony	阳台	balcony	1	n.	阳台；露台	/ˈbælkəni/	word-boundary	
+rooftop	屋顶	roof	1	n.	屋顶；房顶	/ruf/	word-boundary	
+ceiling	天花板	ceiling	1	n.	天花板；棚顶	/ˈsilɪŋ/	word-boundary	
+wall	墙壁	wall	1	n.	墙壁；墙面	/wɔl/	word-boundary	
+wall-corner	墙角	corner of wall	1	n.	墙角；拐角	/ˈkɔrnər əv wɔl/	word-boundary	
+floor	地板	floor	1	n.	地板；地面	/flɔr/	word-boundary	
+carpet	地毯	carpet	1	n.	地毯；毛毯	/ˈkɑrpɪt/	word-boundary	
+window	窗户	window	1	n.	窗户；窗子	/ˈwɪndoʊ/	word-boundary	
+glass	玻璃	glass	1	n.	玻璃	/ɡlæs/	word-boundary	ba=钢
+curtain	窗帘	curtain	1	n.	窗帘；帷幕	/ˈkɜrtən/	word-boundary	
+doorknob	门把手	doorknob	1	n.	门把手；门柄	/ˈdɔrnɑb/	word-boundary	
+door-lock	门锁	door lock	1	n.	门锁	/dɔr lɑk/	word-boundary	
+main-gate	大门	gate	1	n.	大门；正门	/ɡeɪt/	word-boundary	
+back-door	后门	back door	1	n.	后门	/bæk dɔr/	word-boundary	
+entryway	玄关	entryway	2	n.	玄关；门厅	/ˈentriˌweɪ/	word-boundary	
+living-room	客厅	living room	1	n.	客厅；起居室	/ˈlɪvɪŋ rum/	word-boundary	
+bedroom	卧室	bedroom	1	n.	卧室；睡房	/ˈbedrum/	word-boundary	
+study-room	书房	study	1	n.	书房	/ˈstʌdi/	word-boundary	
+restroom	卫生间	restroom	1	n.	卫生间；洗手间	/ˈrestrum/	word-boundary	
+bathroom	浴室	bathroom	1	n.	浴室；冲凉房	/ˈbæθrum/	word-boundary	
+dining-hall	餐厅	restaurant	1	n.	餐厅；饭厅	/ˈrestəˌrɑnt/	word-boundary	
+basement	地下室	basement	1	n.	地下室；地窖	/ˈbeɪsmənt/	word-boundary	
+attic	阁楼	attic	2	n.	阁楼；顶楼	/ˈætɪk/	word-boundary	
+elevator	电梯	elevator	1	n.	电梯；升降机	/ˈeləˌveɪtər/	word-boundary	
+corridor	过道	passage	1	n.	过道；廊道	/ˈpæsɪdʒ/	word-boundary	
+lobby	大堂	lobby	1	n.	大堂；大厅	/ˈlɑbi/	word-boundary	
+office	办公室	office	1	n.	办公室	/ˈɔfɪs/	word-boundary	
+meeting-room	会议室	meeting room	1	n.	会议室	/ˈmitɪŋ rum/	word-boundary	
+classroom	教室	classroom	1	n.	教室	/ˈklæsrum/	word-boundary	
+library	图书馆	library	1	n.	图书馆	/ˈlaɪˌbreri/	word-boundary	
+playground	操场	playground	1	n.	操场；运动场	/ˈpleɪˌɡraʊnd/	word-boundary	
+dormitory	宿舍	dormitory	1	n.	宿舍	/ˈdɔrməˌtɔri/	word-boundary	
+campus	校园	campus	1	n.	校园	/ˈkæmpəs/	word-boundary	
+hospital	医院	hospital	1	n.	医院	/ˈhɑspɪtəl/	word-boundary	
+ward	病房	ward	1	n.	病房	/wɔrd/	word-boundary	
+clinic	诊所	clinic	1	n.	诊所；医馆	/ˈklɪnɪk/	word-boundary	
+pharmacy	药店	pharmacy	1	n.	药店；药房	/ˈfɑrməsi/	word-boundary	
+bank	银行	bank	1	n.	银行	/bæŋk/	word-boundary	ba=卡,家
+supermarket	超市	supermarket	1	n.	超市	/ˈsupərˌmɑrkɪt/	word-boundary	
+mall	商场	shopping mall	1	n.	商场；购物中心	/ˈʃɑpɪŋ mɔl/	word-boundary	
+shop	商店	store	1	n.	商店；铺子	/stɔr/	word-boundary	
+cafe	咖啡馆	cafe	1	n.	咖啡馆；咖啡店	/kæˈfeɪ/	word-boundary	
+hotel	酒店	hotel	1	n.	酒店；宾馆	/hoʊˈtel/	word-boundary	
+inn-modern	旅馆	inn	1	n.	旅馆；招待所	/ɪn/	word-boundary	
+eatery	饭店	diner	1	n.	饭店；酒家	/ˈdaɪnər/	word-boundary	
+station	车站	station	1	n.	车站；站点	/ˈsteɪʃən/	word-boundary	
+subway	地铁	subway	1	n.	地铁；轨道交通	/ˈsʌbweɪ/	word-boundary	
+airport	机场	airport	1	n.	机场；空港	/ˈerpɔrt/	word-boundary	
+train	火车	train	1	n.	火车；列车	/treɪn/	word-boundary	ba=票,站
+car	汽车	car	1	n.	汽车；轿车	/kɑr/	word-boundary	ba=站,票,窗
+truck	卡车	truck	1	n.	卡车；货车	/trʌk/	word-boundary	
+bus	公交	bus	1	n.	公交；公共汽车	/bʌs/	word-boundary	ba=车,站
+taxi	出租车	taxi	1	n.	出租车；计程车	/ˈtæksi/	word-boundary	
+bicycle	自行车	bicycle	1	n.	自行车；单车	/ˈbaɪˌsɪkəl/	word-boundary	
+vessel	船只	vessel	2	n.	船只；舟楫	/ˈvesəl/	word-boundary	
+ship	轮船	ship	1	n.	轮船；海轮	/ʃɪp/	word-boundary	
+airplane	飞机	airplane	1	n.	飞机；航班	/ˈerpleɪn/	word-boundary	ba=票
+room	房间	room	1	n.	房间；屋子	/rum/	word-boundary	
+corner	角落	corner	1	n.	角落；隅角	/ˈkɔrnər/	word-boundary	
+edge	边缘	edge	1	n.	边缘；边沿	/edʒ/	word-boundary	ba=计算
+center	中心	center	1	n.	中心；中央	/ˈsentər/	word-boundary	
+entrance	入口	entrance	1	n.	入口；门径	/ˈentrəns/	word-boundary	
+exit-door	出口	exit	1	n.	出口；去路	/ˈɛɡzɪt/	word-boundary	bb=不出,难,顺,随,脱,破,矢,借,信,满,糊,进;ba=成章,伤人,成脏,贸易,退税,额,商,量,总值,税
+surface	表面	surface	1	n.	表面；表层	/ˈsɜrfəs/	word-boundary	
+interior	内部	inside	1	n.	内部；内里	/ˌɪnˈsaɪd/	word-boundary	
+exterior	外部	outside	1	n.	外部；外头	/ˌaʊtˈsaɪd/	word-boundary	
+above-area	上方	above	1	n.	上方；上头	/əˈbʌv/	word-boundary	
+below-area	下方	below	1	n.	下方；底下	/bɪˈloʊ/	word-boundary	
+front-side	前方	ahead	1	n.	前方；前头	/əˈhed/	word-boundary	
+rear-side	后方	behind	1	n.	后方；背后	/bɪˈhaɪnd/	word-boundary	
+left-side	左侧	left side	1	n.	左侧；左边	/left saɪd/	word-boundary	
+right-side	右侧	right side	1	n.	右侧；右边	/raɪt saɪd/	word-boundary	
+opposite	对面	opposite	1	n.	对面；对过	/ˈɑpəzət/	word-boundary	
+surroundings	周围	surroundings	1	n.	周围；四周	/səˈraʊndɪŋz/	word-boundary	
+nearby	附近	nearby	1	n.	附近；近旁	/ˌnɪrˈbaɪ/	word-boundary	
+distance-far	远处	distance	1	n.	远处；远方	/ˈdɪstəns/	word-boundary	
+direction	方向	direction	1	n.	方向；方位	/dəˈrekʃən/	word-boundary	ba=盘
+distance	距离	distance	1	n.	距离；间距	/ˈdɪstəns/	word-boundary	ba=感
+space	空间	space	1	n.	空间；空域	/speɪs/	word-boundary	ba=站,设计
+position	位置	position	1	n.	位置；坐标点	/pəˈzɪʃən/	word-boundary	
+location	地点	location	1	n.	地点；处所	/loʊˈkeɪʃən/	word-boundary	
+venue	场所	venue	2	n.	场所；场地	/ˈvenju/	word-boundary	
+atmosphere	氛围	atmosphere	1	n.	氛围；情调	/ˈætməsfɪr/	word-boundary	
+scenery	景色	scenery	1	n.	景色；景致	/ˈsinəri/	word-boundary	
+landscape	风景	landscape	1	n.	风景；风光	/ˈlændskeɪp/	word-boundary	ba=区,画
+scene	画面	scene	1	n.	画面；景象	/sin/	word-boundary	ba=感
+building	建筑	building	1	n.	建筑；楼房	/ˈbɪldɪŋ/	word-boundary	ba=师,学,物
+skyscraper	高楼	high-rise	1	n.	高楼；楼厦	/ˈhaɪ raɪz/	word-boundary	
+mansion-tower	大厦	tower	1	n.	大厦；大楼	/ˈtaʊər/	word-boundary	
+villa	别墅	villa	1	n.	别墅；洋房	/ˈvɪlə/	word-boundary	
+apartment	公寓	apartment	1	n.	公寓；单元楼	/əˈpɑrtmənt/	word-boundary	
+town	小镇	town	1	n.	小镇；市镇	/taʊn/	word-boundary	
+village	村庄	village	1	n.	村庄；村落	/ˈvɪlɪdʒ/	word-boundary	
+countryside	乡村	countryside	1	n.	乡村；乡下	/ˈkʌntriˌsaɪd/	word-boundary	
+city	城市	city	1	n.	城市；都市	/ˈsɪti/	word-boundary	
+metropolis	都市	metropolis	2	n.	都市；大城	/məˈtrɑpələs/	word-boundary	
+capital	首都	capital	1	n.	首都；京城	/ˈkæpətəl/	word-boundary	
+suburb	郊区	suburb	1	n.	郊区；近郊	/ˈsʌbɜrb/	word-boundary	
+field	田野	field	1	n.	田野；原野	/fild/	word-boundary	
+farmland	农田	farmland	2	n.	农田；耕地	/ˈfɑrmlænd/	word-boundary	
+lawn	草坪	lawn	1	n.	草坪；草场	/lɔn/	word-boundary	
+tree	树木	trees	1	n.	树木；林木	/triz/	word-boundary	
+leaf	树叶	leaves	1	n.	树叶；叶片	/livz/	word-boundary	
+branch	树枝	branch	1	n.	树枝；枝丫	/bræntʃ/	word-boundary	
+root	树根	roots	1	n.	树根；根须	/ruts/	word-boundary	
+meadow	草地	meadow	1	n.	草地；青草地	/ˈmedoʊ/	word-boundary	
+flower	鲜花	flowers	1	n.	鲜花；花朵	/ˈflaʊərz/	word-boundary	
+petal	花瓣	petal	1	n.	花瓣	/ˈpetəl/	word-boundary	
+rose	玫瑰	rose	1	n.	玫瑰；蔷薇	/roʊz/	word-boundary	ba=园
+weed	野草	weeds	2	n.	野草；杂草	/widz/	word-boundary	
+bamboo	竹子	bamboo	1	n.	竹子；翠竹	/bæmˈbu/	word-boundary	
+stone	石头	stone	1	n.	石头；石块	/stoʊn/	word-boundary	
+rock	岩石	rock	1	n.	岩石；巨石	/rɑk/	word-boundary	
+sand	沙子	sand	1	n.	沙子；细沙	/sænd/	word-boundary	
+metal	金属	metal	1	n.	金属	/ˈmetəl/	word-boundary	ba=乐
+steel	钢铁	steel	1	n.	钢铁；钢材	/stil/	word-boundary	
+iron	铁块	iron	1	n.	铁块；生铁	/ˈaɪərn/	word-boundary	
+copper-coin	铜钱	copper coin	2	n.	铜钱；铜板	/ˈkɑpər kɔɪn/	word-boundary	
+gold	黄金	gold	1	n.	黄金；金条	/ɡoʊld/	word-boundary	ba=周,期,时代
+silver	白银	silver	1	n.	白银；银锭	/ˈsɪlvər/	word-boundary	
+timber	木材	wood	1	n.	木材；木料	/wʊd/	word-boundary	
+plastic	塑料	plastic	1	n.	塑料	/ˈplæstɪk/	word-boundary	ba=袋,瓶
+cardboard	纸板	cardboard	2	n.	纸板；纸壳	/ˈkɑrdbɔrd/	word-boundary	
+fabric	布料	fabric	1	n.	布料；织物	/ˈfæbrɪk/	word-boundary	
+silk	丝绸	silk	1	n.	丝绸；绸缎	/sɪlk/	word-boundary	
+leather	皮革	leather	1	n.	皮革；皮料	/ˈleðər/	word-boundary	
+fur	毛皮	fur	2	n.	毛皮；兽皮	/fɜr/	word-boundary	
+brick	砖头	brick	1	n.	砖头；砖块	/brɪk/	word-boundary	
+tile	瓦片	tile	2	n.	瓦片；屋瓦	/taɪl/	word-boundary	
+marble	大理石	marble	2	n.	大理石	/ˈmɑrbəl/	word-boundary	
+pillar	柱子	pillar	1	n.	柱子；石柱	/ˈpɪlər/	word-boundary	
+railing	栏杆	railing	1	n.	栏杆；围栏	/ˈreɪlɪŋ/	word-boundary	
+fence	篱笆	fence	2	n.	篱笆；栅栏	/fens/	word-boundary	
+step-stair	台阶	steps	1	n.	台阶；石阶	/steps/	word-boundary	
+platform	站台	platform	1	n.	站台；月台	/ˈplætfɔrm/	word-boundary	
+tunnel	隧道	tunnel	1	n.	隧道；隧洞	/ˈtʌnəl/	word-boundary	
+pond	池塘	pond	1	n.	池塘；水塘	/pɑnd/	word-boundary	
+fountain	喷泉	fountain	2	n.	喷泉；泉水	/ˈfaʊntən/	word-boundary	
+well-spring	水井	well	2	n.	水井；古井	/wel/	word-boundary	
+swamp	沼泽	swamp	2	n.	沼泽；泥潭	/swɑmp/	word-boundary	
+canyon	峡谷	canyon	2	n.	峡谷；山峡	/ˈkænjən/	word-boundary	
+slope	山坡	slope	1	n.	山坡；坡地	/sloʊp/	word-boundary	
+horizon	地平线	horizon	2	n.	地平线；天际	/həˈraɪzən/	word-boundary	
+sky-top	天空	sky	1	n.	天空；苍穹	/skaɪ/	word-boundary	
+night-sky	夜空	night sky	1	n.	夜空	/naɪt skaɪ/	word-boundary	
+dusk-glow	黄昏光	twilight	3	n.	黄昏光；暮色	/ˈtwaɪlaɪt/	word-boundary	
+dawn-light	曙光	dawn light	2	n.	曙光；微光	/dɔn laɪt/	word-boundary	
+shadow-tree	树荫	shade	1	n.	树荫；阴凉处	/ʃeɪd/	word-boundary	
+wilderness	荒野	wilderness	2	n.	荒野；旷野	/ˈwɪldərnəs/	word-boundary	
+ruin-site	废墟	ruins	2	n.	废墟；残垣	/ˈruɪnz/	word-boundary	
+cemetery	墓地	graveyard	2	n.	墓地；坟场	/ˈɡreɪvjɑrd/	word-boundary	
+temple	寺庙	temple	1	n.	寺庙；古刹	/ˈtempəl/	word-boundary	
+church	教堂	church	1	n.	教堂；礼拜堂	/tʃɜrtʃ/	word-boundary	
+museum	博物馆	museum	1	n.	博物馆	/mjuˈziəm/	word-boundary	
+theater	剧院	theater	1	n.	剧院；戏院	/ˈθiətər/	word-boundary	
+market	市场	market	1	n.	市场；集场	/ˈmɑrkɪt/	word-boundary	
+factory	工厂	factory	1	n.	工厂；车间	/ˈfæktəri/	word-boundary	
+farm	农场	farm	1	n.	农场；庄园	/fɑrm/	word-boundary	
+port	港口城市	port	2	n.	港城；口岸	/pɔrt/	word-boundary	
+border	边境	border	2	n.	边境；边界线	/ˈbɔrdər/	word-boundary	ba=线
+continent	大陆	continent	1	n.	大陆；洲陆	/ˈkɑntənənt/	word-boundary	ba=架
+earth	地球	Earth	1	n.	地球；大地	/ɜrθ/	word-boundary	ba=仪,村
+nature	大自然	nature	1	n.	大自然；自然界	/ˈneɪtʃər/	word-boundary	
+sunshine	日光	daylight	2	n.	日光；天光	/ˈdeɪlaɪt/	word-boundary	
+starlight	星光	starlight	2	n.	星光	/ˈstɑrlaɪt/	word-boundary	
+firelight	火光	firelight	1	n.	火光；灯火	/ˈfaɪərlaɪt/	word-boundary	
+thunderbolt	霹雳	thunderbolt	3	n.	霹雳；惊雷	/ˈθʌndərˌboʊlt/	word-boundary	
+wind-breeze	冷风	cold wind	1	n.	冷风；寒风	/koʊld wɪnd/	word-boundary	
+warm-wind	暖风	warm breeze	2	n.	暖风；和风	/wɔrm briz/	word-boundary	
+dust-storm	沙尘暴	sandstorm	2	n.	沙尘暴	/ˈsændstɔrm/	word-boundary	
+drought	干旱	drought	2	n.	干旱；旱灾	/draʊt/	word-boundary	
+avalanche	雪崩	avalanche	3	n.	雪崩	/ˈævəˌlæntʃ/	word-boundary	
+volcano	火山	volcano	2	n.	火山	/vɑlˈkeɪnoʊ/	word-boundary	ba=口
+glacier	冰川	glacier	2	n.	冰川；冰河	/ˈɡleɪʃər/	word-boundary	
+tide-wave	海潮	ocean tide	3	n.	海潮；浪潮	/ˈoʊʃən taɪd/	word-boundary	
+reef	礁石	reef	2	n.	礁石；暗礁	/rif/	word-boundary	
+lighthouse	灯塔	lighthouse	2	n.	灯塔	/ˈlaɪthaʊs/	word-boundary	
+wind-chime	风铃	wind chime	2	n.	风铃	/wɪnd tʃaɪm/	word-boundary	
+bird	小鸟	bird	1	n.	小鸟；飞鸟	/bɜrd/	word-boundary	
+cat	猫咪	cat	1	n.	猫咪；小猫	/kæt/	word-boundary	
+dog	小狗	dog	1	n.	小狗；猎犬	/dɔɡ/	word-boundary	
+wolf	恶狼	wolf	2	n.	恶狼；野狼	/wʊlf/	word-boundary	
+tiger	老虎	tiger	1	n.	老虎；猛虎	/ˈtaɪɡər/	word-boundary	
+snake	毒蛇	snake	2	n.	毒蛇；蛇	/sneɪk/	word-boundary	
+butterfly	蝴蝶	butterfly	1	n.	蝴蝶	/ˈbʌtərˌflaɪ/	word-boundary	ba=结,效应
+crow	乌鸦	crow	2	n.	乌鸦	/kroʊ/	word-boundary	
+eagle	雄鹰	eagle	2	n.	雄鹰；老鹰	/ˈiɡəl/	word-boundary	
+horse	马匹	horse	1	n.	马匹；骏马	/hɔrs/	word-boundary	
+fish	游鱼	fish	1	n.	游鱼；鱼群	/fɪʃ/	word-boundary	
+insect	虫子	bug	1	n.	虫子；昆虫	/bʌɡ/	word-boundary	

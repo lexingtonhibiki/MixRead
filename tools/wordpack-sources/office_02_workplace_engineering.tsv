@@ -1,0 +1,196 @@
+# MixRead office-tech supplement 02: software engineering, cloud, AI/data, product, finance & ops
+# Columns: id	source	target	level	pos	meaning	phonetic	context	args
+# Clean original compilation for workplace/technical docs (domain=technical)
+off-monolith	单体应用	monolith	4	n.	单体架构应用	/ˈmɑnəlɪθ/	word-boundary	
+off-serverless	无服务	serverless	4	n.	无服务器架构	/ˈsɜrvərləs/	word-boundary	
+off-k8s-pod	容器组	pod	4	n.	容器编排最小单元	/pɑd/	word-boundary	
+off-mesh	服务网格	service mesh	4	名词短语	服务通信网格	/ˈsɜrvɪs meʃ/	word-boundary	
+off-ingress	入口流量	ingress	4	n.	集群入口流量	/ˈɪnɡres/	word-boundary	
+off-egress	出口流量	egress	4	n.	网络出口流量	/ˈiɡres/	word-boundary	
+off-reverse-proxy	反向代理	reverse proxy	3	名词短语	反向代理服务器	/rɪˈvɜrs ˈprɑksi/	word-boundary	
+off-load-bal	负载均衡	load balancing	3	名词短语	请求负载均衡	/loʊd ˈbælənsɪŋ/	word-boundary	
+off-mutex	互斥锁	mutex	4	n.	线程互斥锁	/ˈmjuteks/	word-boundary	
+off-semaphore	信号量	semaphore	4	n.	并发同步信号量	/ˈseməfɔr/	word-boundary	
+off-coroutine	协程	coroutine	3	n.	轻量级协同例程	/ˌkoʊruˈtin/	word-boundary	
+off-sync-call	同步调用	synchronous call	3	名词短语	阻塞式同步调用	/ˈsɪŋkrənəs kɔl/	word-boundary	
+off-event-loop	事件循环	event loop	3	名词短语	异步事件循环	/ɪˈvent lup/	word-boundary	
+off-webhook	网络钩子	webhook	3	n.	事件回调接口	/ˈwebhʊk/	word-boundary	
+off-msg-broker	消息代理	message broker	3	名词短语	异步消息中间件	/ˈmesɪdʒ ˈbroʊkər/	word-boundary	
+off-pubsub	发布订阅	pub-sub	3	名词短语	发布订阅模式	/pʌb sʌb/	word-boundary	
+off-dead-letter	死信队列	dead-letter queue	4	名词短语	失败消息隔离队列	/ded ˈletər kju/	word-boundary	
+off-partition	分区	partition	3	n.	数据或磁盘分区	/pɑrˈtɪʃən/	word-boundary	
+off-quorum	法定人数	quorum	4	n.	分布式共识多数派	/ˈkwɔrəm/	word-boundary	
+off-consensus	共识算法	consensus algorithm	4	名词短语	分布式共识算法	/kənˈsensəs ˈælɡərɪðəm/	word-boundary	
+off-eventual	最终一致	eventual consistency	4	名词短语	弱一致收敛模型	/ɪˈventʃuəl kənˈsɪstənsi/	word-boundary	
+off-migration	迁移	migration	2	n.	系统或结构迁移	/maɪˈɡreɪʃən/	word-boundary	
+off-index-db	数据库索引	database index	3	名词短语	查询加速索引	/ˈdeɪtəbeɪs ˈɪndeks/	word-boundary	
+off-query-plan	执行计划	query plan	4	名词短语	SQL 查询执行计划	/ˈkwɪri plæn/	word-boundary	
+off-table-scan	全表扫描	full table scan	4	名词短语	逐行扫描整张表	/fʊl ˈteɪbəl skæn/	word-boundary	
+off-cache-hit	缓存命中	cache hit	3	名词短语	请求命中缓存	/kæʃ hɪt/	word-boundary	
+off-cache-miss	缓存穿透	cache miss	3	名词短语	缓存未命中回源	/kæʃ mɪs/	word-boundary	
+off-ttl	过期时间	time to live	3	名词短语	缓存生存时长	/taɪm tə lɪv/	word-boundary	
+off-eviction	淘汰策略	eviction policy	4	名词短语	缓存驱逐策略	/ɪˈvɪkʃən ˈpɑləsi/	word-boundary	
+off-hash-table	哈希表	hash table	3	名词短语	键值散列表	/hæʃ ˈteɪbəl/	word-boundary	
+off-heap	堆内存	heap memory	3	名词短语	动态分配堆内存	/hip ˈmeməri/	word-boundary	
+off-stack-ovf	栈溢出	stack overflow	3	名词短语	调用栈耗尽异常	/stæk ˈoʊvərfloʊ/	word-boundary	
+off-profiler	性能分析器	profiler	3	n.	耗时与内存采样器	/ˈproʊfaɪlər/	word-boundary	
+off-flamegraph	火焰图	flame graph	4	名词短语	调用栈耗时可视化	/fleɪm ɡræf/	word-boundary	
+off-tracing	链路追踪	distributed tracing	4	名词短语	跨服务调用追踪	/dɪˈstrɪbjətɪd ˈtreɪsɪŋ/	word-boundary	
+off-alerting	告警	alerting	2	n.	异常自动报警	/əˈlɜrtɪŋ/	word-boundary	
+off-oncall	值班响应	on-call	3	adj.	线上故障值班	/ɑn kɔl/	word-boundary	
+off-postmortem	复盘报告	postmortem	4	n.	事故根因复盘	/ˌpoʊstˈmɔrtəm/	word-boundary	
+off-root-cause	根因	root cause	2	名词短语	问题根本原因	/rut kɔz/	word-boundary	
+off-sla	服务协议	service level agreement	4	名词短语	可用性承诺指标	/ˈsɜrvɪs ˈlevəl əˈɡrimənt/	word-boundary	
+off-uptime	可用时长	uptime	3	n.	系统连续运行时长	/ˈʌptaɪm/	word-boundary	
+off-downtime	停机时间	downtime	2	n.	服务中断时长	/ˈdaʊntaɪm/	word-boundary	
+off-canary	灰度发布	canary release	4	名词短语	小流量试运行发布	/kəˈneri rɪˈlis/	word-boundary	
+off-bluegreen	蓝绿部署	blue-green deployment	4	名词短语	双环境无缝切换	/blu ɡrin dɪˈplɔɪmənt/	word-boundary	
+off-feature-flg	功能开关	feature flag	3	名词短语	运行时特性开关	/ˈfitʃər flæɡ/	word-boundary	
+off-artifact	构建产物	build artifact	3	名词短语	编译打包输出物	/bɪld ˈɑrtəfækt/	word-boundary	
+off-pipeline	流水线	pipeline	2	n.	自动化交付管线	/ˈpaɪplaɪn/	word-boundary	
+off-webhook-trig	自动触发	trigger	2	v.	按条件自动触发	/ˈtrɪɡər/	word-boundary	
+off-linter	代码检查	linter	3	n.	静态规范检查器	/ˈlɪntər/	word-boundary	
+off-tech-debt	技术债	technical debt	3	名词短语	延后修复的工程成本	/ˈteknɪkəl det/	word-boundary	
+off-code-review	代码评审	code review	2	名词短语	同行代码走查	/koʊd rɪˈvju/	word-boundary	
+off-unit-test	单元测试	unit test	2	名词短语	函数级自动化测试	/ˈjunɪt test/	word-boundary	
+off-e2e-test	端到端测试	end-to-end test	3	名词短语	全链路集成验证	/end tə end test/	word-boundary	
+off-smoke-test	冒烟测试	smoke test	3	名词短语	主流程快速校验	/smoʊk test/	word-boundary	
+off-mock-obj	模拟对象	mock	3	n.	测试替身桩对象	/mɑk/	word-boundary	
+off-flaky	不稳定用例	flaky test	4	名词短语	偶发失败测试	/ˈfleɪki test/	word-boundary	
+off-changelog	更新日志	changelog	2	n.	版本变更记录	/ˈtʃeɪndʒlɔɡ/	word-boundary	
+off-deprecation	弃用	deprecation	4	n.	标记接口即将移除	/ˌdeprəˈkeɪʃən/	word-boundary	
+off-backward-cm	向后兼容	backward compatible	3	adj.	兼容旧版本调用	/ˈbækwərd kəmˈpætəbəl/	word-boundary	
+off-breaking-chg	破坏性变更	breaking change	3	名词短语	不兼容旧版的改动	/ˈbreɪkɪŋ tʃeɪndʒ/	word-boundary	
+off-sdk	开发包	software kit	3	名词短语	软件开发工具包	/ˈsɔftwer kɪt/	word-boundary	
+off-container	容器	container	2	n.	应用隔离运行容器	/kənˈteɪnər/	word-boundary	
+off-image-reg	镜像仓库	container registry	4	名词短语	容器镜像托管库	/kənˈteɪnər ˈredʒɪstri/	word-boundary	
+off-daemon	守护进程	daemon	4	n.	后台常驻服务进程	/ˈdimən/	word-boundary	
+off-cron	定时任务	cron job	3	名词短语	周期调度任务	/krɑn dʒɑb/	word-boundary	
+off-zero-trust	零信任	zero trust	4	名词短语	默认不信任安全架构	/ˈzɪroʊ trʌst/	word-boundary	
+off-oauth	授权协议	OAuth	4	n.	开放授权标准	/ˈoʊɔθ/	word-boundary	
+off-rbac	权限控制	access control	3	名词短语	角色访问控制	/ˈækses kənˈtroʊl/	word-boundary	
+off-least-priv	最小权限	least privilege	4	名词短语	按需最小授权原则	/list ˈprɪvəlɪdʒ/	word-boundary	
+off-audit-log	审计日志	audit log	3	名词短语	合规操作留痕日志	/ˈɔdɪt lɔɡ/	word-boundary	
+off-pentest	渗透测试	penetration test	4	名词短语	模拟攻击安全评估	/ˌpenəˈtreɪʃən test/	word-boundary	
+off-patch	补丁	patch	2	n.	软件修复补丁	/pætʃ/	word-boundary	
+off-cipher	密码算法	cipher	4	n.	加密算法体	/ˈsaɪfər/	word-boundary	
+off-keypair	密钥对	key pair	3	名词短语	公私非对称密钥	/ki per/	word-boundary	
+off-cert	数字证书	certificate	3	n.	身份校验公钥证书	/sərˈtɪfɪkət/	word-boundary	
+off-signature	数字签名	digital signature	3	名词短语	防篡改密码签名	/ˈdɪdʒɪtəl ˈsɪɡnətʃər/	word-boundary	
+off-phishing	钓鱼攻击	phishing	3	n.	伪造站点窃密攻击	/ˈfɪʃɪŋ/	word-boundary	
+off-malware	恶意软件	malware	3	n.	病毒与木马统称	/ˈmælwer/	word-boundary	
+off-ransomware	勒索软件	ransomware	4	n.	加密文件勒索程序	/ˈrænsəmwer/	word-boundary	
+off-ddos	拒绝服务	denial of service	4	名词短语	流量耗尽攻击	/dɪˈnaɪəl əv ˈsɜrvɪs/	word-boundary	
+off-dataset	数据集	dataset	2	n.	训练或分析数据集合	/ˈdeɪtəset/	word-boundary	
+off-feature-eng	特征工程	feature engineering	4	名词短语	模型输入特征设计	/ˈfitʃər ˌendʒəˈnɪrɪŋ/	word-boundary	
+off-embedding	向量嵌入	embedding	4	n.	语义高维向量表示	/ɪmˈbedɪŋ/	word-boundary	
+off-tokenizer	分词器	tokenizer	4	n.	文本切分编码器	/ˈtoʊkənaɪzər/	word-boundary	
+off-inference	推理	inference	3	n.	模型线上预测推理	/ˈɪnfərəns/	word-boundary	
+off-pretrain	预训练	pretraining	4	n.	大规模自监督训练	/priˈtreɪnɪŋ/	word-boundary	
+off-overfit	过拟合	overfitting	4	n.	训练好但泛化差	/ˌoʊvərˈfɪtɪŋ/	word-boundary	
+off-underfit	欠拟合	underfitting	4	n.	模型容量不足	/ˌʌndərˈfɪtɪŋ/	word-boundary	
+off-gradient	梯度	gradient	3	n.	目标函数导数方向	/ˈɡreɪdiənt/	word-boundary	
+off-epoch	训练轮次	epoch	4	n.	全量数据遍历一轮	/ˈepək/	word-boundary	
+off-hyperparam	超参数	hyperparameter	4	n.	人工配置训练参数	/ˌhaɪpərpəˈræmɪtər/	word-boundary	
+off-precision	精确率	precision	3	n.	预测正例准确比例	/prɪˈsɪʒən/	word-boundary	
+off-recall	召回率	recall	3	n.	真实正例检出比例	/ˈrikɔl/	word-boundary	
+off-hallucinate	模型幻觉	hallucination	4	n.	AI 编造不实内容	/həˌlusəˈneɪʃən/	word-boundary	
+off-prompt	提示词	prompt	2	n.	模型输入指令文本	/prɑmpt/	word-boundary	
+off-quantize	量化	quantization	4	n.	低比特压缩加速	/ˌkwɑntəˈzeɪʃən/	word-boundary	
+off-warehouse-d	数据仓库	data warehouse	3	名词短语	分析型中央数仓	/ˈdeɪtə ˈwerhaʊs/	word-boundary	
+off-data-lake	数据湖	data lake	3	名词短语	原始异构数据池	/ˈdeɪtə leɪk/	word-boundary	
+off-streaming	流式计算	stream processing	4	名词短语	实时数据流处理	/strim ˈprɑsesɪŋ/	word-boundary	
+off-batch-proc	批处理	batch processing	3	名词短语	定时批量作业处理	/bætʃ ˈprɑsesɪŋ/	word-boundary	
+off-backlog	需求池	backlog	2	n.	待排期任务列表	/ˈbæklɔɡ/	word-boundary	
+off-sprint	迭代周期	sprint	2	n.	敏捷短期开发周期	/sprɪnt/	word-boundary	
+off-stakeholder	干系人	stakeholder	3	n.	项目利益相关方	/ˈsteɪkˌhoʊldər/	word-boundary	
+off-okrs	关键结果	key result	2	名词短语	目标量化验收项	/ki rɪˈzʌlt/	word-boundary	
+off-kpi	绩效指标	performance indicator	3	名词短语	核心考核指标	/pərˈfɔrməns ˈɪndəˌkeɪtər/	word-boundary	
+off-wireframe	线框图	wireframe	3	n.	低保真界面草图	/ˈwaɪərfreɪm/	word-boundary	
+off-prototype	原型	prototype	2	n.	可交互产品样机	/ˈproʊtətaɪp/	word-boundary	
+off-accessib	无障碍	accessibility	3	n.	残障人士适配能力	/əkˌsesəˈbɪləti/	word-boundary	
+off-onboarding	新手引导	onboarding	3	n.	新用户启用流程	/ˈɑnbɔrdɪŋ/	word-boundary	
+off-funnel	转化漏斗	funnel	3	n.	阶段转化分析模型	/ˈfʌnəl/	word-boundary	
+off-cohort	群组分析	cohort analysis	4	名词短语	同批次用户跟踪	/ˈkoʊhɔrt əˈnæləsɪs/	word-boundary	
+off-ab-test	对照实验	split testing	3	名词短语	AB 分流验证实验	/splɪt ˈtestɪŋ/	word-boundary	
+off-persona	用户画像	user persona	3	名词短语	典型目标用户模型	/ˈjuzər pərˈsoʊnə/	word-boundary	
+off-scope-creep	范围蔓延	scope creep	3	名词短语	需求无序膨胀	/skoʊp krip/	word-boundary	
+off-blocker	阻塞项	blocker	2	n.	阻碍推进的问题	/ˈblɑkər/	word-boundary	
+off-workarnd	临时方案	workaround	3	n.	绕过问题的权宜法	/ˈwɜrkəraʊnd/	word-boundary	
+off-escalate	升级上报	escalate	3	v.	向更高层请求决策	/ˈeskəleɪt/	word-boundary	
+off-signoff	签字确认	sign-off	3	n.	正式验收批准	/saɪn ɔf/	word-boundary	
+off-minutes	会议纪要	meeting minutes	2	名词短语	会议决议记录	/ˈmitɪŋ ˈmɪnɪts/	word-boundary	
+off-action-item	待办事项	action item	2	名词短语	会议落实任务	/ˈækʃən ˈaɪtəm/	word-boundary	
+off-retro	复盘会	retrospective	3	n.	迭代总结改进会	/ˌretrəˈspektɪv/	word-boundary	
+off-standup	站会	daily standup	2	名词短语	每日简短进度会	/ˈdeɪli ˈstændʌp/	word-boundary	
+off-procurement	采购	procurement	3	n.	物资与服务采购	/prəˈkjʊrmənt/	word-boundary	
+off-vendor	供应商	vendor	2	n.	外部服务供应方	/ˈvendər/	word-boundary	
+off-quote-biz	报价单	quotation	3	n.	正式价格明细单	/kwoʊˈteɪʃən/	word-boundary	
+off-reimburse	报销	reimbursement	3	n.	垫付费用核销	/ˌriɪmˈbɜrsmənt/	word-boundary	
+off-cashflow	现金流	cash flow	2	名词短语	资金流入流出	/kæʃ floʊ/	word-boundary	
+off-revenue	营收	revenue	2	n.	业务总营业收入	/ˈrevənu/	word-boundary	
+off-margin	毛利率	profit margin	3	名词短语	利润占营收比例	/ˈprɑfɪt ˈmɑrdʒən/	word-boundary	
+off-burn-rate	烧钱速率	burn rate	4	名词短语	月度资金消耗率	/bɜrn reɪt/	word-boundary	
+off-runway	资金跑道	runway	3	n.	现金可维持月数	/ˈrʌnweɪ/	word-boundary	
+off-equity	股权	equity	3	n.	公司所有者权益	/ˈekwəti/	word-boundary	
+off-valuation	估值	valuation	3	n.	企业市场价值估算	/ˌvæljuˈeɪʃən/	word-boundary	
+off-dividend	股息	dividend	3	n.	股东利润分配	/ˈdɪvɪdend/	word-boundary	
+off-balance-sht	资产负债表	balance sheet	3	名词短语	财务状况主表	/ˈbæləns ʃit/	word-boundary	
+off-nda	保密协议	nondisclosure	3	n.	商业秘密保护合同	/ˌnɑndɪsˈkloʊʒər/	word-boundary	
+off-ip-rights	知识产权	intellectual property	3	名词短语	专利与著作权利	/ˌɪntəˈlektʃuəl ˈprɑpərti/	word-boundary	
+off-licensing	许可授权	licensing	3	n.	软件或内容授权	/ˈlaɪsənsɪŋ/	word-boundary	
+off-headcount	编制	headcount	3	n.	团队人员名额	/ˈhedkaʊnt/	word-boundary	
+off-probation	试用期	probation	3	n.	入职考察期限	/proʊˈbeɪʃən/	word-boundary	
+off-severance	离职补偿	severance	4	n.	解除合同补偿金	/ˈsevərəns/	word-boundary	
+off-payroll	薪资发放	payroll	3	n.	员工工资结算表	/ˈpeɪroʊl/	word-boundary	
+off-supply-chn	供应链	supply chain	2	名词短语	上下游供货网络	/səˈplaɪ tʃeɪn/	word-boundary	
+off-sku	存货单位	stock unit	3	名词短语	最小商品品类单元	/stɑk ˈjunɪt/	word-boundary	
+off-lead-time	交付周期	lead time	3	名词短语	下单到收货时长	/lid taɪm/	word-boundary	
+off-bandwidth	带宽	bandwidth	2	n.	网络传输容量	/ˈbændwɪdθ/	word-boundary	
+off-resilience	弹性容错	resilience	4	n.	故障自愈韧性	/rɪˈzɪljəns/	word-boundary	
+off-maintain	可维护性	maintainability	4	n.	代码易于修改程度	/meɪnˌteɪnəˈbɪləti/	word-boundary	
+off-abstraction	抽象层	abstraction	3	n.	隔离细节的封装层	/æbˈstrækʃən/	word-boundary	
+off-inheritance	继承	inheritance	3	n.	类层次属性复用	/ɪnˈherɪtəns/	word-boundary	
+off-coupling	耦合度	coupling	4	n.	模块间依赖紧密度	/ˈkʌplɪŋ/	word-boundary	
+off-cohesion	内聚性	cohesion	4	n.	模块内部职责聚焦	/koʊˈhiʒən/	word-boundary	
+off-binary	二进制	binary	2	n.	零一机器编码格式	/ˈbaɪnəri/	word-boundary	
+off-runtime	运行时	runtime	3	n.	程序执行期环境	/ˈrʌntaɪm/	word-boundary	
+off-bytecode	字节码	bytecode	3	n.	虚拟机中间指令	/ˈbaɪtkoʊd/	word-boundary	
+off-linker	链接器	linker	4	n.	目标文件组装工具	/ˈlɪŋkər/	word-boundary	
+off-firmware	固件	firmware	3	n.	硬件底层嵌入式程序	/ˈfɜrmwer/	word-boundary	
+off-driver	驱动程序	device driver	3	名词短语	硬件通信软件层	/dɪˈvaɪs ˈdraɪvər/	word-boundary	
+off-kernel	内核	kernel	3	n.	操作系统核心层	/ˈkɜrnəl/	word-boundary	
+off-syscall	系统调用	system call	3	名词短语	用户态进内核接口	/ˈsɪstəm kɔl/	word-boundary	
+off-filesystem	文件系统	file system	2	名词短语	磁盘文件组织层	/faɪl ˈsɪstəm/	word-boundary	
+off-socket	套接字	socket	3	n.	网络通信端点	/ˈsɑkɪt/	word-boundary	
+off-packet	数据包	data packet	3	名词短语	网络传输分片单元	/ˈdeɪtə ˈpækɪt/	word-boundary	
+off-handshake	握手	handshake	3	n.	建立连接协商过程	/ˈhændʃeɪk/	word-boundary	
+off-tenant	多租户	multi-tenant	4	adj.	共享实例逻辑隔离	/ˌmʌltiˈtenənt/	word-boundary	
+off-billing	计费	billing	2	n.	用量核算与账单	/ˈbɪlɪŋ/	word-boundary	
+off-metering	计量	metering	3	n.	资源消耗统计	/ˈmitərɪŋ/	word-boundary	
+off-throttling	节流	throttling	4	n.	主动降速保护	/ˈθrɑtlɪŋ/	word-boundary	
+off-provisioning	资源开通	provisioning	4	n.	自动化环境创建	/prəˈvɪʒənɪŋ/	word-boundary	
+off-cluster	集群节点	cluster node	3	名词短语	计算集群工作节点	/ˈklʌstər noʊd/	word-boundary	
+off-scheduler	调度器	scheduler	3	n.	任务编排调度组件	/ˈskedʒulər/	word-boundary	
+off-watchdog	看门狗	watchdog	4	n.	异常自动重启监控	/ˈwɑtʃdɔɡ/	word-boundary	
+off-heartbeat	心跳包	heartbeat	3	n.	节点存活探测信号	/ˈhɑrtbit/	word-boundary	
+off-backoff	退避策略	backoff strategy	4	名词短语	失败重试间隔递增	/ˈbækɔf ˈstrætədʒi/	word-boundary	
+off-retry	重试机制	retry mechanism	3	名词短语	瞬态故障自动重发	/riˈtraɪ ˈmekənɪzəm/	word-boundary	
+off-checkpoint	检查点	checkpoint	3	n.	任务断点续传标记	/ˈtʃekpɔɪnt/	word-boundary	
+off-compaction	日志压缩	compaction	4	n.	合并清理过期存储	/kəmˈpækʃən/	word-boundary	
+off-wal	预写日志	write-ahead log	4	名词短语	崩溃恢复顺序日志	/raɪt əˈhed lɔɡ/	word-boundary	
+off-bloom	布隆过滤器	bloom filter	4	名词短语	概率型快速判重结构	/blum ˈfɪltər/	word-boundary	
+off-trie	前缀树	prefix tree	4	名词短语	字符串公共前缀索引	/ˈprifiks tri/	word-boundary	
+off-ring-buf	环形缓冲	ring buffer	4	名词短语	定长循环读写队列	/rɪŋ ˈbʌfər/	word-boundary	
+off-zero-copy	零拷贝	zero-copy	4	adj.	避免内核用户态复制	/ˈzɪroʊ ˈkɑpi/	word-boundary	
+off-simd	向量指令	vector instruction	4	名词短语	单指令多数据并行	/ˈvektər ɪnˈstrʌkʃən/	word-boundary	
+off-branch-pr	分支预测	branch prediction	4	名词短语	流水线跳转预判	/bræntʃ prɪˈdɪkʃən/	word-boundary	
+off-throughput-l	并发量	concurrency	3	n.	同时处理请求数	/kənˈkɜrənsi/	word-boundary	
+off-p99	尾延迟	tail latency	4	名词短语	高分位慢请求耗时	/teɪl ˈleɪtənsi/	word-boundary	
+off-cold-start	冷启动	cold start	3	名词短语	首次加载初始化耗时	/koʊld stɑrt/	word-boundary	
+off-warm-up	预热	warm-up	3	n.	提前加载缓冲预热	/ˈwɔrm ʌp/	word-boundary	
+off-dry-run	试运行	dry run	3	名词短语	不改数据的演练执行	/draɪ rʌn/	word-boundary	
+off-playbk	应急预案	contingency plan	3	名词短语	故障处置备用方案	/kənˈtɪndʒənsi plæn/	word-boundary	
+off-escrow	托管账户	escrow	4	n.	第三方资金担保托管	/ˈeskroʊ/	word-boundary	
+off-retainer	顾问费	retainer	4	n.	长期服务预付费用	/rɪˈteɪnər/	word-boundary	
+off-synergy	协同效应	synergy	3	n.	多方合作增值效益	/ˈsɪnərdʒi/	word-boundary	

@@ -1,0 +1,81 @@
+package io.mixread.app.data.db
+
+import io.mixread.source.model.BookSource
+import io.mixread.source.model.BookSourceJsonCodec
+
+/**
+ * Lossless 33-field mapper between Room [BookSourceEntity] and `:core-source` [BookSource].
+ * Preserves nullable `enabledCookieJar` and raw `homepageModules` verbatim.
+ */
+fun BookSourceEntity.toModel(): BookSource = BookSource(
+    bookSourceUrl = bookSourceUrl,
+    bookSourceName = bookSourceName,
+    bookSourceGroup = bookSourceGroup,
+    bookSourceType = bookSourceType,
+    bookUrlPattern = bookUrlPattern,
+    customOrder = customOrder,
+    enabled = enabled,
+    enabledExplore = enabledExplore,
+    jsLib = jsLib,
+    enabledCookieJar = enabledCookieJar,
+    concurrentRate = concurrentRate,
+    header = header,
+    loginUrl = loginUrl,
+    loginUi = loginUi,
+    loginCheckJs = loginCheckJs,
+    coverDecodeJs = coverDecodeJs,
+    bookSourceComment = bookSourceComment,
+    variableComment = variableComment,
+    lastUpdateTime = lastUpdateTime,
+    respondTime = respondTime,
+    weight = weight,
+    exploreUrl = exploreUrl,
+    exploreScreen = exploreScreen,
+    ruleExplore = BookSourceJsonCodec.decodeExploreRule(ruleExplore),
+    searchUrl = searchUrl,
+    ruleSearch = BookSourceJsonCodec.decodeSearchRule(ruleSearch),
+    ruleBookInfo = BookSourceJsonCodec.decodeBookInfoRule(ruleBookInfo),
+    ruleToc = BookSourceJsonCodec.decodeTocRule(ruleToc),
+    ruleContent = BookSourceJsonCodec.decodeContentRule(ruleContent),
+    // Per board #88: ruleReview is normalized to null.
+    ruleReview = null,
+    eventListener = eventListener,
+    customButton = customButton,
+    homepageModules = homepageModules,
+)
+
+fun BookSource.toEntity(): BookSourceEntity = BookSourceEntity(
+    bookSourceUrl = bookSourceUrl,
+    bookSourceName = bookSourceName,
+    bookSourceGroup = bookSourceGroup,
+    bookSourceType = bookSourceType,
+    bookUrlPattern = bookUrlPattern,
+    customOrder = customOrder,
+    enabled = enabled,
+    enabledExplore = enabledExplore,
+    jsLib = jsLib,
+    enabledCookieJar = enabledCookieJar,
+    concurrentRate = concurrentRate,
+    header = header,
+    loginUrl = loginUrl,
+    loginUi = loginUi,
+    loginCheckJs = loginCheckJs,
+    coverDecodeJs = coverDecodeJs,
+    bookSourceComment = bookSourceComment,
+    variableComment = variableComment,
+    lastUpdateTime = lastUpdateTime,
+    respondTime = respondTime,
+    weight = weight,
+    exploreUrl = exploreUrl,
+    exploreScreen = exploreScreen,
+    ruleExplore = ruleExplore?.let(BookSourceJsonCodec::encodeExploreRule),
+    searchUrl = searchUrl,
+    ruleSearch = ruleSearch?.let(BookSourceJsonCodec::encodeSearchRule),
+    ruleBookInfo = ruleBookInfo?.let(BookSourceJsonCodec::encodeBookInfoRule),
+    ruleToc = ruleToc?.let(BookSourceJsonCodec::encodeTocRule),
+    ruleContent = ruleContent?.let(BookSourceJsonCodec::encodeContentRule),
+    ruleReview = null,
+    eventListener = eventListener,
+    customButton = customButton,
+    homepageModules = homepageModules,
+)

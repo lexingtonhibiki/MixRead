@@ -1,0 +1,974 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "exam-practice",
+    "version": 1,
+    "sourceLanguage": "zh",
+    "targetLanguage": "en",
+    "domain": "general",
+    "entries": [
+      {
+        "id": "opportunity",
+        "source": "机会",
+        "target": "opportunity",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "机会",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˌɑpərˈtunəti/"
+      },
+      {
+        "id": "challenge",
+        "source": "挑战",
+        "target": "challenge",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "挑战",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈtʃælɪndʒ/"
+      },
+      {
+        "id": "experience",
+        "source": "经验",
+        "target": "experience",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "经验",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ɪkˈspɪriəns/"
+      },
+      {
+        "id": "knowledge",
+        "source": "知识",
+        "target": "knowledge",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "知识",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈnɑlɪdʒ/"
+      },
+      {
+        "id": "progress",
+        "source": "进步",
+        "target": "progress",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "进步",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈprɑɡres/"
+      },
+      {
+        "id": "confidence",
+        "source": "信心",
+        "target": "confidence",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "信心",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈkɑnfɪdəns/"
+      },
+      {
+        "id": "courage",
+        "source": "勇气",
+        "target": "courage",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "勇气",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈkɜrɪdʒ/"
+      },
+      {
+        "id": "patience",
+        "source": "耐心",
+        "target": "patience",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "耐心",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈpeɪʃəns/"
+      },
+      {
+        "id": "responsibility",
+        "source": "责任",
+        "target": "responsibility",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "责任",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/rɪˌspɑnsəˈbɪləti/"
+      },
+      {
+        "id": "ability",
+        "source": "能力",
+        "target": "ability",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "能力",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/əˈbɪləti/"
+      },
+      {
+        "id": "advantage",
+        "source": "优势",
+        "target": "advantage",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "优势",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ədˈvæntɪdʒ/"
+      },
+      {
+        "id": "disadvantage",
+        "source": "劣势",
+        "target": "disadvantage",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "劣势",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˌdɪsədˈvæntɪdʒ/"
+      },
+      {
+        "id": "attitude",
+        "source": "态度",
+        "target": "attitude",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "态度",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈætɪtud/"
+      },
+      {
+        "id": "choice",
+        "source": "选择",
+        "target": "choice",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "选择",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/tʃɔɪs/"
+      },
+      {
+        "id": "decision",
+        "source": "决定",
+        "target": "decision",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "决定",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/dɪˈsɪʒən/"
+      },
+      {
+        "id": "suggestion",
+        "source": "建议",
+        "target": "suggestion",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "建议",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/səɡˈdʒestʃən/"
+      },
+      {
+        "id": "solution",
+        "source": "解决办法",
+        "target": "solution",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "解决办法",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/səˈluʃən/"
+      },
+      {
+        "id": "reason",
+        "source": "原因",
+        "target": "reason",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "原因",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈrizən/"
+      },
+      {
+        "id": "result",
+        "source": "结果",
+        "target": "result",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "结果",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/rɪˈzʌlt/"
+      },
+      {
+        "id": "purpose",
+        "source": "目的",
+        "target": "purpose",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "目的",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈpɜrpəs/"
+      },
+      {
+        "id": "method",
+        "source": "方法",
+        "target": "method",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "方法",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈmeθəd/"
+      },
+      {
+        "id": "effort",
+        "source": "努力",
+        "target": "effort",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "努力",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈefərt/"
+      },
+      {
+        "id": "support",
+        "source": "支持",
+        "target": "support",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "支持",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/səˈpɔrt/"
+      },
+      {
+        "id": "trust",
+        "source": "信任",
+        "target": "trust",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "信任",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/trʌst/"
+      },
+      {
+        "id": "respect",
+        "source": "尊重",
+        "target": "respect",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "尊重",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/rɪˈspekt/"
+      },
+      {
+        "id": "freedom",
+        "source": "自由",
+        "target": "freedom",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "自由",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈfridəm/"
+      },
+      {
+        "id": "pressure",
+        "source": "压力",
+        "target": "pressure",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "压力",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈpreʃər/"
+      },
+      {
+        "id": "influence",
+        "source": "影响",
+        "target": "influence",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "影响",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/ˈɪnfluəns/"
+      },
+      {
+        "id": "relationship",
+        "source": "关系",
+        "target": "relationship",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "关系",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/rɪˈleɪʃənʃɪp/"
+      },
+      {
+        "id": "community",
+        "source": "社区",
+        "target": "community",
+        "level": 2,
+        "partOfSpeech": "n.",
+        "meaning": "社区",
+        "context": "anchored",
+        "before": [
+          "她的",
+          "他的",
+          "他们的",
+          "自己的",
+          "这份",
+          "这种",
+          "这样的"
+        ],
+        "after": [
+          "。",
+          "，",
+          "；",
+          "！",
+          "？",
+          "、"
+        ],
+        "phonetic": "/kəˈmjunəti/"
+      },
+      {
+        "id": "a-decision",
+        "source": "一个决定",
+        "target": "a decision",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一个决定",
+        "context": "anchored",
+        "before": [
+          "做出",
+          "作出",
+          "做了"
+        ],
+        "after": [
+          "，",
+          "。"
+        ],
+        "phonetic": "/ə dɪˈsɪʒən/"
+      },
+      {
+        "id": "a-choice",
+        "source": "一个选择",
+        "target": "a choice",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一个选择",
+        "context": "anchored",
+        "before": [
+          "做出",
+          "作出",
+          "做了"
+        ],
+        "after": [
+          "，",
+          "。"
+        ],
+        "phonetic": "/ə tʃɔɪs/"
+      },
+      {
+        "id": "a-mistake",
+        "source": "一个错误",
+        "target": "a mistake",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一个错误",
+        "context": "anchored",
+        "before": [
+          "犯了",
+          "发现了",
+          "承认了"
+        ],
+        "after": [
+          "，",
+          "。"
+        ],
+        "phonetic": "/ə mɪˈsteɪk/"
+      },
+      {
+        "id": "a-reason",
+        "source": "一个原因",
+        "target": "a reason",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一个原因",
+        "context": "anchored",
+        "before": [
+          "找到了",
+          "发现了",
+          "给出"
+        ],
+        "after": [
+          "，",
+          "。"
+        ],
+        "phonetic": "/ə ˈrizən/"
+      },
+      {
+        "id": "a-solution",
+        "source": "一个解决办法",
+        "target": "a solution",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一个解决办法",
+        "context": "anchored",
+        "before": [
+          "找到了",
+          "想出了",
+          "提出了"
+        ],
+        "after": [
+          "，",
+          "。"
+        ],
+        "phonetic": "/ə səˈluʃən/"
+      },
+      {
+        "id": "a-question",
+        "source": "一个问题",
+        "target": "a question",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一个问题",
+        "context": "anchored",
+        "before": [
+          "提出了",
+          "问了",
+          "回答了"
+        ],
+        "after": [
+          "，",
+          "。"
+        ],
+        "phonetic": "/ə ˈkwestʃən/"
+      },
+      {
+        "id": "a-plan",
+        "source": "一个计划",
+        "target": "a plan",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一个计划",
+        "context": "anchored",
+        "before": [
+          "制定了",
+          "提出了",
+          "想出了"
+        ],
+        "after": [
+          "，",
+          "。"
+        ],
+        "phonetic": "/ə plæn/"
+      },
+      {
+        "id": "a-promise",
+        "source": "一个承诺",
+        "target": "a promise",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一个承诺",
+        "context": "anchored",
+        "before": [
+          "做出",
+          "作出",
+          "许下了"
+        ],
+        "after": [
+          "，",
+          "。"
+        ],
+        "phonetic": "/ə ˈprɑmɪs/"
+      }
+    ]
+  }
+]

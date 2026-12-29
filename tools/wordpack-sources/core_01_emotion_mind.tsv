@@ -1,0 +1,296 @@
+# Emotions, moods, personality, and mental states (~235 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+happy	高兴	happy	1	adj.	高兴；开心	/ˈhæpi/	word-boundary	bb=不|ba=度
+joyful	快乐	joy	1	n.	快乐；喜悦	/dʒɔɪ/	word-boundary	bb=不
+cheerful	开心	cheerful	1	adj.	开心的；快活的	/ˈtʃɪrfəl/	word-boundary	bb=不
+happiness	幸福	happiness	1	n.	幸福	/ˈhæpɪnəs/	word-boundary	ba=指数,感
+angry	生气	angry	1	adj.	生气；发怒	/ˈæŋɡri/	word-boundary	bb=不|ba=了
+rage	愤怒	anger	1	n.	愤怒；怒火	/ˈæŋɡər/	word-boundary	
+fury	狂怒	fury	3	n.	狂怒；暴怒	/ˈfjʊri/	word-boundary	
+fear	恐惧	fear	1	n.	恐惧；害怕	/fɪr/	word-boundary	ba=症
+afraid	害怕	afraid	1	adj.	害怕；畏惧	/əˈfreɪd/	word-boundary	bb=不,别
+scared	惊恐	panic	2	n.	惊恐；慌张	/ˈpænɪk/	word-boundary	
+terrified	骇然	terrified	3	adj.	极其惊恐的	/ˈterɪfaɪd/	word-boundary	
+sadness	悲伤	sorrow	2	n.	悲伤；哀愁	/ˈsɑroʊ/	word-boundary	
+grief	悲痛	grief	3	n.	悲痛；深切悲伤	/ɡrif/	word-boundary	
+upset	难过	upset	1	adj.	难过；心烦	/ʌpˈset/	word-boundary	bb=不,别
+calm-mood	平静	calm	1	adj.	平静的	/kɑm/	word-boundary	bb=不|ba=湖,海,洋
+composed	冷静	composed	2	adj.	冷静；沉着	/kəmˈpoʊzd/	word-boundary	bb=不
+nervous	紧张	nervous	1	adj.	紧张的	/ˈnɜrvəs/	word-boundary	bb=不,别
+anxious	焦虑	anxious	2	adj.	焦虑的	/ˈæŋkʃəs/	word-boundary	
+worried	担心	worry	1	v.	担心；担忧	/ˈwɜri/	word-boundary	bb=不,别|ba=事
+concern	担忧	concern	2	n.	担忧；关切	/kənˈsɜrn/	word-boundary	
+disappointed	失望	disappointed	1	adj.	失望的	/ˌdɪsəˈpɔɪntɪd/	word-boundary	bb=不
+despair	绝望	despair	2	n.	绝望	/dɪˈsper/	word-boundary	
+excited	兴奋	excited	1	adj.	兴奋的	/ɪkˈsaɪtɪd/	word-boundary	bb=不
+thrilled	激动	thrilled	2	adj.	激动的	/θrɪld/	word-boundary	bb=不
+surprised	惊讶	surprised	1	adj.	惊讶的	/sərˈpraɪzd/	word-boundary	bb=不
+shocked	震惊	shocked	2	adj.	震惊的	/ʃɑkt/	word-boundary	
+astonished	惊愕	astonished	3	adj.	惊愕的	/əˈstɑnɪʃt/	word-boundary	
+doubt	怀疑	doubt	1	v.	怀疑；质疑	/daʊt/	word-boundary	bb=无,毫,不|ba=论
+suspicion	猜疑	suspicion	3	n.	猜疑；怀疑	/səˈspɪʃən/	word-boundary	
+hesitate	犹豫	hesitate	2	v.	犹豫；迟疑	/ˈhezɪteɪt/	word-boundary	bb=不,别
+regret	后悔	regret	1	v.	后悔；懊悔	/rɪˈɡret/	word-boundary	bb=不,绝
+guilt	愧疚	guilt	2	n.	愧疚；内疚	/ɡɪlt/	word-boundary	
+remorse	懊恼	remorse	3	n.	懊恼；悔恨	/rɪˈmɔrs/	word-boundary	
+jealous	嫉妒	jealous	2	adj.	嫉妒的	/ˈdʒeləs/	word-boundary	bb=不
+envy	羡慕	envy	2	v.	羡慕	/ˈenvi/	word-boundary	bb=不
+lonely	孤独	lonely	1	adj.	孤独的	/ˈloʊnli/	word-boundary	
+solitude	寂寞	loneliness	2	n.	寂寞；孤单	/ˈloʊnlinəs/	word-boundary	
+gentle	温柔	gentle	1	adj.	温柔的；柔和的	/ˈdʒentəl/	word-boundary	
+kind	善良	kind	1	adj.	善良的；好心的	/kaɪnd/	word-boundary	bb=不
+brave	勇敢	brave	1	adj.	勇敢的	/breɪv/	word-boundary	bb=不
+selfish	自私	selfish	2	adj.	自私的	/ˈselfɪʃ/	word-boundary	bb=不
+proud	骄傲	proud	1	adj.	骄傲的；自豪的	/praʊd/	word-boundary	bb=不
+humble	谦虚	humble	2	adj.	谦虚的；谦逊的	/ˈhʌmbəl/	word-boundary	bb=不
+clever	聪明	clever	1	adj.	聪明的	/ˈklevər/	word-boundary	bb=不
+foolish	愚蠢	foolish	2	adj.	愚蠢的	/ˈfulɪʃ/	word-boundary	bb=不
+loyal	忠诚	loyal	2	adj.	忠诚的	/ˈlɔɪəl/	word-boundary	ba=度
+betray	背叛	betray	2	v.	背叛；出卖	/bɪˈtreɪ/	word-boundary	ba=者
+wronged	委屈	wronged	2	adj.	委屈的；受冤枉的	/rɔŋd/	word-boundary	
+humiliation	屈辱	humiliation	3	n.	屈辱；羞辱	/hjuˌmɪliˈeɪʃən/	word-boundary	
+ashamed	羞愧	ashamed	2	adj.	羞愧的	/əˈʃeɪmd/	word-boundary	
+at-ease	安心	at ease	2	短语	安心；踏实	/æt iz/	word-boundary	bb=不
+relieved	放心	relieved	1	adj.	放心；宽慰	/rɪˈlivd/	word-boundary	bb=不
+guilty-conscience	心虚	guilty	2	adj.	心虚的	/ˈɡɪlti/	word-boundary	
+smug	得意	smug	3	adj.	得意的；自满的	/smʌɡ/	word-boundary	ba=洋
+gratified	欣慰	gratified	3	adj.	欣慰的	/ˈɡrætɪfaɪd/	word-boundary	
+satisfied	满足	satisfied	1	adj.	满足的	/ˈsætɪsfaɪd/	word-boundary	bb=不,未
+disgust	厌恶	disgust	2	n.	厌恶；反感	/dɪsˈɡʌst/	word-boundary	
+dislike	讨厌	dislike	1	v.	讨厌；不喜欢	/dɪsˈlaɪk/	word-boundary	bb=不
+fondness	喜爱	fondness	2	n.	喜爱；偏爱	/ˈfɑndnəs/	word-boundary	
+passion	热情	passion	2	n.	热情；激情	/ˈpæʃən/	word-boundary	
+indifferent	冷漠	indifferent	2	adj.	冷漠的；漠不关心的	/ɪnˈdɪfərənt/	word-boundary	
+honest	诚实	honest	1	adj.	诚实的	/ˈɑnɪst/	word-boundary	bb=不
+hypocritical	虚伪	hypocritical	3	adj.	虚伪的	/ˌhɪpəˈkrɪtɪkəl/	word-boundary	
+resilient	坚强	strong	1	adj.	坚强的；坚韧的	/strɔŋ/	word-boundary	bb=不
+weak-willed	软弱	weak	1	adj.	软弱的	/wik/	word-boundary	bb=不
+stubborn	执着	persistent	3	adj.	执着的；坚持的	/pərˈsɪstənt/	word-boundary	
+clear-headed	清醒	awake	1	adj.	清醒的	/əˈweɪk/	word-boundary	bb=不,未|ba=梦
+lost-in-thought	迷茫	lost	2	adj.	迷茫的；茫然的	/lɔst/	word-boundary	
+confused	困惑	confused	1	adj.	困惑的	/kənˈfjuzd/	word-boundary	bb=不
+understand	明白	understand	1	v.	明白；懂得	/ˌʌndərˈstænd/	word-boundary	bb=不,没|ba=人
+comprehend	理解	comprehend	2	v.	理解；领会	/ˌkɑmprɪˈhend/	word-boundary	bb=不,难|ba=力
+ponder	思考	think	1	v.	思考；思索	/θɪŋk/	word-boundary	ba=题,方式
+recall	回忆	recall	1	v.	回忆；想起	/rɪˈkɔl/	word-boundary	ba=录
+forget	遗忘	forget	2	v.	遗忘；忘记	/fərˈɡet/	word-boundary	bb=不,被
+expect	期待	expect	1	v.	期待；期盼	/ɪkˈspekt/	word-boundary	bb=不|ba=值
+longing	渴望	longing	2	n.	渴望；渴求	/ˈlɔŋɪŋ/	word-boundary	
+reluctant-part	舍不得	reluctant to part	3	短语	舍不得；不愿放弃	/rɪˈlʌktənt tə pɑrt/	word-boundary	
+helpless	无奈	helpless	2	adj.	无奈的；无助的	/ˈhelpləs/	word-boundary	
+regretful	遗憾	regret	2	n.	遗憾；惋惜	/rɪˈɡret/	word-boundary	ba=事
+sigh-with-emotion	感叹	lament	3	v.	感叹；慨叹	/ləˈment/	word-boundary	ba=号
+fortunate	庆幸	fortunate	2	adj.	庆幸的；幸运的	/ˈfɔrtʃənət/	word-boundary	
+alert	警惕	alert	2	adj.	警惕的；警觉的	/əˈlɜrt/	word-boundary	ba=性
+guarded	防备	guard against	3	短语	防备；戒备	/ɡɑrd əˈɡenst/	word-boundary	ba=心
+rely	依赖	rely on	2	短语	依赖；依靠	/rɪˈlaɪ ɑn/	word-boundary	ba=性,度
+forgive	原谅	forgive	1	v.	原谅；宽恕	/fərˈɡɪv/	word-boundary	bb=不,难
+mercy	宽恕	mercy	3	n.	宽恕；仁慈	/ˈmɜrsi/	word-boundary	
+revenge	报复	revenge	2	n.	报复；复仇	/rɪˈvendʒ/	word-boundary	ba=心
+pity	怜悯	pity	3	n.	怜悯；同情心	/ˈpɪti/	word-boundary	ba=心
+sympathy	同情	sympathy	2	n.	同情	/ˈsɪmpəθi/	word-boundary	ba=心
+admire	钦佩	admire	2	v.	钦佩；赞赏	/ədˈmaɪər/	word-boundary	
+impressed	佩服	impressed	2	adj.	佩服的	/ɪmˈprest/	word-boundary	bb=不
+awe	敬畏	awe	3	n.	敬畏	/ɔ/	word-boundary	ba=心
+contempt	轻蔑	contempt	3	n.	轻蔑；鄙视	/kənˈtempt/	word-boundary	
+scorn	蔑视	scorn	3	n.	蔑视；看不起	/skɔrn/	word-boundary	
+sarcasm	嘲讽	mockery	3	n.	嘲讽；讽刺	/ˈmɑkəri/	word-boundary	
+sneer	讥笑	sneer	3	v.	讥笑；冷嘲	/snɪr/	word-boundary	
+mood	心情	mood	1	n.	心情；情绪	/mud/	word-boundary	
+emotion	情绪	emotion	1	n.	情绪；情感	/ɪˈmoʊʃən/	word-boundary	ba=化
+affection	情感	affection	2	n.	情感；感情	/əˈfekʃən/	word-boundary	
+feeling	感觉	feeling	1	n.	感觉；感受	/ˈfilɪŋ/	word-boundary	bb=不|ba=到
+sensation	感受	feeling	2	n.	感受；体会	/ˈfilɪŋ/	word-boundary	
+consciousness	意识	awareness	2	n.	意识；觉察	/əˈwernəs/	word-boundary	ba=流,形态
+instinct-feel	心意	intention	2	n.	心意；用意	/ɪnˈtenʃən/	word-boundary	
+thought	念头	thought	2	n.	念头；想法	/θɔt/	word-boundary	
+idea	想法	idea	1	n.	想法；主意	/aɪˈdiə/	word-boundary	
+opinion	意见	opinion	1	n.	意见；看法	/əˈpɪnjən/	word-boundary	ba=书
+viewpoint	观点	viewpoint	2	n.	观点；视角	/ˈvjuˌpɔɪnt/	word-boundary	
+attitude-calm	从容	unhurried	3	adj.	从容的；镇定的	/ʌnˈhɜrid/	word-boundary	bb=不
+panic-stricken	慌乱	flustered	3	adj.	慌乱的；手足无措的	/ˈflʌstərd/	word-boundary	
+flustered	慌张	flustered	2	adj.	慌张的	/ˈflʌstərd/	word-boundary	bb=不,别
+restless	焦躁	restless	2	adj.	焦躁不安的	/ˈrestləs/	word-boundary	
+impatient	急躁	impatient	2	adj.	急躁的；不耐烦的	/ɪmˈpeɪʃənt/	word-boundary	
+frustrated	沮丧	frustrated	2	adj.	沮丧的；失意的	/ˈfrʌstreɪtɪd/	word-boundary	
+depressed	抑郁	depressed	2	adj.	抑郁的；消沉的	/dɪˈprest/	word-boundary	ba=症
+gloom	阴郁	gloomy	3	adj.	阴郁的；沉闷的	/ˈɡlumi/	word-boundary	
+melancholy	忧郁	melancholy	3	adj.	忧郁的	/ˈmelənˌkɑli/	word-boundary	
+bitter-feel	苦涩	bitter	2	adj.	苦涩的；辛酸的	/ˈbɪtər/	word-boundary	ba=瓜,杏
+nostalgia	怀念	miss	2	v.	怀念；想念	/mɪs/	word-boundary	
+yearn	思念	miss	2	v.	思念；牵挂	/mɪs/	word-boundary	
+homesick	想家	homesick	2	adj.	想家的	/ˈhoʊmsɪk/	word-boundary	
+grateful	感激	grateful	1	adj.	感激的；感谢的	/ˈɡreɪtfəl/	word-boundary	
+touched	感动	touched	1	adj.	感动的	/tʌtʃt/	word-boundary	
+moved	动容	moved	3	adj.	动容的；深受触动的	/muvd/	word-boundary	bb=不
+astonishment	愕然	stunned	3	adj.	愕然的；呆住的	/stʌnd/	word-boundary	
+stunned	呆滞	dazed	3	adj.	呆滞的；恍惚的	/deɪzd/	word-boundary	
+blank-mind	恍惚	trance	3	adj.	恍惚的；出神的	/træns/	word-boundary	
+enchanted	陶醉	enchanted	3	adj.	陶醉的；沉醉的	/ɪnˈtʃæntɪd/	word-boundary	
+obsessed	痴迷	obsessed	3	adj.	痴迷的；迷恋的	/əbˈsest/	word-boundary	
+curiosity	好奇心	curiosity	2	n.	好奇心	/ˌkjʊriˈɑsəti/	word-boundary	
+pride-self	自尊	self-respect	2	n.	自尊；尊严	/ˌself rɪˈspekt/	word-boundary	ba=心
+confidence-self	自信	confident	1	adj.	自信的	/ˈkɑnfɪdənt/	word-boundary	bb=不|ba=心
+inferiority	自卑	insecure	2	adj.	自卑的	/ˌɪnsɪˈkjʊr/	word-boundary	ba=感
+arrogant	傲慢	arrogant	2	adj.	傲慢的；高傲的	/ˈærəɡənt/	word-boundary	
+haughty	高傲	aloof	3	adj.	高傲的；孤傲的	/əˈluf/	word-boundary	
+aloof	孤僻	solitary	3	adj.	孤僻的；不合群的	/ˈsɑləˌteri/	word-boundary	
+timid	胆小	timid	2	adj.	胆小的；怯懦的	/ˈtɪmɪd/	word-boundary	
+coward	懦弱	cowardly	3	adj.	懦弱的	/ˈkaʊərdli/	word-boundary	
+bold	大胆	bold	1	adj.	大胆的	/boʊld/	word-boundary	bb=不
+reckless	鲁莽	reckless	2	adj.	鲁莽的；轻率的	/ˈrekləs/	word-boundary	
+cautious-adj	谨慎	cautious	2	adj.	谨慎的；小心的	/ˈkɔʃəs/	word-boundary	bb=不
+careful-adj	细心	careful	1	adj.	细心的	/ˈkerfəl/	word-boundary	bb=不
+careless	粗心	careless	1	adj.	粗心的	/ˈkerləs/	word-boundary	ba=大
+lazy	懒惰	lazy	1	adj.	懒惰的	/ˈleɪzi/	word-boundary	
+diligent	勤奋	diligent	2	adj.	勤奋的；用功的	/ˈdɪlɪdʒənt/	word-boundary	
+generous	大方	generous	1	adj.	大方的；慷慨的	/ˈdʒenərəs/	word-boundary	bb=不|ba=面
+stingy	小气	stingy	2	adj.	小气的；吝啬的	/ˈstɪndʒi/	word-boundary	
+sincere	真诚	sincere	2	adj.	真诚的；诚挚的	/sɪnˈsɪr/	word-boundary	
+frank	坦率	frank	2	adj.	坦率的；直爽的	/fræŋk/	word-boundary	
+cunning	狡猾	cunning	2	adj.	狡猾的；诡诈的	/ˈkʌnɪŋ/	word-boundary	
+cruel	残忍	cruel	2	adj.	残忍的；冷酷的	/ˈkruəl/	word-boundary	
+ruthless	冷酷	ruthless	2	adj.	冷酷的；无情的	/ˈruθləs/	word-boundary	
+merciless	无情	merciless	2	adj.	无情的	/ˈmɜrsɪləs/	word-boundary	
+sensitive	敏感	sensitive	2	adj.	敏感的	/ˈsensətɪv/	word-boundary	ba=词,肌
+mature	成熟	mature	2	adj.	成熟的	/məˈtʃʊr/	word-boundary	bb=不|ba=期
+naive	天真	naive	2	adj.	天真的；幼稚的	/nɑˈiv/	word-boundary	
+innocent	单纯	innocent	2	adj.	单纯的；清白的	/ˈɪnəsənt/	word-boundary	
+pure-hearted	纯洁	pure	2	adj.	纯洁的；纯净的	/pjʊr/	word-boundary	
+evil	邪恶	evil	2	adj.	邪恶的	/ˈivəl/	word-boundary	
+wicked	恶劣	terrible	2	adj.	恶劣的；糟糕的	/ˈterəbəl/	word-boundary	
+cheerless	消沉	downcast	3	adj.	消沉的；情绪低落的	/ˈdaʊnkæst/	word-boundary	
+optimistic	乐观	optimistic	2	adj.	乐观的	/ˌɑptəˈmɪstɪk/	word-boundary	
+pessimistic	悲观	pessimistic	2	adj.	悲观的	/ˌpesəˈmɪstɪk/	word-boundary	
+rational	理智	rational	2	adj.	理智的；冷静的	/ˈræʃənəl/	word-boundary	bb=不
+irrational	冲动	impulsive	2	adj.	冲动的；鲁莽的	/ɪmˈpʌlsɪv/	word-boundary	ba=消费
+determined	坚定	firm	2	adj.	坚定的；坚决的	/fɜrm/	word-boundary	bb=不
+resolute	果断	decisive	2	adj.	果断的；干脆的	/dɪˈsaɪsɪv/	word-boundary	bb=不
+decisive	坚决	resolute	2	adj.	坚决的；铁了心的	/ˈrezəlut/	word-boundary	bb=不
+patient-adj	有耐心	patient	1	adj.	有耐心的	/ˈpeɪʃənt/	word-boundary	
+polite	礼貌	polite	1	adj.	有礼貌的	/pəˈlaɪt/	word-boundary	bb=不,没
+rude	粗鲁	rude	1	adj.	粗鲁的；没礼貌的	/rud/	word-boundary	
+awkward-mood	别扭	awkward	2	adj.	别扭的；不自然的	/ˈɔkwərd/	word-boundary	
+embarrassed	窘迫	embarrassed	3	adj.	窘迫的；尴尬的	/ɪmˈbærəst/	word-boundary	
+uneasy-feel	心神不宁	uneasy	3	短语	心神不宁	/ʌnˈizi/	word-boundary	
+heartbreak	心碎	heartbroken	2	adj.	心碎的；伤透心的	/ˈhɑrtˌbroʊkən/	word-boundary	
+heartache	心疼	feel sorry for	2	v.	心疼；怜惜	/fil ˈsɑri fɔr/	word-boundary	
+annoyed	烦躁	irritable	2	adj.	烦躁的；不耐的	/ˈɪrɪtəbəl/	word-boundary	
+bored	无聊	bored	1	adj.	无聊的；乏味的	/bɔrd/	word-boundary	bb=不
+dull-mood	闷闷不乐	glum	3	短语	闷闷不乐	/ɡlʌm/	word-boundary	
+contented	满足感	fulfillment	3	n.	满足感；成就感	/fʊlˈfɪlmənt/	word-boundary	
+desire	欲望	desire	2	n.	欲望；渴望	/dɪˈzaɪər/	word-boundary	
+ambition	野心	ambition	2	n.	野心；抱负	/æmˈbɪʃən/	word-boundary	ba=家
+dream-hope	梦想	dream	1	n.	梦想	/drim/	word-boundary	
+hope-n	希望	hope	1	n.	希望；盼望	/hoʊp/	word-boundary	bb=有,没,无|ba=小学
+wish	心愿	wish	1	n.	心愿；愿望	/wɪʃ/	word-boundary	ba=单
+vow-mind	决心	resolve	2	n.	决心；意志	/rɪˈzɑlv/	word-boundary	
+willpower	意志	willpower	2	n.	意志；毅力	/ˈwɪlˌpaʊər/	word-boundary	ba=力
+perseverance	毅力	perseverance	3	n.	毅力；恒心	/ˌpɜrsəˈvɪrəns/	word-boundary	
+spirit	精神	spirit	1	n.	精神；气神	/ˈspɪrɪt/	word-boundary	ba=病,科,病院
+soul	灵魂	soul	2	n.	灵魂；心灵	/soʊl/	word-boundary	ba=伴侣
+heart-inner	内心	inner heart	1	n.	内心；心底	/ˈɪnər hɑrt/	word-boundary	
+mindset	心态	mindset	2	n.	心态；心境	/ˈmaɪndset/	word-boundary	
+state-of-mind	心境	frame of mind	3	n.	心境；心情状态	/freɪm əv maɪnd/	word-boundary	
+conscience	良心	conscience	2	n.	良心；良知	/ˈkɑnʃəns/	word-boundary	
+honor-pride	荣誉感	sense of honor	3	n.	荣誉感	/sens əv ˈɑnər/	word-boundary	
+shock-n	惊吓	fright	2	n.	惊吓；吓一跳	/fraɪt/	word-boundary	
+comfort-mind	宽慰	comfort	2	n.	宽慰；安慰	/ˈkʌmfərt/	word-boundary	
+consolation	安慰	comfort	1	v.	安慰；安抚	/ˈkʌmfərt/	word-boundary	ba=奖
+reassure	安抚	reassure	3	v.	安抚；使安心	/ˌriəˈʃʊr/	word-boundary	
+cherish	珍惜	cherish	2	v.	珍惜；珍视	/ˈtʃerɪʃ/	word-boundary	
+treasure-v	珍视	treasure	3	v.	珍视；看重	/ˈtreʒər/	word-boundary	
+despise	鄙视	despise	2	v.	鄙视；瞧不起	/dɪˈspaɪz/	word-boundary	
+scold-resent	怨恨	resent	2	v.	怨恨；埋怨	/rɪˈzent/	word-boundary	
+grudge	仇恨	hatred	2	n.	仇恨；深仇	/ˈheɪtrɪd/	word-boundary	
+hostility	敌意	hostility	3	n.	敌意；恶意	/hɑˈstɪləti/	word-boundary	
+malice	恶意	malice	3	n.	恶意；恶念	/ˈmælɪs/	word-boundary	
+kindness	善意	goodwill	2	n.	善意；好意	/ˈɡʊdwɪl/	word-boundary	
+affable	随和	easygoing	3	adj.	随和的；好相处的	/ˌiziˈɡoʊɪŋ/	word-boundary	
+serious	严肃	serious	1	adj.	严肃的；认真的	/ˈsɪriəs/	word-boundary	bb=不
+solemn	庄重	solemn	3	adj.	庄重的；肃穆的	/ˈsɑləm/	word-boundary	
+sincere-earnest	认真	earnest	1	adj.	认真的；踏实的	/ˈɜrnɪst/	word-boundary	bb=不
+focused	专注	focused	2	adj.	专注的；专心的	/ˈfoʊkəst/	word-boundary	ba=力
+distracted	分心	distracted	2	adj.	分心的；走神的	/dɪˈstræktɪd/	word-boundary	bb=别
+absent-minded	走神	spacing out	2	v.	走神；出神	/ˈspeɪsɪŋ aʊt/	word-boundary	
+trance	出神	in a daze	3	短语	出神；愣神	/ɪn ə deɪz/	word-boundary	
+vigilant	警觉	vigilant	3	adj.	警觉的；敏锐的	/ˈvɪdʒələnt/	word-boundary	
+keen	敏锐	sharp	2	adj.	敏锐的；灵敏的	/ʃɑrp/	word-boundary	
+insight	洞察	insight	3	n.	洞察；悟性	/ˈɪnsaɪt/	word-boundary	ba=力
+comprehension	悟性	intuition	3	n.	悟性；理解天赋	/ˌɪntuˈɪʃən/	word-boundary	
+nostalgic	眷恋	attached	3	adj.	眷恋；依恋	/əˈtætʃt/	word-boundary	
+fond-memory	缅怀	reminisce	4	v.	缅怀；追思	/ˌreməˈnɪs/	word-boundary	
+ecstatic	狂喜	ecstatic	3	adj.	狂喜的	/ɪkˈstætɪk/	word-boundary	
+delighted	欣喜	delighted	2	adj.	欣喜的；愉快的	/dɪˈlaɪtɪd/	word-boundary	
+heartbroken-sobbing	悲恸	anguish	4	n.	悲恸；极度悲伤	/ˈæŋɡwɪʃ/	word-boundary	
+despondent	颓废	dispirited	3	adj.	颓废的；意志消沉的	/dɪˈspɪrɪtɪd/	word-boundary	
+listless	无精打采	listless	3	短语	无精打采	/ˈlɪstləs/	word-boundary	
+spirited	振奋	uplifted	2	adj.	振奋的；精神饱满的	/ʌpˈlɪftɪd/	word-boundary	
+enthusiastic	热忱	enthusiastic	3	adj.	热忱的；热情的	/ɪnˌθuziˈæstɪk/	word-boundary	
+cold-shouldered	冷淡	aloof	2	adj.	冷淡的；疏离的	/əˈluf/	word-boundary	
+distant-mood	疏离	distant	3	adj.	疏离的；保持距离的	/ˈdɪstənt/	word-boundary	
+close-bond	亲密	intimate	2	adj.	亲密的；密切的	/ˈɪntəmət/	word-boundary	ba=接触
+intimate	亲切	warm	1	adj.	亲切的；友善的	/wɔrm/	word-boundary	
+admiring	仰慕	admire	3	v.	仰慕；敬仰	/ədˈmaɪər/	word-boundary	
+desperate	拼命	desperate	2	adv.	拼命；不顾一切	/ˈdespərət/	word-boundary	
+unwilling	不甘	unwilling	2	adj.	不甘；不甘心	/ʌnˈwɪlɪŋ/	word-boundary	ba=心
+resentful	憋屈	indignant	3	adj.	憋屈；闷气	/ɪnˈdɪɡnənt/	word-boundary	
+relieved-sigh	释然	at peace	3	adj.	释然；放下心来	/æt pis/	word-boundary	
+moved-tears	热泪盈眶	teary-eyed	4	短语	热泪盈眶	/ˈtɪri aɪd/	word-boundary	
+peace-mind	心安	peace of mind	3	n.	心安；安心	/pis əv maɪnd/	word-boundary	
+unsettled	忐忑	apprehensive	3	adj.	忐忑；不安	/ˌæprɪˈhensɪv/	word-boundary	
+panic-heart	惊慌	panicked	2	adj.	惊慌的	/ˈpænɪkt/	word-boundary	
+dread	畏惧	dread	2	v.	畏惧；惧怕	/dred/	word-boundary	
+boldness	魄力	grit	3	n.	魄力；胆魄	/ɡrɪt/	word-boundary	
+stubborn-adj	固执	stubborn	2	adj.	固执的；倔强的	/ˈstʌbərn/	word-boundary	
+flexible-mind	通情达理	reasonable	3	短语	通情达理	/ˈrizənəbəl/	word-boundary	
+calm-down	冷静下来	calm down	2	短语	冷静下来	/kɑm daʊn/	word-boundary	
+cheer-up	振作起来	cheer up	2	短语	振作起来	/tʃɪr ʌp/	word-boundary	
+give-hope	燃起希望	spark hope	3	短语	燃起希望	/spɑrk hoʊp/	word-boundary	
+lose-heart	灰心	lose heart	2	v.	灰心；泄气	/luz hɑrt/	word-boundary	ba=丧气
+heart-sank	心里一沉	heart sank	3	短语	心里一沉	/hɑrt sæŋk/	completed-action	
+heart-warmed	心里一暖	felt warm inside	3	短语	心里一暖	/felt wɔrm ɪnˈsaɪd/	completed-action	
+heart-tightened	心头一紧	heart tightened	3	短语	心头一紧	/hɑrt ˈtaɪtənd/	completed-action	
+mind-racing	思绪翻涌	thoughts raced	4	短语	思绪翻涌	/θɔts reɪst/	word-boundary	
+relief-wave	松了一口气	breathed easy	3	短语	松了一口气	/briðd ˈizi/	completed-action	
+held-anger	压下怒火	held back anger	3	短语	压下怒火	/held bæk ˈæŋɡər/	completed-action	
+calmed-nerves	平复心情	steadied nerves	3	短语	平复心情	/ˈstedid nɜrvz/	completed-action	
+swallowed-grief	忍住眼泪	held back tears	3	短语	忍住眼泪	/held bæk tɪrz/	completed-action	
+stole-glance	悄悄看了一眼	glanced over	3	短语	悄悄看了一眼	/ɡlænst ˈoʊvər/	completed-action	
+lost-temper	发脾气	lose temper	2	短语	发脾气	/luz ˈtempər/	word-boundary	
+sulking	闷气	sulk	3	n.	闷气；生闷气	/sʌlk/	word-boundary	
+grateful-heart	感激涕零	deeply grateful	4	短语	感激涕零	/ˈdipli ˈɡreɪtfəl/	word-boundary	
+mixed-feelings	百感交集	mixed feelings	3	短语	百感交集	/mɪkst ˈfilɪŋz/	word-boundary	
+speechless	哑口无言	speechless	3	短语	哑口无言	/ˈspitʃləs/	word-boundary	
+overwhelmed	不知所措	at a loss	3	短语	不知所措	/æt ə lɔs/	word-boundary	
+heart-racing	心跳加速	heart racing	3	短语	心跳加速	/hɑrt ˈreɪsɪŋ/	word-boundary	
+scared-stiff	吓了一跳	startled	2	短语	吓了一跳	/ˈstɑrtəld/	word-boundary	
+lost-in-daze	发愣	blankly	2	v.	发愣；愣神	/ˈblæŋkli/	word-boundary	
+bitter-regret	追悔莫及	full of regret	4	短语	追悔莫及	/fʊl əv rɪˈɡret/	word-boundary	
+self-blame	自责	blame oneself	2	v.	自责	/bleɪm wʌnˈself/	word-boundary	
+pride-n	自豪	pride	1	n.	自豪；骄傲	/praɪd/	word-boundary	ba=感
+dignity-mind	骨气	backbone	3	n.	骨气；气节	/ˈbækboʊn/	word-boundary	
+compassion	慈悲	compassion	3	n.	慈悲；仁慈	/kəmˈpæʃən/	word-boundary	
+tolerance	包容	tolerance	2	n.	包容；宽容	/ˈtɑlərəns/	word-boundary	
+forgiving	宽容	forgiving	2	adj.	宽容的；大度的	/fərˈɡɪvɪŋ/	word-boundary	
+narrow-minded	心胸狭窄	petty	3	短语	心胸狭窄	/ˈpeti/	word-boundary	
+open-minded	豁达	open-minded	3	adj.	豁达的；想得开的	/ˌoʊpən ˈmaɪndɪd/	word-boundary	
+tranquil	安详	serene	3	adj.	安详的；宁静的	/səˈrin/	word-boundary	
+peaceful	安宁	peaceful	2	adj.	安宁的；和平的	/ˈpisfəl/	word-boundary	
+serene	宁静	serene	2	adj.	宁静的；静谧的	/səˈrin/	word-boundary	
+silent-night	静谧	stillness	3	adj.	静谧的	/ˈstɪlnəs/	word-boundary	
+depressing	压抑	oppressive	3	adj.	压抑的；沉闷的	/əˈpresɪv/	word-boundary	
+stifling	窒息	suffocating	3	v.	窒息；喘不过气	/ˈsʌfəˌkeɪtɪŋ/	word-boundary	ba=感
+epiphany	恍然大悟	epiphany	4	短语	恍然大悟	/ɪˈpɪfəni/	word-boundary	
+enlightened	释怀	let go	3	v.	释怀；想通	/let ɡoʊ/	word-boundary	
+obsessive	偏执	obsessive	3	adj.	偏执的；固执己见的	/əbˈsesɪv/	word-boundary	
+paranoia	多疑	suspicious	3	adj.	多疑的；疑心重的	/səˈspɪʃəs/	word-boundary	
+naive-foolish	幼稚	childish	2	adj.	幼稚的	/ˈtʃaɪldɪʃ/	word-boundary	
+sincerity	诚意	sincerity	2	n.	诚意	/sɪnˈserəti/	word-boundary	
+tactful	圆滑	tactful	3	adj.	圆滑的；世故的	/ˈtæktfəl/	word-boundary	
+cynical	世故	worldly	3	adj.	世故的；老练的	/ˈwɜrldli/	word-boundary	
+shrewd	精明	shrewd	3	adj.	精明的；敏锐的	/ʃrud/	word-boundary	
+upright	正直	upright	2	adj.	正直的；正派的	/ˈʌpraɪt/	word-boundary	
+generous-mind	大度	magnanimous	3	adj.	大度的；不计较的	/mæɡˈnænəməs/	word-boundary	
+petty	小家子气	petty	3	短语	小家子气	/ˈpeti/	word-boundary	
+mood-swing	喜怒无常	moody	4	短语	喜怒无常	/ˈmudi/	word-boundary	

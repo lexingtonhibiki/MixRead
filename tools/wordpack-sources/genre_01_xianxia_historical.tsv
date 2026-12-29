@@ -1,0 +1,350 @@
+# Xuanhuan, xianxia, wuxia, and historical novel universal terms (~295 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+cultivate	修炼	cultivate	1	v.	修炼；修行	/ˈkʌltəˌveɪt/	word-boundary	
+cultivation	修为	cultivation	2	n.	修为；道行	/ˌkʌltəˈveɪʃən/	word-boundary	
+realm	境界	realm	1	n.	境界；修为层次	/relm/	word-boundary	
+breakthrough	突破	breakthrough	1	v.	突破；破境	/ˈbreɪkˌθru/	word-boundary	
+bottleneck	瓶颈	bottleneck	2	n.	瓶颈；关隘	/ˈbɑtəlˌnek/	word-boundary	
+spirit-qi	灵气	spiritual energy	1	n.	灵气；元气	/ˈspɪrɪtʃuəl ˈenərdʒi/	word-boundary	
+spirit-power	灵力	spirit power	1	n.	灵力；真元	/ˈspɪrɪt ˈpaʊər/	word-boundary	
+spirit-stone	灵石	spirit stone	2	n.	灵石	/ˈspɪrɪt stoʊn/	word-boundary	
+spirit-herb	灵药	spirit herb	2	n.	灵药；仙草药	/ˈspɪrɪt ɜrb/	word-boundary	
+spirit-beast	灵兽	spirit beast	2	n.	灵兽；仙兽	/ˈspɪrɪt bist/	word-boundary	
+divine-sense	神识	divine sense	2	n.	神识；灵觉	/dɪˈvaɪn sens/	word-boundary	
+spirit-thought	神念	mental sense	3	n.	神念；意念	/ˈmentəl sens/	word-boundary	
+primordial-soul	元神	primordial soul	3	n.	元神；本命魂	/praɪˈmɔrdiəl soʊl/	word-boundary	
+dantian	丹田	elixir field	2	n.	丹田；气海	/ɪˈlɪksər fild/	word-boundary	
+meridian	经脉	meridians	2	n.	经脉；血脉	/məˈrɪdiənz/	word-boundary	
+acupoint	穴位	pressure point	2	n.	穴位；要穴	/ˈpreʃər pɔɪnt/	word-boundary	
+true-qi	真气	inner energy	1	n.	真气；元炁	/ˈɪnər ˈenərdʒi/	word-boundary	
+inner-force	内力	internal force	1	n.	内力；功力	/ɪnˈtɜrnəl fɔrs/	word-boundary	
+sword-qi	剑气	sword energy	2	n.	剑气；锋芒	/sɔrd ˈenərdʒi/	word-boundary	
+blade-light	刀光	blade glint	2	n.	刀光；刀芒	/bleɪd ɡlɪnt/	word-boundary	
+sword-shadow	剑影	sword flash	2	n.	剑影；剑光	/sɔrd flæʃ/	word-boundary	
+sword-intent	剑意	sword intent	3	n.	剑意	/sɔrd ɪnˈtent/	word-boundary	
+blade-intent	刀意	blade intent	3	n.	刀意	/bleɪd ɪnˈtent/	word-boundary	
+fist-wind	拳风	fist wind	2	n.	拳风；拳劲	/fɪst wɪnd/	word-boundary	
+palm-force	掌力	palm force	2	n.	掌力；掌劲	/pɑm fɔrs/	word-boundary	
+magic-artifact	法宝	magic artifact	1	n.	法宝；宝器	/ˈmædʒɪk ˈɑrtəˌfækt/	word-boundary	
+divine-weapon	神器	divine artifact	2	n.	神器；神兵	/dɪˈvaɪn ˈɑrtəˌfækt/	word-boundary	
+flying-sword	飞剑	flying sword	2	n.	飞剑；仙剑	/ˈflaɪɪŋ sɔrd/	word-boundary	
+longsword	长剑	longsword	1	n.	长剑；佩剑	/ˈlɔŋˌsɔrd/	word-boundary	
+short-blade	短刀	short blade	1	n.	短刀；腰刀	/ʃɔrt bleɪd/	word-boundary	
+spear	长枪	spear	1	n.	长枪；铁枪	/spɪr/	word-boundary	
+longbow	长弓	longbow	1	n.	长弓；硬弓	/ˈlɔŋˌboʊ/	word-boundary	
+bow-arrow	弓箭	bow and arrow	1	n.	弓箭；箭矢	/boʊ ænd ˈæroʊ/	word-boundary	
+dagger	匕首	dagger	1	n.	匕首；短匕	/ˈdæɡər/	word-boundary	
+shield	盾牌	shield	1	n.	盾牌；铁盾	/ʃild/	word-boundary	
+armor	盔甲	armor	1	n.	盔甲；铁甲	/ˈɑrmər/	word-boundary	
+battle-armor	战甲	battle armor	2	n.	战甲；铠甲	/ˈbætəl ˈɑrmər/	word-boundary	
+cloak	披风	cloak	1	n.	披风；斗篷	/kloʊk/	word-boundary	
+jade-pendant	玉佩	jade pendant	1	n.	玉佩；玉坠	/dʒeɪd ˈpendənt/	word-boundary	
+jade-slip	玉简	jade slip	2	n.	玉简	/dʒeɪd slɪp/	word-boundary	
+scroll	卷轴	scroll	1	n.	卷轴；画卷	/skroʊl/	word-boundary	
+talisman	符咒	talisman	2	n.	符咒；灵符	/ˈtæləzmən/	word-boundary	
+formation	阵法	formation	2	n.	阵法；大阵	/fɔrˈmeɪʃən/	word-boundary	
+restriction	禁制	ward	3	n.	禁制；禁忌阵	/wɔrd/	word-boundary	
+barrier-ward	结界	barrier	2	n.	结界；光幕	/ˈbæriər/	word-boundary	
+seal-magic	封印	seal	1	n.	封印；禁封	/sil/	word-boundary	
+inheritance	传承	legacy	2	n.	传承；道统	/ˈleɡəsi/	word-boundary	
+manual	秘籍	secret manual	2	n.	秘籍；秘本	/ˈsikrət ˈmænjuəl/	word-boundary	
+technique	功法	technique	1	n.	功法；法门	/tekˈnik/	word-boundary	
+mental-art	心法	inner art	2	n.	心法；口诀心法	/ˈɪnər ɑrt/	word-boundary	
+move-skill	招式	combat move	1	n.	招式；绝招	/ˈkɑmbæt muv/	word-boundary	
+mantra	口诀	chant	2	n.	口诀；真言	/tʃænt/	word-boundary	
+elixir	丹药	elixir	1	n.	丹药；灵丹	/ɪˈlɪksər/	word-boundary	
+herbal-pill	药丸	herbal pill	1	n.	药丸；丸药	/ˈhɜrbəl pɪl/	word-boundary	
+antidote	解药	antidote	1	n.	解药；解毒剂	/ˈæntɪˌdoʊt/	word-boundary	
+poison	毒药	poison	1	n.	毒药；剧毒	/ˈpɔɪzən/	word-boundary	
+herb	药材	herbs	1	n.	药材；草木药	/ɜrbz/	word-boundary	
+medicinal-herb	草药	medicinal herb	1	n.	草药；药草	/məˈdɪsənəl ɜrb/	word-boundary	
+immortal-herb	仙草	immortal herb	3	n.	仙草；灵芝	/ɪˈmɔrtəl ɜrb/	word-boundary	
+pill-furnace	药炉	pill furnace	2	n.	药炉；丹炉	/pɪl ˈfɜrnəs/	word-boundary	
+sect	宗门	sect	1	n.	宗门；山门	/sekt/	word-boundary	
+martial-sect	门派	clan	1	n.	门派；帮派	/klæn/	word-boundary	
+clan-family	家族	clan	1	n.	家族；宗族	/klæn/	word-boundary	
+noble-house	世家	noble house	2	n.	世家；望族	/ˈnoʊbəl haʊs/	word-boundary	
+dynasty	王朝	dynasty	1	n.	王朝；朝代	/ˈdaɪnəsti/	word-boundary	
+empire	帝国	empire	1	n.	帝国；疆朝	/ˈemˌpaɪər/	word-boundary	
+imperial-dyn	皇朝	imperial dynasty	2	n.	皇朝；天朝	/ɪmˈpɪriəl ˈdaɪnəsti/	word-boundary	
+palace	皇宫	palace	1	n.	皇宫；宫禁	/ˈpæləs/	word-boundary	
+grand-palace	宫殿	palace hall	1	n.	宫殿；殿宇	/ˈpæləs hɔl/	word-boundary	
+main-hall	大殿	grand hall	1	n.	大殿；正殿	/ɡrænd hɔl/	word-boundary	
+court	朝堂	imperial court	2	n.	朝堂；朝廷	/ɪmˈpɪriəl kɔrt/	word-boundary	
+emperor	皇帝	emperor	1	n.	皇帝；帝王	/ˈempərər/	word-boundary	
+majesty	陛下	Your Majesty	1	n.	陛下；圣上	/jʊr ˈmædʒəsti/	word-boundary	
+empress	皇后	empress	1	n.	皇后；中宫	/ˈemprəs/	word-boundary	
+crown-prince	太子	crown prince	1	n.	太子；储君	/kraʊn prɪns/	word-boundary	
+princess	公主	princess	1	n.	公主；郡主	/ˈprɪnsəs/	word-boundary	
+prince-lord	王爷	prince	1	n.	王爷；藩王	/prɪns/	word-boundary	
+minister	大臣	minister	1	n.	大臣；朝臣	/ˈmɪnəstər/	word-boundary	
+chancellor	丞相	prime minister	2	n.	丞相；宰相	/praɪm ˈmɪnəstər/	word-boundary	
+general	将军	general	1	n.	将军；统帅	/ˈdʒenərəl/	word-boundary	
+commander	统领	commander	2	n.	统领；校尉	/kəˈmændər/	word-boundary	
+royal-guard	侍卫	guard	1	n.	侍卫；护卫	/ɡɑrd/	word-boundary	
+eunuch	太监	eunuch	2	n.	太监；内侍	/ˈjunək/	word-boundary	
+palace-maid	宫女	palace maid	2	n.	宫女；侍女	/ˈpæləs meɪd/	word-boundary	
+sect-leader	掌门	sect leader	2	n.	掌门；掌教	/sekt ˈlidər/	word-boundary	
+sect-master	宗主	sect master	2	n.	宗主；宗师	/sekt ˈmæstər/	word-boundary	
+elder-sect	长老	elder	1	n.	长老；宿老	/ˈeldər/	word-boundary	
+protector	护法	guardian elder	2	n.	护法；堂主	/ˈɡɑrdiən ˈeldər/	word-boundary	
+disciple	弟子	disciple	1	n.	弟子；门人	/dɪˈsaɪpəl/	word-boundary	
+senior-bro	师兄	senior brother	1	n.	师兄；师伯兄	/ˈsinjər ˈbrʌðər/	word-boundary	
+senior-sis	师姐	senior sister	1	n.	师姐	/ˈsinjər ˈsɪstər/	word-boundary	
+junior-bro	师弟	junior brother	1	n.	师弟	/ˈdʒunjər ˈbrʌðər/	word-boundary	
+junior-sis	师妹	junior sister	1	n.	师妹	/ˈdʒunjər ˈsɪstər/	word-boundary	
+revered-master	师尊	revered master	2	n.	师尊；师傅	/rɪˈvɪrd ˈmæstər/	word-boundary	
+knight-errant	侠客	knight-errant	2	n.	侠客；游侠	/ˈnaɪt ˈerənt/	word-boundary	
+swordsman	剑客	swordsman	1	n.	剑客；剑修	/ˈsɔrdzmən/	word-boundary	
+assassin	刺客	assassin	1	n.	刺客；暗刺	/əˈsæsən/	word-boundary	
+taoist	道士	Daoist priest	2	n.	道士；道长	/ˈdaʊɪst prist/	word-boundary	
+monk	和尚	monk	1	n.	和尚；僧人	/mʌŋk/	word-boundary	
+scholar	书生	scholar	1	n.	书生；秀才	/ˈskɑlər/	word-boundary	
+innkeeper	掌柜	innkeeper	1	n.	掌柜；老板	/ˈɪnˌkipər/	word-boundary	
+attendant	伙计	attendant	1	n.	伙计；店小二	/əˈtendənt/	word-boundary	
+tavern-inn	客栈	inn	1	n.	客栈；驿馆	/ɪn/	word-boundary	
+wine-house	酒楼	tavern	1	n.	酒楼；酒肆	/ˈtævərn/	word-boundary	
+teahouse	茶馆	teahouse	1	n.	茶馆；茶楼	/ˈtiˌhaʊs/	word-boundary	
+brothel	青楼	courtesan house	3	n.	青楼；勾栏	/ˈkɔrtəzən haʊs/	word-boundary	
+bazaar	集市	market	1	n.	集市；市集	/ˈmɑrkɪt/	word-boundary	
+escort-agency	镖局	escort agency	2	n.	镖局	/ˈeskɔrt ˈeɪdʒənsi/	word-boundary	
+mansion-estate	府邸	mansion	2	n.	府邸；宅邸	/ˈmænʃən/	word-boundary	
+yamen	衙门	magistrate office	2	n.	衙门；官府	/ˈmædʒəˌstreɪt ˈɔfɪs/	word-boundary	
+jail-cell	牢房	prison cell	1	n.	牢房；天牢	/ˈprɪzən sel/	word-boundary	
+dungeon	地牢	dungeon	2	n.	地牢；水牢	/ˈdʌndʒən/	word-boundary	
+carriage	马车	carriage	1	n.	马车；香车	/ˈkærɪdʒ/	word-boundary	
+sedan	轿子	sedan chair	2	n.	轿子；花轿	/sɪˈdæn tʃer/	word-boundary	
+steed	骏马	steed	2	n.	骏马；良驹	/stid/	word-boundary	
+warhorse	战马	warhorse	2	n.	战马；铁骑	/ˈwɔrˌhɔrs/	word-boundary	
+beacon-fire	烽火	signal fire	3	n.	烽火；狼烟	/ˈsɪɡnəl ˈfaɪər/	word-boundary	
+camp	营地	camp	1	n.	营地；营盘	/kæmp/	word-boundary	
+barracks	军营	barracks	1	n.	军营；大营	/ˈbærəks/	word-boundary	
+city-wall	城墙	city wall	1	n.	城墙；女墙	/ˈsɪti wɔl/	word-boundary	
+city-gate	城门	city gate	1	n.	城门；关门	/ˈsɪti ɡeɪt/	word-boundary	
+moat	护城河	moat	2	n.	护城河	/moʊt/	word-boundary	
+imperial-city	皇城	imperial city	2	n.	皇城；京都	/ɪmˈpɪriəl ˈsɪti/	word-boundary	
+pass-gate	关口	mountain pass	2	n.	关口；隘口	/ˈmaʊntən pæs/	word-boundary	
+post-station	驿站	relay station	2	n.	驿站；邮驿	/ˈriˌleɪ ˈsteɪʃən/	word-boundary	
+taels	银两	silver taels	2	n.	银两；碎银	/ˈsɪlvər teɪlz/	word-boundary	
+gold-bar	金子	gold	1	n.	金子；赤金	/ɡoʊld/	word-boundary	
+silver-coin	银子	silver	1	n.	银子；白银钱	/ˈsɪlvər/	word-boundary	
+copper-penny	铜板	copper coin	1	n.	铜板；铜子儿	/ˈkɑpər kɔɪn/	word-boundary	
+token	令牌	token	1	n.	令牌；腰牌	/ˈtoʊkən/	word-boundary	
+edict	圣旨	imperial edict	2	n.	圣旨；诏书	/ɪmˈpɪriəl ˈidɪkt/	word-boundary	
+secret-letter	密信	secret letter	1	n.	密信；密函	/ˈsikrət ˈletər/	word-boundary	
+memorial	奏折	memorial	2	n.	奏折；折子	/məˈmɔriəl/	word-boundary	
+ledger	账本	ledger	2	n.	账本；账册	/ˈledʒər/	word-boundary	
+pact	契约	pact	2	n.	契约；灵契	/pækt/	word-boundary	
+tribulation	渡劫	tribulation	3	n.	渡劫；劫难	/ˌtrɪbjəˈleɪʃən/	word-boundary	
+heaven-trib	天劫	heavenly trial	3	n.	天劫；雷罚	/ˈhevənli ˈtraɪəl/	word-boundary	
+thunder-trib	雷劫	lightning trial	3	n.	雷劫；天雷	/ˈlaɪtnɪŋ ˈtraɪəl/	word-boundary	
+ascension	飞升	ascension	3	n.	飞升；成仙	/əˈsenʃən/	word-boundary	
+immortality	长生	immortality	2	n.	长生；延寿	/ˌɪmɔrˈtæləti/	word-boundary	
+undying	不朽	immortal	3	adj.	不朽的；永世	/ɪˈmɔrtəl/	word-boundary	
+demon-beast	妖兽	demon beast	2	n.	妖兽；凶兽	/ˈdimən bist/	word-boundary	
+magic-beast	魔兽	monster	2	n.	魔兽；蛮兽	/ˈmɑnstər/	word-boundary	
+divine-beast	神兽	divine beast	2	n.	神兽；瑞兽	/dɪˈvaɪn bist/	word-boundary	
+puppet	傀儡	puppet	2	n.	傀儡；木偶	/ˈpʌpɪt/	word-boundary	
+ghost	幽灵	ghost	1	n.	幽灵；鬼影	/ɡoʊst/	word-boundary	
+wraith	怨灵	wraith	3	n.	怨灵；冤魂	/reɪθ/	word-boundary	
+demon-clan	魔族	demon clan	2	n.	魔族；魔修	/ˈdimən klæn/	word-boundary	
+yao-clan	妖族	spirit clan	2	n.	妖族；妖众	/ˈspɪrɪt klæn/	word-boundary	
+god-clan	神族	celestial clan	3	n.	神族；天神	/səˈlestʃəl klæn/	word-boundary	
+human-clan	人族	humanity	2	n.	人族；人界	/hjuˈmænəti/	word-boundary	
+secret-realm	秘境	secret realm	2	n.	秘境；洞天	/ˈsikrət relm/	word-boundary	
+relics	遗迹	ancient ruins	2	n.	遗迹；古迹	/ˈeɪnʃənt ˈruɪnz/	word-boundary	
+forbidden-land	禁地	forbidden zone	2	n.	禁地；绝地	/fərˈbɪdən zoʊn/	word-boundary	
+abyss	深渊	abyss	2	n.	深渊；万丈渊	/əˈbɪs/	word-boundary	
+void	虚空	the void	2	n.	虚空；太虚	/ðə vɔɪd/	word-boundary	
+primordial	混沌	primordial chaos	3	n.	混沌；鸿蒙	/praɪˈmɔrdiəl ˈkeɪɑs/	word-boundary	
+five-elements	五行	five elements	2	n.	五行	/faɪv ˈeləmənts/	word-boundary	
+yin-yang	阴阳	yin and yang	2	n.	阴阳	/jɪn ænd jɑŋ/	word-boundary	
+eight-trigram-array	八卦阵	eight-trigram array	3	n.	八卦阵；奇门阵	/eɪt ˈtraɪɡræm əˈreɪ/	word-boundary	
+taiji	太极	taiji	2	n.	太极；两仪	/ˌtaɪˈdʒi/	word-boundary	
+fortune	气运	fortune	3	n.	气运；命数	/ˈfɔrtʃən/	word-boundary	
+karma	因果	karma	2	n.	因果；业报	/ˈkɑrmə/	word-boundary	
+destiny	宿命	destiny	3	n.	宿命；定数	/ˈdestəni/	word-boundary	
+reincarnation	轮回	reincarnation	3	n.	轮回；转世	/ˌriɪnkɑrˈneɪʃən/	word-boundary	
+grudges	恩怨	feuds	2	n.	恩怨；情仇	/fjudz/	word-boundary	
+jianghu	江湖	martial world	1	n.	江湖；红尘	/ˈmɑrʃəl wɜrld/	word-boundary	
+martial-world	武林	martial circle	2	n.	武林；武道界	/ˈmɑrʃəl ˈsɜrkəl/	word-boundary	
+righteous	正道	righteous path	2	n.	正道；正派	/ˈraɪtʃəs pæθ/	word-boundary	
+demonic-path	魔道	demonic path	2	n.	魔道；邪修	/dɪˈmɑnɪk pæθ/	word-boundary	
+evil-sect	邪派	dark sect	2	n.	邪派；魔宗	/dɑrk sekt/	word-boundary	
+rogue-cult	散修	rogue cultivator	3	n.	散修；游修	/roʊɡ ˈkʌltəˌveɪtər/	word-boundary	
+prodigy	天骄	prodigy	3	n.	天骄；人杰	/ˈprɑdədʒi/	word-boundary	
+holy-son	圣子	saintly heir	3	n.	圣子；神子	/ˈseɪntli er/	word-boundary	
+holy-maiden	圣女	saintess	3	n.	圣女；神女	/ˈseɪntəs/	word-boundary	
+ancestor	老祖	grand ancestor	2	n.	老祖；太上	/ɡrænd ˈænsestər/	word-boundary	
+fellow-daoist	道友	fellow Daoist	3	n.	道友；道兄	/ˈfeloʊ ˈdaʊɪst/	word-boundary	
+your-excel	阁下	esteemed guest	2	n.	阁下；尊驾	/ɪˈstimd ɡest/	word-boundary	
+humble-self	在下	this humble one	2	n.	在下；鄙人	/ðɪs ˈhʌmbəl wʌn/	word-boundary	
+cup-hands	拱手	cupped hands	2	v.	拱手；作揖	/kʌpt hændz/	word-boundary	
+fist-salute	抱拳	saluted with fists	2	v.	抱拳；拱拳	/səˈlutɪd wɪð fɪsts/	word-boundary	
+bow-salute	行礼	bowed formally	1	v.	行礼；施礼	/baʊd ˈfɔrməli/	word-boundary	
+kneel-down	下跪	knelt down	2	v.	下跪；跪拜	/nelt daʊn/	word-boundary	
+kowtow	磕头	kowtow	2	v.	磕头；叩首	/ˈkaʊˌtaʊ/	word-boundary	
+drink-liquor	饮酒	drank wine	2	v.	饮酒；对饮	/dræŋk waɪn/	word-boundary	
+standoff	对峙	standoff	2	n.	对峙；僵持	/ˈstændˌɔf/	word-boundary	
+slaughter	厮杀	fierce clash	3	v.	厮杀；血战	/fɪrs klæʃ/	word-boundary	
+exchange-blows	交手	exchange blows	2	v.	交手；过招	/ɪksˈtʃeɪndʒ bloʊz/	word-boundary	
+spar	切磋	spar	2	v.	切磋；较技	/spɑr/	word-boundary	
+duel-contest	比试	bout	1	v.	比试；比斗	/baʊt/	word-boundary	
+arena	擂台	arena	2	n.	擂台；演武台	/əˈrinə/	word-boundary	
+ranking	排名	ranking	1	n.	排名；位次	/ˈræŋkɪŋ/	word-boundary	
+leaderboard	榜单	rankings list	2	n.	榜单；天骄榜	/ˈræŋkɪŋz lɪst/	word-boundary	
+bounty	赏金	bounty	2	n.	赏金；悬赏钱	/ˈbaʊnti/	word-boundary	
+wanted	通缉	wanted	2	v.	通缉；海捕	/ˈwɑntəd/	word-boundary	ba=令,犯
+reward-poster	悬赏	bounty offer	2	n.	悬赏；重金求	/ˈbaʊnti ˈɔfər/	word-boundary	
+assassinate	暗杀	assassinate	2	v.	暗杀；行刺	/əˈsæsəˌneɪt/	word-boundary	
+ambush	伏击	ambush	2	v.	伏击；埋伏	/ˈæmbʊʃ/	word-boundary	
+break-out	突围	break out	2	v.	突围；杀出	/breɪk aʊt/	word-boundary	
+reinforce	增援	reinforce	2	v.	增援；驰援	/ˌriɪnˈfɔrs/	word-boundary	
+backup-troops	援军	reinforcements	2	n.	援军；救兵	/ˌriɪnˈfɔrsmənts/	word-boundary	
+mutiny	叛变	rebel	2	v.	叛变；倒戈	/ˈrebəl/	word-boundary	
+surrender	投降	surrender	1	v.	投降；归降	/səˈrendər/	word-boundary	
+captive	俘虏	prisoner	2	n.	俘虏；阶下囚	/ˈprɪzənər/	word-boundary	
+spoils	战利品	spoils of war	2	n.	战利品；缴获	/spɔɪlz əv wɔr/	word-boundary	
+victory	胜利	victory	1	n.	胜利；凯旋	/ˈvɪktəri/	word-boundary	
+rout	溃败	crushing defeat	3	v.	溃败；大败	/ˈkrʌʃɪŋ dɪˈfit/	word-boundary	
+truce	休战	truce	3	n.	休战；停战	/trus/	word-boundary	
+treaty	盟约	treaty	2	n.	盟约；誓盟	/ˈtriti/	word-boundary	
+sword-sheath	剑鞘	scabbard	2	n.	剑鞘；刀鞘	/ˈskæbərd/	word-boundary	
+bowstring	弓弦	bowstring	3	n.	弓弦	/ˈboʊˌstrɪŋ/	word-boundary	
+robe-long	长袍	long robe	1	n.	长袍；道袍	/lɔŋ roʊb/	word-boundary	
+jade-hairpin	发簪	hairpin	2	n.	发簪；玉簪	/ˈherˌpɪn/	word-boundary	
+folding-screen	屏风	folding screen	2	n.	屏风	/ˈfoʊldɪŋ skrin/	word-boundary	
+incense-stick	檀香	sandalwood	2	n.	檀香；沉香	/ˈsændəlˌwʊd/	word-boundary	
+wine-cup	酒杯	wine cup	1	n.	酒杯；酒盏	/waɪn kʌp/	word-boundary	
+tea-tray	茶盘	tea tray	2	n.	茶盘；茶几盘	/ti treɪ/	word-boundary	
+silk-ribbon	绸带	silk sash	2	n.	绸带；腰带丝	/sɪlk sæʃ/	word-boundary	
+bamboo-slip	竹简	bamboo slip	3	n.	竹简；简册	/bæmˈbu slɪp/	word-boundary	
+scroll-map	海图	sea chart	2	n.	海图；舆图	/si tʃɑrt/	word-boundary	
+bronze-mirror	铜镜	bronze mirror	2	n.	铜镜；古镜	/brɑnz ˈmɪrər/	word-boundary	
+bell-tower	钟楼	bell tower	2	n.	钟楼；鼓楼	/bel ˈtaʊər/	word-boundary	
+pagoda	宝塔	pagoda	2	n.	宝塔；高塔	/pəˈɡoʊdə/	word-boundary	
+shrine	祠堂	ancestral hall	2	n.	祠堂；家庙	/ænˈsestrəl hɔl/	word-boundary	
+tomb	古墓	ancient tomb	2	n.	古墓；陵墓	/ˈeɪnʃənt tum/	word-boundary	
+chamber	密室	secret chamber	2	n.	密室；暗室	/ˈsikrət ˈtʃeɪmbər/	word-boundary	
+mechanism	机关	mechanism	2	n.	机关；巧机	/ˈmekəˌnɪzəm/	word-boundary	
+imperial-seal	玉玺	imperial seal	3	n.	玉玺；传国玺	/ɪmˈpɪriəl sil/	word-boundary	
+dragon-throne	龙椅	dragon throne	2	n.	龙椅；宝座	/ˈdræɡən θroʊn/	word-boundary	
+court-robe	朝服	court robe	3	n.	朝服；官袍	/kɔrt roʊb/	word-boundary	
+banner	帅旗	banner	2	n.	帅旗；大旗	/ˈbænər/	word-boundary	
+horn-bugle	号角	war horn	2	n.	号角；牛角号	/wɔr hɔrn/	word-boundary	
+war-drum	战鼓	war drum	2	n.	战鼓；擂鼓	/wɔr drʌm/	word-boundary	
+fire-arrow	火箭	fire arrow	2	n.	火箭；火矢	/ˈfaɪər ˈæroʊ/	word-boundary	
+ambush-soldier	伏兵	ambush force	3	n.	伏兵；奇兵	/ˈæmbʊʃ fɔrs/	word-boundary	
+vanguard	先锋	vanguard	2	n.	先锋；前锋	/ˈvænˌɡɑrd/	word-boundary	
+rearguard	断后	rear guard	2	v.	断后；殿后	/rɪr ɡɑrd/	word-boundary	
+siege	围城	siege	2	v.	围城；攻城	/sidʒ/	word-boundary	
+garrison	驻军	garrison	2	n.	驻军；守军	/ˈɡærəsən/	word-boundary	
+tribute	贡品	tribute	3	n.	贡品；方物	/ˈtrɪbjut/	word-boundary	
+tax-grain	粮草	provisions	2	n.	粮草；军粮	/prəˈvɪʒənz/	word-boundary	
+alchemy	炼丹	alchemy	2	n.	炼丹；丹道	/ˈælkəmi/	word-boundary	
+forging	炼器	forging	3	n.	炼器；锻造	/ˈfɔrdʒɪŋ/	word-boundary	
+puppet-art	傀儡术	puppetry	3	n.	傀儡术	/ˈpʌpətri/	word-boundary	
+thunder-palm	掌心雷	palm lightning	3	n.	掌心雷	/pɑm ˈlaɪtnɪŋ/	word-boundary	
+bloodline	血脉	bloodline	2	n.	血脉；族裔	/ˈblʌdˌlaɪn/	word-boundary	
+spirit-root	灵根	spirit root	2	n.	灵根；仙根	/ˈspɪrɪt rut/	word-boundary	
+heart-demon	心魔	inner demon	3	n.	心魔；执障	/ˈɪnər ˈdimən/	word-boundary	
+nascent-soul	元婴	nascent soul	3	n.	元婴；金丹	/ˈneɪsənt soʊl/	word-boundary	
+golden-core	金丹	golden core	2	n.	金丹	/ˈɡoʊldən kɔr/	word-boundary	
+qi-refining	炼气	qi refining	2	n.	炼气；引气	/tʃi rɪˈfaɪnɪŋ/	word-boundary	
+foundation-est	筑基	foundation stage	2	n.	筑基	/faʊnˈdeɪʃən steɪdʒ/	word-boundary	
+soul-lamp	魂灯	soul lamp	3	n.	魂灯；命灯	/soʊl læmp/	word-boundary	
+storage-ring	储物戒	storage ring	2	n.	储物戒；纳戒	/ˈstɔrɪdʒ rɪŋ/	word-boundary	
+storage-pouch	储物袋	storage pouch	2	n.	储物袋；乾坤袋	/ˈstɔrɪdʒ paʊtʃ/	word-boundary	
+teleport-array	传送阵	teleport array	2	n.	传送阵	/ˈteləˌpɔrt əˈreɪ/	word-boundary	
+spirit-ship	飞舟	spirit ship	2	n.	飞舟；灵舟	/ˈspɪrɪt ʃɪp/	word-boundary	
+demon-core	妖丹	beast core	3	n.	妖丹；内丹	/bist kɔr/	word-boundary	
+treasure-pav	藏经阁	scripture hall	3	n.	藏经阁	/ˈskrɪptʃər hɔl/	word-boundary	
+alchemy-hall	丹阁	pill pavilion	3	n.	丹阁；丹房	/pɪl pəˈvɪljən/	word-boundary	
+auction-house	拍卖会	auction	2	n.	拍卖会；竞拍	/ˈɔkʃən/	word-boundary	
+spirit-spring	灵泉	spirit spring	2	n.	灵泉；仙泉	/ˈspɪrɪt sprɪŋ/	word-boundary	
+dragon-vein	龙脉	dragon vein	3	n.	龙脉；地脉	/ˈdræɡən veɪn/	word-boundary	
+immortal-cave	洞府	immortal abode	2	n.	洞府；福地	/ɪˈmɔrtəl əˈboʊd/	word-boundary	
+seclusion	闭关	seclusion	2	v.	闭关；潜修	/sɪˈkluʒən/	word-boundary	
+break-seclusion	出关	emerge from seclusion	3	v.	出关	/ɪˈmɜrdʒ frəm sɪˈkluʒən/	word-boundary	
+dao-heart	道心	dao heart	3	n.	道心；本心	/daʊ hɑrt/	word-boundary	
+heavenly-dao	天道	heavenly way	2	n.	天道；天理	/ˈhevənli weɪ/	word-boundary	
+thunder-bolt-art	雷法	thunder art	3	n.	雷法；雷术	/ˈθʌndər ɑrt/	word-boundary	
+illusion-art	幻术	illusion art	2	n.	幻术；迷幻术	/ɪˈluʒən ɑrt/	word-boundary	
+light-step	轻功	lightfoot skill	2	n.	轻功；身法	/ˈlaɪtˌfʊt skɪl/	word-boundary	
+movement-art	身法	footwork	2	n.	身法；步法	/ˈfʊtˌwɜrk/	word-boundary	
+fist-art	拳法	boxing art	2	n.	拳法；拳术	/ˈbɑksɪŋ ɑrt/	word-boundary	
+palm-art	掌法	palm style	2	n.	掌法；掌术	/pɑm staɪl/	word-boundary	
+sword-art	剑法	swordsmanship	2	n.	剑法；剑术	/ˈsɔrdzmənˌʃɪp/	word-boundary	
+blade-art	刀法	blade art	2	n.	刀法；刀术	/bleɪd ɑrt/	word-boundary	
+hidden-weapon	暗器	hidden weapon	2	n.	暗器；袖箭	/ˈhɪdən ˈwepən/	word-boundary	
+poison-needle	毒针	poison needle	3	n.	毒针	/ˈpɔɪzən ˈnidəl/	word-boundary	
+jade-flute	玉笛	jade flute	2	n.	玉笛	/dʒeɪd flut/	word-boundary	
+guqin	古琴	zither	3	n.	古琴；瑶琴	/ˈzɪðər/	word-boundary	
+wine-gourd	酒葫芦	wine gourd	2	n.	酒葫芦	/waɪn ɡɔrd/	word-boundary	
+lantern-paper	灯火	lantern light	1	n.	灯火；烛影	/ˈlæntərn laɪt/	word-boundary	
+night-watch	打更	night watch	3	v.	打更；巡夜	/naɪt wɑtʃ/	word-boundary	
+tea-ceremony	斟茶	pour tea	2	v.	斟茶；奉茶	/pɔr ti/	word-boundary	
+toast-cup	举杯	raise a cup	1	v.	举杯；敬酒	/reɪz ə kʌp/	word-boundary	
+arch-gate	牌坊	archway	3	n.	牌坊；石牌	/ˈɑrtʃˌweɪ/	word-boundary	
+stone-bridge	石桥	stone bridge	1	n.	石桥；拱桥	/stoʊn brɪdʒ/	word-boundary	
+willow-bank	垂柳	willow	2	n.	垂柳；杨柳	/ˈwɪloʊ/	word-boundary	
+lotus-pond	荷塘	lotus pond	2	n.	荷塘；莲池	/ˈloʊtəs pɑnd/	word-boundary	
+bamboo-grove	竹林	bamboo grove	2	n.	竹林；竹海	/bæmˈbu ɡroʊv/	word-boundary	
+plum-blossom	梅花	plum blossom	2	n.	梅花；寒梅	/plʌm ˈblɑsəm/	word-boundary	
+osmanthus	桂花	osmanthus	3	n.	桂花；丹桂	/ɑzˈmænθəs/	word-boundary	
+peony	牡丹	peony	2	n.	牡丹	/ˈpiəni/	word-boundary	
+orchid	兰花	orchid	2	n.	兰花；幽兰	/ˈɔrkəd/	word-boundary	
+pavilion	凉亭	pavilion	1	n.	凉亭；亭台	/pəˈvɪljən/	word-boundary	
+veranda	长廊	corridor gallery	2	n.	长廊；回廊	/ˈkɔrədɔr ˈɡæləri/	word-boundary	
+rockery	假山	rockery	2	n.	假山；太湖石	/ˈrɑkəri/	word-boundary	
+study-desk	案头	desk	2	n.	案头；书案	/desk/	word-boundary	
+inkstone	砚台	inkstone	3	n.	砚台；端砚	/ˈɪŋkˌstoʊn/	word-boundary	
+rice-paper	宣纸	rice paper	2	n.	宣纸；雪纸	/raɪs ˈpeɪpər/	word-boundary	
+calligraphy	字画	calligraphy	2	n.	字画；书画	/kəˈlɪɡrəfi/	word-boundary	
+folding-fan-art	折扇面	painted fan	3	n.	扇面	/ˈpeɪntɪd fæn/	word-boundary	
+jade-seal	玉印	jade seal	3	n.	玉印；私印	/dʒeɪd sil/	word-boundary	
+candle-wick	灯芯	lamp wick	2	n.	灯芯；烛芯	/læmp wɪk/	word-boundary	
+brazier	火盆	brazier	3	n.	火盆；炭盆	/ˈbreɪʒər/	word-boundary	
+curtain-bead	珠帘	bead curtain	2	n.	珠帘；垂帘	/bid ˈkɜrtən/	word-boundary	
+wood-screen	木门	wooden door	1	n.	木门；柴门	/ˈwʊdən dɔr/	word-boundary	
+bamboo-mat	竹席	bamboo mat	2	n.	竹席；凉席	/bæmˈbu mæt/	word-boundary	
+straw-hat	斗笠	bamboo hat	2	n.	斗笠；蓑衣帽	/bæmˈbu hæt/	word-boundary	
+rain-cape	蓑衣	straw cape	3	n.	蓑衣	/strɔ keɪp/	word-boundary	
+cloth-shoe	布鞋	cloth shoes	1	n.	布鞋；千层底	/klɔθ ʃuz/	word-boundary	
+oxcart	牛车	oxcart	2	n.	牛车；板车	/ˈɑksˌkɑrt/	word-boundary	
+ferry	渡船	ferry boat	2	n.	渡船；乌篷船	/ˈferi boʊt/	word-boundary	
+oar	木桨	oar	2	n.	木桨；船桨	/ɔr/	word-boundary	
+anchor	铁锚	anchor	2	n.	铁锚；船锚	/ˈæŋkər/	word-boundary	
+sail	船帆	sail	1	n.	船帆；风帆	/seɪl/	word-boundary	
+deck	甲板	deck	1	n.	甲板；船面	/dek/	word-boundary	
+mast	桅杆	mast	2	n.	桅杆；帆柱	/mæst/	word-boundary	
+compass-fs	罗盘	fengshui compass	2	n.	罗盘；星盘	/ˈfeŋˌʃweɪ ˈkʌmpəs/	word-boundary	
+elixir-glow	丹香	elixir aroma	3	n.	丹香	/ɪˈlɪksər əˈroʊmə/	word-boundary	
+spirit-mist	灵雾	spirit mist	3	n.	灵雾；仙雾	/ˈspɪrɪt mɪst/	word-boundary	
+thunder-cloud	劫云	storm cloud	3	n.	劫云；乌云压顶	/stɔrm klaʊd/	word-boundary	
+sword-light	剑芒	sword beam	2	n.	剑芒；锋光	/sɔrd bim/	word-boundary	
+holy-land	圣地	sacred land	2	n.	圣地；仙山	/ˈseɪkrɪd lænd/	word-boundary	
+sky-island	浮岛	floating island	3	n.	浮岛；空岛	/ˈfloʊtɪŋ ˈaɪlənd/	word-boundary	
+ancestral-land	祖地	ancestral land	3	n.	祖地；故土	/ænˈsestrəl lænd/	word-boundary	
+tomb-raider	盗墓贼	tomb raider	3	n.	盗墓贼	/tum ˈreɪdər/	word-boundary	
+bounty-hunter	赏金猎人	bounty hunter	2	名词短语	赏金猎人	/ˈbaʊnti ˈhʌntər/	word-boundary	
+sect-rules	门规	sect rules	2	n.	门规；家规	/sekt rulz/	word-boundary	
+family-head	家主	patriarch	2	n.	家主；族长	/ˈpeɪtriˌɑrk/	word-boundary	
+clan-elder	族老	clan elder	2	n.	族老；族叔	/klæn ˈeldər/	word-boundary	
+young-master	少主	young master	2	n.	少主；公子	/jʌŋ ˈmæstər/	word-boundary	
+miss-lady	小姐	young lady	1	n.	小姐；姑娘	/jʌŋ ˈleɪdi/	word-boundary	
+steward	管家	steward	1	n.	管家；管事	/ˈstuərd/	word-boundary	
+maidservant	丫鬟	maidservant	2	n.	丫鬟；侍婢	/ˈmeɪdˌsɜrvənt/	word-boundary	
+bodyguard	护卫	bodyguard	1	n.	护卫；亲卫	/ˈbɑdiˌɡɑrd/	word-boundary	
+bandit	山贼	bandit	2	n.	山贼；土匪	/ˈbændɪt/	word-boundary	
+pirate	海盗	pirate	1	n.	海盗；倭寇	/ˈpaɪrət/	word-boundary	
+mercenary	佣兵	mercenary	2	n.	佣兵；雇佣兵	/ˈmɜrsəˌneri/	word-boundary	
+merchant	商贾	merchant	2	n.	商贾；行商	/ˈmɜrtʃənt/	word-boundary	
+caravan	商队	caravan	2	n.	商队；镖队	/ˈkærəˌvæn/	word-boundary	
+broker	中间人	middleman	2	n.	中间人；牙人	/ˈmɪdəlˌmæn/	word-boundary	
+diviner	卦师	fortune teller	3	n.	卦师；算命先生	/ˈfɔrtʃən ˈtelər/	word-boundary	
+physician	郎中	physician	2	n.	郎中；神医	/fəˈzɪʃən/	word-boundary	
+blacksmith	铁匠	blacksmith	2	n.	铁匠；打铁匠	/ˈblækˌsmɪθ/	word-boundary	
+woodcutter	樵夫	woodcutter	3	n.	樵夫；山民	/ˈwʊdˌkʌtər/	word-boundary	
+fisherman	渔夫	fisherman	2	n.	渔夫；老渔	/ˈfɪʃərmən/	word-boundary	
+beggar	乞丐	beggar	2	n.	乞丐；叫花子	/ˈbeɡər/	word-boundary	

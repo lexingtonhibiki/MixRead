@@ -1,0 +1,1237 @@
+# Real web novel blind spots + core everyday G1/G2 high-frequency words (~520 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+civilization	文明	civilization	1	n.	文明；开化	/ˌsɪvələˈzeɪʃən/	word-boundary	
+humanity	人类	humanity	1	n.	人类	/hjuˈmænəti/	word-boundary	
+thought-mind	思想	thought	1	n.	思想；想法	/θɔt/	word-boundary	ba=者,家
+world	世界	world	1	n.	世界；世间	/wɜrld/	word-boundary	ba=杯,史,观
+even-adv	甚至	even	1	adv.	甚至；连同	/ˈivən/	word-boundary	
+entire	整个	entire	1	adj.	整个；全部	/ɪnˈtaɪər/	word-boundary	
+unable	无法	unable	1	v.	无法；不能	/ʌnˈeɪbəl/	word-boundary	
+carry-out	进行	carry out	1	v.	进行；开展	/ˈkæri aʊt/	word-boundary	
+at-time	时候	time	1	n.	时候；时刻	/taɪm/	word-boundary	
+command-lead	指挥	command	2	v.	指挥；统率	/kəˈmænd/	word-boundary	ba=部,官,舱
+directly	直接	directly	1	adv.	直接；径直	/dəˈrektli/	word-boundary	
+again-new	重新	again	1	adv.	重新；再次	/əˈɡen/	word-boundary	
+interfere	干扰	interfere	2	v.	干扰；扰乱	/ˌɪntərˈfɪr/	word-boundary	ba=器,波
+landing-shore	登陆	land	2	v.	登陆；登岸	/lænd/	word-boundary	ba=舰,舱,场
+all-total	全部	all	1	adj.	全部；所有	/ɔl/	word-boundary	
+information	信息	information	1	n.	信息；讯息	/ˌɪnfərˈmeɪʃən/	word-boundary	ba=学,化,量
+any-item	任何	any	1	adj.	任何；任一	/ˈeni/	word-boundary	
+everything	一切	everything	1	pron.	一切；所有事物	/ˈevriˌθɪŋ/	word-boundary	
+battlefield	战场	battlefield	1	n.	战场；战地	/ˈbætəlˌfild/	word-boundary	
+model	模型	model	1	n.	模型；范型	/ˈmɑdəl/	word-boundary	
+should	应该	should	1	adv.	应该；理应	/ʃʊd/	word-boundary	
+theory	理论	theory	1	n.	理论；学说	/ˈθɪri/	word-boundary	
+work	工作	work	1	n.	工作；差事	/wɜrk/	word-boundary	ba=室,台,日,者,证
+staff	工作人员	staff	1	n.	工作人员；职员	/stæf/	word-boundary	
+know	知道	know	1	v.	知道；知晓	/noʊ/	word-boundary	bb=不|ba=分子
+become	成为	become	1	v.	成为；化为	/bɪˈkʌm/	word-boundary	
+need-v	需要	need	1	v.	需要；须要	/nid/	word-boundary	
+seem-adv	似乎	seem	1	adv.	似乎；仿佛	/sim/	word-boundary	
+see-saw	看见	see	1	v.	看见；目击	/si/	word-boundary	
+can-able	可以	can	1	adv.	可以；能够	/kæn/	word-boundary	
+self-pron	自己	oneself	1	pron.	自己；本人	/wʌnˈself/	word-boundary	
+same-like	一样	the same	1	adj.	一样；相同	/ðə seɪm/	word-boundary	
+nod-twice	点点头	nodded	1	v.	点点头	/ˈnɑdɪd/	word-boundary	
+shake-twice	摇摇头	shook head	1	v.	摇摇头	/ʃʊk hed/	word-boundary	
+smile-twice	笑一笑	smiled	1	v.	笑一笑	/smaɪld/	word-boundary	
+blink-twice	眨眨眼	blinked	1	v.	眨眨眼	/blɪŋkt/	word-boundary	
+sigh-once	叹口气	sighed	1	v.	叹口气	/saɪd/	word-boundary	
+wave-twice	摆摆手	waved off	1	v.	摆摆手	/weɪvd ɔf/	word-boundary	
+wave-greet	挥挥手	waved	1	v.	挥挥手	/weɪvd/	word-boundary	
+stretch-hand	伸出手	reached out	1	v.	伸出手	/ritʃt aʊt/	word-boundary	
+turn-body	转过身	turned around	1	v.	转过身	/tɜrnd əˈraʊnd/	word-boundary	
+turn-head	回过头	turned back	1	v.	回过头	/tɜrnd bæk/	word-boundary	
+lift-head	抬起头	looked up	1	v.	抬起头	/lʊkt ʌp/	word-boundary	
+lower-head	低下头	looked down	1	v.	低下头	/lʊkt daʊn/	word-boundary	
+open-eye	睁开眼	opened eyes	1	v.	睁开眼	/ˈoʊpənd aɪz/	word-boundary	
+close-eye	闭上眼	closed eyes	1	v.	闭上眼	/kloʊzd aɪz/	word-boundary	
+deep-breath	深呼吸	deep breath	1	v.	深呼吸	/dip breθ/	word-boundary	
+walk-over	走过去	walked over	1	v.	走过去	/wɔkt ˈoʊvər/	word-boundary	
+run-over	跑过来	ran over	1	v.	跑过来	/ræn ˈoʊvər/	word-boundary	
+stand-rise	站起来	stood up	1	v.	站起来	/stʊd ʌp/	word-boundary	
+sit-low	坐下来	sat down	1	v.	坐下来	/sæt daʊn/	word-boundary	
+walk-in	走进来	walked in	1	v.	走进来	/wɔkt ɪn/	word-boundary	
+open-win	推开窗	pushed the window open	2	短语	推开窗	/pʊʃt ðə ˈwɪndoʊ ˈoʊpən/	word-boundary	
+people	人们	people	1	n.	人们；大众	/ˈpipəl/	word-boundary	
+everyone	大家	everyone	1	pron.	大家；诸位	/ˈevriˌwʌn/	word-boundary	
+thing	东西	thing	1	n.	东西；物件	/θɪŋ/	word-boundary	ba=南北
+place	地方	place	1	n.	地方；处所	/pleɪs/	word-boundary	ba=官,志,戏
+matter	事情	matter	1	n.	事情；事务	/ˈmætər/	word-boundary	
+today-day	今日	today	1	n.	今日；今天	/təˈdeɪ/	word-boundary	
+tomorrow-m	明日	tomorrow	1	n.	明日；明天	/təˈmɑroʊ/	word-boundary	
+yesterday-y	昨日	yesterday	1	n.	昨日；昨天	/ˈjestərˌdeɪ/	word-boundary	
+morning-am	早上	morning	1	n.	早上；早晨	/ˈmɔrnɪŋ/	word-boundary	
+evening-pm	晚上	evening	1	n.	晚上；夜晚	/ˈivnɪŋ/	word-boundary	
+tonight	今晚	tonight	1	n.	今晚；今夜	/təˈnaɪt/	word-boundary	
+this-year	今年	this year	1	n.	今年	/ðɪs jɪr/	word-boundary	
+last-year	去年	last year	1	n.	去年	/læst jɪr/	word-boundary	
+next-year	明年	next year	1	n.	明年	/nekst jɪr/	word-boundary	
+hour	小时	hour	1	n.	小时；钟点	/ˈaʊər/	word-boundary	
+minute	分钟	minute	1	n.	分钟	/ˈmɪnət/	word-boundary	
+second-unit	秒钟	second	1	n.	秒钟	/ˈsekənd/	word-boundary	
+month-day	日子	days	1	n.	日子；时日	/deɪz/	word-boundary	
+year-old	岁月	years	1	n.	岁月；光阴	/jɪrz/	word-boundary	
+life	生活	life	1	n.	生活；生计	/laɪf/	word-boundary	ba=费,区
+lifetime	人生	lifetime	1	n.	人生；平生	/ˈlaɪfˌtaɪm/	word-boundary	
+country	国家	country	1	n.	国家；邦国	/ˈkʌntri/	word-boundary	
+nation	民族	nation	1	n.	民族；国族	/ˈneɪʃən/	word-boundary	ba=学,风
+homeland	故土	homeland	2	n.	故土；家乡	/ˈhoʊmˌlænd/	word-boundary	
+hometown	家乡	hometown	1	n.	家乡；故乡	/ˈhoʊmˌtaʊn/	word-boundary	
+home	家里	home	1	n.	家里；家中	/hoʊm/	word-boundary	
+house	房子	house	1	n.	房子；屋舍	/haʊs/	word-boundary	
+school	学校	school	1	n.	学校；学堂	/skul/	word-boundary	
+university	大学	university	1	n.	大学；高等学府	/ˌjunəˈvɜrsəti/	word-boundary	ba=生
+college	学院	college	1	n.	学院；院校	/ˈkɑlɪdʒ/	word-boundary	
+student-kid	小学生	pupil	1	n.	小学生	/ˈpjupəl/	word-boundary	
+middle-school	中学	high school	1	n.	中学	/haɪ skul/	word-boundary	ba=生
+teacher-s	教师	teacher	1	n.	教师；先生	/ˈtitʃər/	word-boundary	
+course	课程	course	1	n.	课程；课业	/kɔrs/	word-boundary	ba=表
+homework	作业	homework	1	n.	作业；功课	/ˈhoʊmˌwɜrk/	word-boundary	ba=本
+grade	成绩	grade	1	n.	成绩；分数	/ɡreɪd/	word-boundary	
+score	分数	score	1	n.	分数；得分	/skɔr/	word-boundary	ba=线
+book-store	书店	bookstore	1	n.	书店	/ˈbʊkˌstɔr/	word-boundary	
+cinema	电影院	cinema	1	n.	电影院；影院	/ˈsɪnəmə/	word-boundary	
+movie	电影	movie	1	n.	电影；影片	/ˈmuvi/	word-boundary	ba=院,票
+song	歌曲	song	1	n.	歌曲；曲子	/sɔŋ/	word-boundary	
+sport	运动	sports	1	n.	运动；体育	/spɔrts/	word-boundary	ba=会,员,鞋,场
+game	游戏	game	1	n.	游戏；玩乐	/ɡeɪm/	word-boundary	ba=机,厅
+player	玩家	player	1	n.	玩家；选手	/ˈpleɪər/	word-boundary	
+hobby	爱好	hobby	1	n.	爱好；嗜好	/ˈhɑbi/	word-boundary	ba=者
+health	健康状况	well-being	2	n.	健康状况	/ˌwelˈbiɪŋ/	word-boundary	
+color	颜色	color	1	n.	颜色；色泽	/ˈkʌlər/	word-boundary	
+taste-n	味道	flavor	1	n.	味道；风味	/ˈfleɪvər/	word-boundary	
+shape	形状	shape	1	n.	形状；外形	/ʃeɪp/	word-boundary	
+size	尺寸	size	1	n.	尺寸；大小	/saɪz/	word-boundary	
+area	面积	area	1	n.	面积；区域	/ˈeriə/	word-boundary	
+region	区域	region	1	n.	区域；地带	/ˈridʒən/	word-boundary	
+district	地区	district	1	n.	地区；片区	/ˈdɪstrɪkt/	word-boundary	
+surface-top	上面	top	1	n.	上面；顶部	/tɑp/	word-boundary	
+surface-bot	下面	bottom	1	n.	下面；底部	/ˈbɑtəm/	word-boundary	
+front	前面	front	1	n.	前面；正前方	/frʌnt/	word-boundary	
+back-side	后面	back	1	n.	后面；背侧	/bæk/	word-boundary	
+inside-side	里面	inside	1	n.	里面；内侧	/ˌɪnˈsaɪd/	word-boundary	
+outside-side	外面	outside	1	n.	外面；外侧	/ˌaʊtˈsaɪd/	word-boundary	
+beside	旁边	beside	1	n.	旁边；近侧	/bɪˈsaɪd/	word-boundary	
+middle	中间	middle	1	n.	中间；居中	/ˈmɪdəl/	word-boundary	ba=人,商
+top-peak	顶部	top	1	n.	顶部；顶端	/tɑp/	word-boundary	
+bottom	底部	bottom	1	n.	底部；底端	/ˈbɑtəm/	word-boundary	
+east	东方	east	1	n.	东方；东边	/ist/	word-boundary	ba=方明珠
+west	西方	west	1	n.	西方；西边	/west/	word-boundary	ba=餐,服
+south	南方	south	1	n.	南方；南边	/saʊθ/	word-boundary	
+north	北方	north	1	n.	北方；北边	/nɔrθ/	word-boundary	
+number-amt	数字	number	1	n.	数字；数码	/ˈnʌmbər/	word-boundary	
+one-hundred	一百	one hundred	1	num.	一百	/wʌn ˈhʌndrəd/	word-boundary	
+one-thousand	一千	one thousand	1	num.	一千	/wʌn ˈθaʊzənd/	word-boundary	
+million	百万	million	1	num.	百万	/ˈmɪljən/	word-boundary	ba=富翁
+billion	十亿	billion	1	num.	十亿	/ˈbɪljən/	word-boundary	
+half	一半	half	1	num.	一半；半数	/hæf/	word-boundary	
+double	双倍	double	1	adj.	双倍；加倍	/ˈdʌbəl/	word-boundary	
+single	单独	single	1	adj.	单独；单一	/ˈsɪŋɡəl/	word-boundary	
+pair	一双	a pair of	1	名词短语	一双；一对	/ə per əv/	word-boundary	
+group-crowd	一群	a group of	1	名词短语	一群；一伙	/ə ɡrup əv/	word-boundary	
+many	很多	many	1	adj.	很多；许多	/ˈmeni/	word-boundary	
+few	很少	rarely	1	adv.	很少；罕有	/ˈrerli/	word-boundary	
+several	几个	several	1	adj.	几个；数名	/ˈsevrəl/	word-boundary	
+both	两者	both	1	pron.	两者；双方	/boʊθ/	word-boundary	
+each	各自	each	1	adv.	各自；各自分	/itʃ/	word-boundary	
+other	其他	other	1	adj.	其他；其余	/ˈʌðər/	word-boundary	
+another	另一个	another	1	pron.	另一个；再一	/əˈnʌðər/	word-boundary	
+whole-body	浑身	all over	1	n.	浑身；全身上下	/ɔl ˈoʊvər/	word-boundary	
+full-body	全身	entire body	1	n.	全身	/ɪnˈtaɪər ˈbɑdi/	word-boundary	
+every-person	每个人	everyone	1	pron.	每个人	/ˈevriˌwʌn/	word-boundary	
+nobody	没人	nobody	1	pron.	没人；无人	/ˈnoʊˌbɑdi/	word-boundary	
+nothing	没事	nothing	1	pron.	没事；无妨	/ˈnʌθɪŋ/	word-boundary	
+someone	有人	someone	1	pron.	有人；某人	/ˈsʌmˌwʌn/	word-boundary	
+something	某事	something	1	pron.	某事；某件事	/ˈsʌmˌθɪŋ/	word-boundary	
+always-ever	一向	always	2	adv.	一向；向来	/ˈɔlweɪz/	word-boundary	
+seldom	很少见	rare	2	adj.	少见；稀少	/rer/	word-boundary	
+never	从不	never	1	adv.	从不；决不	/ˈnevər/	word-boundary	
+ever-still	仍然在	still there	2	短语	仍然在	/stɪl ðer/	word-boundary	
+again-repeat	再次	once more	1	adv.	再次；又一次	/wʌns mɔr/	word-boundary	
+almost-all	几乎全部	almost all	2	短语	几乎全部	/ˈɔlmoʊst ɔl/	word-boundary	
+not-only	不仅	not only	1	conj.	不仅；不但	/nɑt ˈoʊnli/	word-boundary	
+especially-in	特别是	especially	1	adv.	特别是；尤指	/ɪˈspeʃəli/	word-boundary	
+for-example	例如	for example	1	adv.	例如；譬如	/fər ɪɡˈzæmpəl/	word-boundary	
+such-as	比如	for instance	1	adv.	比如；举例	/fər ˈɪnstəns/	word-boundary	
+in-short	总之	in short	1	adv.	总之；总而言之	/ɪn ʃɔrt/	word-boundary	
+actually-real	原来	it turns out	1	adv.	原来；竟然是	/ɪt tɜrnz aʊt/	word-boundary	
+suddenly-all	一下子	all at once	1	adv.	一下子；骤然间	/ɔl æt wʌns/	word-boundary	
+right-now	此刻间	right now	1	adv.	眼下；当下	/raɪt naʊ/	word-boundary	
+forever-long	好久	a long time	1	n.	好久；良久	/ə lɔŋ taɪm/	word-boundary	
+a-bit	有点	a bit	1	adv.	有点；略微	/ə bɪt/	word-boundary	
+very-much	十分	very	1	adv.	十分；极为	/ˈveri/	word-boundary	
+quite	相当	quite	1	adv.	相当；颇为	/kwaɪt/	word-boundary	
+really	真正	truly	1	adv.	真正；着实	/ˈtruli/	word-boundary	
+certain-adj	一定	certainly	1	adv.	一定；必定	/ˈsɜrtənli/	word-boundary	
+indeed-true	的确	indeed	1	adv.	的确；实打实	/ɪnˈdid/	word-boundary	
+almost-never	几乎没有	hardly any	2	短语	几乎没有	/ˈhɑrdli ˈeni/	word-boundary	
+by-the-way	顺便	by the way	1	adv.	顺便；顺带	/baɪ ðə weɪ/	word-boundary	
+together	一起	together	1	adv.	一起；一道	/təˈɡeðər/	word-boundary	
+alone	独自	alone	1	adv.	独自；孤身	/əˈloʊn/	word-boundary	
+each-other	彼此	each other	1	pron.	彼此；互相	/itʃ ˈʌðər/	word-boundary	
+mutual	互相	mutually	1	adv.	互相；彼此	/ˈmjutʃuəli/	word-boundary	
+meanwhile-and	顺带	also	1	adv.	顺带；一并	/ˈɔlsoʊ/	word-boundary	
+again-two	重新开始	start over	2	短语	重新开始	/stɑrt ˈoʊvər/	word-boundary	
+finally-end	最后	finally	1	adv.	最后；末了	/ˈfaɪnəli/	word-boundary	
+firstly	首先	first	1	adv.	首先；起初	/fɜrst/	word-boundary	
+secondly	其次	second	1	adv.	其次；再者	/ˈsekənd/	word-boundary	
+initially	起初	at first	2	adv.	起初；起先	/æt fɜrst/	word-boundary	
+originally	原本	originally	2	adv.	原本；本来	/əˈrɪdʒənəli/	word-boundary	
+in-origin	本来	originally	1	adv.	本来；原是	/əˈrɪdʒənəli/	word-boundary	
+mostly	大部分	mostly	1	adv.	大部分；大半	/ˈmoʊstli/	word-boundary	
+partly	部分	part	1	n.	部分；片段	/pɑrt/	word-boundary	ba=时间
+mostly-adv	多半	mostly	2	adv.	多半；大概	/ˈmoʊstli/	word-boundary	
+merely	仅仅	merely	1	adv.	仅仅；只是	/ˈmɪrli/	word-boundary	
+simply-only	只不过	only	1	adv.	只不过；无非	/ˈoʊnli/	word-boundary	
+actually-no	并非	not really	2	adv.	并非；并不是	/nɑt ˈrɪli/	word-boundary	
+hardly-ever	未必	not necessarily	2	adv.	未必；不见得	/nɑt ˌnesəˈserəli/	word-boundary	
+surely	肯定会	surely	2	adv.	肯定会	/ˈʃʊrli/	word-boundary	
+probably-so	说不定	maybe	2	adv.	说不定；兴许	/ˈmeɪbi/	word-boundary	
+no-doubt	无疑	undoubtedly	2	adv.	无疑；毫无疑问	/ʌnˈdaʊtɪdli/	word-boundary	
+at-least	至少	at least	1	adv.	至少；起码	/æt list/	word-boundary	
+at-most	最多	at most	1	adv.	最多；至多	/æt moʊst/	word-boundary	
+about-est	差不多了	nearly done	2	短语	差不多了	/ˈnɪrli dʌn/	word-boundary	
+right-here	就在这里	right here	1	短语	就在这里	/raɪt hɪr/	word-boundary	
+every-time	每次	every time	1	adv.	每次；每回	/ˈevri taɪm/	word-boundary	
+this-time	这次	this time	1	adv.	这次；这回	/ðɪs taɪm/	word-boundary	
+next-time	下次	next time	1	adv.	下次；下回	/nekst taɪm/	word-boundary	
+last-time	上次	last time	1	adv.	上次；上回	/læst taɪm/	word-boundary	
+always-once	每次都	every time	2	短语	每次都	/ˈevri taɪm/	word-boundary	
+no-wonder-so	怪不得	no wonder	2	adv.	怪不得	/noʊ ˈwʌndər/	word-boundary	
+unexpectedly-s	竟敢	dare to	2	v.	竟敢；居然敢	/der tu/	word-boundary	
+cannot-help	忍不住	couldn't help	2	短语	忍不住	/ˈkʊdənt help/	word-boundary	
+have-to	不得不	had to	2	短语	不得不	/hæd tu/	word-boundary	
+good-adj	很好	great	1	adj.	很好；不错	/ɡreɪt/	word-boundary	
+bad-adj	糟糕	terrible	1	adj.	糟糕；糟透	/ˈterəbəl/	word-boundary	
+wonderful	精彩	wonderful	1	adj.	精彩；美妙	/ˈwʌndərfəl/	word-boundary	
+amazing	惊人	amazing	1	adj.	惊人；了不起	/əˈmeɪzɪŋ/	word-boundary	
+awful	可怕	terrible	1	adj.	可怕；骇人	/ˈterəbəl/	word-boundary	
+scary	吓人	scary	1	adj.	吓人；渗人	/ˈskeri/	word-boundary	
+funny	有趣	interesting	1	adj.	有趣；好玩	/ˈɪntrəstɪŋ/	word-boundary	
+interesting	有意思	fun	1	adj.	有意思	/fʌn/	word-boundary	
+boring	枯燥	boring	1	adj.	枯燥；无趣	/ˈbɔrɪŋ/	word-boundary	
+useful	有用	useful	1	adj.	有用；管用	/ˈjusfəl/	word-boundary	
+useless	没用	useless	1	adj.	没用；无用	/ˈjusləs/	word-boundary	
+convenient	方便	convenient	1	adj.	方便；便利	/kənˈvinjənt/	word-boundary	
+troublesome	麻烦事	hassle	2	n.	麻烦事	/ˈhæsəl/	word-boundary	
+expensive	昂贵	expensive	1	adj.	昂贵；贵重	/ɪkˈspensɪv/	word-boundary	
+cheap	便宜	cheap	1	adj.	便宜；实惠	/tʃip/	word-boundary	
+free-gratis	免费	free	1	adj.	免费；不收费	/fri/	word-boundary	
+rich	富裕	wealthy	1	adj.	富裕；富足	/ˈwelθi/	word-boundary	
+poor	贫穷	poor	1	adj.	贫穷；穷苦	/pʊr/	word-boundary	
+famous	出名	famous	1	adj.	出名；著名	/ˈfeɪməs/	word-boundary	
+well-known	闻名	renowned	2	adj.	闻名；享誉	/rɪˈnaʊnd/	word-boundary	
+popular	流行	popular	1	adj.	流行；热门	/ˈpɑpjələr/	word-boundary	
+modern-new	时尚	stylish	2	adj.	时尚；时髦	/ˈstaɪlɪʃ/	word-boundary	
+classic	经典	classic	1	adj.	经典；典范	/ˈklæsɪk/	word-boundary	
+traditional	传统的	traditional	2	adj.	传统的	/trəˈdɪʃənəl/	word-boundary	
+national	国内	domestic	1	adj.	国内；境内	/dəˈmestɪk/	word-boundary	
+foreign	国外	abroad	1	adj.	国外；海外	/əˈbrɔd/	word-boundary	
+international	国际	international	1	adj.	国际；跨国	/ˌɪntərˈnæʃənəl/	word-boundary	
+global	全球	global	1	adj.	全球；世界级	/ˈɡloʊbəl/	word-boundary	
+local	当地	local	1	adj.	当地；本土	/ˈloʊkəl/	word-boundary	
+public	公开	public	1	adj.	公开；公家	/ˈpʌblɪk/	word-boundary	ba=课,性
+private	私人	private	1	adj.	私人；私密	/ˈpraɪvət/	word-boundary	ba=订制
+official	官方	official	1	adj.	官方；正式	/əˈfɪʃəl/	word-boundary	
+formal	正式	formal	1	adj.	正式；庄重	/ˈfɔrməl/	word-boundary	
+informal	非正式	informal	2	adj.	非正式；便装	/ɪnˈfɔrməl/	word-boundary	
+legal	合法	legal	2	adj.	合法；正当	/ˈliɡəl/	word-boundary	
+illegal	非法	illegal	2	adj.	非法；违禁	/ɪˈliɡəl/	word-boundary	
+strict	严格	strict	1	adj.	严格；严苛	/strɪkt/	word-boundary	
+loose-lenient	宽松	relaxed	1	adj.	宽松；随和	/rɪˈlækst/	word-boundary	
+fair	公平	fair	1	adj.	公平；公正	/fer/	word-boundary	
+unfair	不公平	unfair	1	adj.	不公平；偏袒	/ʌnˈfer/	word-boundary	
+reasonable	合理	reasonable	1	adj.	合理；合乎情理	/ˈrizənəbəl/	word-boundary	
+absurd	荒谬	absurd	3	adj.	荒谬；荒唐	/əbˈsɜrd/	word-boundary	
+ridiculous	可笑	ridiculous	2	adj.	可笑；滑稽	/rɪˈdɪkjələs/	word-boundary	
+clever-smart	机智	clever	2	adj.	机智；灵巧	/ˈklevər/	word-boundary	
+wise	明智	wise	2	adj.	明智；高明	/waɪz/	word-boundary	
+stupid	笨拙	clumsy	2	adj.	笨拙；呆笨	/ˈklʌmzi/	word-boundary	
+crazy	疯狂	crazy	1	adj.	疯狂；疯癫	/ˈkreɪzi/	word-boundary	
+wild	狂野	wild	2	adj.	狂野；野性	/waɪld/	word-boundary	
+fierce-wind	猛烈	fierce	2	adj.	猛烈；强烈	/fɪrs/	word-boundary	
+intense	激烈	intense	2	adj.	激烈；白热化	/ɪnˈtens/	word-boundary	
+violent	暴力	violent	2	adj.	暴力；暴虐	/ˈvaɪələnt/	word-boundary	
+gentle-soft	轻快	lighthearted	2	adj.	轻快；欢快	/ˈlaɪtˌhɑrtɪd/	word-boundary	
+cheerful-s	愉快	pleasant	1	adj.	愉快；惬意	/ˈplezənt/	word-boundary	
+lucky	幸运	lucky	1	adj.	幸运；走运	/ˈlʌki/	word-boundary	
+unlucky	倒霉	unlucky	1	adj.	倒霉；背运	/ʌnˈlʌki/	word-boundary	
+busy	忙碌	busy	1	adj.	忙碌；繁忙	/ˈbɪzi/	word-boundary	
+idle	空闲	free	1	adj.	空闲；清闲	/fri/	word-boundary	
+tired	累了	tired	1	adj.	累了；疲乏	/taɪərd/	word-boundary	
+fresh-energy	精神饱满	energetic	2	短语	精神饱满	/ˌenərˈdʒetɪk/	word-boundary	
+alive	活着	alive	1	adj.	活着；在世	/əˈlaɪv/	word-boundary	
+dead	死亡	death	1	n.	死亡；逝世	/deθ/	word-boundary	
+born	出生	born	1	v.	出生；降生	/bɔrn/	word-boundary	
+grow-up	长大	grow up	1	v.	长大；成长	/ɡroʊ ʌp/	word-boundary	
+marry	结婚	marry	1	v.	结婚；成亲	/ˈmeri/	word-boundary	
+divorce	离婚	divorce	2	v.	离婚；离异	/dəˈvɔrs/	word-boundary	
+retire	退休	retire	1	v.	退休；退隐	/rɪˈtaɪər/	word-boundary	
+graduate	毕业	graduate	1	v.	毕业；结业	/ˈɡrædʒuˌeɪt/	word-boundary	
+move-house	搬家	move house	1	v.	搬家；乔迁	/muv haʊs/	word-boundary	
+rent-house	租房	rent a place	1	v.	租房；承租	/rent ə pleɪs/	word-boundary	
+buy-house	买房	buy a home	1	v.	买房；置业	/baɪ ə hoʊm/	word-boundary	
+save-money	存钱	save money	1	v.	存钱；积攒	/seɪv ˈmʌni/	word-boundary	
+spend-money	花钱	spend money	1	v.	花钱；开销	/spend ˈmʌni/	word-boundary	
+borrow	借钱	borrow money	1	v.	借钱；借款	/ˈbɑroʊ ˈmʌni/	word-boundary	
+pay-back	还钱	pay back	1	v.	还钱；偿还	/peɪ bæk/	word-boundary	
+earn	挣钱	earn money	1	v.	挣钱；赚取	/ɜrn ˈmʌni/	word-boundary	
+eat-meal	吃饭	eat	1	v.	吃饭；用餐	/it/	word-boundary	
+drink-water	喝水	drink water	1	v.	喝水	/drɪŋk ˈwɔtər/	word-boundary	
+order-food	点菜	order food	1	v.	点菜；点餐	/ˈɔrdər fud/	word-boundary	
+pay-bill	结账	pay the bill	1	v.	结账；买单	/peɪ ðə bɪl/	word-boundary	
+cook-dish	炒菜	stir-fry	2	v.	炒菜；烹饪	/ˈstɜrˌfraɪ/	word-boundary	
+buy-groceries	买菜	shop for food	1	v.	买菜	/ʃɑp fɔr fud/	word-boundary	
+drive-car	开车	drive	1	v.	开车；驾驶	/draɪv/	word-boundary	
+ride-bike	骑车	ride a bike	1	v.	骑车；骑行	/raɪd ə baɪk/	word-boundary	
+take-bus	坐车	take a ride	1	v.	坐车；搭车	/teɪk ə raɪd/	word-boundary	
+walk-home	回家	go home	1	v.	回家；归家	/ɡoʊ hoʊm/	word-boundary	
+go-out	出门	go out	1	v.	出门；外出	/ɡoʊ aʊt/	word-boundary	
+come-back	回来	come back	1	v.	回来；归来	/kʌm bæk/	word-boundary	
+go-work	上班	go to work	1	v.	上班；出勤	/ɡoʊ tu wɜrk/	word-boundary	
+off-work	下班	get off work	1	v.	下班；收工	/ɡet ɔf wɜrk/	word-boundary	
+stay-up	熬夜	stay up late	1	v.	熬夜；通宵	/steɪ ʌp leɪt/	word-boundary	
+nap	午睡	take a nap	1	v.	午睡；小憩	/teɪk ə næp/	word-boundary	
+get-up	起床	get up	1	v.	起床；起身	/ɡet ʌp/	word-boundary	
+shower-bath	洗澡	shower	1	v.	洗澡；沐浴	/ˈʃaʊər/	word-boundary	
+brush-teeth	刷牙	brush teeth	1	v.	刷牙	/brʌʃ tiθ/	word-boundary	
+wash-face	洗脸	wash face	1	v.	洗脸	/wɑʃ feɪs/	word-boundary	
+change-clothes	换衣服	change clothes	1	v.	换衣服	/tʃeɪndʒ kloʊðz/	word-boundary	
+put-on	穿上	put on	1	v.	穿上；披上	/pʊt ɑn/	word-boundary	
+take-off	脱下	take off	1	v.	脱下；卸下	/teɪk ɔf/	word-boundary	
+pack-bag	收拾东西	pack up	1	短语	收拾东西	/pæk ʌp/	word-boundary	
+line-up	排队	line up	1	v.	排队；列队	/laɪn ʌp/	word-boundary	
+take-leave	请假	ask for leave	1	v.	请假；告假	/æsk fɔr liv/	word-boundary	
+check-in	签到	check in	1	v.	签到；打卡	/tʃek ɪn/	word-boundary	
+travel-trip	出差	business trip	1	v.	出差	/ˈbɪznəs trɪp/	word-boundary	
+tour	旅游	travel	1	v.	旅游；出游	/ˈtrævəl/	word-boundary	
+take-walk	遛弯	take a stroll	2	v.	遛弯；散心	/teɪk ə stroʊl/	word-boundary	
+workout	健身	work out	1	v.	健身；锻炼	/wɜrk aʊt/	word-boundary	
+exercise	锻炼	exercise	1	v.	锻炼；活动	/ˈeksərˌsaɪz/	word-boundary	
+lose-weight	减肥	lose weight	1	v.	减肥；瘦身	/luz weɪt/	word-boundary	
+see-doctor	看病	see a doctor	1	v.	看病；就诊	/si ə ˈdɑktər/	word-boundary	
+take-meds	吃药	take medicine	1	v.	吃药；服药	/teɪk ˈmedəsən/	word-boundary	
+call-help	报警	call police	1	v.	报警；报官	/kɔl pəˈlis/	word-boundary	
+wait-line	等车	wait for bus	1	v.	等车；候车	/weɪt fɔr bʌs/	word-boundary	
+catch-train	赶车	catch the train	1	v.	赶车；赶路	/kætʃ ðə treɪn/	word-boundary	
+miss-bus	错过	miss	1	v.	错过；错失	/mɪs/	word-boundary	
+meet-up	见面	meet up	1	v.	见面；会面	/mit ʌp/	word-boundary	
+date-go	约会	go on a date	1	v.	约会；幽会	/ɡoʊ ɑn ə deɪt/	word-boundary	
+break-up	分手	break up	1	v.	分手；离别	/breɪk ʌp/	word-boundary	
+fall-love	恋爱	fall in love	1	v.	恋爱；相爱	/fɔl ɪn lʌv/	word-boundary	
+confess-love	表白	confess love	2	v.	表白；倾诉爱意	/kənˈfes lʌv/	word-boundary	
+propose	求婚	propose	1	v.	求婚	/prəˈpoʊz/	word-boundary	
+hug-tight	抱紧	hold tight	1	v.	抱紧；紧拥	/hoʊld taɪt/	word-boundary	
+kiss	亲吻	kiss	1	v.	亲吻；轻吻	/kɪs/	word-boundary	
+hold-hand	牵手	hold hands	1	v.	牵手；携手	/hoʊld hændz/	word-boundary	
+miss-you	想念	miss	1	v.	想念；挂念	/mɪs/	word-boundary	
+care-for	关心	care about	1	v.	关心；关切	/ker əˈbaʊt/	word-boundary	
+take-care	照顾	take care of	1	v.	照顾；照料	/teɪk ker əv/	word-boundary	
+rely-on	依靠	depend on	1	v.	依靠；仰仗	/dɪˈpend ɑn/	word-boundary	
+cheer-for	加油	cheer up	1	v.	加油；打气	/tʃɪr ʌp/	word-boundary	
+help-out	帮忙	help out	1	v.	帮忙；搭把手	/help aʊt/	word-boundary	
+lend-hand	协助	assist	2	v.	协助；相助	/əˈsɪst/	word-boundary	
+thank-you	多谢	thank you	1	interj.	多谢；谢谢	/θæŋk ju/	word-boundary	
+sorry-word	抱歉	sorry	1	interj.	抱歉；对不起	/ˈsɑri/	word-boundary	
+excuse-me	打扰	excuse me	1	v.	打扰；借光	/ɪkˈskjus mi/	word-boundary	
+welcome-p	欢迎	welcome	1	v.	欢迎；相迎	/ˈwelkəm/	word-boundary	
+hello-say	你好	hello	1	interj.	你好；您好	/həˈloʊ/	word-boundary	
+bye-say	再见	goodbye	1	interj.	再见；后会有期	/ˌɡʊdˈbaɪ/	word-boundary	
+no-problem	没关系	no problem	1	短语	没关系；无妨	/noʊ ˈprɑbləm/	word-boundary	
+never-mind	算了	never mind	1	短语	算了；罢了	/ˈnevər maɪnd/	word-boundary	
+of-course-yes	没问题	no issue	1	短语	没问题	/noʊ ˈɪʃu/	word-boundary	
+wait-a-sec	稍等	hold on	1	v.	稍等；等一下	/hoʊld ɑn/	word-boundary	
+hurry-up	快点	hurry up	1	adv.	快点；赶紧	/ˈhɜri ʌp/	word-boundary	
+careful-be	小心	be careful	1	adj.	小心；留神	/bi ˈkerfəl/	word-boundary	
+relax	放松	relax	1	v.	放松；舒缓	/rɪˈlæks/	word-boundary	
+give-up-v	放弃	give up	1	v.	放弃；舍弃	/ɡɪv ʌp/	word-boundary	
+stick-to	挺住	hang on	2	v.	挺住；撑住	/hæŋ ɑn/	word-boundary	
+keep-going	别停	keep going	1	短语	别停；接着来	/kip ˈɡoʊɪŋ/	word-boundary	
+come-on	来吧	come on	1	短语	来吧	/kʌm ɑn/	word-boundary	
+calm-ok	没事儿	all good	1	短语	没事儿	/ɔl ɡʊd/	word-boundary	
+good-luck	好运	good luck	1	n.	好运；好彩头	/ɡʊd lʌk/	word-boundary	
+dream-on	做梦	dream	1	v.	做梦；入梦	/drim/	word-boundary	
+daydream	白日梦	daydream	2	n.	白日梦；空想	/ˈdeɪˌdrim/	word-boundary	
+wish-star	许愿	make a wish	1	v.	许愿；祈愿	/meɪk ə wɪʃ/	word-boundary	
+pray	祈祷	pray	1	v.	祈祷；祷告	/preɪ/	word-boundary	
+bless	保佑	bless	2	v.	保佑；庇佑	/bles/	word-boundary	
+promise-keep	守信	keep word	2	v.	守信；守诺	/kip wɜrd/	word-boundary	
+break-promise	食言	break promise	2	v.	食言；反悔	/breɪk ˈprɑmɪs/	word-boundary	
+regret-no	不后悔	no regrets	2	短语	不后悔	/noʊ rɪˈɡrets/	word-boundary	
+move-on	放下过去	move on	2	短语	放下过去	/muv ɑn/	word-boundary	
+look-ahead	向前看	look ahead	2	短语	向前看	/lʊk əˈhed/	word-boundary	
+side-by-side	并肩	side by side	2	adv.	并肩；并排	/saɪd baɪ saɪd/	word-boundary	
+face-to-face	面对面	face to face	1	adv.	面对面；当面	/feɪs tu feɪs/	word-boundary	
+hand-in-hand	手拉手	hand in hand	1	adv.	手拉手	/hænd ɪn hænd/	word-boundary	
+step-out-door	出门去	headed out	1	短语	出门去	/ˈhedɪd aʊt/	word-boundary	
+rain-cat-dog	倾盆大雨	pouring rain	2	名词短语	倾盆大雨	/ˈpɔrɪŋ reɪn/	word-boundary	
+blue-sky	蓝天	blue sky	1	n.	蓝天；晴空	/blu skaɪ/	word-boundary	
+white-cloud	白云	white cloud	1	n.	白云	/waɪt klaʊd/	word-boundary	
+fresh-air	新鲜空气	fresh air	1	名词短语	新鲜空气	/freʃ er/	word-boundary	
+warm-sun	暖阳	warm sun	1	n.	暖阳	/wɔrm sʌn/	word-boundary	
+clear-sky	晴朗	sunny	1	adj.	晴朗；放晴	/ˈsʌni/	word-boundary	
+cloudy	阴天	cloudy	1	adj.	阴天；多云	/ˈklaʊdi/	word-boundary	
+overcast	阴沉	overcast	2	adj.	阴沉；晦暗	/ˈoʊvərˌkæst/	word-boundary	
+windy	刮风	windy	1	adj.	刮风；起风	/ˈwɪndi/	word-boundary	
+rainy	下雨	rainy	1	v.	下雨；落雨	/ˈreɪni/	word-boundary	
+snowy	下雪	snowy	1	v.	下雪；飘雪	/ˈsnoʊi/	word-boundary	
+freezing	结冰	freezing	1	v.	结冰；冰冻	/ˈfrizɪŋ/	word-boundary	
+sunny-warm	和煦	balmy	3	adj.	和煦；暖和	/ˈbɑmi/	word-boundary	
+chilly-day	微凉	cool	1	adj.	微凉；凉意起	/kul/	word-boundary	
+sweltering	酷热	scorching hot	3	adj.	酷热；炙烤	/ˈskɔrtʃɪŋ hɑt/	word-boundary	
+humid	潮气	humidity	2	n.	潮气；湿气	/hjuˈmɪdəti/	word-boundary	
+sunset-glow	余晖	afterglow	3	n.	余晖；落照	/ˈæftərˌɡloʊ/	word-boundary	
+dark-night	黑夜	dark night	1	n.	黑夜；长夜	/dɑrk naɪt/	word-boundary	
+star-night	繁星	bright stars	2	n.	繁星	/braɪt stɑrz/	word-boundary	
+early-spring	早春	early spring	2	n.	早春	/ˈɜrli sprɪŋ/	word-boundary	
+mid-summer	盛夏	midsummer	2	n.	盛夏；酷暑	/ˈmɪdˌsʌmər/	word-boundary	
+late-autumn	深秋	late autumn	2	n.	深秋；晚秋	/leɪt ˈɔtəm/	word-boundary	
+mid-winter	寒冬	dead of winter	2	n.	寒冬；隆冬	/ded əv ˈwɪntər/	word-boundary	
+new-year	新年	New Year	1	n.	新年；元旦	/nu jɪr/	word-boundary	
+spring-fest	春节	Spring Festival	1	n.	春节；过年	/sprɪŋ ˈfestəvəl/	word-boundary	
+weekend-rest	双休	days off	1	n.	双休；休假	/deɪz ɔf/	word-boundary	
+vacation	假期	vacation	1	n.	假期；假日	/veɪˈkeɪʃən/	word-boundary	
+summer-break	暑假	summer break	1	n.	暑假	/ˈsʌmər breɪk/	word-boundary	
+winter-break	寒假	winter break	1	n.	寒假	/ˈwɪntər breɪk/	word-boundary	
+childhood	童年	childhood	1	n.	童年；幼时	/ˈtʃaɪldˌhʊd/	word-boundary	
+teen-years	少年时代	youth	2	n.	少年时代	/juθ/	word-boundary	
+middle-age	中年	middle age	2	n.	中年	/ˈmɪdəl eɪdʒ/	word-boundary	
+old-age	晚年	old age	2	n.	晚年；暮年	/oʊld eɪdʒ/	word-boundary	
+adult	成年人	adult	1	n.	成年人；大人	/əˈdʌlt/	word-boundary	
+elderly	长辈	elder	1	n.	长辈；尊长	/ˈeldər/	word-boundary	
+parents	父母	parents	1	n.	父母；双亲	/ˈperənts/	word-boundary	
+siblings	兄妹	siblings	2	n.	兄妹；手足	/ˈsɪblɪŋz/	word-boundary	
+baby	婴儿	baby	1	n.	婴儿；宝宝	/ˈbeɪbi/	word-boundary	
+kid	小孩	kid	1	n.	小孩；娃娃	/kɪd/	word-boundary	
+guy	家伙	guy	1	n.	家伙；小伙	/ɡaɪ/	word-boundary	
+lady-girl	姑娘	young woman	1	n.	姑娘；闺女	/jʌŋ ˈwʊmən/	word-boundary	
+gentleman	绅士	gentleman	2	n.	绅士；雅士	/ˈdʒentəlmən/	word-boundary	
+boss-big	老板娘	landlady	2	n.	老板娘；女东家	/ˈlændˌleɪdi/	word-boundary	
+landlord	房东	landlord	1	n.	房东；屋主	/ˈlændˌlɔrd/	word-boundary	
+tenant	租客	tenant	2	n.	租客；房客	/ˈtenənt/	word-boundary	
+driver-cab	司机师傅	driver	1	名词短语	司机师傅	/ˈdraɪvər/	word-boundary	
+courier-guy	快递员	courier	1	n.	快递员；骑手	/ˈkɜriər/	word-boundary	
+rider	骑手	rider	1	n.	骑手；外卖员	/ˈraɪdər/	word-boundary	
+clerk	店员	clerk	1	n.	店员；售货员	/klɜrk/	word-boundary	
+cashier	收银员	cashier	2	n.	收银员	/kæˈʃɪr/	word-boundary	
+cleaner	保洁	cleaner	1	n.	保洁；清洁工	/ˈklinər/	word-boundary	
+plumber	修理工	repairman	2	n.	修理工；师傅	/rɪˈpermæn/	word-boundary	
+farmer	农民	farmer	1	n.	农民；庄稼人	/ˈfɑrmər/	word-boundary	
+worker	工人	worker	1	n.	工人；工匠	/ˈwɜrkər/	word-boundary	
+sailor	水手	sailor	2	n.	水手；船员	/ˈseɪlər/	word-boundary	
+pilot	飞行员	pilot	1	n.	飞行员；机长	/ˈpaɪlət/	word-boundary	
+coach	教练	coach	1	n.	教练；教头	/koʊtʃ/	word-boundary	
+athlete	运动员	athlete	1	n.	运动员；健将	/ˈæθˌlit/	word-boundary	
+musician	音乐家	musician	2	n.	音乐家；乐师	/mjuˈzɪʃən/	word-boundary	
+designer	设计师	designer	1	n.	设计师；美工	/dɪˈzaɪnər/	word-boundary	
+programmer	程序员	programmer	1	n.	程序员；码农	/ˈproʊˌɡræmər/	word-boundary	
+editor	编辑	editor	2	n.	编辑；编审	/ˈedətər/	word-boundary	
+translator	翻译官	interpreter	2	n.	翻译官；译员	/ɪnˈtɜrprətər/	word-boundary	
+journalist	主播	host	1	n.	主播；播音员	/hoʊst/	word-boundary	
+fan-person	粉丝	fan	1	n.	粉丝；支持者	/fæn/	word-boundary	
+viewer	看客	onlooker	2	n.	看客；旁观者	/ˈɑnˌlʊkər/	word-boundary	
+passerby	路人	passerby	1	n.	路人；行人	/ˈpæsərˌbaɪ/	word-boundary	
+crowd	人群	crowd	1	n.	人群；人潮	/kraʊd/	word-boundary	
+mob	暴徒	mob	2	n.	暴徒；乱民	/mɑb/	word-boundary	
+thief	小偷	thief	1	n.	小偷；贼人	/θif/	word-boundary	
+robber	强盗	robber	2	n.	强盗；劫匪	/ˈrɑbər/	word-boundary	
+cheater	骗局	scam	2	n.	骗局；圈套	/skæm/	word-boundary	
+rumor-src	消息灵通	well-informed	3	短语	消息灵通	/ˌwel ɪnˈfɔrmd/	word-boundary	
+world-view	世界观	worldview	2	n.	世界观	/ˈwɜrldˌvju/	word-boundary	
+value-view	价值观	values	2	n.	价值观	/ˈvæljuz/	word-boundary	
+common-sense	常识	common sense	1	n.	常识；常理	/ˈkɑmən sens/	word-boundary	
+truth-say	老实说	honestly	1	adv.	老实说；说真的	/ˈɑnəstli/	word-boundary	
+frankly	坦白讲	frankly	2	adv.	坦白讲；直白说	/ˈfræŋkli/	word-boundary	
+honestly-adv	说实话	to be honest	1	adv.	说实话	/tə bi ˈɑnəst/	word-boundary	
+seriously-adv	认真讲	seriously	1	adv.	认真讲；讲真	/ˈsɪriəsli/	word-boundary	
+obviously-yes	明显是	clearly	1	adv.	明显是	/ˈklɪrli/	word-boundary	
+no-kidding	不开玩笑	no joke	2	短语	不开玩笑	/noʊ dʒoʊk/	word-boundary	
+makes-sense	有道理	makes sense	1	短语	有道理	/meɪks sens/	word-boundary	
+no-sense	没道理	nonsense	2	n.	没道理；荒唐	/ˈnɑnsens/	word-boundary	
+it-depends	看情况	it depends	2	短语	看情况	/ɪt dɪˈpendz/	word-boundary	
+worth-it	值得	worth it	1	adj.	值得；值当	/wɜrθ ɪt/	word-boundary	
+not-worth	不值	not worth it	2	adj.	不值；划算不得	/nɑt wɜrθ ɪt/	word-boundary	
+just-so-so	一般般	so-so	1	adj.	一般般；马马虎虎	/ˈsoʊˌsoʊ/	word-boundary	
+pretty-good	还不错	pretty good	1	adj.	还不错	/ˈprɪti ɡʊd/	word-boundary	
+not-bad	挺好的	nice	1	adj.	挺好的	/naɪs/	word-boundary	
+so-much	好多	so many	1	adj.	好多；许多	/soʊ ˈmeni/	word-boundary	
+long-time	好久不见	long time no see	2	短语	好久不见	/lɔŋ taɪm noʊ si/	word-boundary	
+take-it-easy	慢慢来	take it easy	1	短语	慢慢来；别慌	/teɪk ɪt ˈizi/	word-boundary	
+what-a-pity	真可惜	what a pity	2	短语	真可惜	/wʌt ə ˈpɪti/	word-boundary	
+how-strange	真奇怪	how odd	2	短语	真奇怪	/haʊ ɑd/	word-boundary	
+no-way	不可能吧	no way	2	短语	不可能吧	/noʊ weɪ/	word-boundary	
+really-q	真的吗	really	1	短语	真的吗	/ˈrɪli/	word-boundary	
+why-not	何乐不为	why not	2	短语	何乐不为	/waɪ nɑt/	word-boundary	
+for-sure	准没错	for sure	2	adv.	准没错	/fər ʃʊr/	word-boundary	
+sooner-later	迟早	sooner or later	2	adv.	迟早；早晚	/ˈsunər ɔr ˈleɪtər/	word-boundary	
+from-start	从头	from the start	1	adv.	从头；打一开始	/frəm ðə stɑrt/	word-boundary	
+until-now	直到现在	until now	1	adv.	直到现在	/ənˈtɪl naʊ/	word-boundary	
+back-then	当年	back then	1	adv.	当年；那会儿	/bæk ðen/	word-boundary	
+at-that-time	当时	at that time	1	adv.	当时；那时	/æt ðæt taɪm/	word-boundary	
+right-then	当下	right then	2	adv.	当下；彼刻	/raɪt ðen/	word-boundary	
+once-again	又一次	once again	1	adv.	又一次	/wʌns əˈɡen/	word-boundary	
+over-again	再三	repeatedly	2	adv.	再三；屡次	/rɪˈpitɪdli/	word-boundary	
+all-day	整天	all day	1	adv.	整天；终日	/ɔl deɪ/	word-boundary	
+all-night	整夜	all night	1	adv.	整夜；通夜	/ɔl naɪt/	word-boundary	
+year-round	全年	year-round	2	adv.	全年；终年	/ˈjɪrˌraʊnd/	word-boundary	
+daily-adv	每天	every day	1	adv.	每天；每日	/ˈevri deɪ/	word-boundary	
+weekly-adv	每周	every week	1	adv.	每周	/ˈevri wik/	word-boundary	
+monthly-adv	每月	every month	1	adv.	每月	/ˈevri mʌnθ/	word-boundary	
+yearly-adv	每年	every year	1	adv.	每年	/ˈevri jɪr/	word-boundary	
+sometimes-adv	有时候	sometimes	1	adv.	有时候	/ˈsʌmtaɪmz/	word-boundary	
+soon-adv	很快	soon	1	adv.	很快；不久	/sun/	word-boundary	
+not-long	不久	before long	1	adv.	不久；没多久	/bɪˈfɔr lɔŋ/	word-boundary	
+just-a-bit	一会儿	a moment	1	n.	一会儿；片刻	/ə ˈmoʊmənt/	word-boundary	
+instant-adv	一瞬间	in a flash	2	adv.	一瞬间；刹那	/ɪn ə flæʃ/	word-boundary	
+gradual-adv	一点点	little by little	1	adv.	一点点；逐渐	/ˈlɪtəl baɪ ˈlɪtəl/	word-boundary	
+more-and-more	越来越	more and more	1	adv.	越来越；日益	/mɔr ænd mɔr/	word-boundary	
+less-and-less	愈来愈少	fewer and fewer	2	短语	愈来愈少	/ˈfjuər ænd ˈfjuər/	word-boundary	
+as-soon-as	一有空	as soon as free	2	短语	一有空	/æz sun æz fri/	word-boundary	
+in-advance	提前	in advance	1	adv.	提前；预先	/ɪn ədˈvæns/	word-boundary	
+on-time	准时	on time	1	adv.	准时；按时	/ɑn taɪm/	word-boundary	
+late-adv	迟到	late	1	v.	迟到；误点	/leɪt/	word-boundary	
+overtime-work	加班加点	work overtime	2	短语	加班加点	/wɜrk ˈoʊvərˌtaɪm/	word-boundary	
+right-away-2	这就去	on my way	1	短语	这就去	/ɑn maɪ weɪ/	word-boundary	
+give-me-time	稍安勿躁	stay calm	3	短语	稍安勿躁	/steɪ kɑm/	word-boundary	
+no-hurry	不着急	no rush	1	短语	不着急	/noʊ rʌʃ/	word-boundary	
+step-steady	稳住	hold steady	2	v.	稳住；沉住气	/hoʊld ˈstedi/	word-boundary	
+keep-watch	小心点	watch out	1	短语	小心点	/wɑtʃ aʊt/	word-boundary	
+clear-clear	清清楚楚	crystal clear	2	adj.	清清楚楚	/ˈkrɪstəl klɪr/	word-boundary	
+plain-clear	明明白白	plain and clear	2	短语	明明白白	/pleɪn ænd klɪr/	word-boundary	
+vivid-real	栩栩如生	lifelike	3	短语	栩栩如生	/ˈlaɪfˌlaɪk/	word-boundary	
+real-true	货真价实	genuine	3	短语	货真价实	/ˈdʒenjuən/	word-boundary	
+well-known-id	众所周知	well known	3	短语	众所周知	/wel noʊn/	word-boundary	
+unexpected-id	意想不到	unexpected	2	短语	意想不到	/ˌʌnɪkˈspektɪd/	word-boundary	
+matter-fact	理所当然	taken for granted	3	短语	理所当然	/ˈteɪkən fər ˈɡræntɪd/	word-boundary	
+natural-ok	顺理成章	naturally	3	短语	顺理成章	/ˈnætʃərəli/	word-boundary	
+half-hearted	敷衍	halfhearted	2	adj.	敷衍；马虎	/ˈhæfˌhɑrtɪd/	word-boundary	
+diligent-work	踏实	down-to-earth	2	adj.	踏实；务实	/ˌdaʊn tə ˈɜrθ/	word-boundary	
+reliable	靠谱	reliable	2	adj.	靠谱；可靠	/rɪˈlaɪəbəl/	word-boundary	
+trustworthy	值得信赖	trustworthy	2	短语	值得信赖	/ˈtrʌstˌwɜrði/	word-boundary	
+dependable	稳重	steady	2	adj.	稳重；沉稳	/ˈstedi/	word-boundary	
+sharp-mind	聪明绝顶	brilliant	3	短语	聪明绝顶	/ˈbrɪljənt/	word-boundary	
+quick-wit	灵光	clever	2	adj.	灵光；机敏	/ˈklevər/	word-boundary	
+absent-mind	心不在焉	distracted	3	短语	心不在焉	/dɪˈstræktɪd/	word-boundary	
+carefree	无忧无虑	carefree	2	短语	无忧无虑	/ˈkerˌfri/	word-boundary	
+down-to-earth	脚踏实地	practical	2	短语	脚踏实地	/ˈpræktɪkəl/	word-boundary	
+full-effort	全力以赴	all out	2	短语	全力以赴	/ɔl aʊt/	word-boundary	
+halfway-stop	半途而废	give up halfway	3	短语	半途而废	/ɡɪv ʌp ˈhæfweɪ/	word-boundary	
+never-give	坚持不懈	unyielding	3	短语	坚持不懈	/ʌnˈjildɪŋ/	word-boundary	
+calm-face	面不改色	unfazed	3	短语	面不改色	/ʌnˈfeɪzd/	word-boundary	
+panic-face	大惊失色	turn pale	3	短语	大惊失色	/tɜrn peɪl/	word-boundary	
+heart-beat-id	提心吊胆	on edge	3	短语	提心吊胆	/ɑn edʒ/	word-boundary	
+sigh-relief-id	如释重负	relieved	3	短语	如释重负	/rɪˈlivd/	word-boundary	
+look-forward	拭目以待	wait and see	3	短语	拭目以待	/weɪt ænd si/	word-boundary	
+by-accident	误打误撞	by fluke	3	短语	误打误撞	/baɪ fluk/	word-boundary	
+at-once-id	迫不及待	eager	3	短语	迫不及待	/ˈiɡər/	word-boundary	
+without-hes	毫不犹豫	without hesitation	3	短语	毫不犹豫	/wɪðˈaʊt ˌhezɪˈteɪʃən/	word-boundary	
+no-choice	别无选择	no choice	2	短语	别无选择	/noʊ tʃɔɪs/	word-boundary	
+last-resort	迫不得已	as a last resort	3	短语	迫不得已	/æz ə læst rɪˈzɔrt/	word-boundary	
+just-in-case	以防万一	just in case	2	短语	以防万一	/dʒʌst ɪn keɪs/	word-boundary	
+one-step	一步一步	step by step	2	短语	一步一步	/step baɪ step/	word-boundary	
+day-by-day	日复一日	day after day	2	短语	日复一日	/deɪ ˈæftər deɪ/	word-boundary	
+year-by-year	年复一年	year after year	2	短语	年复一年	/jɪr ˈæftər jɪr/	word-boundary	
+from-then-id	从此以后	ever since	2	短语	从此以后	/ˈevər sɪns/	word-boundary	
+ever-after	往后余生	rest of life	3	短语	往后余生	/rest əv laɪf/	word-boundary	
+out-of-blue	毫无征兆	out of nowhere	3	短语	毫无征兆	/aʊt əv ˈnoʊˌwer/	word-boundary	
+on-purpose	特意	intentionally	2	adv.	特意；专程	/ɪnˈtenʃənəli/	word-boundary	
+simply-put	简言之	in brief	3	adv.	简言之；长话短说	/ɪn brif/	word-boundary	
+in-general	总体而言	overall	2	短语	总体而言	/ˌoʊvərˈɔl/	word-boundary	
+to-sum-up	归根结底	ultimately	3	短语	归根结底	/ˈʌltəmətli/	word-boundary	
+as-a-result	结果是	as a result	2	短语	结果是；于是乎	/æz ə rɪˈzʌlt/	word-boundary	
+on-the-other	另一方面	on the other hand	2	短语	另一方面	/ɑn ðə ˈʌðər hænd/	word-boundary	
+no-matter-what	无论如何	no matter what	2	短语	无论如何	/noʊ ˈmætər wʌt/	word-boundary	
+for-this-reason	因此之故	for that reason	3	短语	因此之故	/fɔr ðæt ˈrizən/	word-boundary	
+in-spite-of	尽管如此	even so	2	短语	尽管如此	/ˈivən soʊ/	word-boundary	
+in-addition-2	除此之外	besides that	2	短语	除此之外	/bɪˈsaɪdz ðæt/	word-boundary	
+more-import	更重要的是	more importantly	2	短语	更重要的是	/mɔr ɪmˈpɔrtəntli/	word-boundary	
+not-to-ment	更不用说	let alone	2	短语	更不用说	/let əˈloʊn/	word-boundary	
+no-doubt-about	毫无疑问	without a doubt	2	短语	毫无疑问	/wɪðˈaʊt ə daʊt/	word-boundary	
+so-called	所谓	so-called	2	adj.	所谓；号称	/ˈsoʊˌkɔld/	word-boundary	
+supposedly	据说	allegedly	2	adv.	据说；相传	/əˈledʒədli/	word-boundary	
+rumored	听说	heard that	1	v.	听说；风闻	/hɜrd ðæt/	word-boundary	
+according-to	根据	according to	1	prep.	根据；依照	/əˈkɔrdɪŋ tu/	word-boundary	
+regarding	关于	regarding	1	prep.	关于；有关	/rɪˈɡɑrdɪŋ/	word-boundary	
+concerning	至于	as for	2	prep.	至于；就而言	/æz fɔr/	word-boundary	
+against	针对	aimed at	2	prep.	针对；冲着	/eɪmd æt/	word-boundary	
+toward	朝着	toward	1	prep.	朝着；向着	/tɔrd/	word-boundary	
+via-by	通过	through	1	prep.	通过；经由	/θru/	word-boundary	
+among	其中	among	1	prep.	其中；内中	/əˈmʌŋ/	word-boundary	
+during	期间	during	1	prep.	期间；其时	/ˈdʊrɪŋ/	word-boundary	
+without	没有	without	1	prep.	没有；缺乏	/wɪðˈaʊt/	word-boundary	ba=关系,问题,理由
+until	直到	until	1	prep.	直到；直至	/ənˈtɪl/	word-boundary	
+since-prep	自从	since	1	prep.	自从；自此	/sɪns/	word-boundary	
+despite-prep	哪怕	even if	1	conj.	哪怕；纵使	/ˈivən ɪf/	word-boundary	
+rather-than	与其	rather than	2	conj.	与其；宁可	/ˈræðər ðæn/	word-boundary	
+as-long-as	只要	as long as	1	conj.	只要	/æz lɔŋ æz/	word-boundary	
+only-if	唯有	only if	2	conj.	唯有；只有	/ˈoʊnli ɪf/	word-boundary	
+once-conj	一旦	once	1	conj.	一旦；倘若	/wʌns/	word-boundary	
+suppose-conj	假如	if	1	conj.	假如；倘使	/ɪf/	word-boundary	
+provided	倘若	supposing	3	conj.	倘若；若真	/səˈpoʊzɪŋ/	word-boundary	
+unless-2	要不然	otherwise	2	conj.	要不然；不然	/ˈʌðərˌwaɪz/	word-boundary	
+nevertheless-2	可是却	yet still	2	短语	可是却	/jet stɪl/	word-boundary	
+in-order-to	为了	in order to	1	prep.	为了；以便	/ɪn ˈɔrdər tu/	word-boundary	
+so-that	以便	so that	2	conj.	以便；好让	/soʊ ðæt/	word-boundary	
+due-to	由于	due to	1	prep.	由于；因缘	/du tu/	word-boundary	
+thanks-to	多亏	thanks to	2	prep.	多亏；幸亏	/θæŋks tu/	word-boundary	
+because-of	既然	since	1	conj.	既然；既已	/sɪns/	word-boundary	
+instead-of	而不是	instead of	1	prep.	而不是	/ɪnˈsted əv/	word-boundary	
+aside-from	除了外	apart from	2	短语	除此外	/əˈpɑrt frəm/	word-boundary	
+like-prep	仿佛	as if	1	conj.	仿佛；宛若	/æz ɪf/	word-boundary	
+as-if	好像	as though	1	adv.	好像；好似	/æz ðoʊ/	word-boundary	
+looks-like	看起来	looks like	1	短语	看起来	/lʊks laɪk/	word-boundary	
+sounds-like	听起来	sounds like	1	短语	听起来	/saʊndz laɪk/	word-boundary	
+feels-like	感觉像	feels like	1	短语	感觉像	/filz laɪk/	word-boundary	
+turns-out	竟然是	turns out	2	短语	竟然是	/tɜrnz aʊt/	word-boundary	
+not-surprising	不出所料	as expected	3	短语	不出所料	/æz ɪkˈspektɪd/	word-boundary	
+luckily	幸好	fortunately	1	adv.	幸好；好在	/ˈfɔrtʃənətli/	word-boundary	
+unluckily	可惜	unfortunately	1	adv.	可惜；遗憾	/ʌnˈfɔrtʃənətli/	word-boundary	
+ironically	讽刺的是	ironically	3	短语	讽刺的是	/aɪˈrɑnɪkli/	word-boundary	
+oddly	奇怪的是	oddly enough	2	短语	奇怪的是	/ˈɑdli ɪˈnʌf/	word-boundary	
+clearly-adv	显然地	clearly	2	adv.	显然地	/ˈklɪrli/	word-boundary	
+simply-adv	干脆	simply	2	adv.	干脆；索性	/ˈsɪmpli/	word-boundary	
+even-better	更好	even better	1	adv.	更好；更佳	/ˈivən ˈbetər/	word-boundary	
+at-worst	大不了	at worst	2	adv.	大不了；顶多	/æt wɜrst/	word-boundary	
+roughly-est	大概是	likely	2	adv.	大概是	/ˈlaɪkli/	word-boundary	
+almost-same	如出一辙	nearly identical	3	短语	如出一辙	/ˈnɪrli aɪˈdentɪkəl/	word-boundary	
+totally-diff	截然不同	completely different	3	短语	截然不同	/kəmˈplitli ˈdɪfərənt/	word-boundary	
+similar	相似	similar	1	adj.	相似；相近	/ˈsɪmələr/	word-boundary	
+different	不同	different	1	adj.	不同；有别	/ˈdɪfərənt/	word-boundary	
+identical	相同	identical	1	adj.	相同；一致	/aɪˈdentɪkəl/	word-boundary	
+opposite-adj	相反	opposite	1	adj.	相反；相悖	/ˈɑpəzət/	word-boundary	
+equal	相等	equal	1	adj.	相等；平等	/ˈikwəl/	word-boundary	
+relative-adj	相对	relative	2	adj.	相对；比较而言	/ˈrelətɪv/	word-boundary	
+absolute	绝对	absolute	2	adj.	绝对；彻头彻尾	/ˈæbsəˌlut/	word-boundary	
+specific	具体	specific	1	adj.	具体；确切	/spəˈsɪfɪk/	word-boundary	
+abstract-adj	模糊不清	unclear	2	短语	模糊不清	/ʌnˈklɪr/	word-boundary	
+general-adj	大致上	generally	2	adv.	大致上	/ˈdʒenərəli/	word-boundary	
+exact	精确	exact	1	adj.	精确；精准	/ɪɡˈzækt/	word-boundary	
+accurate	准确	accurate	1	adj.	准确；无误	/ˈækjərət/	word-boundary	
+wrong-err	错误百出	full of flaws	3	短语	错误百出	/fʊl əv flɔz/	word-boundary	
+main-adj	主要	main	1	adj.	主要；首要	/meɪn/	word-boundary	
+minor-adj	次要	secondary	2	adj.	次要；附属	/ˈsekənˌderi/	word-boundary	
+extra-adj	额外	extra	1	adj.	额外；附加	/ˈekstrə/	word-boundary	
+basic	基本	basic	1	adj.	基本；根基	/ˈbeɪsɪk/	word-boundary	
+advanced-adj	高级	advanced	1	adj.	高级；高阶	/ədˈvænst/	word-boundary	
+primary	初步	initial	2	adj.	初步；起初阶段	/ɪˈnɪʃəl/	word-boundary	
+ultimate	最终极	ultimate	2	adj.	终极；最终	/ˈʌltəmət/	word-boundary	
+obvious-adj	显而易见	evident	3	短语	显而易见	/ˈevədənt/	word-boundary	
+hidden-secret	暗藏	concealed	2	v.	暗藏；潜藏	/kənˈsild/	word-boundary	
+sudden-shock	猝不及防	caught off guard	3	短语	猝不及防	/kɔt ɔf ɡɑrd/	word-boundary	
+calm-water	风平浪静	dead calm	3	短语	风平浪静	/ded kɑm/	word-boundary	
+chaotic-scene	一片混乱	total chaos	3	短语	一片混乱	/ˈtoʊtəl ˈkeɪɑs/	word-boundary	
+quiet-scene	鸦雀无声	pin-drop quiet	3	短语	鸦雀无声	/ˈpɪn drɑp ˈkwaɪət/	word-boundary	
+warm-scene	温馨	cozy	1	adj.	温馨；暖心	/ˈkoʊzi/	word-boundary	
+romantic	浪漫	romantic	1	adj.	浪漫；缠绵	/roʊˈmæntɪk/	word-boundary	
+dramatic	戏剧性	dramatic	2	adj.	戏剧性；跌宕	/drəˈmætɪk/	word-boundary	
+epic	史诗	epic	2	n.	史诗；宏大篇章	/ˈepɪk/	word-boundary	
+tragic	悲剧	tragedy	2	n.	悲剧；惨剧	/ˈtrædʒədi/	word-boundary	
+comic	喜剧	comedy	2	n.	喜剧；趣剧	/ˈkɑmədi/	word-boundary	
+sarcastic	讽刺性	ironic	3	adj.	讽刺性的	/aɪˈrɑnɪk/	word-boundary	
+bitter-sweet	百味杂陈	bittersweet	3	短语	百味杂陈	/ˌbɪtərˈswit/	word-boundary	
+meaningful	有意义	meaningful	1	adj.	有意义；有价值	/ˈminɪŋfəl/	word-boundary	
+meaningless	毫无意义	meaningless	2	短语	毫无意义	/ˈminɪŋləs/	word-boundary	
+unforgettable	难忘	unforgettable	2	adj.	难忘；刻骨	/ˌʌnfərˈɡetəbəl/	word-boundary	
+precious	宝贵	precious	1	adj.	宝贵；珍贵	/ˈpreʃəs/	word-boundary	
+ordinary-life	平淡	plain	2	adj.	平淡；朴素	/pleɪn/	word-boundary	
+splendid	辉煌	glorious	2	adj.	辉煌；灿烂	/ˈɡlɔriəs/	word-boundary	
+magnificent	壮观	magnificent	2	adj.	壮观；巍峨	/mæɡˈnɪfəsənt/	word-boundary	
+graceful	优雅	graceful	2	adj.	优雅；优美	/ˈɡreɪsfəl/	word-boundary	
+clumsy-act	笨手笨脚	all thumbs	3	短语	笨手笨脚	/ɔl θʌmz/	word-boundary	
+gentle-kind	和善	amiable	2	adj.	和善；慈祥	/ˈeɪmiəbəl/	word-boundary	
+fierce-cold	冷峻	stern	3	adj.	冷峻；凌厉	/stɜrn/	word-boundary	
+sharp-eye	锐利	sharp	2	adj.	锐利；犀利	/ʃɑrp/	word-boundary	
+gentle-warm	柔和	soft	1	adj.	柔和；温润	/sɔft/	word-boundary	
+bright-eye	明亮有神	bright-eyed	2	短语	明亮有神	/ˈbraɪtˌaɪd/	word-boundary	
+tired-eye	疲惫不堪	worn out	3	短语	疲惫不堪	/wɔrn aʊt/	word-boundary	
+pale-skin	脸色发白	pale	2	短语	脸色发白	/peɪl/	word-boundary	
+blush-face	满脸通红	flushed red	2	短语	满脸通红	/flʌʃt red/	word-boundary	
+sweat-all	满头大汗	soaked in sweat	2	短语	满头大汗	/soʊkt ɪn swet/	word-boundary	
+shiver-cold	瑟瑟发抖	trembling	2	短语	瑟瑟发抖	/ˈtremblɪŋ/	word-boundary	
+frozen-still	一动不动	motionless	2	短语	一动不动	/ˈmoʊʃənləs/	word-boundary	
+wide-awake	清醒无比	wide awake	2	短语	清醒无比	/waɪd əˈweɪk/	word-boundary	
+deep-sleep	熟睡	fast asleep	2	v.	熟睡；酣睡	/fæst əˈslip/	word-boundary	
+half-asleep	迷迷糊糊	half asleep	2	短语	迷迷糊糊	/hæf əˈslip/	word-boundary	
+brand-new	崭新	brand-new	1	adj.	崭新；全新	/ˈbrændˌnu/	word-boundary	
+worn-out	破旧	shabby	2	adj.	破旧；陈破	/ˈʃæbi/	word-boundary	
+huge-big	庞大	massive	2	adj.	庞大；浩大	/ˈmæsɪv/	word-boundary	
+tiny-small	细微	subtle	2	adj.	细微；纤毫	/ˈsʌtəl/	word-boundary	
+broad-wide	辽阔	vast	2	adj.	辽阔；广袤	/væst/	word-boundary	
+cramped	狭小	cramped	2	adj.	狭小；逼仄	/kræmpt/	word-boundary	
+dense	浓密	dense	2	adj.	浓密；稠密	/dens/	word-boundary	
+sparse	稀疏	sparse	2	adj.	稀疏；稀落	/spɑrs/	word-boundary	
+shallow	浅薄	shallow	2	adj.	浅薄；浅显	/ˈʃæloʊ/	word-boundary	
+profound	深刻	profound	2	adj.	深刻；深邃	/prəˈfaʊnd/	word-boundary	
+solid	牢固	solid	1	adj.	牢固；结实	/ˈsɑlɪd/	word-boundary	
+sturdy-build	结实	sturdy	2	adj.	结实；硬朗	/ˈstɜrdi/	word-boundary	
+delicate-frag	精致	exquisite	2	adj.	精致；精巧	/ɪkˈskwɪzɪt/	word-boundary	
+coarse	粗劣	crude	2	adj.	粗劣；粗糙	/krud/	word-boundary	
+empty-void	空空如也	empty	2	短语	空空如也	/ˈempti/	word-boundary	
+packed-full	满满当当	packed	2	短语	满满当当	/pækt/	word-boundary	
+noisy-loud	吵闹	loud	1	adj.	吵闹；喧嚣	/laʊd/	word-boundary	
+quiet-still	悄然	silently	2	adv.	悄然；无声无息	/ˈsaɪləntli/	word-boundary	
+swift	飞快	swift	1	adj.	飞快；疾速	/swɪft/	word-boundary	
+sluggish	迟缓	sluggish	2	adj.	迟缓；滞重	/ˈslʌɡɪʃ/	word-boundary	
+agile	敏捷	agile	2	adj.	敏捷；灵活	/ˈædʒəl/	word-boundary	
+flexible	灵活	flexible	1	adj.	灵活；机动	/ˈfleksəbəl/	word-boundary	
+rigid	刻板	rigid	2	adj.	刻板；死板	/ˈrɪdʒɪd/	word-boundary	
+gentle-breeze	轻风	light breeze	1	n.	轻风；软风	/laɪt briz/	word-boundary	
+howling-wind	狂飙	gale force	3	n.	狂飙；疾风	/ɡeɪl fɔrs/	word-boundary	
+bright-light	亮光	bright light	1	n.	亮光；明光	/braɪt laɪt/	word-boundary	
+dim-glow	微光	faint glow	2	n.	微光；萤光	/feɪnt ɡloʊ/	word-boundary	
+dark-shadow	暗影	dark shadow	2	n.	暗影；阴影	/dɑrk ˈʃædoʊ/	word-boundary	
+silhouette-bk	轮廓线	silhouette	3	n.	轮廓线	/ˌsɪluˈet/	word-boundary	
+ripple	涟漪	ripple	2	n.	涟漪；波纹	/ˈrɪpəl/	word-boundary	
+splash	水花	splash	1	n.	水花；浪花	/splæʃ/	word-boundary	
+foam	泡沫	foam	2	n.	泡沫；浮沫	/foʊm/	word-boundary	
+steam	蒸汽	steam	1	n.	蒸汽；热气	/stim/	word-boundary	
+vapor	水汽	vapor	2	n.	水汽；雾汽	/ˈveɪpər/	word-boundary	
+smoke-puff	青烟	wisp of smoke	2	n.	青烟；轻烟	/wɪsp əv smoʊk/	word-boundary	
+ember	余烬	ember	3	n.	余烬；火屑	/ˈembər/	word-boundary	
+soot	煤灰	soot	3	n.	煤灰；烟灰	/sʊt/	word-boundary	
+gravel	碎石	gravel	2	n.	碎石；砂砾	/ˈɡrævəl/	word-boundary	
+mud	泥浆	mud	1	n.	泥浆；烂泥	/mʌd/	word-boundary	
+moss	青苔	moss	2	n.	青苔；苔藓	/mɔs/	word-boundary	
+vine	藤蔓	vine	2	n.	藤蔓；爬藤	/vaɪn/	word-boundary	
+thorn	荆棘	thorns	2	n.	荆棘；棘刺	/θɔrnz/	word-boundary	
+bush	灌木	bush	1	n.	灌木；树丛	/bʊʃ/	word-boundary	
+pine	松树	pine tree	1	n.	松树；青松	/paɪn tri/	word-boundary	
+cypress	柏树	cypress	3	n.	柏树；苍柏	/ˈsaɪprəs/	word-boundary	
+maple	枫叶	maple leaf	2	n.	枫叶；红叶	/ˈmeɪpəl lif/	word-boundary	
+cherry-blos	樱花	cherry blossom	1	n.	樱花	/ˈtʃeri ˈblɑsəm/	word-boundary	
+chrysanthemum	菊花	chrysanthemum	2	n.	菊花	/krəˈsænθəməm/	word-boundary	
+lotus	莲花	lotus	2	n.	莲花；荷花	/ˈloʊtəs/	word-boundary	
+reed	芦苇	reeds	2	n.	芦苇；苇荡	/ridz/	word-boundary	
+wheat	小麦	wheat	1	n.	小麦；麦穗	/wit/	word-boundary	
+corn	玉米	corn	1	n.	玉米；包谷	/kɔrn/	word-boundary	
+pumpkin	南瓜	pumpkin	1	n.	南瓜	/ˈpʌmpkɪn/	word-boundary	
+tomato	番茄	tomato	1	n.	番茄；西红柿	/təˈmeɪtoʊ/	word-boundary	
+potato	土豆	potato	1	n.	土豆；马铃薯	/pəˈteɪtoʊ/	word-boundary	
+carrot	胡萝卜	carrot	1	n.	胡萝卜	/ˈkærət/	word-boundary	
+cabbage	白菜	cabbage	1	n.	白菜	/ˈkæbɪdʒ/	word-boundary	
+garlic	大蒜	garlic	1	n.	大蒜	/ˈɡɑrlɪk/	word-boundary	
+ginger	生姜	ginger	1	n.	生姜	/ˈdʒɪndʒər/	word-boundary	
+onion	洋葱	onion	1	n.	洋葱	/ˈʌnjən/	word-boundary	
+pepper	辣椒	chili pepper	1	n.	辣椒	/ˈtʃɪli ˈpepər/	word-boundary	
+vinegar	陈醋	vinegar	2	n.	陈醋；米醋	/ˈvɪnəɡər/	word-boundary	
+sesame	芝麻	sesame	2	n.	芝麻	/ˈsesəmi/	word-boundary	
+peanut	花生	peanut	1	n.	花生	/ˈpinʌt/	word-boundary	
+mushroom	蘑菇	mushroom	1	n.	蘑菇；香菇	/ˈmʌʃrum/	word-boundary	
+tofu	豆腐	tofu	1	n.	豆腐	/ˈtoʊfu/	word-boundary	
+honey	蜂蜜	honey	1	n.	蜂蜜	/ˈhʌni/	word-boundary	
+butter	黄油	butter	1	n.	黄油；奶油	/ˈbʌtər/	word-boundary	
+cheese	奶酪	cheese	1	n.	奶酪；芝士	/tʃiz/	word-boundary	
+ice-cream	冰淇淋	ice cream	1	n.	冰淇淋	/aɪs krim/	word-boundary	
+cookie	饼干	cookie	1	n.	饼干	/ˈkʊki/	word-boundary	
+candy	糖果	candy	1	n.	糖果	/ˈkændi/	word-boundary	
+porridge	稀饭	porridge	1	n.	稀饭；米粥	/ˈpɔrɪdʒ/	word-boundary	
+soup	热汤	soup	1	n.	热汤；浓汤	/sup/	word-boundary	
+steak	牛排	steak	1	n.	牛排	/steɪk/	word-boundary	
+salad	沙拉	salad	1	n.	沙拉	/ˈsæləd/	word-boundary	
+hamburger	汉堡	burger	1	n.	汉堡	/ˈbɜrɡər/	word-boundary	
+pizza	披萨	pizza	1	n.	披萨	/ˈpitsə/	word-boundary	
+strawberry	草莓	strawberry	1	n.	草莓	/ˈstrɔˌberi/	word-boundary	
+grape	葡萄	grapes	1	n.	葡萄	/ɡreɪps/	word-boundary	
+peach	桃子	peach	1	n.	桃子	/pitʃ/	word-boundary	
+pear	梨子	pear	1	n.	梨子	/per/	word-boundary	
+watermelon	西瓜	watermelon	1	n.	西瓜	/ˈwɔtərˌmelən/	word-boundary	
+lemon	柠檬	lemon	1	n.	柠檬	/ˈlemən/	word-boundary	
+cherry	樱桃	cherry	1	n.	樱桃	/ˈtʃeri/	word-boundary	
+mango	芒果	mango	1	n.	芒果	/ˈmæŋɡoʊ/	word-boundary	
+pineapple	菠萝	pineapple	1	n.	菠萝	/ˈpaɪnˌæpəl/	word-boundary	
+coconut	椰子	coconut	1	n.	椰子	/ˈkoʊkəˌnʌt/	word-boundary	
+rabbit	兔子	rabbit	1	n.	兔子	/ˈræbɪt/	word-boundary	
+bear	黑熊	bear	1	n.	黑熊；狗熊	/ber/	word-boundary	
+lion	狮子	lion	1	n.	狮子	/ˈlaɪən/	word-boundary	
+fox	狐狸	fox	1	n.	狐狸	/fɑks/	word-boundary	
+deer	梅花鹿	deer	2	n.	梅花鹿；小鹿	/dɪr/	word-boundary	
+monkey	猴子	monkey	1	n.	猴子	/ˈmʌŋki/	word-boundary	
+mouse-rat	老鼠	rat	1	n.	老鼠；耗子	/ræt/	word-boundary	
+frog	青蛙	frog	1	n.	青蛙	/frɔɡ/	word-boundary	
+turtle	乌龟	turtle	1	n.	乌龟	/ˈtɜrtəl/	word-boundary	
+crab	螃蟹	crab	1	n.	螃蟹	/kræb/	word-boundary	
+shrimp	大虾	shrimp	1	n.	大虾	/ʃrɪmp/	word-boundary	
+whale	鲸鱼	whale	1	n.	鲸鱼	/weɪl/	word-boundary	
+shark	鲨鱼	shark	1	n.	鲨鱼	/ʃɑrk/	word-boundary	
+dolphin	海豚	dolphin	1	n.	海豚	/ˈdɑlfən/	word-boundary	
+swan	天鹅	swan	1	n.	天鹅	/swɑn/	word-boundary	
+pigeon	鸽子	pigeon	1	n.	鸽子	/ˈpɪdʒən/	word-boundary	
+sparrow	麻雀	sparrow	2	n.	麻雀	/ˈspæroʊ/	word-boundary	
+owl	猫头鹰	owl	2	n.	猫头鹰	/aʊl/	word-boundary	
+bat	蝙蝠	bat	2	n.	蝙蝠	/bæt/	word-boundary	
+spider	蜘蛛	spider	1	n.	蜘蛛	/ˈspaɪdər/	word-boundary	
+ant	蚂蚁	ant	1	n.	蚂蚁	/ænt/	word-boundary	
+bee	蜜蜂	bee	1	n.	蜜蜂	/bi/	word-boundary	
+mosquito	蚊子	mosquito	1	n.	蚊子	/məˈskitoʊ/	word-boundary	
+dragonfly	蜻蜓	dragonfly	2	n.	蜻蜓	/ˈdræɡənˌflaɪ/	word-boundary	
+firefly	萤火虫	firefly	2	n.	萤火虫	/ˈfaɪərˌflaɪ/	word-boundary	
+scorpion	蝎子	scorpion	2	n.	蝎子	/ˈskɔrpiən/	word-boundary	
+centipede	蜈蚣	centipede	3	n.	蜈蚣	/ˈsentəˌpid/	word-boundary	
+cricket	蟋蟀	cricket	2	n.	蟋蟀	/ˈkrɪkɪt/	word-boundary	
+cicada	知了	cicada	3	n.	知了；蝉鸣	/səˈkeɪdə/	word-boundary	
+cattle	黄牛	ox	1	n.	黄牛；耕牛	/ɑks/	word-boundary	
+sheep	绵羊	sheep	1	n.	绵羊	/ʃip/	word-boundary	
+goat	山羊	goat	1	n.	山羊	/ɡoʊt/	word-boundary	
+pig	肥猪	pig	1	n.	肥猪	/pɪɡ/	word-boundary	
+duck	鸭子	duck	1	n.	鸭子	/dʌk/	word-boundary	
+goose	白鹅	goose	1	n.	白鹅	/ɡus/	word-boundary	
+rooster	公鸡	rooster	2	n.	公鸡	/ˈrustər/	word-boundary	
+hen	母鸡	hen	1	n.	母鸡	/hen/	word-boundary	
+leopard	花豹	leopard	2	n.	花豹	/ˈlepərd/	word-boundary	
+elephant	大象	elephant	1	n.	大象	/ˈeləfənt/	word-boundary	
+panda	熊猫	panda	1	n.	熊猫	/ˈpændə/	word-boundary	
+camel	骆驼	camel	2	n.	骆驼	/ˈkæməl/	word-boundary	
+giraffe	长颈鹿	giraffe	2	n.	长颈鹿	/dʒəˈræf/	word-boundary	
+penguin	企鹅	penguin	1	n.	企鹅	/ˈpeŋɡwən/	word-boundary	
+kangaroo	袋鼠	kangaroo	2	n.	袋鼠	/ˌkæŋɡəˈru/	word-boundary	
+squirrel	松鼠	squirrel	2	n.	松鼠	/ˈskwɜrəl/	word-boundary	
+hedgehog	刺猬	hedgehog	2	n.	刺猬	/ˈhedʒˌhɑɡ/	word-boundary	
+peacock	孔雀	peacock	2	n.	孔雀	/ˈpiˌkɑk/	word-boundary	
+parrot	鹦鹉	parrot	2	n.	鹦鹉	/ˈpærət/	word-boundary	
+crane	白鹤	crane	2	n.	白鹤；仙鹤	/kreɪn/	word-boundary	
+python	蟒蛇	python	2	n.	蟒蛇	/ˈpaɪθɑn/	word-boundary	
+crocodile	鳄鱼	crocodile	2	n.	鳄鱼	/ˈkrɑkəˌdaɪl/	word-boundary	
+octopus	章鱼	octopus	2	n.	章鱼	/ˈɑktəpəs/	word-boundary	
+jellyfish	水母	jellyfish	2	n.	水母	/ˈdʒeliˌfɪʃ/	word-boundary	
+seahorse	海马	seahorse	2	n.	海马	/ˈsiˌhɔrs/	word-boundary	
+starfish	海星	starfish	2	n.	海星	/ˈstɑrˌfɪʃ/	word-boundary	
+coral	珊瑚	coral	2	n.	珊瑚	/ˈkɔrəl/	word-boundary	
+pearl	珍珠	pearl	1	n.	珍珠	/pɜrl/	word-boundary	
+amber	琥珀	amber	3	n.	琥珀	/ˈæmbər/	word-boundary	
+crystal	水晶	crystal	1	n.	水晶；晶石	/ˈkrɪstəl/	word-boundary	
+diamond	钻石	diamond	1	n.	钻石；金刚石	/ˈdaɪəmənd/	word-boundary	
+ruby	红宝石	ruby	2	n.	红宝石	/ˈrubi/	word-boundary	
+sapphire	蓝宝石	sapphire	2	n.	蓝宝石	/ˈsæfaɪər/	word-boundary	
+emerald-gem	翡翠	jadeite	2	n.	翡翠；碧玉	/ˈdʒeɪdaɪt/	word-boundary	
+jade	玉石	jade	1	n.	玉石；美玉	/dʒeɪd/	word-boundary	
+porcelain	瓷器	porcelain	2	n.	瓷器；青瓷	/ˈpɔrsələn/	word-boundary	
+pottery	陶器	pottery	2	n.	陶器；瓦器	/ˈpɑtəri/	word-boundary	
+bronze	青铜	bronze	2	n.	青铜	/brɑnz/	word-boundary	
+copper	黄铜	brass	2	n.	黄铜	/bræs/	word-boundary	
+aluminum	铝材	aluminum	2	n.	铝材	/əˈlumənəm/	word-boundary	
+rubber	橡胶	rubber	1	n.	橡胶；胶皮	/ˈrʌbər/	word-boundary	
+cotton	棉花	cotton	1	n.	棉花；棉絮	/ˈkɑtən/	word-boundary	
+linen	亚麻	linen	2	n.	亚麻	/ˈlɪnən/	word-boundary	
+wool	羊毛	wool	1	n.	羊毛；绒毛	/wʊl/	word-boundary	
+velvet	丝绒	velvet	2	n.	丝绒；天鹅绒	/ˈvelvət/	word-boundary	
+lace	蕾丝	lace	2	n.	蕾丝；花边	/leɪs/	word-boundary	
+canvas	帆布	canvas	2	n.	帆布	/ˈkænvəs/	word-boundary	
+cement	水泥	cement	1	n.	水泥	/səˈment/	word-boundary	
+concrete	混凝土	concrete	2	n.	混凝土	/ˈkɑnkrit/	word-boundary	
+asphalt	柏油	asphalt	3	n.	柏油；沥青	/ˈæsˌfɔlt/	word-boundary	
+ceramic	陶瓷	ceramic	2	n.	陶瓷	/səˈræmɪk/	word-boundary	
+clay	黏土	clay	2	n.	黏土；泥坯	/kleɪ/	word-boundary	
+chalk	粉笔	chalk	1	n.	粉笔	/tʃɔk/	word-boundary	
+paint	油漆	paint	1	n.	油漆；涂料	/peɪnt/	word-boundary	
+varnish	蜡油	wax	2	n.	蜡油；封蜡	/wæks/	word-boundary	
+glue-stick	浆糊	paste	2	n.	浆糊	/peɪst/	word-boundary	
+acid	强酸	acid	2	n.	强酸；酸液	/ˈæsəd/	word-boundary	
+alkali	碱液	alkali	3	n.	碱液	/ˈælkəˌlaɪ/	word-boundary	
+alcohol	酒精	alcohol	1	n.	酒精；乙醇	/ˈælkəˌhɔl/	word-boundary	
+mercury	水银	mercury	2	n.	水银；汞	/ˈmɜrkjəri/	word-boundary	
+sulfur	硫磺	sulfur	3	n.	硫磺	/ˈsʌlfər/	word-boundary	
+carbon	碳素	carbon	2	n.	碳素；碳	/ˈkɑrbən/	word-boundary	
+nitrogen	氮气	nitrogen	3	n.	氮气	/ˈnaɪtrədʒən/	word-boundary	
+hydrogen	氢气	hydrogen	2	n.	氢气	/ˈhaɪdrədʒən/	word-boundary	
+helium	氦气	helium	3	n.	氦气	/ˈhiliəm/	word-boundary	
+electricity	电力	electricity	1	n.	电力；电流	/ɪˌlekˈtrɪsəti/	word-boundary	
+voltage	电压	voltage	2	n.	电压	/ˈvoʊltɪdʒ/	word-boundary	
+current-elec	电流	current	1	n.	电流	/ˈkɜrənt/	word-boundary	
+magnet	磁铁	magnet	1	n.	磁铁；磁石	/ˈmæɡnət/	word-boundary	
+battery-life	续航	battery life	2	n.	续航；电耗	/ˈbætəri laɪf/	word-boundary	
+socket-plug	插头	plug	1	n.	插头	/plʌɡ/	word-boundary	
+antenna	天线	antenna	2	n.	天线	/ænˈtenə/	word-boundary	
+cable	电缆	cable	1	n.	电缆；线束	/ˈkeɪbəl/	word-boundary	
+radar-dish	雷达站	radar station	2	n.	雷达站	/ˈreɪdɑr ˈsteɪʃən/	word-boundary	
+generator-big	发电厂	power plant	2	n.	发电厂	/ˈpaʊər plænt/	word-boundary	
+dam	大坝	dam	1	n.	大坝；水坝	/dæm/	word-boundary	
+canal	运河	canal	2	n.	运河；水渠	/kəˈnæl/	word-boundary	
+reservoir	水库	reservoir	2	n.	水库；蓄水池	/ˈrezərˌvwɑr/	word-boundary	
+harbor-bay	海湾	bay	1	n.	海湾	/beɪ/	word-boundary	
+peninsula	半岛	peninsula	2	n.	半岛	/pəˈnɪnsələ/	word-boundary	
+strait	海峡	strait	2	n.	海峡	/streɪt/	word-boundary	
+plateau	高原	plateau	2	n.	高原	/plæˈtoʊ/	word-boundary	
+basin	盆地	basin	2	n.	盆地	/ˈbeɪsən/	word-boundary	
+plain-land	平原	plain	1	n.	平原	/pleɪn/	word-boundary	
+oasis	绿洲	oasis	2	n.	绿洲	/oʊˈeɪsəs/	word-boundary	
+dune	沙丘	dune	2	n.	沙丘	/dun/	word-boundary	
+meadow-step	草甸	meadowland	3	n.	草甸	/ˈmedoʊˌlænd/	word-boundary	
+peak-summit	山顶	summit	1	n.	山顶；峰顶	/ˈsʌmɪt/	word-boundary	
+foot-hill	山脚	foothill	2	n.	山脚；山麓	/ˈfʊtˌhɪl/	word-boundary	
+ridge	山脊	ridge	2	n.	山脊；山梁	/rɪdʒ/	word-boundary	
+gorge	峡口	gorge	3	n.	峡口；深峡	/ɡɔrdʒ/	word-boundary	
+riverbank	河岸	riverbank	2	n.	河岸；河滩	/ˈrɪvərˌbæŋk/	word-boundary	
+downstream	下游	downstream	2	n.	下游	/ˈdaʊnˌstrim/	word-boundary	
+upstream	上游	upstream	2	n.	上游	/ˈʌpˌstrim/	word-boundary	
+estuary	入海口	estuary	3	n.	入海口；河口	/ˈestʃuˌeri/	word-boundary	
+wharf	渡桥	jetty	3	n.	渡桥；栈桥	/ˈdʒeti/	word-boundary	
+highway	高速路	highway	1	n.	高速路；公路	/ˈhaɪˌweɪ/	word-boundary	
+overpass	天桥	overpass	2	n.	天桥；高架桥	/ˈoʊvərˌpæs/	word-boundary	
+sidewalk	人行道	sidewalk	1	n.	人行道；便道	/ˈsaɪdˌwɔk/	word-boundary	
+zebra-cross	斑马线	crosswalk	2	n.	斑马线	/ˈkrɔsˌwɔk/	word-boundary	
+streetlight	路灯	streetlight	1	n.	路灯；街灯	/ˈstritˌlaɪt/	word-boundary	
+signboard	招牌	signboard	2	n.	招牌；匾牌	/ˈsaɪnˌbɔrd/	word-boundary	
+billboard	广告牌	billboard	2	n.	广告牌	/ˈbɪlˌbɔrd/	word-boundary	
+poster	海报	poster	1	n.	海报；招贴画	/ˈpoʊstər/	word-boundary	
+flyer	传单	flyer	2	n.	传单；小广告	/ˈflaɪər/	word-boundary	
+brochure	手册	brochure	2	n.	手册；小册子	/broʊˈʃʊr/	word-boundary	
+pamphlet	折页	leaflet	2	n.	折页；传页	/ˈliflət/	word-boundary	
+newspaper-std	报亭	newsstand	2	n.	报亭；报刊摊	/ˈnuzˌstænd/	word-boundary	
+convenience	便利店	convenience store	1	n.	便利店	/kənˈvinjəns stɔr/	word-boundary	
+bakery	面包店	bakery	1	n.	面包店；糕点铺	/ˈbeɪkəri/	word-boundary	
+barber	理发店	barbershop	1	n.	理发店；发廊	/ˈbɑrbərˌʃɑp/	word-boundary	
+laundry	洗衣店	laundromat	2	n.	洗衣店；干洗店	/ˈlɔndrəˌmæt/	word-boundary	
+bookstore-old	旧书摊	used bookstall	2	n.	旧书摊	/juzd ˈbʊkˌstɔl/	word-boundary	
+gym	健身房	gym	1	n.	健身房；体能馆	/dʒɪm/	word-boundary	
+swimming-pool	游泳池	pool	1	n.	游泳池	/pul/	word-boundary	
+stadium	体育场	stadium	1	n.	体育场；运动场	/ˈsteɪdiəm/	word-boundary	
+concert	演唱会	concert	1	n.	演唱会；音乐会	/ˈkɑnsərt/	word-boundary	
+exhibition	展览	exhibition	2	n.	展览；画展	/ˌeksəˈbɪʃən/	word-boundary	
+gallery	画廊	gallery	2	n.	画廊；美术馆	/ˈɡæləri/	word-boundary	
+zoo	动物园	zoo	1	n.	动物园	/zu/	word-boundary	
+aquarium	水族馆	aquarium	2	n.	水族馆；海洋馆	/əˈkweriəm/	word-boundary	
+botanic	植物园	botanical garden	2	n.	植物园	/bəˈtænɪkəl ˈɡɑrdən/	word-boundary	
+amusement	游乐园	theme park	1	n.	游乐园	/θim pɑrk/	word-boundary	
+roller	过山车	roller coaster	2	n.	过山车	/ˈroʊlər ˈkoʊstər/	word-boundary	
+ferris	摩天轮	Ferris wheel	2	n.	摩天轮	/ˈferəs wil/	word-boundary	
+carousel	旋转木马	carousel	2	n.	旋转木马	/ˌkærəˈsel/	word-boundary	
+firework	烟花	fireworks	1	n.	烟花；焰火	/ˈfaɪərˌwɜrks/	word-boundary	
+bonfire	篝火	bonfire	2	n.	篝火；营火	/ˈbɑnˌfaɪər/	word-boundary	
+barbecue	烧烤	barbecue	1	n.	烧烤；烤串	/ˈbɑrbəˌkju/	word-boundary	
+hotpot	火锅	hot pot	1	n.	火锅	/hɑt pɑt/	word-boundary	
+milktea	奶茶	milk tea	1	n.	奶茶	/mɪlk ti/	word-boundary	
+dessert	甜点	dessert	1	n.	甜点；甜品	/dɪˈzɜrt/	word-boundary	
+pastry	点心	pastry	2	n.	点心；酥点	/ˈpeɪstri/	word-boundary	
+sandwich	三明治	sandwich	1	n.	三明治	/ˈsænwɪtʃ/	word-boundary	
+coffee-bean	咖啡豆	coffee beans	2	n.	咖啡豆	/ˈkɔfi binz/	word-boundary	
+tea-leaf	茶叶	tea leaves	1	n.	茶叶	/ti livz/	word-boundary	
+soy-milk	豆浆	soy milk	1	n.	豆浆	/sɔɪ mɪlk/	word-boundary	
+yogurt	酸奶	yogurt	1	n.	酸奶	/ˈjoʊɡərt/	word-boundary	
+soda	汽水	soda	1	n.	汽水；苏打水	/ˈsoʊdə/	word-boundary	
+mineral	矿泉水	mineral water	1	n.	矿泉水	/ˈmɪnərəl ˈwɔtər/	word-boundary	
+ice-water	冰水	ice water	1	n.	冰水	/aɪs ˈwɔtər/	word-boundary	
+boiled-water	白开水	boiled water	1	n.	白开水	/bɔɪld ˈwɔtər/	word-boundary	
+warm-water	温水	warm water	1	n.	温水	/wɔrm ˈwɔtər/	word-boundary	
+seafood	海鲜	seafood	1	n.	海鲜；水产	/ˈsiˌfud/	word-boundary	
+bbq-skewer	烤肉	roast meat	1	n.	烤肉	/roʊst mit/	word-boundary	
+bacon	培根	bacon	1	n.	培根；熏肉	/ˈbeɪkən/	word-boundary	
+sausage	香肠	sausage	1	n.	香肠；腊肠	/ˈsɔsɪdʒ/	word-boundary	
+ham	火腿	ham	1	n.	火腿	/hæm/	word-boundary	
+rice-grain	大米	rice	1	n.	大米；稻米	/raɪs/	word-boundary	
+flour	面粉	flour	1	n.	面粉；白面	/ˈflaʊər/	word-boundary	
+dough	面团	dough	2	n.	面团	/doʊ/	word-boundary	
+sauce	酱料	sauce	1	n.	酱料；酱汁	/sɔs/	word-boundary	
+oil-cook	食用油	cooking oil	1	n.	食用油；清油	/ˈkʊkɪŋ ɔɪl/	word-boundary	
+salt-jar	食盐	salt	1	n.	食盐；细盐	/sɔlt/	word-boundary	
+spices	香料	spices	2	n.	香料；调料	/ˈspaɪsɪz/	word-boundary	
+herbs-cook	香菜	cilantro	2	n.	香菜	/sɪˈlɑntroʊ/	word-boundary	
+scallion	葱花	scallion	2	n.	葱花；香葱	/ˈskæljən/	word-boundary	
+chili-oil	辣酱	chili sauce	2	n.	辣酱；红油	/ˈtʃɪli sɔs/	word-boundary	
+mustard	芥末	mustard	2	n.	芥末	/ˈmʌstərd/	word-boundary	
+ketchup	番茄酱	ketchup	1	n.	番茄酱	/ˈketʃəp/	word-boundary	
+jam-sweet	果酱	jam	1	n.	果酱	/dʒæm/	word-boundary	
+peanut-butter	花生酱	peanut butter	1	n.	花生酱	/ˈpinʌt ˈbʌtər/	word-boundary	
+cereal	燕麦	oats	2	n.	燕麦；麦片	/oʊts/	word-boundary	
+pancake	煎饼	pancake	1	n.	煎饼；薄饼	/ˈpænˌkeɪk/	word-boundary	
+wontons	馄饨	wonton	2	n.	馄饨；抄手	/ˈwɑnˌtɑn/	word-boundary	
+roast-duck	烤鸭	roast duck	2	n.	烤鸭	/roʊst dʌk/	word-boundary	
+rice-bowl	盖饭	rice bowl	2	n.	盖饭；煲仔饭	/raɪs boʊl/	word-boundary	
+box-lunch	盒饭	bento box	1	n.	盒饭；便当	/ˈbentoʊ bɑks/	word-boundary	
+leftovers	剩菜	leftovers	2	n.	剩菜；余粮	/ˈleftˌoʊvərz/	word-boundary	
+grocery	杂货	groceries	2	n.	杂货；日用品	/ˈɡroʊsəriz/	word-boundary	
+receipt-slip	小票	receipt	1	n.	小票；收款条	/rɪˈsit/	word-boundary	
+coupon	优惠券	coupon	1	n.	优惠券；抵用券	/ˈkuˌpɑn/	word-boundary	
+discount	折扣	discount	1	n.	折扣；减价	/ˈdɪskaʊnt/	word-boundary	
+refund	退款	refund	1	n.	退款；退钱	/ˈriˌfʌnd/	word-boundary	
+warranty	保修	warranty	2	n.	保修；质保	/ˈwɔrənti/	word-boundary	
+parcel-box	纸箱子	carton	2	n.	纸箱子	/ˈkɑrtən/	word-boundary	
+postage	邮费	postage	2	n.	邮费；运费	/ˈpoʊstɪdʒ/	word-boundary	
+address	地址	address	1	n.	地址；住址	/ˈædˌres/	word-boundary	
+zipcode	邮编	zip code	2	n.	邮编	/zɪp koʊd/	word-boundary	
+recipient	收件人	recipient	2	n.	收件人	/rɪˈsɪpiənt/	word-boundary	
+sender	寄件人	sender	2	n.	寄件人	/ˈsendər/	word-boundary	
+signature-mail	签收	sign for	1	v.	签收	/saɪn fɔr/	word-boundary	
+complaint	投诉	complaint	1	n.	投诉；申诉	/kəmˈpleɪnt/	word-boundary	
+rating	评分	rating	1	n.	评分；星级	/ˈreɪtɪŋ/	word-boundary	
+review-user	差评	bad review	1	n.	差评	/bæd rɪˈvju/	word-boundary	
+praise-user	好评	good review	1	n.	好评	/ɡʊd rɪˈvju/	word-boundary	
+queue-wait	等候	await	2	v.	等候；静候	/əˈweɪt/	word-boundary	
+appointment	预约	appointment	1	n.	预约；挂号	/əˈpɔɪntmənt/	word-boundary	
+reservation	预订	reservation	1	n.	预订；预留	/ˌrezərˈveɪʃən/	word-boundary	
+cancel	取消	cancel	1	v.	取消；撤销	/ˈkænsəl/	word-boundary	
+postpone	推迟	postpone	2	v.	推迟；延期	/poʊstˈpoʊn/	word-boundary	
+reschedule	改期	reschedule	2	v.	改期；调整时间	/riˈskedʒul/	word-boundary	
+register	报名	sign up	1	v.	报名；登记	/saɪn ʌp/	word-boundary	
+renew	续费	renew	2	v.	续费；续期	/rɪˈnu/	word-boundary	
+expire	过期	expire	1	v.	过期；失效	/ɪkˈspaɪər/	word-boundary	
+recharge	充值	top up	1	v.	充值；续存	/tɑp ʌp/	word-boundary	
+withdraw	提现	withdraw	2	v.	提现；取款	/wɪðˈdrɔ/	word-boundary	
+transfer-pay	转账	transfer	1	v.	转账；汇款	/trænsˈfɜr/	word-boundary	
+balance-money	余额	balance	1	n.	余额；结余	/ˈbæləns/	word-boundary	
+interest-rate	利息	interest	2	n.	利息；利率	/ˈɪntrəst/	word-boundary	
+mortgage	房贷	mortgage	2	n.	房贷；按揭	/ˈmɔrɡɪdʒ/	word-boundary	
+dividend	分红	dividend	3	n.	分红；股息	/ˈdɪvəˌdend/	word-boundary	
+stock	股票	stock	1	n.	股票；股份	/stɑk/	word-boundary	
+fund	基金	fund	2	n.	基金；资金	/fʌnd/	word-boundary	
+bond	债券	bond	3	n.	债券；公债	/bɑnd/	word-boundary	
+exchange-rate	汇率	exchange rate	2	n.	汇率	/ɪksˈtʃeɪndʒ reɪt/	word-boundary	
+inflation	通胀	inflation	3	n.	通胀；通货膨胀	/ɪnˈfleɪʃən/	word-boundary	
+recession	萧条	recession	3	n.	萧条；衰退期	/rɪˈseʃən/	word-boundary	
+bankrupt	破产	bankrupt	2	v.	破产；倒闭	/ˈbæŋkrʌpt/	word-boundary	
+merge	合并	merge	2	v.	合并；兼并	/mɜrdʒ/	word-boundary	
+acquire	收购	acquire	2	v.	收购；并购	/əˈkwaɪər/	word-boundary	
+subsidy	补贴	subsidy	3	n.	补贴；津贴	/ˈsʌbsədi/	word-boundary	
+tariff	关税	tariff	3	n.	关税	/ˈterəf/	word-boundary	
+monopoly	垄断	monopoly	3	n.	垄断；独霸	/məˈnɑpəli/	word-boundary	
+patent	专利	patent	2	n.	专利	/ˈpætənt/	word-boundary	
+trademark	商标	trademark	2	n.	商标；品牌标	/ˈtreɪdˌmɑrk/	word-boundary	
+copyright	版权	copyright	2	n.	版权；著作权	/ˈkɑpiˌraɪt/	word-boundary	
+brand	品牌	brand	1	n.	品牌；牌子	/brænd/	word-boundary	
+product	产品	product	1	n.	产品；商品	/ˈprɑdʌkt/	word-boundary	
+service	服务	service	1	n.	服务；接待	/ˈsɜrvəs/	word-boundary	
+supply	供应	supply	2	n.	供应；补给	/səˈplaɪ/	word-boundary	
+demand	需求	demand	1	n.	需求；诉求	/dɪˈmænd/	word-boundary	
+inventory	库存	inventory	2	n.	库存；存货	/ˈɪnvənˌtɔri/	word-boundary	
+logistics	物流	logistics	2	n.	物流；货运	/ləˈdʒɪstɪks/	word-boundary	
+export-trade	出口额	export	2	n.	出口；外销	/ˈekspɔrt/	word-boundary	
+import-trade	进口	import	2	v.	进口；引进	/ˈɪmpɔrt/	word-boundary	
+retail	零售	retail	2	n.	零售	/ˈriˌteɪl/	word-boundary	
+wholesale	批发	wholesale	2	n.	批发	/ˈhoʊlˌseɪl/	word-boundary	
+auction	拍卖	auction	2	v.	拍卖；竞买	/ˈɔkʃən/	word-boundary	
+bid	竞标	bid	2	v.	竞标；出价	/bɪd/	word-boundary	
+invest-bank	投资人	investor	2	n.	投资人	/ɪnˈvestər/	word-boundary	
+founder	创始人	founder	2	n.	创始人；创办人	/ˈfaʊndər/	word-boundary	
+partner-biz	合伙人	partner	2	n.	合伙人	/ˈpɑrtnər/	word-boundary	
+shareholder	股东	shareholder	2	n.	股东	/ˈʃerˌhoʊldər/	word-boundary	
+board-dir	董事会	board	2	n.	董事会	/bɔrd/	word-boundary	
+chairman	董事长	chairman	2	n.	董事长；主席	/ˈtʃermən/	word-boundary	
+secretary	秘书	secretary	1	n.	秘书；文秘	/ˈsekrəˌteri/	word-boundary	
+assistant	助理	assistant	1	n.	助理；助手	/əˈsɪstənt/	word-boundary	
+intern	实习生	intern	2	n.	实习生	/ˈɪntɜrn/	word-boundary	
+rookie	新人	newcomer	1	n.	新人；新手	/ˈnuˌkʌmər/	word-boundary	
+veteran	老手	veteran	2	n.	老手；宿将	/ˈvetərən/	word-boundary	
+consultant	顾问	consultant	2	n.	顾问；咨询师	/kənˈsʌltənt/	word-boundary	
+expert-pro	专家	expert	1	n.	专家；行家	/ˈekspɜrt/	word-boundary	
+professor	教授	professor	1	n.	教授	/prəˈfesər/	word-boundary	
+principal	校长	principal	1	n.	校长	/ˈprɪnsəpəl/	word-boundary	
+dean	院长	dean	2	n.	院长；系主任	/din/	word-boundary	
+tutor	导师	advisor	2	n.	导师；指导师	/ədˈvaɪzər/	word-boundary	
+coach-life	班主任	homeroom teacher	2	n.	班主任	/ˈhoʊmrum ˈtitʃər/	word-boundary	
+monitor-cls	班长	class monitor	1	n.	班长	/klæs ˈmɑnətər/	word-boundary	
+dorm-mate	舍友	dormmate	2	n.	舍友；同寝	/ˈdɔrmˌmeɪt/	word-boundary	
+senior-stu	学长	upperclassman	2	n.	学长	/ˌʌpərˈklæsmən/	word-boundary	
+senior-girl	学姐	senior sister	2	n.	学姐	/ˈsinjər ˈsɪstər/	word-boundary	
+junior-stu	学弟	junior	2	n.	学弟；学妹	/ˈdʒunjər/	word-boundary	
+alumni	校友	alumni	2	n.	校友；同门	/əˈlʌmnaɪ/	word-boundary	
+scholar-pro	学者	scholar	2	n.	学者；名儒	/ˈskɑlər/	word-boundary	
+historian	历史学家	historian	3	n.	历史学家	/hɪˈstɔriən/	word-boundary	
+philosopher	哲学家	philosopher	3	n.	哲学家	/fəˈlɑsəfər/	word-boundary	
+economist	经济学家	economist	3	n.	经济学家	/ɪˈkɑnəmɪst/	word-boundary	
+physicist	物理学家	physicist	3	n.	物理学家	/ˈfɪzɪsɪst/	word-boundary	
+chemist	化学家	chemist	2	n.	化学家	/ˈkemɪst/	word-boundary	
+biologist	生物学家	biologist	3	n.	生物学家	/baɪˈɑlədʒɪst/	word-boundary	
+psychologist	心理学家	psychologist	3	n.	心理学家	/saɪˈkɑlədʒɪst/	word-boundary	
+architect	建筑师	architect	2	n.	建筑师	/ˈɑrkəˌtekt/	word-boundary	
+surgeon	外科医生	surgeon	2	n.	外科医生；主刀	/ˈsɜrdʒən/	word-boundary	
+dentist	牙医	dentist	1	n.	牙医	/ˈdentɪst/	word-boundary	
+pharmacist	药剂师	pharmacist	2	n.	药剂师	/ˈfɑrməsɪst/	word-boundary	
+therapist	心理医生	therapist	2	n.	心理医生	/ˈθerəpɪst/	word-boundary	
+vet	兽医	vet	2	n.	兽医	/vet/	word-boundary	
+mayor	市长	mayor	1	n.	市长	/ˈmeɪər/	word-boundary	
+governor	省长	governor	2	n.	省长；州长	/ˈɡʌvərnər/	word-boundary	
+president-nat	总统	president	1	n.	总统；元首	/ˈprezədənt/	word-boundary	
+premier	总理	premier	2	n.	总理；首辅	/prɪˈmɪr/	word-boundary	
+ambassador	大使	ambassador	2	n.	大使；公使	/æmˈbæsədər/	word-boundary	
+diplomat	外交官	diplomat	2	n.	外交官	/ˈdɪpləˌmæt/	word-boundary	
+spokesperson	发言人	spokesperson	2	n.	发言人	/ˈspoʊksˌpɜrsən/	word-boundary	
+prosecutor	检察官	prosecutor	3	n.	检察官；公诉人	/ˈprɑsəˌkjutər/	word-boundary	
+defendant	被告	defendant	3	n.	被告	/dɪˈfendənt/	word-boundary	
+plaintiff	原告	plaintiff	3	n.	原告	/ˈpleɪntəf/	word-boundary	
+jury	陪审团	jury	3	n.	陪审团	/ˈdʒʊri/	word-boundary	
+verdict	判决	verdict	2	n.	判决；裁决	/ˈvɜrdɪkt/	word-boundary	
+fine-penalty	罚款	fine	1	n.	罚款；罚金	/faɪn/	word-boundary	
+sentence-jail	刑期	prison term	2	n.	刑期	/ˈprɪzən tɜrm/	word-boundary	
+bail	保释	bail	3	v.	保释	/beɪl/	word-boundary	
+parole	假释	parole	3	n.	假释	/pəˈroʊl/	word-boundary	
+appeal	上诉	appeal	2	v.	上诉；申辩	/əˈpil/	word-boundary	
+notary	公证	notarize	3	v.	公证	/ˈnoʊtəˌraɪz/	word-boundary	
+charter	章程	charter	3	n.	章程；宪章	/ˈtʃɑrtər/	word-boundary	
+constitution	宪法	constitution	2	n.	宪法	/ˌkɑnstəˈtuʃən/	word-boundary	
+regulation	条例	regulation	2	n.	条例；法规	/ˌreɡjəˈleɪʃən/	word-boundary	
+decree	法令	decree	3	n.	法令；政令	/dɪˈkri/	word-boundary	
+ban	禁令	ban	1	n.	禁令；禁制令	/bæn/	word-boundary	
+welfare	福利	welfare	2	n.	福利；待遇	/ˈwelˌfer/	word-boundary	
+pension	养老金	pension	2	n.	养老金；退休金	/ˈpenʃən/	word-boundary	
+charity	慈善	charity	2	n.	慈善；公益	/ˈtʃærəti/	word-boundary	
+donation	捐款	donation	2	n.	捐款；捐赠	/doʊˈneɪʃən/	word-boundary	
+volunteer	志愿者	volunteer	1	n.	志愿者；义工	/ˌvɑlənˈtɪr/	word-boundary	
+rescue-team	救援队	rescue team	2	n.	救援队	/ˈreskju tim/	word-boundary	
+firefighter	消防员	firefighter	1	n.	消防员	/ˈfaɪərˌfaɪtər/	word-boundary	
+ambulance	救护车	ambulance	1	n.	救护车	/ˈæmbjələns/	word-boundary	
+firetruck	消防车	fire truck	1	n.	消防车	/faɪər trʌk/	word-boundary	
+policecar	警车	police car	1	n.	警车	/pəˈlis kɑr/	word-boundary	
+surgery	手术	surgery	1	n.	手术	/ˈsɜrdʒəri/	word-boundary	
+injection	打针	injection	1	v.	打针；注射	/ɪnˈdʒekʃən/	word-boundary	
+bandage-wrap	包扎	bandage	2	v.	包扎；裹伤	/ˈbændɪdʒ/	word-boundary	
+checkup	体检	checkup	1	n.	体检；复查	/ˈtʃekˌʌp/	word-boundary	
+symptom	症状	symptom	2	n.	症状；征兆	/ˈsɪmptəm/	word-boundary	
+allergy	过敏	allergy	2	n.	过敏	/ˈælərdʒi/	word-boundary	
+infection	感染	infection	2	n.	感染；发炎	/ɪnˈfekʃən/	word-boundary	
+inflammation	炎症	inflammation	3	n.	炎症	/ˌɪnfləˈmeɪʃən/	word-boundary	
+fracture	骨折	fracture	2	v.	骨折；骨裂	/ˈfræktʃər/	word-boundary	
+bleeding	流血	bleeding	1	v.	流血；出血	/ˈblidɪŋ/	word-boundary	
+recovery	康复	recovery	2	v.	康复；痊愈	/rɪˈkʌvəri/	word-boundary	
+therapy	疗法	therapy	2	n.	疗法；调理	/ˈθerəpi/	word-boundary	
+prescription	处方	prescription	2	n.	处方；药方	/prɪˈskrɪpʃən/	word-boundary	
+dosage	剂量	dosage	3	n.	剂量；用量	/ˈdoʊsɪdʒ/	word-boundary	
+side-effect	副作用	side effect	2	n.	副作用	/saɪd ɪˈfekt/	word-boundary	
+immunity	免疫力	immunity	2	n.	免疫力	/ɪˈmjunəti/	word-boundary	
+metabolism	代谢	metabolism	3	n.	代谢；新陈代谢	/məˈtæbəˌlɪzəm/	word-boundary	
+hormone	激素	hormone	3	n.	激素；荷尔蒙	/ˈhɔrmoʊn/	word-boundary	
+vitamin	维生素	vitamin	1	n.	维生素	/ˈvaɪtəmən/	word-boundary	
+protein	蛋白质	protein	2	n.	蛋白质	/ˈproʊtin/	word-boundary	
+calorie	热量	calories	2	n.	热量；卡路里	/ˈkæləriz/	word-boundary	
+nutrition	营养	nutrition	2	n.	营养；养分	/nuˈtrɪʃən/	word-boundary	
+digestion	消化	digestion	2	v.	消化	/dəˈdʒestʃən/	word-boundary	
+sleep-cycle	作息	routine	2	n.	作息；规律	/ruˈtin/	word-boundary	
+habit-bad	熬夜症	insomnia habit	3	n.	熬夜习性	/ɪnˈsɑmniə ˈhæbɪt/	word-boundary	
+psychology	心理	psychology	1	n.	心理；心态	/saɪˈkɑlədʒi/	word-boundary	
+trauma	创伤	trauma	3	n.	创伤；心伤	/ˈtrɔmə/	word-boundary	
+phobia	恐惧症	phobia	3	n.	恐惧症	/ˈfoʊbiə/	word-boundary	
+stress	精神压力	stress	1	n.	精神压力	/stres/	word-boundary	
+burnout	耗竭	burnout	3	n.	耗竭；倦怠	/ˈbɜrnˌaʊt/	word-boundary	
+empathy	共情	empathy	3	n.	共情；同理心	/ˈempəθi/	word-boundary	
+ego	自我	ego	2	n.	自我；自负	/ˈiɡoʊ/	word-boundary	
+subconscious	潜意识	subconscious	2	n.	潜意识	/ˌsʌbˈkɑnʃəs/	word-boundary	
+memory-loss	失忆	amnesia	2	v.	失忆；健忘	/æmˈniʒə/	word-boundary	
+nostalgia-m	怀旧	nostalgia	3	adj.	怀旧；念旧	/nɑˈstældʒə/	word-boundary	
+day-off	调休	comp day	2	v.	调休；补休	/kɑmp deɪ/	word-boundary	
+holiday-pay	年假	annual leave	2	n.	年假	/ˈænjuəl liv/	word-boundary	
+sick-leave	病假	sick leave	2	n.	病假	/sɪk liv/	word-boundary	
+shift-work	轮班	shift work	2	v.	轮班；倒班	/ʃɪft wɜrk/	word-boundary	
+commute	通勤	commute	2	v.	通勤；上下班	/kəˈmjut/	word-boundary	
+traffic-jam	晚高峰	rush hour	2	n.	晚高峰	/rʌʃ ˈaʊər/	word-boundary	
+subway-line	线路	line	1	n.	线路；航线	/laɪn/	word-boundary	
+terminal-air	航站楼	terminal	2	n.	航站楼	/ˈtɜrmənəl/	word-boundary	
+boarding	登机	boarding	1	v.	登机	/ˈbɔrdɪŋ/	word-boundary	
+flight	航班	flight	1	n.	航班；班机	/flaɪt/	word-boundary	
+delay	延误	delay	1	v.	延误；晚点	/dɪˈleɪ/	word-boundary	
+transfer-bus	换乘	transfer	1	v.	换乘；转车	/trænsˈfɜr/	word-boundary	
+toll	过路费	toll	2	n.	过路费	/toʊl/	word-boundary	
+parking	停车	parking	1	v.	停车；泊车	/ˈpɑrkɪŋ/	word-boundary	
+garage	车库	garage	1	n.	车库；停车场	/ɡəˈrɑʒ/	word-boundary	
+gas-station	加油站	gas station	1	n.	加油站	/ɡæs ˈsteɪʃən/	word-boundary	
+repair-shop	修车厂	auto shop	2	n.	修车厂	/ˈɔtoʊ ʃɑp/	word-boundary	
+accident-car	车祸	car crash	1	n.	车祸；事故	/kɑr kræʃ/	word-boundary	
+ambulance-call	急救	first aid	1	n.	急救；抢救	/fɜrst eɪd/	word-boundary	
+harbor-port	海港	seaport	2	n.	海港	/ˈsiˌpɔrt/	word-boundary	
+cruise	邮轮	cruise ship	2	n.	邮轮；游艇	/kruz ʃɪp/	word-boundary	
+yacht	快艇	speedboat	2	n.	快艇	/ˈspidˌboʊt/	word-boundary	
+submarine	潜艇	submarine	2	n.	潜艇；潜水艇	/ˈsʌbməˌrin/	word-boundary	
+helicopter	直升机	helicopter	1	n.	直升机	/ˈheləˌkɑptər/	word-boundary	
+glider	滑翔机	glider	3	n.	滑翔机	/ˈɡlaɪdər/	word-boundary	
+balloon	热气球	hot air balloon	2	n.	热气球	/hɑt er bəˈlun/	word-boundary	
+parachute	降落伞	parachute	2	n.	降落伞	/ˈperəˌʃut/	word-boundary	
+rail	铁轨	rails	1	n.	铁轨；轨道线	/reɪlz/	word-boundary	
+locomotive	车头	locomotive	3	n.	车头；机车头	/ˌloʊkəˈmoʊtɪv/	word-boundary	
+carriage-train	车厢	car	1	n.	车厢	/kɑr/	word-boundary	
+aisle	过道旁	aisle	2	n.	过道旁；走廊边	/aɪl/	word-boundary	
+window-seat	靠窗	window seat	1	n.	靠窗	/ˈwɪndoʊ sit/	word-boundary	
+luggage-rack	行李架	luggage rack	2	n.	行李架	/ˈlʌɡɪdʒ ræk/	word-boundary	
+customs	海关	customs	2	n.	海关	/ˈkʌstəmz/	word-boundary	
+visa	签证	visa	1	n.	签证	/ˈvizə/	word-boundary	
+embassy	大使馆	embassy	2	n.	大使馆	/ˈembəsi/	word-boundary	
+landmark	地标	landmark	2	n.	地标	/ˈlændˌmɑrk/	word-boundary	
+monument	纪念碑	monument	2	n.	纪念碑；石碑	/ˈmɑnjəmənt/	word-boundary	
+palace-site	古迹	historic site	2	n.	古迹；遗址	/hɪˈstɔrɪk saɪt/	word-boundary	
+heritage	遗产	heritage	2	n.	遗产；遗存	/ˈherətɪdʒ/	word-boundary	
+souvenir-shop	纪念馆	memorial hall	2	n.	纪念馆	/məˈmɔriəl hɔl/	word-boundary	
+campus-gate	校门	school gate	1	n.	校门	/skul ɡeɪt/	word-boundary	
+canteen	食堂	cafeteria	1	n.	食堂；饭堂	/ˌkæfəˈtɪriə/	word-boundary	
+lecture-hall	报告厅	auditorium	2	n.	报告厅；礼堂	/ˌɔdəˈtɔriəm/	word-boundary	
+blackboard	黑板	blackboard	1	n.	黑板	/ˈblækˌbɔrd/	word-boundary	
+podium	讲台	podium	2	n.	讲台	/ˈpoʊdiəm/	word-boundary	
+textbook	课本	textbook	1	n.	课本；教材	/ˈtekstˌbʊk/	word-boundary	
+dictionary	词典	dictionary	1	n.	词典；字典	/ˈdɪkʃəˌneri/	word-boundary	
+encyclopedia	百科	encyclopedia	2	n.	百科；百科全书	/ɪnˌsaɪkləˈpidiə/	word-boundary	
+essay	论文	paper	2	n.	论文；文章	/ˈpeɪpər/	word-boundary	
+thesis	学位论文	thesis	3	n.	学位论文	/ˈθisəs/	word-boundary	
+journal	期刊	journal	2	n.	期刊；学报	/ˈdʒɜrnəl/	word-boundary	
+chapter	章节	chapter	1	n.	章节；回次	/ˈtʃæptər/	word-boundary	
+paragraph	段落	paragraph	1	n.	段落	/ˈperəˌɡræf/	word-boundary	
+sentence	句子	sentence	1	n.	句子；语句	/ˈsentəns/	word-boundary	
+vocabulary	词汇	vocabulary	1	n.	词汇；字汇	/voʊˈkæbjəˌleri/	word-boundary	
+grammar	语法	grammar	1	n.	语法；文法	/ˈɡræmər/	word-boundary	
+pronunciation	发音	pronunciation	1	n.	发音；读音	/prəˌnʌnsiˈeɪʃən/	word-boundary	
+accent-uk	口音差异	accent shift	3	n.	口音差异	/ˈæksent ʃɪft/	word-boundary	
+subtitle	字幕	subtitles	1	n.	字幕；双语字幕	/ˈsʌbˌtaɪtəlz/	word-boundary	
+podcast	播客	podcast	2	n.	播客	/ˈpɑdˌkæst/	word-boundary	
+broadcast	广播	broadcast	1	n.	广播；播报	/ˈbrɔdˌkæst/	word-boundary	
+channel-tv	频道	channel	1	n.	频道	/ˈtʃænəl/	word-boundary	
+documentary	纪录片	documentary	2	n.	纪录片	/ˌdɑkjəˈmentəri/	word-boundary	
+cartoon	动画	animation	1	n.	动画；卡通	/ˌænəˈmeɪʃən/	word-boundary	
+comic-book	漫画	manga	1	n.	漫画；连环画	/ˈmɑŋɡə/	word-boundary	
+lyrics	歌词	lyrics	1	n.	歌词	/ˈlɪrɪks/	word-boundary	
+melody	旋律	melody	2	n.	旋律；曲调	/ˈmelədi/	word-boundary	
+symphony	交响乐	symphony	3	n.	交响乐	/ˈsɪmfəni/	word-boundary	
+orchestra	乐队	band	1	n.	乐队；乐团	/bænd/	word-boundary	
+stage-show	舞台	stage	1	n.	舞台；戏台	/steɪdʒ/	word-boundary	
+curtain-call	谢幕	curtain call	3	n.	谢幕	/ˈkɜrtən kɔl/	word-boundary	
+applause	掌声	applause	1	n.	掌声；喝彩	/əˈplɔz/	word-boundary	
+ovation	欢呼	cheers	1	n.	欢呼；呐喊	/tʃɪrz/	word-boundary	
+champion	冠军	champion	1	n.	冠军；头名	/ˈtʃæmpiən/	word-boundary	
+runner-up	亚军	runner-up	2	n.	亚军	/ˌrʌnərˈʌp/	word-boundary	
+trophy	奖杯	trophy	1	n.	奖杯	/ˈtroʊfi/	word-boundary	
+medal	奖牌	medal	1	n.	奖牌；勋章	/ˈmedəl/	word-boundary	
+referee	裁判	referee	2	n.	裁判；评委	/ˌrefəˈri/	word-boundary	
+foul	犯规	foul	2	v.	犯规	/faʊl/	word-boundary	
+score-goal	进球	goal	1	v.	进球；得分	/ɡoʊl/	word-boundary	
+draw-tie	平局	draw	2	n.	平局；打平	/drɔ/	word-boundary	
+overtime-game	加时	overtime	2	n.	加时；加赛	/ˈoʊvərˌtaɪm/	word-boundary	
+tournament	锦标赛	tournament	2	n.	锦标赛；联赛	/ˈtʊrnəmənt/	word-boundary	
+olympics	奥运会	Olympics	1	n.	奥运会	/oʊˈlɪmpɪks/	word-boundary	
+marathon	马拉松	marathon	2	n.	马拉松	/ˈmerəˌθɑn/	word-boundary	
+basketball	篮球	basketball	1	n.	篮球	/ˈbæskətˌbɔl/	word-boundary	
+football	足球	football	1	n.	足球	/ˈfʊtˌbɔl/	word-boundary	
+badminton	羽毛球	badminton	1	n.	羽毛球	/ˈbædˌmɪntən/	word-boundary	
+table-tennis	乒乓球	ping-pong	1	n.	乒乓球	/ˈpɪŋˌpɔŋ/	word-boundary	
+tennis	网球	tennis	1	n.	网球	/ˈtenəs/	word-boundary	
+volleyball	排球	volleyball	1	n.	排球	/ˈvɑliˌbɔl/	word-boundary	
+chess-piece	棋子	chess piece	2	n.	棋子	/tʃes pis/	word-boundary	
+go-game	围棋	Go	2	n.	围棋；手谈	/ɡoʊ/	word-boundary	
+fishing	钓鱼	fishing	1	v.	钓鱼；垂钓	/ˈfɪʃɪŋ/	word-boundary	
+camping	露营	camping	1	v.	露营；野营	/ˈkæmpɪŋ/	word-boundary	
+hiking	徒步	hiking	1	v.	徒步；远足	/ˈhaɪkɪŋ/	word-boundary	
+climbing	登山	climbing	1	v.	登山；攀岩	/ˈklaɪmɪŋ/	word-boundary	
+skiing	滑雪	skiing	1	v.	滑雪	/ˈskiɪŋ/	word-boundary	
+skating	滑冰	skating	1	v.	滑冰；溜冰	/ˈskeɪtɪŋ/	word-boundary	
+diving	潜水	diving	2	v.	潜水	/ˈdaɪvɪŋ/	word-boundary	
+surfing	冲浪	surfing	2	v.	冲浪	/ˈsɜrfɪŋ/	word-boundary	
+gardening	园艺	gardening	2	n.	园艺；种花	/ˈɡɑrdənɪŋ/	word-boundary	
+baking	烘焙	baking	2	v.	烘焙；烤点心	/ˈbeɪkɪŋ/	word-boundary	
+sewing	缝纫	sewing	2	v.	缝纫；针线	/ˈsoʊɪŋ/	word-boundary	
+knitting	编织	knitting	2	v.	编织；织毛衣	/ˈnɪtɪŋ/	word-boundary	
+origami	折纸	origami	3	n.	折纸	/ˌɔrəˈɡɑmi/	word-boundary	
+pottery-art	陶艺	ceramics	3	n.	陶艺	/səˈræmɪks/	word-boundary	
+sketch	素描	sketch	2	n.	素描；速写	/sketʃ/	word-boundary	
+watercolor	水彩	watercolor	2	n.	水彩	/ˈwɔtərˌkʌlər/	word-boundary	
+seal-carve	雕刻	carving	2	v.	雕刻；雕琢	/ˈkɑrvɪŋ/	word-boundary	
+photography	摄影	photography	1	n.	摄影；照相	/fəˈtɑɡrəfi/	word-boundary	
+lens	镜头	lens	1	n.	镜头；镜片	/lenz/	word-boundary	
+tripod	三脚架	tripod	2	n.	三脚架	/ˈtraɪˌpɑd/	word-boundary	
+shutter	快门	shutter	2	n.	快门	/ˈʃʌtər/	word-boundary	
+portrait	肖像	portrait	2	n.	肖像；人像	/ˈpɔrtrət/	word-boundary	
+panorama	全景	panorama	3	n.	全景	/ˌpænəˈræmə/	word-boundary	
+silhouette-art	剪纸	paper-cut	2	n.	剪纸	/ˈpeɪpər kʌt/	word-boundary	
+kite	风筝	kite	1	n.	风筝；纸鸢	/kaɪt/	word-boundary	
+lantern-fest	灯会	lantern fair	2	n.	灯会	/ˈlæntərn fer/	word-boundary	
+parade	游行	parade	2	n.	游行；仪仗	/pəˈreɪd/	word-boundary	
+carnival	嘉年华	carnival	2	n.	嘉年华；狂欢节	/ˈkɑrnəvəl/	word-boundary	
+festival	庆典	festival	1	n.	庆典；节庆	/ˈfestəvəl/	word-boundary	
+ceremony	仪式	ceremony	2	n.	仪式；典礼	/ˈserəˌmoʊni/	word-boundary	
+banquet	宴会	banquet	2	n.	宴会；酒宴	/ˈbæŋkwət/	word-boundary	
+reunion	聚会	gathering	1	n.	聚会；欢聚	/ˈɡæðərɪŋ/	word-boundary	
+picnic	野餐	picnic	1	n.	野餐	/ˈpɪknɪk/	word-boundary	
+toast	祝酒	toast	2	v.	祝酒；干杯	/toʊst/	word-boundary	
+cheers-id	干杯	cheers	1	interj.	干杯	/tʃɪrz/	word-boundary	

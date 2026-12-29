@@ -1,0 +1,175 @@
+# Body parts, senses, health, appearance, and colors (~190 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+eye	眼睛	eyes	1	n.	眼睛	/aɪz/	word-boundary	ba=镜,罩,疾
+ear	耳朵	ears	1	n.	耳朵	/ɪrz/	word-boundary	ba=机,环,坠
+nose	鼻子	nose	1	n.	鼻子	/noʊz/	word-boundary	ba=炎,翼
+mouth	嘴巴	mouth	1	n.	嘴巴；口	/maʊθ/	word-boundary	ba=炮
+lips	嘴唇	lips	1	n.	嘴唇	/lɪps/	word-boundary	ba=膏,印
+teeth	牙齿	teeth	1	n.	牙齿	/tiθ/	word-boundary	ba=科,刷
+tongue	舌头	tongue	1	n.	舌头	/tʌŋ/	word-boundary	
+throat	喉咙	throat	1	n.	喉咙；咽喉	/θroʊt/	word-boundary	ba=痛
+neck	脖子	neck	1	n.	脖子；颈部	/nek/	word-boundary	
+shoulder	肩膀	shoulder	1	n.	肩膀；肩头	/ˈʃoʊldər/	word-boundary	
+arm	手臂	arm	1	n.	手臂；胳膊	/ɑrm/	word-boundary	ba=章
+elbow	手肘	elbow	2	n.	手肘；胳膊肘	/ˈelboʊ/	word-boundary	
+wrist	手腕	wrist	1	n.	手腕	/rɪst/	word-boundary	ba=表
+palm	手掌	palm	1	n.	手掌；掌心	/pɑm/	word-boundary	ba=门
+finger	手指	finger	1	n.	手指	/ˈfɪŋɡər/	word-boundary	ba=甲,纹
+fingernail	指甲	fingernail	1	n.	指甲	/ˈfɪŋɡərˌneɪl/	word-boundary	ba=油,刀
+chest	胸口	chest	1	n.	胸口；胸膛	/tʃest/	word-boundary	
+heart-organ	心脏	heart	1	n.	心脏	/hɑrt/	word-boundary	ba=病,科
+lung	肺部	lungs	2	n.	肺部	/lʌŋz/	word-boundary	
+back-body	背部	back	1	n.	背部；后背	/bæk/	word-boundary	ba=景,影,心
+spine	脊背	spine	2	n.	脊背；脊梁	/spaɪn/	word-boundary	
+waist	腰部	waist	2	n.	腰部；腰肢	/weɪst/	word-boundary	
+stomach	腹部	abdomen	2	n.	腹部；肚子	/ˈæbdəmən/	word-boundary	
+knee	膝盖	knee	1	n.	膝盖	/ni/	word-boundary	
+calf	小腿	calf	2	n.	小腿	/kæf/	word-boundary	
+ankle	脚踝	ankle	2	n.	脚踝	/ˈæŋkəl/	word-boundary	
+foot-sole	脚掌	sole	2	n.	脚掌；脚底	/soʊl/	word-boundary	
+skin	皮肤	skin	1	n.	皮肤；肌肤	/skɪn/	word-boundary	ba=科,病
+muscle	肌肉	muscle	1	n.	肌肉	/ˈmʌsəl/	word-boundary	ba=男
+bone	骨骼	bones	2	n.	骨骼；骨头	/boʊnz/	word-boundary	
+blood	血液	blood	1	n.	血液	/blʌd/	word-boundary	ba=型,库,压
+sweat-bead	汗珠	bead of sweat	2	n.	汗珠	/bid əv swet/	word-boundary	
+hair	头发	hair	1	n.	头发	/her/	word-boundary	ba=型,带,夹
+long-hair	长发	long hair	1	n.	长发	/lɔŋ her/	word-boundary	
+short-hair	短发	short hair	1	n.	短发	/ʃɔrt her/	word-boundary	
+white-hair	白发	white hair	1	n.	白发；银发	/waɪt her/	word-boundary	
+black-hair	黑发	black hair	1	n.	黑发；乌发	/blæk her/	word-boundary	
+mustache	胡须	beard	2	n.	胡须	/bɪrd/	word-boundary	
+height	身高	height	1	n.	身高；个头	/haɪt/	word-boundary	
+weight	体重	weight	1	n.	体重	/weɪt/	word-boundary	ba=秤
+figure	身材	figure	1	n.	身材；身形	/ˈfɪɡjər/	word-boundary	
+back-view	背影	silhouette from behind	1	n.	背影	/ˌsɪluˈet frəm bɪˈhaɪnd/	word-boundary	
+silhouette-body	身影	figure	1	n.	身影；身姿	/ˈfɪɡjər/	word-boundary	
+face	面孔	face	1	n.	面孔；脸庞	/feɪs/	word-boundary	
+visage	面容	face	2	n.	面容；容颜	/feɪs/	word-boundary	
+appearance	容貌	looks	2	n.	容貌；相貌	/lʊks/	word-boundary	
+outline	轮廓	outline	2	n.	轮廓；外形	/ˈaʊtlaɪn/	word-boundary	
+features	五官	features	2	n.	五官；眉眼	/ˈfitʃərz/	word-boundary	
+handsome	帅气	handsome	1	adj.	帅气的；俊逸的	/ˈhænsəm/	word-boundary	
+pretty	漂亮	pretty	1	adj.	漂亮的；好看的	/ˈprɪti/	word-boundary	
+beautiful	美丽	beautiful	1	adj.	美丽的	/ˈbjutəfəl/	word-boundary	
+dashing	英俊	handsome	2	adj.	英俊的	/ˈhænsəm/	word-boundary	
+delicate-face	清秀	delicate	2	adj.	清秀的；秀气的	/ˈdelɪkət/	word-boundary	
+pale	苍白	pale	1	adj.	苍白的；发白	/peɪl/	word-boundary	
+rosy	红润	rosy	2	adj.	红润的；气色好的	/ˈroʊzi/	word-boundary	
+tanned	黝黑	tanned	3	adj.	黝黑的；晒黑的	/tænd/	word-boundary	
+rough	粗糙	rough	1	adj.	粗糙的	/rʌf/	word-boundary	
+fine-skin	细腻	fine	2	adj.	细腻的；柔滑的	/faɪn/	word-boundary	
+smooth	光滑	smooth	1	adj.	光滑的；平滑的	/smuð/	word-boundary	
+soft	柔软	soft	1	adj.	柔软的；轻柔的	/sɔft/	word-boundary	ba=件,体
+hard	坚硬	hard	1	adj.	坚硬的	/hɑrd/	word-boundary	ba=盘,件
+icy-cold	冰冷	ice-cold	1	adj.	冰冷的	/ˈaɪs koʊld/	word-boundary	
+scalding	滚烫	scalding	2	adj.	滚烫的；灼热的	/ˈskɔldɪŋ/	word-boundary	
+warm	温暖	warm	1	adj.	温暖的	/wɔrm/	word-boundary	ba=色,气
+cool	凉爽	cool	1	adj.	凉爽的；清凉的	/kul/	word-boundary	
+dry	干燥	dry	1	adj.	干燥的	/draɪ/	word-boundary	ba=洗,果,粉
+muggy	闷热	muggy	2	adj.	闷热的；潮热的	/ˈmʌɡi/	word-boundary	
+sharp-pain	刺痛	sharp pain	2	n.	刺痛；一阵痛感	/ʃɑrp peɪn/	word-boundary	
+pain	疼痛	pain	1	n.	疼痛；痛楚	/peɪn/	word-boundary	ba=感
+agony	剧痛	agony	3	n.	剧痛；阵痛	/ˈæɡəni/	word-boundary	
+ache	酸痛	ache	2	n.	酸痛	/eɪk/	word-boundary	
+numb	麻木	numb	2	adj.	麻木的；发麻的	/nʌm/	word-boundary	
+dizzy	头晕	dizzy	1	adj.	头晕的；晕眩的	/ˈdɪzi/	word-boundary	
+vertigo	晕眩	vertigo	3	n.	晕眩；目眩	/ˈvɜrtɪˌɡoʊ/	word-boundary	
+nausea	恶心	nauseous	2	adj.	恶心的；想吐的	/ˈnɔʃəs/	word-boundary	
+fever	发烧	fever	1	v.	发烧；发热	/ˈfivər/	word-boundary	ba=药
+cold-ill	感冒	catch a cold	1	n.	感冒；受寒	/kætʃ ə koʊld/	word-boundary	ba=药,灵
+injured	受伤	injured	1	adj.	受伤的	/ˈɪndʒərd/	word-boundary	ba=者
+wound	伤口	wound	1	n.	伤口；创口	/wund/	word-boundary	
+scar	疤痕	scar	1	n.	疤痕；伤疤	/skɑr/	word-boundary	
+bruise	淤青	bruise	2	n.	淤青；瘀伤	/bruz/	word-boundary	
+fresh-blood	鲜血	blood	1	n.	鲜血	/blʌd/	word-boundary	
+faint-v	晕倒	faint	1	v.	晕倒；昏过去	/feɪnt/	word-boundary	
+unconscious	昏迷	unconscious	2	adj.	昏迷的；不省人事	/ʌnˈkɑnʃəs/	word-boundary	
+frail	虚弱	weak	1	adj.	虚弱的；乏力的	/wik/	word-boundary	
+sturdy	强壮	strong	1	adj.	强壮的；结实的	/strɔŋ/	word-boundary	
+healthy	健康	healthy	1	adj.	健康的	/ˈhelθi/	word-boundary	ba=证,码
+sick	生病	sick	1	v.	生病；抱恙	/sɪk/	word-boundary	
+aging	衰老	aging	2	v.	衰老；苍老	/ˈeɪdʒɪŋ/	word-boundary	
+young	年轻	young	1	adj.	年轻的	/jʌŋ/	word-boundary	ba=人
+youth	青春	youth	1	n.	青春；年华	/juθ/	word-boundary	ba=期
+fatigue	疲劳	fatigue	1	n.	疲劳；劳累	/fəˈtiɡ/	word-boundary	ba=度
+sleepy	困倦	sleepy	1	adj.	困倦的；犯困的	/ˈslipi/	word-boundary	
+hungry	饥饿	hunger	1	n.	饥饿；挨饿	/ˈhʌŋɡər/	word-boundary	ba=感
+thirsty	口渴	thirsty	1	adj.	口渴的	/ˈθɜrsti/	word-boundary	
+fragrance	香味	scent	1	n.	香味；香气	/sent/	word-boundary	
+aroma	香气	aroma	2	n.	香气；芬芳	/əˈroʊmə/	word-boundary	
+stench	臭味	stench	2	n.	臭味；恶臭	/stentʃ/	word-boundary	
+smell-n	气味	smell	1	n.	气味；味道	/smel/	word-boundary	
+odor	气息	scent	2	n.	气息；气味	/sent/	word-boundary	
+fishy	腥味	fishy smell	2	n.	腥味；血腥气	/ˈfɪʃi smel/	word-boundary	
+smoke-smell	烟味	smoke smell	2	n.	烟味	/smoʊk smel/	word-boundary	
+sweet	甘甜	sweet	2	adj.	甘甜的；香甜的	/swit/	word-boundary	
+salty	咸味	salty	2	n.	咸味	/ˈsɔlti/	word-boundary	
+sour	酸味	sour	2	n.	酸味	/saʊər/	word-boundary	
+spicy	辣味	spicy	2	n.	辣味	/ˈspaɪsi/	word-boundary	
+hot-spicy	辛辣	pungent	3	adj.	辛辣的；呛人的	/ˈpʌndʒənt/	word-boundary	
+fresh-scent	清香	light scent	2	n.	清香；淡香	/laɪt sent/	word-boundary	
+rich-strong	浓烈	intense	2	adj.	浓烈的；浓郁的	/ɪnˈtens/	word-boundary	
+blinding	刺眼	blinding	2	adj.	刺眼的；晃眼的	/ˈblaɪndɪŋ/	word-boundary	
+dazzling	耀眼	dazzling	2	adj.	耀眼的；夺目的	/ˈdæzlɪŋ/	word-boundary	
+gorgeous	绚丽	gorgeous	3	adj.	绚丽的；华美的	/ˈɡɔrdʒəs/	word-boundary	
+radiant	璀璨	brilliant	3	adj.	璀璨的；辉煌的	/ˈbrɪljənt/	word-boundary	
+dim-out	黯淡	dim	2	adj.	黯淡的；昏暗的	/dɪm/	word-boundary	
+pitch-black	漆黑	pitch-black	1	adj.	漆黑的；伸手不见五指	/ˈpɪtʃ blæk/	word-boundary	
+bright	明亮	bright	1	adj.	明亮的；明媚的	/braɪt/	word-boundary	
+snow-white	雪白	snow-white	1	adj.	雪白的；洁白的	/ˈsnoʊ waɪt/	word-boundary	
+jet-black	乌黑	jet-black	2	adj.	乌黑的；漆黑如墨	/ˈdʒet blæk/	word-boundary	
+crimson	深红	crimson	2	adj.	深红的；殷红的	/ˈkrɪmzən/	word-boundary	
+light-blue	浅蓝	light blue	1	adj.	浅蓝色的	/laɪt blu/	word-boundary	
+emerald	碧绿	emerald green	2	adj.	碧绿的；翠绿的	/ˈemərəld ɡrin/	word-boundary	
+golden	金黄	golden	1	adj.	金黄色的	/ˈɡoʊldən/	word-boundary	ba=周
+violet	紫红	violet	2	adj.	紫红色的	/ˈvaɪələt/	word-boundary	
+gray	灰色	gray	1	adj.	灰色的	/ɡreɪ/	word-boundary	ba=度,地带
+brown	棕色	brown	1	adj.	棕色的；褐色的	/braʊn/	word-boundary	
+transparent	透明	transparent	1	adj.	透明的；清澈的	/trænsˈperənt/	word-boundary	ba=度
+slender	纤细	slender	2	adj.	纤细的；修长的	/ˈslendər/	word-boundary	
+broad	宽厚	broad	2	adj.	宽厚的；厚实的	/brɔd/	word-boundary	
+tall	高大	tall	1	adj.	高大的；魁梧的	/tɔl/	word-boundary	ba=上
+tiny	娇小	petite	2	adj.	娇小的；小巧的	/pəˈtit/	word-boundary	
+heavy	沉重	heavy	1	adj.	沉重的；厚重的	/ˈhevi/	word-boundary	
+lightweight	轻盈	light	2	adj.	轻盈的；轻快的	/laɪt/	word-boundary	
+stiff-body	酸麻	tingling	2	adj.	酸麻的；发麻	/ˈtɪŋɡlɪŋ/	word-boundary	
+scent-mint	清爽	refreshing	2	adj.	清爽的；清凉的	/rɪˈfreʃɪŋ/	word-boundary	
+clean-fresh	清新	fresh	1	adj.	清新的；爽朗的	/freʃ/	word-boundary	
+stuffy	闷得慌	stuffy	2	adj.	闷闷的；不透气	/ˈstʌfi/	word-boundary	
+crisp-sound	清亮	clear	2	adj.	清亮的；响亮的	/klɪr/	word-boundary	
+muffled	低闷	muffled	3	adj.	低闷的；沉闷的	/ˈmʌfəld/	word-boundary	
+piercing	刺耳	piercing	2	adj.	刺耳的；尖利的	/ˈpɪrsɪŋ/	word-boundary	
+noisy	嘈杂	noisy	2	adj.	嘈杂的；喧闹的	/ˈnɔɪzi/	word-boundary	
+bustling	热闹	lively	1	adj.	热闹的；繁华的	/ˈlaɪvli/	word-boundary	
+deserted	冷清	deserted	2	adj.	冷清的；寂寥的	/dɪˈzɜrtɪd/	word-boundary	
+chilly	寒意	chill	2	n.	寒意；凉意	/tʃɪl/	word-boundary	
+warmth	暖意	warmth	2	n.	暖意；温暖	/wɔrmθ/	word-boundary	
+coolness	凉意	coolness	2	n.	凉意；微凉	/ˈkulnəs/	word-boundary	
+wet	湿透	soaked	2	adj.	湿透的；淋湿的	/soʊkt/	word-boundary	
+shivering	冰凉	chilly	1	adj.	冰凉的；发凉的	/ˈtʃɪli/	word-boundary	
+blazing	炙热	scorching	3	adj.	炙热的；炽热的	/ˈskɔrtʃɪŋ/	word-boundary	
+tepid	温热	lukewarm	2	adj.	温热的	/ˈlukwɔrm/	word-boundary	
+silky	丝滑	silky	2	adj.	丝滑的；柔滑的	/ˈsɪlki/	word-boundary	
+cozy	舒适	comfortable	1	adj.	舒适的；惬意的	/ˈkʌmfərtəbəl/	word-boundary	ba=度
+aching-heart	酸楚	aching	3	adj.	酸楚的；酸涩的	/ˈeɪkɪŋ/	word-boundary	
+itchy	发痒	itchy	1	adj.	发痒的；痒痒的	/ˈɪtʃi/	word-boundary	
+numb-hand	僵冷	stiff with cold	2	adj.	僵冷的；冻僵的	/stɪf wɪð koʊld/	word-boundary	
+blind	失明	blind	2	adj.	失明的；看不见的	/blaɪnd/	word-boundary	
+deaf	耳聋	deaf	2	adj.	耳聋的；失聪的	/def/	word-boundary	
+blinking-eye	眼花	blurred vision	2	adj.	眼花；视线模糊	/blɜrd ˈvɪʒən/	word-boundary	ba=缭乱
+tinnitus	耳鸣	ringing ears	2	n.	耳鸣	/ˈrɪŋɪŋ ɪrz/	word-boundary	
+headache	头痛	headache	1	n.	头痛；头疼	/ˈhedeɪk/	word-boundary	
+insomnia	失眠	insomnia	2	n.	失眠	/ɪnˈsɑmniə/	word-boundary	
+nightmare	噩梦	nightmare	1	n.	噩梦；梦魇	/ˈnaɪtmer/	word-boundary	
+heartbeat-miss	心悸	palpitation	3	n.	心悸；心慌	/ˌpælpɪˈteɪʃən/	word-boundary	
+suffocate	憋闷	stuffy	2	adj.	憋闷的；喘不上气	/ˈstʌfi/	word-boundary	
+drowsy	迷糊	groggy	2	adj.	迷糊的；昏昏沉沉	/ˈɡrɑɡi/	word-boundary	
+clear-sight	清晰	clear	1	adj.	清晰的；清楚的	/klɪr/	word-boundary	ba=度
+blurred	隐约	faint	2	adj.	隐约的；模糊的	/feɪnt/	word-boundary	
+hazy	朦胧	hazy	2	adj.	朦胧的；若隐若现	/ˈheɪzi/	word-boundary	
+vivid-scent	芬芳	fragrant	3	adj.	芬芳的；香馥的	/ˈfreɪɡrənt/	word-boundary	
+acrid	刺鼻	acrid	3	adj.	刺鼻的；呛人的	/ˈækrɪd/	word-boundary	
+ear-splitting	震耳欲聋	deafening	4	短语	震耳欲聋	/ˈdefənɪŋ/	word-boundary	
+bone-chilling	刺骨	piercing cold	3	adj.	刺骨的；透心凉	/ˈpɪrsɪŋ koʊld/	word-boundary	
+soft-touch	轻柔	soft	2	adj.	轻柔的；轻盈的	/sɔft/	word-boundary	
+rough-palm	老茧	callus	3	n.	老茧；厚茧	/ˈkæləs/	word-boundary	

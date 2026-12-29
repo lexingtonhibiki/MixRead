@@ -1,0 +1,304 @@
+# Classical and early-modern vernacular Chinese bridge words (~480 entries)
+# Boosts Honglou / Sanguo / Xiyou / Ming-Qing classics & historical/xianxia web novels
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+next-day	次日	the next day	1	adv.	次日；第二天	/ðə nekst deɪ/	word-boundary	
+following-day	翌日	the day after	2	adv.	翌日；次日	/ðə deɪ ˈæftər/	word-boundary	
+former-days	昔日	in old days	2	adv.	昔日；往年	/ɪn oʊld deɪz/	word-boundary	
+past-days	往日	days gone by	2	n.	往日；旧时	/deɪz ɡɔn baɪ/	word-boundary	
+that-day	当日	that very day	2	n.	当日；那天	/ðæt ˈveri deɪ/	word-boundary	
+this-time-c	此时	at this hour	1	adv.	此时；眼下	/æt ðɪs ˈaʊər/	word-boundary	
+that-time-c	彼时	at that moment	2	adv.	彼时；那时	/æt ðæt ˈmoʊmənt/	word-boundary	
+briefly-c	一时	for a moment	1	adv.	一时；片刻间	/fər ə ˈmoʊmənt/	word-boundary	
+short-span	片时	a short while	3	n.	片时；一会儿	/ə ʃɔrt waɪl/	word-boundary	
+instant-c	须臾	in a blink	3	n.	须臾；顷刻	/ɪn ə blɪŋk/	word-boundary	
+presently	俄而	soon after	3	adv.	俄而；不久	/sun ˈæftər/	word-boundary	
+all-heaven	天下	under heaven	1	n.	天下；世间	/ˈʌndər ˈhevən/	word-boundary	
+four-seas	四海	the four seas	2	n.	四海；天下各地	/ðə fɔr siz/	word-boundary	
+imperial-ct	朝廷	imperial court	1	n.	朝廷；朝野	/ɪmˈpɪriəl kɔrt/	word-boundary	
+gov-office	官府	authorities	1	n.	官府；衙门	/əˈθɔrətiz/	word-boundary	
+wild-folk	乡野	countryside	2	n.	乡野；田间	/ˈkʌntriˌsaɪd/	word-boundary	
+market-folk	市井	town life	2	n.	市井；民间街巷	/taʊn laɪf/	word-boundary	
+everyone-c	众人	the crowd	1	n.	众人；大伙儿	/ðə kraʊd/	word-boundary	
+two-people	二人	the two	1	n.	二人；两人	/ðə tu/	word-boundary	
+three-people	三人	the three	1	n.	三人；三个人	/ðə θri/	word-boundary	
+all-guests	诸位	everyone here	2	pron.	诸位；各位	/ˈevriˌwʌn hɪr/	word-boundary	
+lords	诸侯	feudal lords	3	n.	诸侯；群雄	/ˈfjudəl lɔrdz/	word-boundary	
+ministers	群臣	courtiers	2	n.	群臣；百官	/ˈkɔrtiərz/	word-boundary	
+officials	百官	officials	2	n.	百官；朝官	/əˈfɪʃəlz/	word-boundary	
+commoners	百姓	common folk	1	n.	百姓；黎民	/ˈkɑmən foʊk/	word-boundary	
+peasants	庶民	commoners	3	n.	庶民；平民	/ˈkɑmənərz/	word-boundary	
+madam	夫人	madam	1	n.	夫人；太太	/ˈmædəm/	word-boundary	
+master-lord	老爷	master	1	n.	老爷；主公	/ˈmæstər/	word-boundary	
+young-gent	公子	young lord	1	n.	公子；贵公子	/jʌŋ lɔrd/	word-boundary	
+young-sir	少爷	young master	1	n.	少爷	/jʌŋ ˈmæstər/	word-boundary	
+maid-girl	丫头	maid	1	n.	丫头；小丫鬟	/meɪd/	word-boundary	
+old-woman	婆子	old dame	2	n.	婆子；老妇人	/oʊld deɪm/	word-boundary	
+wet-nurse	奶娘	nursemaid	2	n.	奶娘；乳母	/ˈnɜrsˌmeɪd/	word-boundary	
+page-boy	小厮	page boy	2	n.	小厮；随从	/peɪdʒ bɔɪ/	word-boundary	
+retainer	家丁	house guard	2	n.	家丁；仆役	/haʊs ɡɑrd/	word-boundary	
+old-man	老翁	old man	2	n.	老翁；老者	/oʊld mæn/	word-boundary	
+old-lady	老妪	old woman	3	n.	老妪；老妇	/oʊld ˈwʊmən/	word-boundary	
+boy-att	童子	attendant boy	2	n.	童子；道童	/əˈtendənt bɔɪ/	word-boundary	
+fairy	仙子	immortal maiden	2	n.	仙子；神女	/ɪˈmɔrtəl ˈmeɪdən/	word-boundary	
+immortal-c	神仙	immortal	1	n.	神仙；仙人	/ɪˈmɔrtəl/	word-boundary	
+bodhisattva	菩萨	bodhisattva	2	n.	菩萨；大士	/ˌboʊdiˈsɑtvə/	word-boundary	
+tathagata	如来	Buddha	2	n.	如来；佛尊	/ˈbʊdə/	word-boundary	
+buddha	佛祖	Lord Buddha	2	n.	佛祖；世尊	/lɔrd ˈbʊdə/	word-boundary	
+daoist-c	道长	Daoist master	2	n.	道长；道爷	/ˈdaʊɪst ˈmæstər/	word-boundary	
+true-man	真人	sage master	2	n.	真人；高真	/seɪdʒ ˈmæstər/	word-boundary	
+patriarch-c	祖师	grandmaster	2	n.	祖师；宗师	/ˈɡrændˌmæstər/	word-boundary	
+dragon-king	龙王	Dragon King	2	n.	龙王	/ˈdræɡən kɪŋ/	word-boundary	
+heaven-king	天王	Heavenly King	2	n.	天王	/ˈhevənli kɪŋ/	word-boundary	
+great-king	大王	great king	1	n.	大王；王上	/ɡreɪt kɪŋ/	word-boundary	
+demon-king	妖王	demon lord	2	n.	妖王；妖主	/ˈdimən lɔrd/	word-boundary	
+fiend-king	魔王	demon king	2	n.	魔王；魔尊	/ˈdimən kɪŋ/	word-boundary	
+city-lord	城主	city lord	2	n.	城主	/ˈsɪti lɔrd/	word-boundary	
+clan-chief	族长	clan head	2	n.	族长；宗长	/klæn hed/	word-boundary	
+manor-lord	庄主	manor lord	2	n.	庄主	/ˈmænər lɔrd/	word-boundary	
+guild-head	帮主	gang leader	2	n.	帮主	/ɡæŋ ˈlidər/	word-boundary	
+hall-lord	殿主	hall master	2	n.	殿主；宫主	/hɔl ˈmæstər/	word-boundary	
+tower-lord	楼主	tower master	2	n.	楼主；阁主	/ˈtaʊər ˈmæstər/	word-boundary	
+brothers	兄弟	brothers	1	n.	兄弟；弟兄	/ˈbrʌðərz/	word-boundary	
+sisters	姐妹	sisters	1	n.	姐妹；姊妹	/ˈsɪstərz/	word-boundary	
+cousin-mb	表哥	older cousin	2	n.	表哥	/ˈoʊldər ˈkʌzən/	word-boundary	
+cousin-ms	表姐	older female cousin	2	n.	表姐	/ˈoʊldər ˈfimeɪl ˈkʌzən/	word-boundary	
+cousin-yb	表弟	younger cousin	2	n.	表弟	/ˈjʌŋɡər ˈkʌzən/	word-boundary	
+cousin-ys	表妹	younger female cousin	2	n.	表妹	/ˈjʌŋɡər ˈfimeɪl ˈkʌzən/	word-boundary	
+uncle-f	叔父	uncle	2	n.	叔父；叔公	/ˈʌŋkəl/	word-boundary	
+uncle-o	伯父	elder uncle	2	n.	伯父；伯伯	/ˈeldər ˈʌŋkəl/	word-boundary	
+uncle-m	舅父	maternal uncle	3	n.	舅父；舅舅	/məˈtɜrnəl ˈʌŋkəl/	word-boundary	
+father-law	岳父	father-in-law	2	n.	岳父；泰山	/ˈfɑðər ɪn lɔ/	word-boundary	
+aunt-f	姑母	aunt	2	n.	姑母；姑妈	/ænt/	word-boundary	
+aunt-m	姨母	maternal aunt	2	n.	姨母；姨妈	/məˈtɜrnəl ænt/	word-boundary	
+mother-law	婆婆	mother-in-law	2	n.	婆婆；婆母	/ˈmʌðər ɪn lɔ/	word-boundary	
+daughter-law	媳妇	daughter-in-law	1	n.	媳妇；儿媳	/ˈdɔtər ɪn lɔ/	word-boundary	
+son-law	女婿	son-in-law	2	n.	女婿；姑爷	/ˈsʌn ɪn lɔ/	word-boundary	
+old-friend	故人	old friend	2	n.	故人；旧友	/oʊld frend/	word-boundary	
+close-pal	好友	close friend	1	n.	好友；挚友	/kloʊs frend/	word-boundary	
+schoolmate	同窗	classmate	2	n.	同窗；学友	/ˈklæsˌmeɪt/	word-boundary	
+soulmate	知己	confidant	2	n.	知己；知音	/ˈkɑnfəˌdɑnt/	word-boundary	
+benefactor	恩人	benefactor	2	n.	恩人；大恩人	/ˈbenəˌfæktər/	word-boundary	
+nemesis	仇家	rival family	2	n.	仇家；死对头	/ˈraɪvəl ˈfæməli/	word-boundary	
+arch-foe	死敌	mortal enemy	2	n.	死敌；宿敌	/ˈmɔrtəl ˈenəmi/	word-boundary	
+villain-c	贼人	scoundrel	2	n.	贼人；歹人	/ˈskaʊndrəl/	word-boundary	
+traitor-min	奸臣	traitor minister	3	n.	奸臣；佞臣	/ˈtreɪtər ˈmɪnəstər/	word-boundary	
+loyal-min	忠臣	loyal minister	2	n.	忠臣；良臣	/ˈlɔɪəl ˈmɪnəstər/	word-boundary	
+advisor-c	谋士	strategist	2	n.	谋士；幕僚	/ˈstrætədʒəst/	word-boundary	
+famous-gen	名将	famed general	2	n.	名将；宿将	/feɪmd ˈdʒenərəl/	word-boundary	
+strategist	军师	military advisor	2	n.	军师；参谋	/ˈmɪləˌteri ədˈvaɪzər/	word-boundary	
+doctor-c	大夫	physician	1	n.	大夫；郎中	/fəˈzɪʃən/	word-boundary	
+waiter-c	店小二	inn waiter	2	n.	店小二	/ɪn ˈweɪtər/	word-boundary	
+peddler	商贩	peddler	2	n.	商贩；小贩	/ˈpedlər/	word-boundary	
+hunter-c	猎户	huntsman	2	n.	猎户；猎手	/ˈhʌntsmən/	word-boundary	
+fisher-old	渔翁	old fisherman	3	n.	渔翁	/oʊld ˈfɪʃərmən/	word-boundary	
+coachman	车夫	driver	2	n.	车夫；马夫	/ˈdraɪvər/	word-boundary	
+boatman	船夫	boatman	2	n.	船夫；艄公	/ˈboʊtmən/	word-boundary	
+study-boy	书童	study attendant	3	n.	书童	/ˈstʌdi əˈtendənt/	word-boundary	
+handmaid	侍女	maidservant	2	n.	侍女；婢女	/ˈmeɪdˌsɜrvənt/	word-boundary	
+house-guard	护院	estate guard	2	n.	护院；看院	/ɪˈsteɪt ɡɑrd/	word-boundary	
+constable	捕快	constable	2	n.	捕快；差官	/ˈkɑnstəbəl/	word-boundary	
+bailiff	衙役	runner	2	n.	衙役；差役	/ˈrʌnər/	word-boundary	
+jailer	牢头	jailer	2	n.	牢头；狱卒	/ˈdʒeɪlər/	word-boundary	
+in-heart	心中	in mind	1	n.	心中；心内	/ɪn maɪnd/	word-boundary	
+deep-heart	心下	inwardly	2	n.	心下；心里	/ˈɪnwərdli/	word-boundary	
+mind-tip	心头	one's heart	1	n.	心头；心尖	/wʌnz hɑrt/	word-boundary	
+thought-sec	暗道	thought silently	2	v.	暗道；暗想	/θɔt ˈsaɪləntli/	word-boundary	
+mutter-in	暗想	wondered silently	2	v.	暗想；寻思	/ˈwʌndərd ˈsaɪləntli/	word-boundary	
+heard-this	闻言	hearing this	2	v.	闻言；听罢	/ˈhɪrɪŋ ðɪs/	word-boundary	
+saw-this	见状	seeing this	2	v.	见状；见此	/ˈsiɪŋ ðɪs/	word-boundary	
+spoke-done	说罢	after speaking	2	v.	说罢；言罢	/ˈæftər ˈspikɪŋ/	word-boundary	
+bowed-cup	作揖	bowed with hands	2	v.	作揖；行揖	/baʊd wɪð hændz/	word-boundary	
+kneel-bow	跪拜	knelt in respect	2	v.	跪拜；膜拜	/nelt ɪn rɪˈspekt/	word-boundary	
+take-seat	落座	took a seat	1	v.	落座；入座	/tʊk ə sit/	word-boundary	
+leave-seat	离席	left the seat	2	v.	离席；起身离	/left ðə sit/	word-boundary	
+step-down	退下	stepped back	2	v.	退下；告退	/stept bæk/	word-boundary	
+read-edict	宣旨	proclaimed edict	3	v.	宣旨	/prəˈkleɪmd ˈidɪkt/	word-boundary	
+take-edict	接旨	received edict	3	v.	接旨	/rɪˈsivd ˈidɪkt/	word-boundary	
+take-order	领命	accepted order	2	v.	领命；受命	/əkˈseptɪd ˈɔrdər/	word-boundary	
+obey-order	遵命	yes my lord	2	v.	遵命；奉命	/jes maɪ lɔrd/	word-boundary	
+pay-respect	请安	paid respects	2	v.	请安；问安	/peɪd rɪˈspekts/	word-boundary	
+thank-grace	谢恩	thanked kindly	2	v.	谢恩；叩谢	/θæŋkt ˈkaɪndli/	word-boundary	
+take-leave-c	告辞	took leave	1	v.	告辞；辞行	/tʊk liv/	word-boundary	
+set-sail	启程	set out	2	v.	启程；动身	/set aʊt/	word-boundary	
+go-capital	回京	returned to capital	2	v.	回京；赴京	/rɪˈtɜrnd tə ˈkæpətəl/	word-boundary	
+home-return	归乡	returned home	2	v.	归乡；返乡	/rɪˈtɜrnd hoʊm/	word-boundary	
+pitch-camp	安营	made camp	2	v.	安营；扎寨	/meɪd kæmp/	word-boundary	
+set-array	布阵	set formation	2	v.	布阵；列阵	/set fɔrˈmeɪʃən/	word-boundary	
+march-war	出征	marched to war	2	v.	出征；讨伐	/mɑrtʃt tə wɔr/	word-boundary	
+meet-battle	迎战	met in battle	2	v.	迎战；应战	/met ɪn ˈbætəl/	word-boundary	
+clash-blade	交锋	crossed blades	2	v.	交锋；过招	/krɔst bleɪdz/	word-boundary	
+retreat-arm	撤军	pulled troops back	2	v.	撤军；收兵	/pʊld trups bæk/	word-boundary	
+triumph-ret	凯旋	returned victorious	2	v.	凯旋；班师	/rɪˈtɜrnd vɪkˈtɔriəs/	word-boundary	
+offer-plan	献策	offered a plan	2	v.	献策；进言	/ˈɔfərd ə plæn/	word-boundary	
+advise-king	劝谏	counseled	3	v.	劝谏；进谏	/ˈkaʊnsəld/	word-boundary	
+bestow	赏赐	bestowed	2	v.	赏赐；封赏	/bɪˈstoʊd/	word-boundary	
+execute-c	问斩	executed	3	v.	问斩；处决	/ˈeksəˌkjutɪd/	word-boundary	
+confiscate	抄家	seized estate	3	v.	抄家；没收	/sizd ɪˈsteɪt/	word-boundary	
+arrest-c	缉拿	apprehended	3	v.	缉拿；拿捕	/ˌæprəˈhendɪd/	word-boundary	
+overjoyed	大喜	overjoyed	1	adj.	大喜；喜悦	/ˌoʊvərˈdʒɔɪd/	word-boundary	
+furious	大怒	furious	1	adj.	大怒；盛怒	/ˈfjʊriəs/	word-boundary	
+shocked-c	大惊	startled	1	adj.	大惊；惊骇	/ˈstɑrtəld/	word-boundary	
+loud-laugh	大笑声	hearty laugh	2	n.	大笑声	/ˈhɑrti læf/	word-boundary	
+wail-cry	大哭	wept bitterly	1	v.	大哭；痛哭	/wept ˈbɪtərli/	word-boundary	
+furious-rage	盛怒	wrath	3	n.	盛怒；震怒	/ræθ/	word-boundary	
+alarmed	惶恐	alarmed	2	adj.	惶恐；惊惶	/əˈlɑrmd/	word-boundary	
+delight-c	欢喜	glad	1	adj.	欢喜；欣然	/ɡlæd/	word-boundary	
+desolate	凄凉	desolate	2	adj.	凄凉；苍凉	/ˈdesələt/	word-boundary	
+melancholic	惆怅	wistful	3	adj.	惆怅；怅然	/ˈwɪstfəl/	word-boundary	
+marvel-at	惊叹	marveled	2	v.	惊叹；赞叹	/ˈmɑrvəld/	word-boundary	
+ponder-c	沉吟	pondered	3	v.	沉吟；思忖	/ˈpɑndərd/	word-boundary	
+deliberate	思量	weighed carefully	2	v.	思量；斟酌	/weɪd ˈkerfəli/	word-boundary	
+plot-plan	筹划	plotted	2	v.	筹划；谋划	/ˈplɑtɪd/	word-boundary	
+confer	商议	conferred	2	v.	商议；共商	/kənˈfɜrd/	word-boundary	
+chatter-c	议论	discussed	1	v.	议论；纷纷谈	/dɪˈskʌst/	word-boundary	
+bark-shout	叱喝	barked at	3	v.	叱喝；喝止	/bɑrkt æt/	word-boundary	
+berate	呵斥	scolded	2	v.	呵斥；责骂	/ˈskoʊldɪd/	word-boundary	
+report-up	禀告	reported to	2	v.	禀告；禀报	/rɪˈpɔrtəd tə/	word-boundary	
+pass-word	传话	sent word	2	v.	传话；带话	/sent wɜrd/	word-boundary	
+entrust	嘱托	entrusted	2	v.	嘱托；托付	/ɪnˈtrʌstɪd/	word-boundary	
+visit-call	探望	visited	1	v.	探望；看望	/ˈvɪzətɪd/	word-boundary	
+call-on	拜访	paid a visit	1	v.	拜访；造访	/peɪd ə ˈvɪzət/	word-boundary	
+chance-meet	相逢	crossed paths	2	v.	相逢；重逢	/krɔst pæθs/	word-boundary	
+feast-set	设宴	threw a feast	2	v.	设宴；摆酒	/θru ə fist/	word-boundary	
+drunk	醉酒	drunk	1	v.	醉酒；酩酊	/drʌŋk/	word-boundary	
+freshen-up	梳洗	washed up	2	v.	梳洗；洗漱	/wɑʃt ʌp/	word-boundary	
+change-robe	更衣	changed robes	2	v.	更衣；换衫	/tʃeɪndʒd roʊbz/	word-boundary	
+dine-c	用膳	dined	2	v.	用膳；进食	/daɪnd/	word-boundary	
+sip-tea	品茗	sipped tea	3	v.	品茗；品茶	/sɪpt ti/	word-boundary	
+play-chess	弈棋	played chess	3	v.	弈棋；下棋	/pleɪd tʃes/	word-boundary	
+play-zither	抚琴	played zither	3	v.	抚琴；弹琴	/pleɪd ˈzɪðər/	word-boundary	
+write-poem	吟诗	recited verse	3	v.	吟诗；赋诗	/rɪˈsaɪtɪd vɜrs/	word-boundary	
+send-letter	寄信	sent a letter	1	v.	寄信；修书	/sent ə ˈletər/	word-boundary	
+reply-letter	回信	wrote back	1	v.	回信；复信	/roʊt bæk/	word-boundary	
+outside-city	城外	outside the city	1	n.	城外	/ˌaʊtˈsaɪd ðə ˈsɪti/	word-boundary	
+inside-city	城内	inside the city	1	n.	城内；城里	/ˌɪnˈsaɪd ðə ˈsɪti/	word-boundary	
+atop-wall	城头	atop the wall	2	n.	城头；城墙上	/əˈtɑp ðə wɔl/	word-boundary	
+outside-door	门外	outside the door	1	n.	门外	/ˌaʊtˈsaɪd ðə dɔr/	word-boundary	
+inside-door	门内	inside the door	1	n.	门内；门里	/ˌɪnˈsaɪd ðə dɔr/	word-boundary	
+before-door	门前	at the gate	1	n.	门前；门口	/æt ðə ɡeɪt/	word-boundary	
+outside-win	窗外	outside the window	1	n.	窗外	/ˌaʊtˈsaɪd ðə ˈwɪndoʊ/	word-boundary	
+before-win	窗前	by the window	1	n.	窗前	/baɪ ðə ˈwɪndoʊ/	word-boundary	
+outside-hall	殿外	outside the hall	2	n.	殿外	/ˌaʊtˈsaɪd ðə hɔl/	word-boundary	
+inside-hall	殿内	inside the hall	2	n.	殿内	/ˌɪnˈsaɪd ðə hɔl/	word-boundary	
+upper-hall	堂上	in the hall	2	n.	堂上；公堂	/ɪn ðə hɔl/	word-boundary	
+behind-curt	幕后	behind the scenes	2	n.	幕后	/bɪˈhaɪnd ðə sinz/	word-boundary	
+upstairs-c	楼上	upstairs	1	n.	楼上	/ˌʌpˈsterz/	word-boundary	
+downstairs-c	楼下	downstairs	1	n.	楼下	/ˌdaʊnˈsterz/	word-boundary	
+in-yard	院内	in the courtyard	1	n.	院内；院里	/ɪn ðə ˈkɔrtjɑrd/	word-boundary	
+indoors	室内	indoors	1	n.	室内；屋内	/ˌɪnˈdɔrz/	word-boundary	
+outdoors	室外	outdoors	1	n.	室外；户外	/ˌaʊtˈdɔrz/	word-boundary	
+in-woods	林中	in the woods	1	n.	林中；林间	/ɪn ðə wʊdz/	word-boundary	
+in-mountains	山中	in the mountains	1	n.	山中；山里	/ɪn ðə ˈmaʊntənz/	word-boundary	
+mountain-top	山巅	mountaintop	2	n.	山巅；绝顶	/ˈmaʊntənˌtɑp/	word-boundary	
+foot-mount	山下	foot of hill	1	n.	山下；山底下	/fʊt əv hɪl/	word-boundary	
+riverside	河畔	riverbank	2	n.	河畔；江边	/ˈrɪvərˌbæŋk/	word-boundary	
+lakeside	湖畔	lakeside	2	n.	湖畔；湖边	/ˈleɪkˌsaɪd/	word-boundary	
+seaside	海边	seaside	1	n.	海边；海滨	/ˈsiˌsaɪd/	word-boundary	
+shoreline	岸边	shore	1	n.	岸边；水滨	/ʃɔr/	word-boundary	
+street-head	街头	street corner	1	n.	街头	/strit ˈkɔrnər/	word-boundary	
+street-end	街尾	end of street	2	n.	街尾	/end əv strit/	word-boundary	
+alley-mouth	巷口	alley entrance	2	n.	巷口	/ˈæli ˈentrəns/	word-boundary	
+ferry-dock	渡口	ferry crossing	2	n.	渡口；津渡	/ˈferi ˈkrɔsɪŋ/	word-boundary	
+barren-out	荒郊	wild outskirts	3	n.	荒郊；野地	/waɪld ˈaʊtˌskɜrts/	word-boundary	
+outskirts	郊外	outskirts	2	n.	郊外；城郊	/ˈaʊtˌskɜrts/	word-boundary	
+highway-old	官道	imperial road	2	n.	官道；驿道	/ɪmˈpɪriəl roʊd/	word-boundary	
+ancient-road	古道	ancient road	2	n.	古道	/ˈeɪnʃənt roʊd/	word-boundary	
+dense-forest	密林	dense woods	2	n.	密林；老林	/dens wʊdz/	word-boundary	
+deep-valley	深谷	deep valley	2	n.	深谷；幽涧	/dip ˈvæli/	word-boundary	
+sheer-cliff	绝壁	sheer cliff	2	n.	绝壁；断崖	/ʃɪr klɪf/	word-boundary	
+gobi	戈壁	Gobi desert	2	n.	戈壁；旱漠	/ˈɡoʊbi ˈdezərt/	word-boundary	
+frontier	边关	frontier pass	2	n.	边关；关塞	/frʌnˈtɪr pæs/	word-boundary	
+beyond-wall	塞外	beyond the pass	3	n.	塞外；关外	/bɪˈjɑnd ðə pæs/	word-boundary	
+central-pln	中原	central plains	2	n.	中原	/ˈsentrəl pleɪnz/	word-boundary	
+capital-city	京城	capital city	1	n.	京城；京都	/ˈkæpətəl ˈsɪti/	word-boundary	
+in-mansion	府内	inside manor	2	n.	府内	/ˌɪnˈsaɪd ˈmænər/	word-boundary	
+bedside	床头	bedside	1	n.	床头；床畔	/ˈbedˌsaɪd/	word-boundary	
+by-pillow	枕边	by the pillow	2	n.	枕边	/baɪ ðə ˈpɪloʊ/	word-boundary	
+in-sleeve	袖中	up one's sleeve	2	n.	袖中；袖里	/ʌp wʌnz sliv/	word-boundary	
+in-arms	怀中	in one's arms	1	n.	怀中；怀里	/ɪn wʌnz ɑrmz/	word-boundary	
+at-waist	腰间	at the waist	2	n.	腰间；腰际	/æt ðə weɪst/	word-boundary	
+in-palm	掌中	in the palm	2	n.	掌中；手心	/ɪn ðə pɑm/	word-boundary	
+fingertip	指尖	fingertip	1	n.	指尖；指梢	/ˈfɪŋɡərˌtɪp/	word-boundary	
+lip-edge	唇边	at the lips	2	n.	唇边	/æt ðə lɪps/	word-boundary	
+by-ear	耳畔	in one's ear	2	n.	耳畔；耳边	/ɪn wʌnz ɪr/	word-boundary	
+before-eyes	眼前	before eyes	1	n.	眼前；面前	/bɪˈfɔr aɪz/	word-boundary	
+behind-back	身后	behind	1	n.	身后；背后	/bɪˈhaɪnd/	word-boundary	
+at-side	身旁	by one's side	1	n.	身旁；身侧	/baɪ wʌnz saɪd/	word-boundary	
+underfoot	脚下	underfoot	1	n.	脚下；足下	/ˌʌndərˈfʊt/	word-boundary	
+overhead-c	头顶	overhead	1	n.	头顶；头上	/ˌoʊvərˈhed/	word-boundary	
+between-brow	眉间	between brows	2	n.	眉间；眉宇	/bɪˈtwin braʊz/	word-boundary	
+temple-hair	鬓角	temples	3	n.	鬓角	/ˈtempəlz/	word-boundary	
+fine-robe	锦衣	fine silks	3	n.	锦衣；华服	/faɪn sɪlks/	word-boundary	
+coarse-cloth	粗布	coarse cloth	2	n.	粗布；麻衣	/kɔrs klɔθ/	word-boundary	
+jade-belt	玉带	jade belt	2	n.	玉带	/dʒeɪd belt/	word-boundary	
+gold-crown	金冠	golden crown	2	n.	金冠	/ˈɡoʊldən kraʊn/	word-boundary	
+sachet	香囊	scent pouch	2	n.	香囊；荷包	/sent paʊtʃ/	word-boundary	
+pipa	琵琶	lute	3	n.	琵琶	/lut/	word-boundary	
+guzheng	古筝	zither	2	n.	古筝	/ˈzɪðər/	word-boundary	
+gong	铜锣	gong	2	n.	铜锣	/ɡɔŋ/	word-boundary	
+cavalry	铁骑	cavalry	2	n.	铁骑；骑兵	/ˈkævəlri/	word-boundary	
+chariot	战车	chariot	2	n.	战车	/ˈtʃæriət/	word-boundary	
+siege-ladder	云梯	siege ladder	3	n.	云梯	/sidʒ ˈlædər/	word-boundary	
+arrow-rain	箭雨	hail of arrows	2	n.	箭雨	/heɪl əv ˈæroʊz/	word-boundary	
+fire-attack	火攻	fire attack	2	n.	火攻	/ˈfaɪər əˈtæk/	word-boundary	
+supply-line	粮道	supply line	3	n.	粮道；补给线	/səˈplaɪ laɪn/	word-boundary	
+navy	水军	navy	2	n.	水军；水师	/ˈneɪvi/	word-boundary	
+infantry	步兵	infantry	2	n.	步兵；步卒	/ˈɪnfəntri/	word-boundary	
+scout	斥候	scout	2	n.	斥候；探马	/skaʊt/	word-boundary	
+sentry	暗哨	hidden sentry	2	n.	暗哨；岗哨	/ˈhɪdən ˈsentri/	word-boundary	
+lamp-oil	灯油	lamp oil	2	n.	灯油	/læmp ɔɪl/	word-boundary	
+tinder	火折子	tinderstick	3	n.	火折子	/ˈtɪndərˌstɪk/	word-boundary	
+brocade-box	锦盒	brocade box	2	n.	锦盒	/broʊˈkeɪd bɑks/	word-boundary	
+jade-vial	瓷瓶	porcelain vial	2	n.	瓷瓶；玉瓶	/ˈpɔrsələn ˈvaɪəl/	word-boundary	
+ointment	药膏	ointment	2	n.	药膏；膏药	/ˈɔɪntmənt/	word-boundary	
+banknote-c	银票	banknote	2	n.	银票；钱庄票	/ˈbæŋkˌnoʊt/	word-boundary	
+silver-bit	碎银	silver scraps	2	n.	碎银	/ˈsɪlvər skræps/	word-boundary	
+deed	契书	deed	3	n.	契书；文契	/did/	word-boundary	
+marriage-doc	婚书	betrothal paper	3	n.	婚书；聘书	/bɪˈtroʊðəl ˈpeɪpər/	word-boundary	
+family-let	家书	letter home	2	n.	家书	/ˈletər hoʊm/	word-boundary	
+war-note	战书	challenge note	2	n.	战书；战帖	/ˈtʃælɪndʒ noʊt/	word-boundary	
+victory-rep	捷报	victory news	2	n.	捷报	/ˈvɪktəri nuz/	word-boundary	
+heavens-will	天意	heaven's will	2	n.	天意；天命	/ˈhevənz wɪl/	word-boundary	
+fengshui	风水	feng shui	2	n.	风水；堪舆	/ˌfeŋ ˈʃweɪ/	word-boundary	
+talisman-c	符箓	talisman scroll	3	n.	符箓	/ˈtæləzmən skroʊl/	word-boundary	
+magic-item	法器	ritual vessel	2	n.	法器	/ˈrɪtʃuəl ˈvesəl/	word-boundary	
+rare-book	奇书	rare tome	3	n.	奇书；孤本	/rer toʊm/	word-boundary	
+myth-beast	异兽	exotic beast	2	n.	异兽；奇兽	/ɪɡˈzɑtɪk bist/	word-boundary	
+phoenix	凤凰	phoenix	2	n.	凤凰；朱鸾	/ˈfinɪks/	word-boundary	
+qilin	麒麟	qilin	3	n.	麒麟；瑞麟	/ˈtʃiˌlɪn/	word-boundary	
+demon-spirit	精怪	sprite	3	n.	精怪；山精	/spraɪt/	word-boundary	
+fiend	妖魔	fiends	2	n.	妖魔；邪祟	/findz/	word-boundary	
+arch-fiend	魔头	demon lord	2	n.	魔头；魔魁	/ˈdimən lɔrd/	word-boundary	
+spirit-vein	灵脉	spirit vein	2	n.	灵脉；地灵脉	/ˈspɪrɪt veɪn/	word-boundary	
+tao-temple	道观	Daoist temple	2	n.	道观	/ˈdaʊɪst ˈtempəl/	word-boundary	
+zen-temple	禅院	Zen courtyard	3	n.	禅院；禅堂	/zen ˈkɔrtjɑrd/	word-boundary	
+academy	书院	academy	2	n.	书院；学馆	/əˈkædəmi/	word-boundary	
+top-scholar	状元	top scholar	2	n.	状元	/tɑp ˈskɑlər/	word-boundary	
+prefect	知府	prefect	3	n.	知府；太守	/ˈpriˌfekt/	word-boundary	
+magistrate	县令	magistrate	2	n.	县令；知县	/ˈmædʒəˌstreɪt/	word-boundary	
+governor-c	巡抚	governor	3	n.	巡抚；总督	/ˈɡʌvərnər/	word-boundary	
+minister-c	尚书	high minister	3	n.	尚书	/haɪ ˈmɪnəstər/	word-boundary	
+censor	御史	censor	3	n.	御史	/ˈsensər/	word-boundary	
+marshal	都督	grand marshal	3	n.	都督；帅臣	/ɡrænd ˈmɑrʃəl/	word-boundary	
+trooper	士卒	foot soldier	2	n.	士卒；军卒	/fʊt ˈsoʊldʒər/	word-boundary	
+coroner-c	仵作	coroner	3	n.	仵作；验官	/ˈkɔrənər/	word-boundary	
+matchmaker	媒婆	matchmaker	2	n.	媒婆；红娘	/ˈmætʃˌmeɪkər/	word-boundary	
+accountant	账房	bookkeeper	2	n.	账房；管账	/ˈbʊkˌkipər/	word-boundary	
+watchman	更夫	night watchman	3	n.	更夫	/naɪt ˈwɑtʃmən/	word-boundary	
+porter	脚夫	porter	3	n.	脚夫；挑夫	/ˈpɔrtər/	word-boundary	
+hero-outlaw	豪杰	great hero	2	n.	豪杰；英豪	/ɡreɪt ˈhɪroʊ/	word-boundary	
+gentleman-c	君子	gentleman	2	n.	君子；仁人	/ˈdʒentəlmən/	word-boundary	
+sage	圣人	sage	2	n.	圣人；大贤	/seɪdʒ/	word-boundary	
+mortal	凡人	mortal	1	n.	凡人；俗子	/ˈmɔrtəl/	word-boundary	
+cultivator	修士	cultivator	2	n.	修士；修者	/ˈkʌltəˌveɪtər/	word-boundary	
+hermit	隐士	hermit	2	n.	隐士；高士	/ˈhɜrmət/	word-boundary	
+high-monk	高僧	eminent monk	3	n.	高僧	/ˈemənənt mʌŋk/	word-boundary	
+nun	尼姑	nun	2	n.	尼姑；师太	/nʌn/	word-boundary	
+burly-man	汉子	stout man	2	n.	汉子；壮汉	/staʊt mæn/	word-boundary	
+woman-c	妇人	woman	2	n.	妇人；女子	/ˈwʊmən/	word-boundary	
+family-kin	家眷	household	2	n.	家眷；亲眷	/ˈhaʊsˌhoʊld/	word-boundary	
+guests-c	宾客	guests	2	n.	宾客；来宾	/ɡests/	word-boundary	
+passer-c	过客	passerby	2	n.	过客；行客	/ˈpæsərˌbaɪ/	word-boundary	
+death-guard	死士	sworn fighter	3	n.	死士；死侍	/swɔrn ˈfaɪtər/	word-boundary	
+outlaw	流寇	raiders	3	n.	流寇；草寇	/ˈreɪdərz/	word-boundary	
+brigand	悍匪	brigand	3	n.	悍匪；巨盗	/ˈbrɪɡənd/	word-boundary	

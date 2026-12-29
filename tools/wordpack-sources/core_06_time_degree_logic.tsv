@@ -1,0 +1,207 @@
+# Time, frequency, degree, logical connectors, and metrics (~195 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+time	时间	time	1	n.	时间；光阴	/taɪm/	word-boundary	ba=表,差
+moment	时刻	moment	1	n.	时刻；时分	/ˈmoʊmənt/	word-boundary	
+instant	瞬间	instant	1	n.	瞬间；一瞬	/ˈɪnstənt/	word-boundary	
+split-second	刹那	split second	3	n.	刹那；转瞬	/splɪt ˈsekənd/	word-boundary	
+short-while	片刻	a while	2	n.	片刻；一会儿	/ə waɪl/	word-boundary	
+half-moment	半晌	a long pause	3	n.	半晌；好一会儿	/ə lɔŋ pɔz/	word-boundary	
+long-while	良久	a long time	3	n.	良久；许久	/ə lɔŋ taɪm/	word-boundary	
+just-now	刚才	just now	1	adv.	刚才；方才	/dʒʌst naʊ/	word-boundary	
+just	刚刚	just	1	adv.	刚刚；才刚	/dʒʌst/	word-boundary	
+this-moment	此刻	at this moment	2	adv.	此刻；眼下	/æt ðɪs ˈmoʊmənt/	word-boundary	
+now	现在	now	1	adv.	现在；如今	/naʊ/	word-boundary	ba=进行时
+nowadays	如今	nowadays	2	adv.	如今；现今	/ˈnaʊəˌdeɪz/	word-boundary	
+currently	目前	currently	1	adv.	目前；当前	/ˈkɜrəntli/	word-boundary	
+past	过去	past	1	n.	过去；往昔	/pæst/	word-boundary	ba=式
+once	曾经	once	1	adv.	曾经；昔日	/wʌns/	word-boundary	
+long-ago	从前	before	1	adv.	从前；以前	/bɪˈfɔr/	word-boundary	
+later	以后	later	1	adv.	以后；往后	/ˈleɪtər/	word-boundary	
+from-now	今后	from now on	2	adv.	今后；往后	/frəm naʊ ɑn/	word-boundary	
+future-days	将来	in the future	2	n.	将来；往后	/ɪn ðə ˈfjutʃər/	word-boundary	
+future	未来	future	1	n.	未来；前程	/ˈfjutʃər/	word-boundary	ba=感
+yesterday	昨天	yesterday	1	n.	昨天；昨日	/ˈjestərˌdeɪ/	word-boundary	
+today	今天	today	1	n.	今天；今日	/təˈdeɪ/	word-boundary	
+tomorrow	明天	tomorrow	1	n.	明天；明日	/təˈmɑroʊ/	word-boundary	
+day-before	前天	day before yesterday	2	n.	前天	/deɪ bɪˈfɔr ˈjestərˌdeɪ/	word-boundary	
+day-after	后天	day after tomorrow	2	n.	后天	/deɪ ˈæftər təˈmɑroʊ/	word-boundary	
+early-morning	清晨	early morning	1	n.	清晨；拂晓	/ˈɜrli ˈmɔrnɪŋ/	word-boundary	
+morning	早晨	morning	1	n.	早晨；早上	/ˈmɔrnɪŋ/	word-boundary	
+forenoon	上午	morning	1	n.	上午；午前	/ˈmɔrnɪŋ/	word-boundary	
+noon	中午	noon	1	n.	中午；正午	/nun/	word-boundary	
+afternoon	下午	afternoon	1	n.	下午；午后	/ˌæftərˈnun/	word-boundary	
+evening	傍晚	evening	1	n.	傍晚；黄昏时分	/ˈivnɪŋ/	word-boundary	
+dusk	黄昏	dusk	2	n.	黄昏；暮色	/dʌsk/	word-boundary	
+night	夜晚	night	1	n.	夜晚；夜色	/naɪt/	word-boundary	
+late-night	深夜	late night	1	n.	深夜；半夜	/leɪt naɪt/	word-boundary	
+small-hours	凌晨	before dawn	2	n.	凌晨；黎明前	/bɪˈfɔr dɔn/	word-boundary	
+dawn	黎明	dawn	2	n.	黎明；破晓	/dɔn/	word-boundary	
+midnight	午夜	midnight	1	n.	午夜；子夜	/ˈmɪdnaɪt/	word-boundary	
+week	星期	week	1	n.	星期；礼拜	/wik/	word-boundary	
+weekend	周末	weekend	1	n.	周末	/ˈwikˌend/	word-boundary	
+month	月份	month	1	n.	月份；月度	/mʌnθ/	word-boundary	
+year	年度	year	1	n.	年度；全年	/jɪr/	word-boundary	
+century	世纪	century	1	n.	世纪；百年	/ˈsentʃəri/	word-boundary	
+era	年代	era	2	n.	年代；时代	/ˈɪrə/	word-boundary	
+forever	永远	forever	1	adv.	永远；永久	/fərˈevər/	word-boundary	
+eternal	永恒	eternal	2	adj.	永恒的；永世的	/ɪˈtɜrnəl/	word-boundary	
+temporarily	暂时	temporarily	1	adv.	暂时；姑且	/ˌtempəˈrerəli/	word-boundary	
+brief	短暂	brief	2	adj.	短暂的；一瞬的	/brif/	word-boundary	
+lengthy	漫长	long	2	adj.	漫长的；悠长的	/lɔŋ/	word-boundary	
+occasionally	偶尔	occasionally	1	adv.	偶尔；间或	/əˈkeɪʒənəli/	word-boundary	
+sometimes	有时	sometimes	1	adv.	有时；偶尔	/ˈsʌmtaɪmz/	word-boundary	
+often	常常	often	1	adv.	常常；屡屡	/ˈɔfən/	word-boundary	
+frequently	经常	frequently	1	adv.	经常；时常	/ˈfrikwəntli/	word-boundary	
+always	总是	always	1	adv.	总是；向来	/ˈɔlweɪz/	word-boundary	
+all-along	始终	all along	2	adv.	始终；自始至终	/ɔl əˈlɔŋ/	word-boundary	
+still-adv	依然	still	1	adv.	依然；照旧	/stɪl/	word-boundary	
+remain-adv	仍然	still	1	adv.	仍然；还是	/stɪl/	word-boundary	
+as-before	依旧	as before	2	adv.	依旧；照常	/æz bɪˈfɔr/	word-boundary	
+already	已经	already	1	adv.	已经；早已	/ɔlˈredi/	word-boundary	
+long-since	早已	long ago	2	adv.	早已；早就	/lɔŋ əˈɡoʊ/	word-boundary	
+finally	终于	finally	1	adv.	终于；总算	/ˈfaɪnəli/	word-boundary	
+at-last	总算	at last	2	adv.	总算；好歹	/æt læst/	word-boundary	
+immediately	立刻	immediately	1	adv.	立刻；马上	/ɪˈmidiətli/	word-boundary	
+right-away	马上	right away	1	adv.	马上；立即	/raɪt əˈweɪ/	word-boundary	
+at-once	立即	at once	1	adv.	立即；即刻	/æt wʌns/	word-boundary	
+instantly	顿时	instantly	2	adv.	顿时；刹那间	/ˈɪnstəntli/	word-boundary	
+sudden-adv	突然	suddenly	1	adv.	突然；猛然	/ˈsʌdənli/	word-boundary	
+abrupt-adv	猛然	abruptly	3	adv.	猛然；骤然	/əˈbrʌptli/	word-boundary	
+all-of-sudden	骤然	all of a sudden	3	adv.	骤然；陡然	/ɔl əv ə ˈsʌdən/	word-boundary	
+steeply	陡然	sharply	3	adv.	陡然；急剧	/ˈʃɑrpli/	word-boundary	
+indeed-expected	果然	sure enough	2	adv.	果然；果真	/ʃʊr ɪˈnʌf/	word-boundary	
+unexpectedly	竟然	surprisingly	2	adv.	竟然；居然	/sərˈpraɪzɪŋli/	word-boundary	
+even-so	居然	actually	2	adv.	居然；竟敢	/ˈæktʃuəli/	word-boundary	
+simply	简直	simply	2	adv.	简直；几乎	/ˈsɪmpli/	word-boundary	
+almost	几乎	almost	1	adv.	几乎；差点儿	/ˈɔlmoʊst/	word-boundary	
+nearly	差不多	nearly	1	adv.	差不多；大约	/ˈnɪrli/	word-boundary	
+roughly	大约	roughly	1	adv.	大约；大概	/ˈrʌfli/	word-boundary	
+probably	大概	probably	1	adv.	大概；或许	/ˈprɑbəbli/	word-boundary	
+maybe	也许	maybe	1	adv.	也许；说不定	/ˈmeɪbi/	word-boundary	
+perhaps	或许	perhaps	1	adv.	或许；兴许	/pərˈhæps/	word-boundary	
+im-afraid	恐怕	I am afraid	2	adv.	恐怕；只怕	/aɪ æm əˈfreɪd/	word-boundary	
+estimate	估计	probably	1	v.	估计；推测	/ˈprɑbəbli/	word-boundary	
+possible	可能	possible	1	adv.	可能；也许	/ˈpɑsəbəl/	word-boundary	ba=性
+must	必须	must	1	adv.	必须；务必	/mʌst/	word-boundary	
+certainly	肯定	definitely	1	adv.	肯定；一定	/ˈdefənətli/	word-boundary	
+sure	确定	certain	1	v.	确定；敲定	/ˈsɜrtən/	word-boundary	ba=性
+indeed	确实	indeed	1	adv.	确实；的确	/ɪnˈdid/	word-boundary	
+of-course	当然	of course	1	adv.	当然；自然	/əv kɔrs/	word-boundary	
+obviously	显然	obviously	2	adv.	显然；明显地	/ˈɑbviəsli/	word-boundary	
+obvious	明显	obvious	1	adj.	明显的；显眼的	/ˈɑbviəs/	word-boundary	
+actually	其实	actually	1	adv.	其实；说起来	/ˈæktʃuəli/	word-boundary	
+in-fact	事实上	in fact	2	短语	事实上	/ɪn fækt/	word-boundary	
+practically	实际上	practically	2	adv.	实际上；实质上	/ˈpræktɪkli/	word-boundary	
+however-but	不过	though	1	conj.	不过；只是	/ðoʊ/	word-boundary	
+but	但是	but	1	conj.	但是；可是	/bʌt/	word-boundary	
+yet	然而	however	2	conj.	然而；可是	/haʊˈevər/	word-boundary	
+though-but	可是	yet	1	conj.	可是；但	/jet/	word-boundary	
+moreover	而且	moreover	1	conj.	而且；再说	/mɔrˈoʊvər/	word-boundary	
+furthermore	并且	and also	2	conj.	并且；况且	/ænd ˈɔlsoʊ/	word-boundary	
+meanwhile	同时	meanwhile	1	adv.	同时；与此同时	/ˈminˌwaɪl/	word-boundary	
+besides	另外	besides	1	adv.	另外；此外	/bɪˈsaɪdz/	word-boundary	
+in-addition	此外	in addition	2	adv.	此外；除此之外	/ɪn əˈdɪʃən/	word-boundary	
+except	除了	except	1	prep.	除了；除开	/ɪkˈsept/	word-boundary	
+unless	除非	unless	2	conj.	除非；不然	/ənˈles/	word-boundary	
+even-if	即使	even if	2	conj.	即使；纵然	/ˈivən ɪf/	word-boundary	
+even-though	就算	even though	2	conj.	就算；即便	/ˈivən ðoʊ/	word-boundary	
+although	虽然	although	1	conj.	虽然；尽管	/ɔlˈðoʊ/	word-boundary	
+despite	尽管	despite	2	conj.	尽管；纵使	/dɪˈspaɪt/	word-boundary	
+because	因为	because	1	conj.	因为；由于	/bɪˈkɔz/	word-boundary	
+therefore-so	所以	so	1	conj.	所以；故而	/soʊ/	word-boundary	
+therefore	因此	therefore	1	conj.	因此；因而	/ˈðerˌfɔr/	word-boundary	
+so-then	于是	so then	2	conj.	于是；随即	/soʊ ðen/	word-boundary	
+thereby	从而	thereby	2	conj.	从而；进而	/ˌðerˈbaɪ/	word-boundary	
+condition	条件	condition	1	n.	条件；前提	/kənˈdɪʃən/	word-boundary	ba=反射
+process	过程	process	1	n.	过程；经过	/ˈprɑses/	word-boundary	
+stage	阶段	stage	1	n.	阶段；时期	/steɪdʒ/	word-boundary	
+degree	程度	degree	1	n.	程度；分量	/dɪˈɡri/	word-boundary	
+range	范围	range	1	n.	范围；范畴	/reɪndʒ/	word-boundary	
+ratio	比例	ratio	1	n.	比例；比重	/ˈreɪʃioʊ/	word-boundary	
+quantity	数量	amount	1	n.	数量；数额	/əˈmaʊnt/	word-boundary	
+quality	质量	quality	1	n.	质量；品质	/ˈkwɑləti/	word-boundary	
+efficiency	效率	efficiency	2	n.	效率；效能	/ɪˈfɪʃənsi/	word-boundary	
+speed	速度	speed	1	n.	速度；快慢	/spid/	word-boundary	ba=表
+weight-n	重量	weight	1	n.	重量；分量	/weɪt/	word-boundary	
+temperature	温度	temperature	1	n.	温度；冷暖	/ˈtempərətʃər/	word-boundary	ba=计
+humidity	湿度	humidity	2	n.	湿度	/hjuˈmɪdəti/	word-boundary	
+length	长度	length	1	n.	长度；长短	/leŋθ/	word-boundary	
+width	宽度	width	1	n.	宽度；宽窄	/wɪdθ/	word-boundary	
+depth	深度	depth	1	n.	深度；深浅	/depθ/	word-boundary	
+thickness	厚度	thickness	2	n.	厚度；厚薄	/ˈθɪknəs/	word-boundary	
+intensity	强度	intensity	2	n.	强度；烈度	/ɪnˈtensəti/	word-boundary	
+strength	力度	strength	2	n.	力度；力道	/streŋθ/	word-boundary	
+difficulty	难度	difficulty	1	n.	难度；难易	/ˈdɪfəkəlti/	word-boundary	
+risk	风险	risk	1	n.	风险；隐患	/rɪsk/	word-boundary	
+cost	成本	cost	1	n.	成本；花费	/kɔst/	word-boundary	
+value	价值	value	1	n.	价值；意义	/ˈvælju/	word-boundary	ba=观
+meaning-n	意义	meaning	1	n.	意义；含义	/ˈminɪŋ/	word-boundary	
+effect-role	作用	effect	1	n.	作用；功效	/ɪˈfekt/	word-boundary	
+effect	效果	effect	1	n.	效果；成效	/ɪˈfekt/	word-boundary	
+trend	趋势	trend	1	n.	趋势；动向	/trend/	word-boundary	
+change-n	变化	change	1	n.	变化；变动	/tʃeɪndʒ/	word-boundary	
+pattern	规律	pattern	2	n.	规律；法则	/ˈpætərn/	word-boundary	
+habit	习惯	habit	1	n.	习惯；习性	/ˈhæbɪt/	word-boundary	
+tradition	传统	tradition	1	n.	传统；旧例	/trəˈdɪʃən/	word-boundary	
+culture	文化	culture	1	n.	文化；风俗	/ˈkʌltʃər/	word-boundary	
+history	历史	history	1	n.	历史；往史	/ˈhɪstəri/	word-boundary	ba=学家
+order-seq	顺序	order	1	n.	顺序；次序	/ˈɔrdər/	word-boundary	
+step	步骤	step	1	n.	步骤；环节	/step/	word-boundary	
+manner-way	方式	way	1	n.	方式；做法	/weɪ/	word-boundary	
+means	手段	means	2	n.	手段；办法	/minz/	word-boundary	
+strategy	策略	strategy	2	n.	策略；计谋	/ˈstrætədʒi/	word-boundary	
+scheme	方案	plan	1	n.	方案；预案	/plæn/	word-boundary	
+rule	规则	rule	1	n.	规则；规章	/rul/	word-boundary	
+standard	标准	standard	1	n.	标准；准绳	/ˈstændərd/	word-boundary	ba=化
+principle	原则	principle	2	n.	原则；准则	/ˈprɪnsəpəl/	word-boundary	
+bottom-line	底线	bottom line	2	n.	底线；界线	/ˈbɑtəm laɪn/	word-boundary	
+boundary	界限	boundary	2	n.	界限；边界	/ˈbaʊndəri/	word-boundary	
+limit	极限	limit	2	n.	极限；上限	/ˈlɪmɪt/	word-boundary	
+zenith	巅峰	peak	3	n.	巅峰；极盛	/pik/	word-boundary	
+trough	低谷	low point	2	n.	低谷；谷底	/loʊ pɔɪnt/	word-boundary	
+balance	平衡	balance	1	n.	平衡；均衡	/ˈbæləns/	word-boundary	ba=木
+stability	稳定	stable	1	adj.	稳定；安稳	/ˈsteɪbəl/	word-boundary	ba=器
+chaos	混乱	chaos	2	n.	混乱；动荡	/ˈkeɪɑs/	word-boundary	
+order-peace	秩序	order	2	n.	秩序；规矩	/ˈɔrdər/	word-boundary	
+gradual-step	逐渐	gradually	1	adv.	逐渐；逐步	/ˈɡrædʒuəli/	word-boundary	
+step-by-step	逐步	step by step	2	adv.	逐步；一步步	/step baɪ step/	word-boundary	
+meanwhile-same	与此同时	at the same time	3	短语	与此同时	/æt ðə seɪm taɪm/	word-boundary	
+immediately-next	紧接着	right after	2	adv.	紧接着；随后	/raɪt ˈæftər/	word-boundary	
+soon-after	随后	soon after	1	adv.	随后；接着	/sun ˈæftər/	word-boundary	
+eventually	最终	eventually	1	adv.	最终；最后	/ɪˈventʃuəli/	word-boundary	
+especially	尤其	especially	1	adv.	尤其；特别	/ɪˈspeʃəli/	word-boundary	
+extremely	极其	extremely	2	adv.	极其；极为	/ɪkˈstrimli/	word-boundary	
+slightly	稍微	slightly	1	adv.	稍微；略微	/ˈslaɪtli/	word-boundary	
+barely	勉强	barely	2	adv.	勉强；好不容易	/ˈberli/	word-boundary	
+hardly	几乎不	hardly	2	adv.	几乎不；很少	/ˈhɑrdli/	word-boundary	
+completely	完全	completely	1	adv.	完全；彻底	/kəmˈplitli/	word-boundary	
+thoroughly	彻底	thoroughly	2	adv.	彻底；全然	/ˈθɜroʊli/	word-boundary	
+deliberately	故意	on purpose	1	adv.	故意；刻意	/ɑn ˈpɜrpəs/	word-boundary	
+intentionally	刻意	deliberately	2	adv.	刻意；有意	/dɪˈlɪbərətli/	word-boundary	
+accidentally	意外地	by chance	2	adv.	意外地；碰巧	/baɪ tʃæns/	word-boundary	
+by-chance	偶然	by chance	2	adv.	偶然；凑巧	/baɪ tʃæns/	word-boundary	
+coincidentally	恰巧	coincidentally	2	adv.	恰巧；刚好	/koʊˌɪnsəˈdentəli/	word-boundary	
+just-right	刚好	just right	1	adv.	刚好；正好	/dʒʌst raɪt/	word-boundary	
+instead	反而	instead	1	adv.	反而；倒	/ɪnˈsted/	word-boundary	
+nonetheless	话虽如此	nonetheless	3	adv.	话虽如此；尽管如此	/ˌnʌnðəˈles/	word-boundary	
+after-all	毕竟	after all	1	adv.	毕竟；终归	/ˈæftər ɔl/	word-boundary	
+anyway	反正	anyway	1	adv.	反正；横竖	/ˈeniweɪ/	word-boundary	
+no-wonder	难怪	no wonder	2	adv.	难怪；怪不得	/noʊ ˈwʌndər/	word-boundary	
+no-matter	不管	no matter	1	conj.	不管；不论	/noʊ ˈmætər/	word-boundary	
+whether	是否	whether	1	conj.	是否；可否	/ˈweðər/	word-boundary	
+otherwise	否则	otherwise	1	conj.	否则；不然	/ˈʌðərˌwaɪz/	word-boundary	
+in-case	万一	just in case	2	conj.	万一；以防	/dʒʌst ɪn keɪs/	word-boundary	
+especially-for	专门	specifically	1	adv.	专门；特意	/spəˈsɪfɪkli/	word-boundary	
+roughly-adv	大致	roughly	2	adv.	大致；大抵	/ˈrʌfli/	word-boundary	
+nearly-all	差不多都	nearly all	2	短语	差不多都	/ˈnɪrli ɔl/	word-boundary	
+even-more	更加	even more	1	adv.	更加；愈发	/ˈivən mɔr/	word-boundary	
+gradually-more	愈发	increasingly	3	adv.	愈发；越来越	/ɪnˈkrisɪŋli/	word-boundary	
+everywhere	到处	everywhere	1	adv.	到处；四处	/ˈevriˌwer/	word-boundary	
+somewhere	某处	somewhere	2	adv.	某处；某个地方	/ˈsʌmˌwer/	word-boundary	
+nowhere	无处	nowhere	2	adv.	无处；无处可去	/ˈnoʊˌwer/	word-boundary	
+forever-more	从此	from then on	2	adv.	从此；自此	/frəm ðen ɑn/	word-boundary	
+since-then	自此	since then	2	adv.	自此；此后	/sɪns ðen/	word-boundary	
+earlier	早前	earlier	2	adv.	早前；早先	/ˈɜrliər/	word-boundary	
+beforehand	事先	beforehand	2	adv.	事先；预先	/bɪˈfɔrˌhænd/	word-boundary	
+afterward	事后	afterward	2	adv.	事后；过后	/ˈæftərwərd/	word-boundary	
+meanwhile-time	其间	in the meantime	3	adv.	其间；这期间	/ɪn ðə ˈminˌtaɪm/	word-boundary	

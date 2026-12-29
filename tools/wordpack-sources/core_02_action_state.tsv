@@ -1,0 +1,313 @@
+# High-frequency novel verbs and actions (~290 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+run	奔跑	run	1	v.	奔跑；跑	/rʌn/	word-boundary	ba=者
+walk	步行	walk	1	v.	步行；走	/wɔk/	word-boundary	ba=街,道
+stop	停止	stop	1	v.	停止；停下	/stɑp/	word-boundary	ba=键,牌,线
+turn-around	转身	turn around	1	v.	转身；转过身	/tɜrn əˈraʊnd/	word-boundary	ba=一
+look-back	回头	look back	1	v.	回头；回首	/lʊk bæk/	word-boundary	ba=率
+look-up	抬头	look up	1	v.	抬头；仰起头	/lʊk ʌp/	word-boundary	ba=率,纹
+look-down	低头	look down	1	v.	低头；俯首	/lʊk daʊn/	word-boundary	ba=族
+nod	点头	nod	1	v.	点头	/nɑd/	word-boundary	ba=哈
+shake-head	摇头	shake head	1	v.	摇头	/ʃeɪk hed/	word-boundary	ba=晃
+wave-hand	摆手	wave a hand	1	v.	摆手；挥手拒绝	/weɪv ə hænd/	word-boundary	
+reach-out	伸手	reach out	1	v.	伸手；伸出手	/ritʃ aʊt/	word-boundary	
+grab	抓住	grab	1	v.	抓住；抓紧	/ɡræb/	word-boundary	ba=手
+grip	握住	grip	1	v.	握住；握紧	/ɡrɪp/	word-boundary	
+release	松开	let go	1	v.	松开；放开	/let ɡoʊ/	word-boundary	
+let-go	放开	release	1	v.	放开；撒手	/rɪˈlis/	word-boundary	
+push-open	推开	push open	1	v.	推开	/pʊʃ ˈoʊpən/	word-boundary	
+hold-back	拉住	hold back	1	v.	拉住；拽住	/hoʊld bæk/	word-boundary	
+hug	拥抱	hug	1	v.	拥抱；抱住	/hʌɡ/	word-boundary	
+hold-tight	抱住	embrace	1	v.	抱住；搂住	/ɪmˈbreɪs/	word-boundary	
+stay-away	远离	stay away	1	v.	远离；避开	/steɪ əˈweɪ/	word-boundary	
+leave	离开	leave	1	v.	离开；离去	/liv/	word-boundary	bb=不|ba=键
+enter	进入	enter	1	v.	进入；走进	/ˈentər/	word-boundary	ba=口,键
+exit	退出	exit	1	v.	退出；离开	/ˈɛɡzɪt/	word-boundary	ba=键
+follow	跟随	follow	1	v.	跟随；跟着	/ˈfɑloʊ/	word-boundary	ba=者
+dodge	躲避	dodge	1	v.	躲避；避开	/dɑdʒ/	word-boundary	
+hide	隐藏	hide	1	v.	隐藏；躲藏	/haɪd/	word-boundary	ba=版,文
+flee	逃跑	flee	1	v.	逃跑；逃走	/fli/	word-boundary	
+chase	追赶	chase	1	v.	追赶；追逐	/tʃeɪs/	word-boundary	
+search	寻找	look for	1	v.	寻找；找寻	/lʊk fɔr/	word-boundary	ba=引擎
+discover	发现	discover	1	v.	发现；察觉	/dɪˈskʌvər/	word-boundary	ba=者
+pick-up	捡起	pick up	1	v.	捡起；拾起	/pɪk ʌp/	word-boundary	
+lift-up	拿起	pick up	1	v.	拿起；举起	/pɪk ʌp/	word-boundary	
+put-down	放下	put down	1	v.	放下；搁下	/pʊt daʊn/	word-boundary	
+hand-over	递给	hand over	1	v.	递给；交给	/hænd ˈoʊvər/	word-boundary	
+take-over	接过	take	1	v.	接过；接住	/teɪk/	word-boundary	
+throw-away	扔掉	throw away	1	v.	扔掉；丢弃	/θroʊ əˈweɪ/	word-boundary	
+open	打开	open	1	v.	打开；开启	/ˈoʊpən/	word-boundary	ba=方,率
+close	关闭	close	1	v.	关闭；关上	/kloʊz/	word-boundary	ba=键
+break	打破	break	1	v.	打破；击碎	/breɪk/	word-boundary	ba=口
+repair	修理	repair	1	v.	修理；修补	/rɪˈper/	word-boundary	ba=厂,工
+prepare	准备	prepare	1	v.	准备；筹备	/prɪˈper/	word-boundary	ba=金,费
+begin	开始	begin	1	v.	开始；起步	/bɪˈɡɪn/	word-boundary	ba=键
+finish	结束	end	1	v.	结束；完结	/end/	word-boundary	ba=语,符
+continue	继续	continue	1	v.	继续；延续	/kənˈtɪnju/	word-boundary	
+wait	等待	wait	1	v.	等待；等候	/weɪt/	word-boundary	ba=区,室,时间
+change	改变	change	1	v.	改变；变化	/tʃeɪndʒ/	word-boundary	ba=率
+attempt	尝试	try	1	v.	尝试；试一试	/traɪ/	word-boundary	
+fail	失败	fail	1	v.	失败；落败	/feɪl/	word-boundary	ba=者,率
+succeed	成功	succeed	1	v.	成功；达成	/səkˈsid/	word-boundary	ba=率,学,者
+insist	坚持	insist	1	v.	坚持；执意	/ɪnˈsɪst/	word-boundary	bb=不
+protect	保护	protect	1	v.	保护；守护	/prəˈtekt/	word-boundary	ba=伞,膜,区,层
+attack	攻击	attack	1	v.	攻击；袭击	/əˈtæk/	word-boundary	ba=力,性,机
+hurt	伤害	hurt	1	v.	伤害；伤到	/hɜrt/	word-boundary	ba=罪
+rescue	拯救	save	1	v.	拯救；挽救	/seɪv/	word-boundary	
+heal	治疗	treat	2	v.	治疗；医治	/trit/	word-boundary	ba=仪,费,法
+help	帮助	help	1	v.	帮助；协助	/help/	word-boundary	ba=者
+refuse	拒绝	refuse	1	v.	拒绝；谢绝	/rɪˈfjuz/	word-boundary	ba=率
+agree	答应	agree	1	v.	答应；同意	/əˈɡri/	word-boundary	
+admit	承认	admit	1	v.	承认；坦白	/ədˈmɪt/	word-boundary	
+deny	否认	deny	2	v.	否认；否定	/dɪˈnaɪ/	word-boundary	
+explain	解释	explain	1	v.	解释；说明	/ɪkˈspleɪn/	word-boundary	ba=权
+inquire	询问	ask	1	v.	询问；打听	/æsk/	word-boundary	
+answer	回答	answer	1	v.	回答；回应	/ˈænsər/	word-boundary	ba=区
+remind	提醒	remind	1	v.	提醒；提示	/rɪˈmaɪnd/	word-boundary	ba=框
+warn	警告	warn	1	v.	警告；告诫	/wɔrn/	word-boundary	ba=线,牌,灯
+threaten	威胁	threaten	2	v.	威胁；恐吓	/ˈθretən/	word-boundary	ba=性
+command	命令	order	1	v.	命令；下令	/ˈɔrdər/	word-boundary	ba=行,符
+request	请求	request	1	v.	请求；恳求	/rɪˈkwest/	word-boundary	ba=权
+thank	感谢	thank	1	v.	感谢；道谢	/θæŋk/	word-boundary	ba=信
+apologize	道歉	apologize	1	v.	道歉；致歉	/əˈpɑləˌdʒaɪz/	word-boundary	ba=信
+compete	竞争	compete	2	v.	竞争；角逐	/kəmˈpit/	word-boundary	ba=力,者
+cooperate	合作	cooperate	1	v.	合作；协作	/koʊˈɑpəˌreɪt/	word-boundary	ba=社,伙伴
+trade	交易	trade	2	v.	交易；买卖	/treɪd/	word-boundary	ba=所,额,量
+exchange	交换	exchange	1	v.	交换；互换	/ɪksˈtʃeɪndʒ/	word-boundary	ba=机,率,生
+steal	偷窃	steal	2	v.	偷窃；窃取	/stil/	word-boundary	ba=罪
+rob	抢夺	rob	2	v.	抢夺；掠夺	/rɑb/	word-boundary	
+reveal	暴露	expose	2	v.	暴露；显露	/ɪkˈspoʊz/	word-boundary	
+show	展示	show	1	v.	展示；展现	/ʃoʊ/	word-boundary	ba=柜,架,厅,台
+prove	证明	prove	1	v.	证明；证实	/pruv/	word-boundary	ba=书,信
+inspect	检查	check	1	v.	检查；查验	/tʃek/	word-boundary	ba=井,站,官
+investigate	调查	investigate	1	v.	调查；查明	/ɪnˈvestɪˌɡeɪt/	word-boundary	ba=局,员,表
+track	追踪	track	2	v.	追踪；跟踪	/træk/	word-boundary	ba=器
+monitor	监视	watch	2	v.	监视；盯梢	/wɑtʃ/	word-boundary	ba=器
+record-v	记录	record	1	v.	记录；记载	/rɪˈkɔrd/	word-boundary	ba=片,表,仪
+read	阅读	read	1	v.	阅读；翻阅	/rid/	word-boundary	ba=器,量
+write	写作	write	2	v.	写作；书写	/raɪt/	word-boundary	ba=家,者
+translate	翻译	translate	1	v.	翻译；译出	/trænsˈleɪt/	word-boundary	ba=官,腔,家
+calculate	计算	calculate	1	v.	计算；测算	/ˈkælkjəˌleɪt/	word-boundary	ba=机,器,量
+plan-v	计划	plan	1	v.	计划；打算	/plæn/	word-boundary	ba=表,书
+arrange	安排	arrange	1	v.	安排；布置	/əˈreɪndʒ/	word-boundary	
+organize	组织	organize	2	v.	组织；筹划	/ˈɔrɡəˌnaɪz/	word-boundary	ba=者,学
+manage	管理	manage	1	v.	管理；经营	/ˈmænɪdʒ/	word-boundary	ba=员,层,局,学
+control	控制	control	1	v.	控制；掌控	/kənˈtroʊl/	word-boundary	ba=台,器,室
+emit	释放	release	2	v.	释放；发出	/rɪˈlis/	word-boundary	ba=器
+absorb	吸收	absorb	2	v.	吸收；吸纳	/əbˈzɔrb/	word-boundary	ba=率
+consume	消耗	consume	2	v.	消耗；耗费	/kənˈsum/	word-boundary	ba=品,量
+accumulate	积累	accumulate	2	v.	积累；积攒	/əˈkjumjəˌleɪt/	word-boundary	
+increase	增加	increase	1	v.	增加；增长	/ɪnˈkris/	word-boundary	ba=值,量,率
+decrease	减少	reduce	1	v.	减少；降低	/rɪˈdus/	word-boundary	ba=量
+expand	扩大	expand	2	v.	扩大；扩张	/ɪkˈspænd/	word-boundary	
+shrink	缩小	shrink	2	v.	缩小；缩减	/ʃrɪŋk/	word-boundary	ba=镜
+ascend	上升	rise	1	v.	上升；升起	/raɪz/	word-boundary	ba=期
+descend	下降	drop	1	v.	下降；坠落	/drɑp/	word-boundary	ba=趋势
+advance	前进	move forward	1	v.	前进；前行	/muv ˈfɔrwərd/	word-boundary	
+retreat	后退	step back	1	v.	后退；退缩	/step bæk/	word-boundary	
+stumble	跌倒	fall down	1	v.	跌倒；绊倒	/fɔl daʊn/	word-boundary	
+tumble	摔倒	fall over	1	v.	摔倒；跌跤	/fɔl ˈoʊvər/	word-boundary	
+stand-up	爬起	get up	2	v.	爬起；挣扎起身	/ɡet ʌp/	word-boundary	
+leap	跳跃	jump	1	v.	跳跃；跃起	/dʒʌmp/	word-boundary	ba=表
+fly	飞翔	fly	1	v.	飞翔；飞舞	/flaɪ/	word-boundary	
+swim	游泳	swim	1	v.	游泳	/swɪm/	word-boundary	ba=池,衣,裤,镜
+rest	休息	rest	1	v.	休息；歇息	/rest/	word-boundary	ba=室,日
+sleep	睡觉	sleep	1	v.	睡觉；就寝	/slip/	word-boundary	
+wake-up	醒来	wake up	1	v.	醒来；苏醒	/weɪk ʌp/	word-boundary	
+breathe	呼吸	breathe	1	v.	呼吸；喘息	/brið/	word-boundary	ba=道,机,法,声
+cough	咳嗽	cough	1	v.	咳嗽	/kɔf/	word-boundary	ba=药,声
+sneeze	打喷嚏	sneeze	1	v.	打喷嚏	/sniz/	word-boundary	
+cry-tears	流泪	shed tears	1	v.	流泪；落泪	/ʃed tɪrz/	word-boundary	
+weep	哭泣	weep	2	v.	哭泣；啜泣	/wip/	word-boundary	
+laugh	大笑	laugh	1	v.	大笑；哄笑	/læf/	word-boundary	
+smile	微笑	smile	1	v.	微笑	/smaɪl/	word-boundary	ba=线
+sneer-smile	冷笑	scoff	2	v.	冷笑；嗤笑	/skɔf/	word-boundary	
+wry-smile	苦笑	smile wryly	2	v.	苦笑	/smaɪl ˈraɪli/	word-boundary	
+sigh	叹气	sigh	1	v.	叹气；叹息	/saɪ/	word-boundary	
+stay-quiet	沉默	silence	1	v.	沉默；不语	/ˈsaɪləns/	word-boundary	ba=成本
+blank-stare	发呆	zone out	1	v.	发呆；愣住	/zoʊn aʊt/	word-boundary	
+shiver-v	发抖	shiver	1	v.	发抖；颤抖	/ˈʃɪvər/	word-boundary	
+tremble	颤抖	tremble	2	v.	颤抖；战栗	/ˈtrembəl/	word-boundary	
+sweat-v	出汗	sweat	1	v.	出汗；冒汗	/swet/	word-boundary	
+blush	脸红	blush	1	v.	脸红；发烫	/blʌʃ/	word-boundary	
+frown-v	皱眉	frown	1	v.	皱眉；蹙眉	/fraʊn/	word-boundary	
+blink-v	眨眼	blink	1	v.	眨眼；眨动	/blɪŋk/	word-boundary	ba=间
+gaze	凝视	gaze	2	v.	凝视；专注看	/ɡeɪz/	word-boundary	
+stare-fixed	注视	stare	2	v.	注视；端详	/ster/	word-boundary	
+scan	扫视	scan	2	v.	扫视；打量	/skæn/	word-boundary	
+glimpse	瞥见	catch sight of	2	v.	瞥见；瞄见	/kætʃ saɪt əv/	word-boundary	
+stare-at	盯着	stare at	1	v.	盯着；紧盯	/ster æt/	word-boundary	
+hear	听见	hear	1	v.	听见；听到	/hɪr/	word-boundary	bb=没,不
+listen	倾听	listen	1	v.	倾听；细听	/ˈlɪsən/	word-boundary	ba=者
+touch	触摸	touch	1	v.	触摸；碰触	/tʌtʃ/	word-boundary	ba=屏
+smell	闻到	smell	1	v.	闻到；嗅到	/smel/	word-boundary	
+taste	品尝	taste	1	v.	品尝；尝味	/teɪst/	word-boundary	
+swallow	吞咽	swallow	2	v.	吞咽；咽下	/ˈswɑloʊ/	word-boundary	
+chew	咀嚼	chew	2	v.	咀嚼；咬嚼	/tʃu/	word-boundary	
+drink-wine	喝酒	drink	1	v.	喝酒；饮酒	/drɪŋk/	word-boundary	
+drink-tea	喝茶	drink tea	1	v.	喝茶；品茶	/drɪŋk ti/	word-boundary	
+smoke	抽烟	smoke	1	v.	抽烟；吸烟	/smoʊk/	word-boundary	ba=室
+take-photo	拍照	take photos	1	v.	拍照；摄影	/teɪk ˈfoʊtoʊz/	word-boundary	
+dial	拨打	dial	1	v.	拨打；拨通	/ˈdaɪəl/	word-boundary	
+hang-up	挂断	hang up	1	v.	挂断电话	/hæŋ ʌp/	word-boundary	
+send	发送	send	1	v.	发送；寄出	/send/	word-boundary	ba=器,方
+receive	接收	receive	1	v.	接收；收到	/rɪˈsiv/	word-boundary	ba=器,机,方
+login	登录	log in	1	v.	登录；登入	/lɔɡ ɪn/	word-boundary	ba=框,名,页
+download	下载	download	1	v.	下载	/ˈdaʊnˌloʊd/	word-boundary	ba=器,量
+share	分享	share	1	v.	分享；共享	/ʃer/	word-boundary	ba=按钮
+delete	删除	delete	1	v.	删除；移除	/dɪˈlit/	word-boundary	ba=键
+save-file	保存	save	1	v.	保存；留存	/seɪv/	word-boundary	ba=期,箱
+copy-file	复制	copy	1	v.	复制；拷贝	/ˈkɑpi/	word-boundary	ba=品,件
+print	打印	print	1	v.	打印；印刷	/prɪnt/	word-boundary	ba=机,店,纸
+knock	敲门	knock	1	v.	敲门；叩门	/nɑk/	word-boundary	ba=砖
+push	推开门	push the door open	2	短语	推开房门	/pʊʃ ðə dɔr ˈoʊpən/	word-boundary	
+pull	拉开	pull open	1	v.	拉开；拽开	/pʊl ˈoʊpən/	word-boundary	
+lock	锁门	lock the door	1	v.	锁门；反锁	/lɑk ðə dɔr/	word-boundary	
+unlock	开锁	unlock	1	v.	开锁；解锁	/ʌnˈlɑk/	word-boundary	
+wander	徘徊	linger	2	v.	徘徊；流连	/ˈlɪŋɡər/	word-boundary	
+stroll	散步	stroll	1	v.	散步；漫步	/stroʊl/	word-boundary	
+hurry	赶路	hurry on	2	v.	赶路；匆忙前行	/ˈhɜri ɑn/	word-boundary	
+sprint	冲刺	sprint	2	v.	冲刺；猛冲	/sprɪnt/	word-boundary	
+sneak	潜入	sneak in	2	v.	潜入；溜进	/snik ɪn/	word-boundary	
+creep	匍匐	crawl	3	v.	匍匐；爬行	/krɔl/	word-boundary	
+climb	攀爬	climb	1	v.	攀爬；爬上	/klaɪm/	word-boundary	
+kneel	跪下	kneel	2	v.	跪下；屈膝	/nil/	word-boundary	
+bow-head	鞠躬	bow	1	v.	鞠躬；行礼	/baʊ/	word-boundary	
+salute	敬礼	salute	2	v.	敬礼	/səˈlut/	word-boundary	
+lean-on	靠着	lean on	1	v.	靠着；倚靠	/lin ɑn/	word-boundary	
+bend-over	弯腰	bend over	1	v.	弯腰；俯身	/bend ˈoʊvər/	word-boundary	
+crouch	蹲下	crouch	1	v.	蹲下；蹲伏	/kraʊtʃ/	word-boundary	
+stretch-out	伸懒腰	stretch out	2	v.	伸懒腰；舒展	/stretʃ aʊt/	word-boundary	
+lie-down	躺下	lie down	1	v.	躺下；卧下	/laɪ daʊn/	word-boundary	
+sit-upright	起身	get up	1	v.	起身；站起	/ɡet ʌp/	word-boundary	
+pat	轻拍	pat	1	v.	轻拍；拍抚	/pæt/	word-boundary	
+stroke	抚摸	stroke	1	v.	抚摸；轻抚	/stroʊk/	word-boundary	
+squeeze	捏紧	squeeze	2	v.	捏紧；挤压	/skwiz/	word-boundary	
+slap	巴掌	slap	2	n.	巴掌；耳光	/slæp/	word-boundary	
+kick	踢开	kick open	1	v.	踢开；踹开	/kɪk ˈoʊpən/	word-boundary	
+shove	猛推	shove	2	v.	猛推；推搡	/ʃʌv/	word-boundary	
+drag	拖拽	drag	2	v.	拖拽；拉拽	/dræɡ/	word-boundary	
+carry	搬运	carry	1	v.	搬运；搬动	/ˈkæri/	word-boundary	ba=车,工
+lift	抬起	lift	1	v.	抬起；举起	/lɪft/	word-boundary	
+pack	收拾	pack up	1	v.	收拾；整理	/pæk ʌp/	word-boundary	
+clean	打扫	clean up	1	v.	打扫；清扫	/klin ʌp/	word-boundary	
+sweep	清扫	sweep	2	v.	清扫；扫除	/swip/	word-boundary	
+wipe	擦拭	wipe	1	v.	擦拭；抹拭	/waɪp/	word-boundary	
+wash	清洗	wash	1	v.	清洗；洗净	/wɑʃ/	word-boundary	
+fold	折叠	fold	1	v.	折叠；叠好	/foʊld/	word-boundary	ba=屏,伞
+tear	撕开	tear open	1	v.	撕开；撕裂	/ter ˈoʊpən/	word-boundary	
+cut	切开	cut open	1	v.	切开；割开	/kʌt ˈoʊpən/	word-boundary	
+tie	系紧	tie up	1	v.	系紧；捆绑	/taɪ ʌp/	word-boundary	
+untie	解开	untie	1	v.	解开；松绑	/ʌnˈtaɪ/	word-boundary	
+stuff	塞进	stuff into	1	v.	塞进；填入	/stʌf ˈɪntu/	word-boundary	
+pull-out	掏出	pull out	1	v.	掏出；拿出	/pʊl aʊt/	word-boundary	
+pour	倒水	pour water	1	v.	倒水；斟茶	/pɔr ˈwɔtər/	word-boundary	
+stir	搅拌	stir	2	v.	搅拌；搅动	/stɜr/	word-boundary	ba=机
+cook	做饭	cook	1	v.	做饭；下厨	/kʊk/	word-boundary	
+boil	沸腾	boil	2	v.	沸腾；翻滚	/bɔɪl/	word-boundary	ba=点
+burn	燃烧	burn	1	v.	燃烧；焚烧	/bɜrn/	word-boundary	ba=弹,瓶
+extinguish	熄灭	go out	2	v.	熄灭；扑灭	/ɡoʊ aʊt/	word-boundary	
+ignite	点燃	light up	1	v.	点燃；引燃	/laɪt ʌp/	word-boundary	
+freeze	冻结	freeze	2	v.	冻结；冰封	/friz/	word-boundary	ba=期
+melt	融化	melt	1	v.	融化；消融	/melt/	word-boundary	
+shatter	粉碎	shatter	2	v.	粉碎；碎裂	/ˈʃætər/	word-boundary	ba=机
+collapse	倒塌	collapse	2	v.	倒塌；坍塌	/kəˈlæps/	word-boundary	
+crack-v	裂开	crack	2	v.	裂开；龟裂	/kræk/	word-boundary	
+explode	爆炸	explode	1	v.	爆炸；炸裂	/ɪkˈsploʊd/	word-boundary	ba=物,案
+scatter	四散	scatter	2	v.	四散；散开	/ˈskætər/	word-boundary	
+gather	聚集	gather	1	v.	聚集；汇聚	/ˈɡæðər/	word-boundary	ba=地
+surround	包围	surround	1	v.	包围；围困	/səˈraʊnd/	word-boundary	ba=圈
+block	挡住	block	1	v.	挡住；阻挡	/blɑk/	word-boundary	
+prevent	阻止	stop	1	v.	阻止；阻拦	/stɑp/	word-boundary	
+allow	允许	allow	1	v.	允许；准许	/əˈlaʊ/	word-boundary	
+forbid	禁止	forbid	1	v.	禁止；不准	/fərˈbɪd/	word-boundary	ba=线
+replace	代替	replace	1	v.	代替；取代	/rɪˈpleɪs/	word-boundary	ba=品
+repeat	重复	repeat	1	v.	重复；反复	/rɪˈpit/	word-boundary	ba=率
+mimic	模仿	imitate	2	v.	模仿；效仿	/ˈɪmɪˌteɪt/	word-boundary	ba=秀
+pretend	假装	pretend	1	v.	假装；装作	/prɪˈtend/	word-boundary	
+disguise	伪装	disguise	2	v.	伪装；乔装	/dɪsˈɡaɪz/	word-boundary	ba=者
+betray-expose	揭穿	expose	2	v.	揭穿；戳穿	/ɪkˈspoʊz/	word-boundary	
+conceal	隐瞒	hide	2	v.	隐瞒；遮掩	/haɪd/	word-boundary	
+confess	坦白	confess	2	v.	坦白；如实说	/kənˈfes/	word-boundary	
+negotiate	谈判	negotiate	2	v.	谈判；交涉	/nɪˈɡoʊʃiˌeɪt/	word-boundary	ba=桌
+compromise	妥协	compromise	2	v.	妥协；让步	/ˈkɑmprəˌmaɪz/	word-boundary	
+concede	认输	give in	2	v.	认输；服软	/ɡɪv ɪn/	word-boundary	
+give-way	让步	yield	2	v.	让步；退让	/jild/	word-boundary	
+resist	抵抗	resist	2	v.	抵抗；反抗	/rɪˈzɪst/	word-boundary	ba=力,军
+rebel	反抗	fight back	2	v.	反抗；抗争	/faɪt bæk/	word-boundary	
+submit	屈服	submit	3	v.	屈服；顺从	/səbˈmɪt/	word-boundary	
+obey	服从	obey	2	v.	服从；听命	/oʊˈbeɪ/	word-boundary	ba=命令
+bet	打赌	bet	1	v.	打赌；赌一把	/bet/	word-boundary	
+gamble	赌博	gamble	2	v.	赌博；冒险	/ˈɡæmbəl/	word-boundary	ba=罪
+celebrate	庆祝	celebrate	1	v.	庆祝；欢庆	/ˈseləˌbreɪt/	word-boundary	
+attend	参加	attend	1	v.	参加；出席	/əˈtend/	word-boundary	ba=者
+invite	邀请	invite	1	v.	邀请；相邀	/ɪnˈvaɪt/	word-boundary	ba=函,赛
+greet	迎接	welcome	1	v.	迎接；迎上	/ˈwelkəm/	word-boundary	
+escort	护送	escort	2	v.	护送；陪同	/ˈeskɔrt/	word-boundary	
+accompany	陪伴	accompany	1	v.	陪伴；陪着	/əˈkʌmpəni/	word-boundary	
+separate	分别	part ways	2	v.	分别；分开	/pɑrt weɪz/	word-boundary	
+reunite	重逢	reunite	2	v.	重逢；团聚	/ˌrijuˈnaɪt/	word-boundary	
+vanish	消失	disappear	1	v.	消失；不见	/ˌdɪsəˈpɪr/	word-boundary	ba=点
+appear	出现	appear	1	v.	出现；现身	/əˈpɪr/	word-boundary	ba=率
+emerge	浮现	emerge	2	v.	浮现；显现	/ɪˈmɜrdʒ/	word-boundary	
+flicker	闪烁	flicker	2	v.	闪烁；闪动	/ˈflɪkər/	word-boundary	ba=灯
+flash	闪过	flash	2	v.	闪过；划过	/flæʃ/	word-boundary	
+linger	停留	stay	1	v.	停留；驻足	/steɪ/	word-boundary	ba=时间
+pause	停下	pause	1	v.	停下；顿住	/pɔz/	word-boundary	
+freeze-spot	僵住	freeze up	2	v.	僵住；愣在原地	/friz ʌp/	word-boundary	
+stagger	踉跄	stagger	3	v.	踉跄；跌跌撞撞	/ˈstæɡər/	word-boundary	
+collapse-body	瘫软	go limp	3	v.	瘫软；浑身无力	/ɡoʊ lɪmp/	word-boundary	
+drift	飘荡	drift	2	v.	飘荡；漂浮	/drɪft/	word-boundary	
+float	浮起	float	1	v.	浮起；飘浮	/floʊt/	word-boundary	
+sink	沉入	sink into	2	v.	沉入；下沉	/sɪŋk ˈɪntu/	word-boundary	
+submerge	淹没	submerge	2	v.	淹没；吞没	/səbˈmɜrdʒ/	word-boundary	
+overflow	溢出	overflow	2	v.	溢出；涌出	/ˌoʊvərˈfloʊ/	word-boundary	
+gush	涌出	pour out	2	v.	涌出；迸发	/pɔr aʊt/	word-boundary	
+drip	滴落	drip	2	v.	滴落；滴下	/drɪp/	word-boundary	
+echo-v	回荡	echo	2	v.	回荡；回响	/ˈekoʊ/	word-boundary	
+resound	响彻	ring out	3	v.	响彻；震响	/rɪŋ aʊt/	word-boundary	
+tremor	震动	vibrate	2	v.	震动；摇晃	/ˈvaɪbreɪt/	word-boundary	ba=仪
+sway	摇晃	sway	2	v.	摇晃；晃动	/sweɪ/	word-boundary	
+spin	旋转	spin	1	v.	旋转；转动	/spɪn/	word-boundary	ba=门,体
+twist	扭动	twist	2	v.	扭动；拧开	/twɪst/	word-boundary	
+bend	弯曲	bend	2	v.	弯曲；弯折	/bend/	word-boundary	ba=率
+shrug-simple	耸肩	shrug	2	v.	耸肩	/ʃrʌɡ/	word-boundary	
+glare	瞪视	glare	2	v.	瞪视；怒目而视	/ɡler/	word-boundary	
+peep	偷看	peek	2	v.	偷看；窥视	/pik/	word-boundary	
+spy	窥探	spy on	3	v.	窥探；打探	/spaɪ ɑn/	word-boundary	
+confirm-v	证实	verify	2	v.	证实；核实	/ˈverəˌfaɪ/	word-boundary	
+clarify	澄清	clarify	2	v.	澄清；说清	/ˈklerəˌfaɪ/	word-boundary	
+evaluate	评估	evaluate	2	v.	评估；估量	/ɪˈvæljuˌeɪt/	word-boundary	ba=表,报告
+judge	判断	judge	1	v.	判断；判定	/dʒʌdʒ/	word-boundary	ba=力,题
+guess	猜测	guess	1	v.	猜测；猜想	/ɡes/	word-boundary	ba=谜
+predict	预料	predict	2	v.	预料；预测	/prɪˈdɪkt/	word-boundary	
+witness	目睹	witness	2	v.	目睹；亲眼看见	/ˈwɪtnəs/	word-boundary	
+notice	留意	notice	1	v.	留意；察觉到	/ˈnoʊtɪs/	word-boundary	
+ignore	忽略	ignore	1	v.	忽略；无视	/ɪɡˈnɔr/	word-boundary	
+overlook	忽视	neglect	2	v.	忽视；轻视	/nɪˈɡlekt/	word-boundary	
+focus	集中	focus	1	v.	集中；聚焦	/ˈfoʊkəs/	word-boundary	ba=营
+distract	分散	scatter	2	v.	分散；转移	/ˈskætər/	word-boundary	ba=式
+adjust	调整	adjust	1	v.	调整；调节	/əˈdʒʌst/	word-boundary	ba=期,价
+adapt	适应	adapt	1	v.	适应；习惯	/əˈdæpt/	word-boundary	ba=期,力,性
+survive	幸存	survive	2	v.	幸存；活下来	/sərˈvaɪv/	word-boundary	ba=者,率
+endure	忍耐	endure	2	v.	忍耐；忍受	/ɪnˈdʊr/	word-boundary	ba=力
+resist-pain	咬牙	grit teeth	3	短语	咬牙；硬撑	/ɡrɪt tiθ/	word-boundary	
+push-forward	硬着头皮	brace oneself	4	短语	硬着头皮	/breɪs wʌnˈself/	word-boundary	
+step-in	插手	step in	2	v.	插手；介入	/step ɪn/	word-boundary	
+intervene	干预	intervene	2	v.	干预；干涉	/ˌɪntərˈvin/	word-boundary	
+rescue-out	脱身	get away	3	v.	脱身；抽身	/ɡet əˈweɪ/	word-boundary	
+settle	安顿	settle down	2	v.	安顿；歇下	/ˈsetəl daʊn/	word-boundary	
+depart	出发	set off	1	v.	出发；动身	/set ɔf/	word-boundary	ba=点
+arrive	抵达	arrive	1	v.	抵达；到达	/əˈraɪv/	word-boundary	ba=率
+return	返回	return	1	v.	返回；折返	/rɪˈtɜrn/	word-boundary	ba=键,值
+cross	穿越	cross	1	v.	穿越；穿过	/krɔs/	word-boundary	ba=线
+bypass	绕过	go around	2	v.	绕过；迂回	/ɡoʊ əˈraʊnd/	word-boundary	
+go-downstairs	下楼	go downstairs	1	v.	下楼	/ɡoʊ ˌdaʊnˈsterz/	word-boundary	
+go-upstairs	上楼	go upstairs	1	v.	上楼	/ɡoʊ ˌʌpˈsterz/	word-boundary	
+check-out	离开酒店	check out	2	v.	退房；离店	/tʃek aʊt/	word-boundary	
+turn-page	翻页	turn the page	1	v.	翻页；翻书	/tɜrn ðə peɪdʒ/	word-boundary	
+close-book	合上书	close the book	2	短语	合上书	/kloʊz ðə bʊk/	word-boundary	
+pick-phone	接电话	answer the phone	1	短语	接电话	/ˈænsər ðə foʊn/	word-boundary	
+call-back	回电话	call back	1	短语	回电话	/kɔl bæk/	word-boundary	
+drop-by	顺路	stop by	2	adv.	顺路；顺道	/stɑp baɪ/	word-boundary	
+wait-up	等一会儿	wait a moment	1	短语	等一会儿	/weɪt ə ˈmoʊmənt/	word-boundary	

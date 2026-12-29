@@ -1,0 +1,290 @@
+# Abstract narrative, plot, society, conflict, psychology, and character archetypes (~260 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+question	问题	question	1	n.	问题；难题	/ˈkwestʃən/	word-boundary	
+answer-n	答案	answer	1	n.	答案；解答	/ˈænsər/	word-boundary	
+conclusion	结论	conclusion	2	n.	结论；定论	/kənˈkluʒən/	word-boundary	
+evidence	证据	evidence	1	n.	证据；凭据	/ˈevədəns/	word-boundary	
+fact	事实	fact	1	n.	事实；实情	/fækt/	word-boundary	ba=上
+detail	细节	detail	1	n.	细节；细微处	/ˈdiˌteɪl/	word-boundary	
+suspicious-pt	疑点	suspicious point	2	n.	疑点；破绽处	/səˈspɪʃəs pɔɪnt/	word-boundary	
+truth	真相	truth	1	n.	真相；实相	/truθ/	word-boundary	
+lie-n	谎言	lie	1	n.	谎言；假话	/laɪ/	word-boundary	
+secret	秘密	secret	1	n.	秘密；隐秘	/ˈsikrət/	word-boundary	ba=基地
+hearsay	传闻	hearsay	2	n.	传闻；风闻	/ˈhɪrˌseɪ/	word-boundary	
+false-rumor	谣言	false rumor	2	n.	谣言；流言	/fɔls ˈrumər/	word-boundary	
+intel	情报	intelligence	2	n.	情报；消息	/ɪnˈtelədʒəns/	word-boundary	ba=局,员
+background	背景	background	1	n.	背景；来历	/ˈbækˌɡraʊnd/	word-boundary	
+identity	身份	identity	1	n.	身份；来头	/aɪˈdentəti/	word-boundary	ba=证
+status	地位	status	1	n.	地位；身份位置	/ˈstætəs/	word-boundary	
+power-auth	权力	power	1	n.	权力；权柄	/ˈpaʊər/	word-boundary	
+right-law	权利	rights	2	n.	权利；权益	/raɪts/	word-boundary	
+obligation	义务	duty	2	n.	义务；职责	/ˈduti/	word-boundary	
+custom-rule	规矩	rules	1	n.	规矩；礼法	/rulz/	word-boundary	
+law	法律	law	1	n.	法律；律法	/lɔ/	word-boundary	ba=师,院,系
+system-inst	制度	system	2	n.	制度；体制	/ˈsɪstəm/	word-boundary	
+morality	道德	morality	2	n.	道德；道义	/məˈræləti/	word-boundary	
+faith	信仰	faith	2	n.	信仰；信条	/feɪθ/	word-boundary	
+ideal	理想	ideal	1	n.	理想；志趣	/aɪˈdil/	word-boundary	ba=型
+conviction	信念	belief	2	n.	信念；执念	/bɪˈlif/	word-boundary	
+fate	命运	fate	1	n.	命运；天命	/feɪt/	word-boundary	
+luck	运气	luck	1	n.	运气；福气	/lʌk/	word-boundary	
+coincidence	巧合	coincidence	2	n.	巧合；偶合	/koʊˈɪnsədəns/	word-boundary	
+accident	意外	accident	1	n.	意外；变故	/ˈæksədənt/	word-boundary	
+crisis	危机	crisis	2	n.	危机；险情	/ˈkraɪsɪs/	word-boundary	
+danger	危险	danger	1	n.	危险；险境	/ˈdeɪndʒər/	word-boundary	
+safety	安全	safety	1	n.	安全；平安	/ˈseɪfti/	word-boundary	ba=带,帽,阀
+price-cost	代价	price	2	n.	代价；成本	/praɪs/	word-boundary	
+sacrifice	牺牲	sacrifice	2	n.	牺牲；舍身	/ˈsækrəˌfaɪs/	word-boundary	
+payoff	回报	reward	1	n.	回报；报答	/rɪˈwɔrd/	word-boundary	
+return-gain	收益	return	2	n.	收益；盈利	/rɪˈtɜrn/	word-boundary	
+loss	损失	loss	1	n.	损失；损耗	/lɔs/	word-boundary	
+interest-ben	利益	interest	2	n.	利益；好处	/ˈɪntrəst/	word-boundary	
+resource	资源	resources	1	n.	资源；资材	/ˈrisɔrsɪz/	word-boundary	
+situation	局面	situation	2	n.	局面；态势	/ˌsɪtʃuˈeɪʃən/	word-boundary	
+circumstance	局势	circumstances	2	n.	局势；时局	/ˈsɜrkəmˌstænsɪz/	word-boundary	
+case-cond	情况	situation	1	n.	情况；情形	/ˌsɪtʃuˈeɪʃən/	word-boundary	
+condition-st	状况	condition	1	n.	状况；光景	/kənˈdɪʃən/	word-boundary	
+state	状态	state	1	n.	状态；常态	/steɪt/	word-boundary	
+performance	表现	performance	1	n.	表现；作为	/pərˈfɔrməns/	word-boundary	
+level-skill	水平	level	1	n.	水平；水准	/ˈlevəl/	word-boundary	
+strength-cap	实力	strength	1	n.	实力；本事	/streŋθ/	word-boundary	
+potential	潜力	potential	2	n.	潜力；潜能	/pəˈtenʃəl/	word-boundary	
+talent	天赋	talent	2	n.	天赋；秉赋	/ˈtælənt/	word-boundary	
+gift-talent	才华	talent	2	n.	才华；才干	/ˈtælənt/	word-boundary	
+wisdom	智慧	wisdom	1	n.	智慧；谋略	/ˈwɪzdəm/	word-boundary	
+skill	技巧	skill	1	n.	技巧；手法	/skɪl/	word-boundary	
+ability-craft	本领	capability	2	n.	本领；能耐	/ˌkeɪpəˈbɪləti/	word-boundary	
+character	性格	personality	1	n.	性格；性情	/ˌpɜrsəˈnæləti/	word-boundary	
+temper	脾气	temper	1	n.	脾气；性子	/ˈtempər/	word-boundary	
+individuality	个性	character	2	n.	个性；脾性	/ˈkærɪktər/	word-boundary	
+trait	特点	feature	1	n.	特点；特征	/ˈfitʃər/	word-boundary	
+shortcoming	缺点	shortcoming	1	n.	缺点；毛病	/ˈʃɔrtˌkʌmɪŋ/	word-boundary	
+merit	优点	strength	1	n.	优点；长处	/streŋθ/	word-boundary	
+strong-pt	强项	strong point	2	n.	强项；拿手处	/strɔŋ pɔɪnt/	word-boundary	
+weakness	弱点	weakness	1	n.	弱点；短板	/ˈwiknəs/	word-boundary	
+flaw-gap	破绽	opening	3	n.	破绽；漏洞	/ˈoʊpənɪŋ/	word-boundary	
+defect	缺陷	defect	2	n.	缺陷；瑕疵	/ˈdiˌfekt/	word-boundary	
+achievement	成就	achievement	2	n.	成就；功绩	/əˈtʃivmənt/	word-boundary	
+honor	荣誉	honor	2	n.	荣誉；荣光	/ˈɑnər/	word-boundary	
+reputation	名声	reputation	2	n.	名声；名头	/ˌrepjəˈteɪʃən/	word-boundary	
+fame	声誉	fame	2	n.	声誉；清誉	/feɪm/	word-boundary	
+prestige	名望	prestige	3	n.	名望；威望	/preˈstiʒ/	word-boundary	
+dignity	尊严	dignity	2	n.	尊严；体面	/ˈdɪɡnəti/	word-boundary	
+face-honor	面子	pride	2	n.	面子；颜面	/praɪd/	word-boundary	
+backing	底气	confidence	2	n.	底气；把握	/ˈkɑnfɪdəns/	word-boundary	
+nerve	胆量	guts	2	n.	胆量；胆识	/ɡʌts/	word-boundary	
+bold-spirit	气魄	boldness	3	n.	气魄；格局感	/ˈboʊldnəs/	word-boundary	
+grace	风度	grace	2	n.	风度；雅量	/ɡreɪs/	word-boundary	
+vision-big	格局	perspective	3	n.	格局；胸襟	/pərˈspektɪv/	word-boundary	
+horizon-mind	视野	horizon	2	n.	视野；眼界	/həˈraɪzən/	word-boundary	
+eye-judge	眼光	judgment	2	n.	眼光；眼力	/ˈdʒʌdʒmənt/	word-boundary	
+intuition	直觉	intuition	2	n.	直觉；灵觉	/ˌɪntuˈɪʃən/	word-boundary	
+instinct	本能	instinct	2	n.	本能；直觉反应	/ˈɪnstɪŋkt/	word-boundary	
+inspiration	灵感	inspiration	2	n.	灵感；灵思	/ˌɪnspəˈreɪʃən/	word-boundary	
+creativity	创意	creativity	1	n.	创意；巧思	/ˌkrieɪˈtɪvəti/	word-boundary	
+imagination	想象	imagination	1	n.	想象；臆想	/ɪˌmædʒəˈneɪʃən/	word-boundary	
+fantasy	幻想	fantasy	2	n.	幻想；空想	/ˈfæntəsi/	word-boundary	
+illusion	错觉	illusion	2	n.	错觉；误判	/ɪˈluʒən/	word-boundary	
+hallucination	幻觉	hallucination	3	n.	幻觉；虚幻	/həˌlusəˈneɪʃən/	word-boundary	
+misunderstand	误会	misunderstanding	1	n.	误会；误解	/ˌmɪsʌndərˈstændɪŋ/	word-boundary	
+prejudice	偏见	prejudice	2	n.	偏见；成心	/ˈpredʒədɪs/	word-boundary	
+bias	成见	bias	3	n.	成见；偏心	/ˈbaɪəs/	word-boundary	
+contradiction	矛盾	contradiction	2	n.	矛盾；对立	/ˌkɑntrəˈdɪkʃən/	word-boundary	
+conflict	冲突	conflict	1	n.	冲突；交锋	/ˈkɑnflɪkt/	word-boundary	
+friction	摩擦	friction	2	n.	摩擦；龃龉	/ˈfrɪkʃən/	word-boundary	
+dispute	纠纷	dispute	2	n.	纠纷；纠葛	/dɪˈspjut/	word-boundary	
+war	战争	war	1	n.	战争；战乱	/wɔr/	word-boundary	
+campaign	战役	battle	2	n.	战役；大会战	/ˈbætəl/	word-boundary	
+combat	战斗	combat	1	n.	战斗；激战	/ˈkɑmbæt/	word-boundary	ba=力,机
+duel	决斗	duel	2	n.	决斗；单挑	/ˈduəl/	word-boundary	
+match-game	比赛	match	1	n.	比赛；赛事	/mætʃ/	word-boundary	
+contest	竞赛	competition	1	n.	竞赛；较量	/ˌkɑmpəˈtɪʃən/	word-boundary	
+exam	考试	exam	1	n.	考试；测验	/ɪɡˈzæm/	word-boundary	
+test-n	测试	test	1	n.	测试；检验	/test/	word-boundary	
+interview	面试	interview	1	n.	面试；面谈	/ˈɪntərˌvju/	word-boundary	
+training	训练	training	1	n.	训练；操练	/ˈtreɪnɪŋ/	word-boundary	ba=营,场
+practice	练习	practice	1	n.	练习；演练	/ˈpræktɪs/	word-boundary	
+study-v	学习	study	1	v.	学习；研习	/ˈstʌdi/	word-boundary	
+research	研究	research	1	n.	研究；钻研	/ˈrisɜrtʃ/	word-boundary	ba=所,生,院
+exploration	探索	exploration	2	n.	探索；探寻	/ˌekspləˈreɪʃən/	word-boundary	
+invention	发明	invention	1	n.	发明；创制	/ɪnˈvenʃən/	word-boundary	ba=家
+creation	创造	creation	1	n.	创造；创举	/kriˈeɪʃən/	word-boundary	ba=力
+reform	改革	reform	2	n.	改革；变革	/rɪˈfɔrm/	word-boundary	
+innovation	创新	innovation	2	n.	创新；革新	/ˌɪnəˈveɪʃən/	word-boundary	
+development	发展	development	1	n.	发展；演进	/dɪˈveləpmənt/	word-boundary	
+growth	成长	growth	1	n.	成长；长进	/ɡroʊθ/	word-boundary	
+regression	退步	setback	2	n.	退步；倒退	/ˈsetˌbæk/	word-boundary	
+decline	衰退	decline	2	n.	衰退；衰败	/dɪˈklaɪn/	word-boundary	
+breakdown	崩溃	collapse	2	v.	崩溃；垮掉	/kəˈlæps/	word-boundary	
+crumble	崩塌	crumble	2	v.	崩塌；瓦解	/ˈkrʌmbəl/	word-boundary	
+destruction	毁灭	destruction	2	n.	毁灭；覆灭	/dɪˈstrʌkʃən/	word-boundary	
+rebuild	重建	rebuild	2	v.	重建；重塑	/ˌriˈbɪld/	word-boundary	
+rebirth	重生	rebirth	2	n.	重生；新生	/riˈbɜrθ/	word-boundary	
+rescue-op	救援	rescue	2	n.	救援；营救	/ˈreskju/	word-boundary	ba=队
+escape-run	逃亡	escape	2	v.	逃亡；流亡	/ɪˈskeɪp/	word-boundary	
+exile	流放	exile	3	n.	流放；放逐	/ˈekˌsaɪl/	word-boundary	
+migration	迁徙	migration	3	n.	迁徙；转移	/maɪˈɡreɪʃən/	word-boundary	
+travel	旅行	travel	1	n.	旅行；游历	/ˈtrævəl/	word-boundary	ba=社,箱
+adventure	冒险	adventure	1	n.	冒险；历险	/ədˈventʃər/	word-boundary	ba=家
+commission	委托	commission	2	n.	委托；托付	/kəˈmɪʃən/	word-boundary	
+trial-test	考验	test	2	n.	考验；磨炼	/test/	word-boundary	
+ordeal	试炼	trial	3	n.	试炼；历练	/ˈtraɪəl/	word-boundary	
+opportunity-2	机遇	opportunity	2	n.	机遇；良机	/ˌɑpərˈtunəti/	word-boundary	
+turning-pt	转折	turning point	2	n.	转折；变局	/ˈtɜrnɪŋ pɔɪnt/	word-boundary	
+key-point	关键	key point	1	n.	关键；要害	/ki pɔɪnt/	word-boundary	
+core	核心	core	1	n.	核心；中枢	/kɔr/	word-boundary	
+essence	本质	essence	2	n.	本质；实质	/ˈesəns/	word-boundary	
+root-cause	根源	root cause	2	n.	根源；病根	/rut kɔz/	word-boundary	
+source-head	源头	source	2	n.	源头；出处	/sɔrs/	word-boundary	
+consequence	后果	consequence	2	n.	后果；恶果	/ˈkɑnsəˌkwens/	word-boundary	
+theme	主题	theme	1	n.	主题；主旨	/θim/	word-boundary	
+plot	剧情	plot	1	n.	剧情；情节	/plɑt/	word-boundary	
+story	故事	story	1	n.	故事；典故	/ˈstɔri/	word-boundary	
+legend	传奇	legend	2	n.	传奇；佳话	/ˈledʒənd/	word-boundary	
+folklore	传说	tale	2	n.	传说；异闻	/teɪl/	word-boundary	
+myth	神话	myth	2	n.	神话；寓言	/mɪθ/	word-boundary	
+reality	现实	reality	1	n.	现实；实景	/riˈæləti/	word-boundary	ba=秀
+dreamscape	梦境	dream	2	n.	梦境；幻梦	/drim/	word-boundary	
+miracle	奇迹	miracle	2	n.	奇迹；神迹	/ˈmɪrəkəl/	word-boundary	
+magic	魔法	magic	1	n.	魔法；法术	/ˈmædʒɪk/	word-boundary	ba=师,阵
+power-force	力量	power	1	n.	力量；气力	/ˈpaʊər/	word-boundary	
+energy	能量	energy	1	n.	能量；元能	/ˈenərdʒi/	word-boundary	
+gravity	重力	gravity	2	n.	重力；地心引力	/ˈɡrævəti/	word-boundary	
+attraction	引力	pull	2	n.	引力；吸力	/pʊl/	word-boundary	
+magnetism	磁力	magnetism	3	n.	磁力	/ˈmæɡnəˌtɪzəm/	word-boundary	
+resistance	阻力	resistance	2	n.	阻力；障碍	/rɪˈzɪstəns/	word-boundary	
+drive-force	动力	motivation	2	n.	动力；干劲	/ˌmoʊtəˈveɪʃən/	word-boundary	
+light-shadow	光影	light and shadow	2	n.	光影；影调	/laɪt ænd ˈʃædoʊ/	word-boundary	
+color-hue	色彩	colors	1	n.	色彩；色调	/ˈkʌlərz/	word-boundary	
+layer	层次	layer	2	n.	层次；层理	/ˈleɪər/	word-boundary	
+structure	结构	structure	1	n.	结构；构造	/ˈstrʌktʃər/	word-boundary	
+framework	体系	framework	2	n.	体系；架构	/ˈfreɪmˌwɜrk/	word-boundary	
+system-sys	系统	system	1	n.	系统；体系	/ˈsɪstəm/	word-boundary	
+channel	渠道	channel	2	n.	渠道；门路	/ˈtʃænəl/	word-boundary	
+platform-biz	平台	platform	1	n.	平台；舞台	/ˈplætfɔrm/	word-boundary	
+domain-field	领域	field	2	n.	领域；范畴	/fild/	word-boundary	
+economy	经济	economy	1	n.	经济；生计	/ɪˈkɑnəmi/	word-boundary	ba=学
+finance	金融	finance	2	n.	金融；财金	/ˈfaɪˌnæns/	word-boundary	
+investment	投资	investment	1	n.	投资；注资	/ɪnˈvestmənt/	word-boundary	ba=者,人
+commerce	贸易	trade	2	n.	贸易；商贸	/treɪd/	word-boundary	
+diplomacy	外交	diplomacy	3	n.	外交；交聘	/dəˈploʊməsi/	word-boundary	ba=官
+politics	政治	politics	2	n.	政治；政局	/ˈpɑləˌtɪks/	word-boundary	ba=家
+society	社会	society	1	n.	社会；世道	/səˈsaɪəti/	word-boundary	ba=学
+group	群体	group	1	n.	群体；人群	/ɡrup/	word-boundary	
+class-rank	阶层	class	2	n.	阶层；层级	/klæs/	word-boundary	
+team	团队	team	1	n.	团队；班子	/tim/	word-boundary	
+alliance	联盟	alliance	2	n.	联盟；同盟	/əˈlaɪəns/	word-boundary	
+faction	阵营	faction	2	n.	阵营；派系	/ˈfækʃən/	word-boundary	
+rival	对手	opponent	1	n.	对手；敌手	/əˈpoʊnənt/	word-boundary	
+foe	劲敌	rival	3	n.	劲敌；强敌	/ˈraɪvəl/	word-boundary	
+enemy	仇人	enemy	2	n.	仇人；死敌	/ˈenəmi/	word-boundary	
+ally	盟友	ally	2	n.	盟友；同道	/ˈælaɪ/	word-boundary	
+companion	同伴	companion	1	n.	同伴；同行者	/kəmˈpænjən/	word-boundary	
+apprentice	徒弟	apprentice	2	n.	徒弟；门徒	/əˈprentəs/	word-boundary	
+master-teach	师父	master	2	n.	师父；恩师	/ˈmæstər/	word-boundary	
+senior-eld	前辈	senior	2	n.	前辈；宿老	/ˈsinjər/	word-boundary	
+junior-eld	晚辈	junior	2	n.	晚辈；后辈	/ˈdʒunjər/	word-boundary	
+expert	高手	master	1	n.	高手；行家	/ˈmæstər/	word-boundary	
+strong-one	强者	strong one	2	n.	强者；能人	/strɔŋ wʌn/	word-boundary	
+weak-one	弱者	weakling	2	n.	弱者；弱小者	/ˈwiklɪŋ/	word-boundary	
+protagonist	主角	protagonist	2	n.	主角；主人公	/proʊˈtæɡənəst/	word-boundary	
+side-char	配角	side character	2	n.	配角；龙套	/saɪd ˈkærɪktər/	word-boundary	
+villain	反派	villain	2	n.	反派；恶角	/ˈvɪlən/	word-boundary	
+hero	英雄	hero	1	n.	英雄；豪杰	/ˈhɪroʊ/	word-boundary	
+genius	天才	genius	1	n.	天才；奇才	/ˈdʒinjəs/	word-boundary	
+good-for-noth	废材	deadbeat	3	n.	废材；庸才	/ˈdedˌbit/	word-boundary	
+madman	疯子	madman	2	n.	疯子；狂徒	/ˈmædˌmæn/	word-boundary	
+liar	骗子	liar	1	n.	骗子；诈徒	/ˈlaɪər/	word-boundary	
+traitor	叛徒	traitor	2	n.	叛徒；内鬼	/ˈtreɪtər/	word-boundary	
+spy-person	间谍	spy	2	n.	间谍；密探	/spaɪ/	word-boundary	
+assassin-mod	杀手	assassin	2	n.	杀手；刺客	/əˈsæsən/	word-boundary	
+hunter	猎人	hunter	1	n.	猎人；猎手	/ˈhʌntər/	word-boundary	
+guardian	守护者	guardian	2	n.	守护者；护卫	/ˈɡɑrdiən/	word-boundary	
+heir	继承者	heir	3	n.	继承者；传人	/er/	word-boundary	
+witness-n	证人	witness	2	n.	证人；人证	/ˈwɪtnəs/	word-boundary	
+suspect-alt	嫌疑	suspicion	2	n.	嫌疑；怀疑对象	/səˈspɪʃən/	word-boundary	
+victim-n	受害者	victim	2	n.	受害者；苦主	/ˈvɪktɪm/	word-boundary	
+target-n	目标人物	target	2	n.	目标人物	/ˈtɑrɡɪt/	word-boundary	
+clue-key	端倪	clue	3	n.	端倪；头绪	/klu/	word-boundary	
+mystery	谜团	mystery	2	n.	谜团；谜题	/ˈmɪstəri/	word-boundary	
+riddle	谜语	riddle	2	n.	谜语；暗语	/ˈrɪdəl/	word-boundary	
+puzzle	难题	puzzle	1	n.	难题；困局	/ˈpʌzəl/	word-boundary	
+dilemma	困境	dilemma	2	n.	困境；窘境	/dəˈlemə/	word-boundary	
+dead-end	绝境	dead end	3	n.	绝境；死局	/ded end/	word-boundary	
+escape-route	退路	way out	2	n.	退路；生路	/weɪ aʊt/	word-boundary	
+chance-break	契机	breakthrough	3	n.	契机；转机	/ˈbreɪkˌθru/	word-boundary	
+opportunity-sm	良机	good chance	3	n.	良机；好机会	/ɡʊd tʃæns/	word-boundary	
+threat-n	隐患	hidden danger	2	n.	隐患；暗患	/ˈhɪdən ˈdeɪndʒər/	word-boundary	
+trap-n	陷阱	trap	1	n.	陷阱；圈套	/træp/	word-boundary	
+scheme-plot	阴谋	conspiracy	2	n.	阴谋；诡计	/kənˈspɪrəsi/	word-boundary	
+plot-trick	诡计	trick	2	n.	诡计；伎俩	/trɪk/	word-boundary	
+trick-plan	手段计谋	ploy	3	n.	计谋；权谋	/plɔɪ/	word-boundary	
+betrayal	背信	betrayal	3	n.	背信；背弃	/bɪˈtreɪəl/	word-boundary	
+revenge-act	复仇	vengeance	2	n.	复仇；雪恨	/ˈvendʒəns/	word-boundary	
+feud	仇怨	grudge	3	n.	仇怨；宿怨	/ɡrʌdʒ/	word-boundary	
+karma-debt	恩情	kindness owed	3	n.	恩情；大恩	/ˈkaɪndnəs oʊd/	word-boundary	
+promise-favor	人情	favor	2	n.	人情；情面	/ˈfeɪvər/	word-boundary	
+connection	人脉	connections	2	n.	人脉；关系网	/kəˈnekʃənz/	word-boundary	
+influence-big	势力	influence	2	n.	势力；羽翼	/ˈɪnfluəns/	word-boundary	
+authority	权威	authority	2	n.	权威；威信	/əˈθɔrəti/	word-boundary	
+dominance	统治	rule	2	n.	统治；辖制	/rul/	word-boundary	
+freedom-free	自在	free and easy	2	adj.	自在；逍遥	/fri ænd ˈizi/	word-boundary	
+independent	独立	independent	1	adj.	独立的；自主的	/ˌɪndɪˈpendənt/	word-boundary	
+free-will	自主	autonomy	2	n.	自主；主见	/ɔˈtɑnəmi/	word-boundary	
+duty-resp	职责	duty	2	n.	职责；本分	/ˈduti/	word-boundary	
+mission	使命	mission	2	n.	使命；重任	/ˈmɪʃən/	word-boundary	
+burden	负担	burden	1	n.	负担；累赘	/ˈbɜrdən/	word-boundary	
+load	重担	heavy burden	2	n.	重担；重压	/ˈhevi ˈbɜrdən/	word-boundary	
+barrier	障碍	barrier	2	n.	障碍；阻碍	/ˈbæriər/	word-boundary	
+obstacle	阻碍	obstacle	2	n.	阻碍；绊脚石	/ˈɑbstəkəl/	word-boundary	
+trouble	麻烦	trouble	1	n.	麻烦；烦扰	/ˈtrʌbəl/	word-boundary	
+disaster	灾难	disaster	1	n.	灾难；灾祸	/dɪˈzæstər/	word-boundary	
+miracle-good	好事	good news	1	n.	好事；喜事	/ɡʊd nuz/	word-boundary	
+bad-news	坏消息	bad news	1	n.	坏消息；噩耗	/bæd nuz/	word-boundary	
+normal	正常	normal	1	adj.	正常的；寻常的	/ˈnɔrməl/	word-boundary	
+common	普通	ordinary	1	adj.	普通的；平凡的	/ˈɔrdəˌneri/	word-boundary	
+ordinary	平凡	plain	1	adj.	平凡的；寻常的	/pleɪn/	word-boundary	
+special	特别	special	1	adj.	特别的；特殊的	/ˈspeʃəl/	word-boundary	
+unique	独特	unique	1	adj.	独特的；独有的	/juˈnik/	word-boundary	
+rare	罕见	rare	2	adj.	罕见的；稀罕的	/rer/	word-boundary	
+strange	奇怪	strange	1	adj.	奇怪的；怪异的	/streɪndʒ/	word-boundary	
+weird	古怪	weird	2	adj.	古怪的；诡异的	/wɪrd/	word-boundary	
+eerie	诡异	eerie	3	adj.	诡异的；阴森的	/ˈɪri/	word-boundary	
+mysterious	神秘	mysterious	1	adj.	神秘的；幽玄的	/mɪˈstɪriəs/	word-boundary	
+important	重要	important	1	adj.	重要的；要紧的	/ɪmˈpɔrtənt/	word-boundary	
+vital	关键性	crucial	2	adj.	关键性的；至关重要的	/ˈkruʃəl/	word-boundary	
+necessary	必要	necessary	1	adj.	必要的；必需的	/ˈnesəˌseri/	word-boundary	
+simple	简单	simple	1	adj.	简单的；简明	/ˈsɪmpəl/	word-boundary	
+complex	复杂	complex	1	adj.	复杂的；繁杂	/ˈkɑmpleks/	word-boundary	
+easy	容易	easy	1	adj.	容易的；轻巧	/ˈizi/	word-boundary	
+difficult	困难	difficult	1	adj.	困难的；艰难	/ˈdɪfəkəlt/	word-boundary	
+dangerous	危险的	dangerous	1	adj.	危险的；凶险	/ˈdeɪndʒərəs/	word-boundary	
+safe	安全的	safe	1	adj.	安全的；稳妥	/seɪf/	word-boundary	
+correct	正确	correct	1	adj.	正确的；对的	/kəˈrekt/	word-boundary	
+wrong	错误	wrong	1	adj.	错误的；差错	/rɔŋ/	word-boundary	
+true-adj	真实	real	1	adj.	真实的；切实	/ril/	word-boundary	
+false	虚假	false	2	adj.	虚假的；虚妄	/fɔls/	word-boundary	
+could-it-be	难道	could it be	2	adv.	难道；莫非	/kʊd ɪt bi/	word-boundary	
+impossible	不可能	impossible	1	adj.	不可能	/ɪmˈpɑsəbəl/	word-boundary	
+enough	足够	enough	1	adj.	足够的；充足	/ɪˈnʌf/	word-boundary	
+lacking	缺乏	lack	1	v.	缺乏；缺少	/læk/	word-boundary	
+abundant	丰富	abundant	1	adj.	丰富的；充盈	/əˈbʌndənt/	word-boundary	
+huge	巨大	huge	1	adj.	巨大的；庞大	/hjudʒ/	word-boundary	
+tiny-adj	微小	tiny	1	adj.	微小的；细微	/ˈtaɪni/	word-boundary	
+ancient	古老	ancient	1	adj.	古老的；远古	/ˈeɪnʃənt/	word-boundary	
+modern	现代	modern	1	adj.	现代的；当代	/ˈmɑdərn/	word-boundary	
+new	新鲜	fresh	1	adj.	新鲜的；新奇	/freʃ/	word-boundary	
+old	陈旧	old	1	adj.	陈旧的；破旧	/oʊld/	word-boundary	
+broken	破损	broken	1	adj.	破损的；残破	/ˈbroʊkən/	word-boundary	
+complete	完整	complete	1	adj.	完整的；齐全	/kəmˈplit/	word-boundary	
+empty	空荡	empty	2	adj.	空荡的；空旷	/ˈempti/	word-boundary	
+crowded	拥挤	crowded	1	adj.	拥挤的；人满	/ˈkraʊdəd/	word-boundary	
+clean-adj	干净	clean	1	adj.	干净的；整洁	/klin/	word-boundary	
+dirty	肮脏	dirty	1	adj.	肮脏的；污浊	/ˈdɜrti/	word-boundary	
+tidy	整洁	tidy	1	adj.	整洁的；利落	/ˈtaɪdi/	word-boundary	
+messy	凌乱	messy	1	adj.	凌乱的；杂乱	/ˈmesi/	word-boundary	
+silent-adj	寂静无声	dead silent	3	短语	寂静无声	/ded ˈsaɪlənt/	word-boundary	
+huge-crowd	人山人海	packed crowd	3	短语	人山人海	/pækt kraʊd/	word-boundary	
+all-at-once	刹那间	in an instant	3	短语	刹那间	/ɪn ən ˈɪnstənt/	word-boundary	
+step-out	走出	walked out	2	v.	走出；步出	/wɔkt aʊt/	word-boundary	
+rush-in	冲进	rushed in	2	v.	冲进；闯入	/rʌʃt ɪn/	word-boundary	

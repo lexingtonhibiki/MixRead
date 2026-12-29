@@ -1,0 +1,408 @@
+# Modern urban life, work, tech, food, clothing, home, money, and people (~280 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+company	公司	company	1	n.	公司；企业	/ˈkʌmpəni/	word-boundary	
+enterprise	企业	enterprise	2	n.	企业；商号	/ˈentərˌpraɪz/	word-boundary	
+boss	老板	boss	1	n.	老板；东家	/bɔs/	word-boundary	
+employee	员工	employee	1	n.	员工；职员	/ɪmˈplɔɪi/	word-boundary	
+colleague	同事	colleague	1	n.	同事；同僚	/ˈkɑliɡ/	word-boundary	
+leader	领导	leader	1	n.	领导；上司	/ˈlidər/	word-boundary	
+manager	经理	manager	1	n.	经理；主管	/ˈmænɪdʒər/	word-boundary	
+director	总监	director	2	n.	总监；主任	/dəˈrektər/	word-boundary	
+ceo	总裁	president	2	n.	总裁；董事长	/ˈprezədənt/	word-boundary	
+client	客户	client	1	n.	客户；主顾	/ˈklaɪənt/	word-boundary	
+partner	伙伴	partner	1	n.	伙伴；搭档	/ˈpɑrtnər/	word-boundary	
+project	项目	project	1	n.	项目；工程	/ˈprɑdʒekt/	word-boundary	
+task	任务	task	1	n.	任务；差事	/tæsk/	word-boundary	
+goal	目标	goal	1	n.	目标；志向	/ɡoʊl/	word-boundary	
+meeting	会议	meeting	1	n.	会议；例会	/ˈmitɪŋ/	word-boundary	ba=室
+overtime	加班	overtime	1	v.	加班；加点	/ˈoʊvərˌtaɪm/	word-boundary	
+salary	工资	salary	1	n.	工资；工钱	/ˈsæləri/	word-boundary	
+wage	薪水	paycheck	2	n.	薪水；薪资	/ˈpeɪˌtʃek/	word-boundary	
+bonus	奖金	bonus	1	n.	奖金；花红	/ˈboʊnəs/	word-boundary	
+budget	预算	budget	2	n.	预算	/ˈbʌdʒɪt/	word-boundary	
+contract	合同	contract	1	n.	合同；契据	/ˈkɑntrækt/	word-boundary	
+agreement	协议	agreement	1	n.	协议；协定	/əˈɡrimənt/	word-boundary	
+document	文件	document	1	n.	文件；文书	/ˈdɑkjəmənt/	word-boundary	ba=夹,柜
+materials	资料	materials	1	n.	资料；档案	/məˈtɪriəlz/	word-boundary	
+spreadsheet	表格	table	1	n.	表格；清单	/ˈteɪbəl/	word-boundary	
+email	邮件	email	1	n.	邮件；电邮	/ˈiˌmeɪl/	word-boundary	
+sms	短信	text message	1	n.	短信；简讯	/tekst ˈmesɪdʒ/	word-boundary	
+message	消息	message	1	n.	消息；信息	/ˈmesɪdʒ/	word-boundary	
+notice-n	通知	notice	1	n.	通知；告示	/ˈnoʊtɪs/	word-boundary	
+telephone	电话	phone	1	n.	电话；通话	/foʊn/	word-boundary	ba=亭,卡,费
+number	号码	number	1	n.	号码；编号	/ˈnʌmbər/	word-boundary	
+screen	屏幕	screen	1	n.	屏幕；显示屏	/skrin/	word-boundary	
+keyboard	键盘	keyboard	1	n.	键盘	/ˈkiˌbɔrd/	word-boundary	
+mouse	鼠标	mouse	1	n.	鼠标	/maʊs/	word-boundary	
+computer	电脑	computer	1	n.	电脑；计算机	/kəmˈpjutər/	word-boundary	
+tablet	平板	tablet	1	n.	平板电脑	/ˈtæblət/	word-boundary	ba=电脑
+earphone	耳机	earphones	1	n.	耳机	/ˈɪrˌfoʊnz/	word-boundary	
+charger	充电器	charger	1	n.	充电器	/ˈtʃɑrdʒər/	word-boundary	
+battery	电池	battery	1	n.	电池；电量	/ˈbætəri/	word-boundary	
+network	网络	network	1	n.	网络；联网	/ˈnetˌwɜrk/	word-boundary	
+signal-n	信号	signal	1	n.	信号；讯号	/ˈsɪɡnəl/	word-boundary	
+broadband	宽带	broadband	2	n.	宽带	/ˈbrɔdˌbænd/	word-boundary	
+password	密码	password	1	n.	密码；口令	/ˈpæswɜrd/	word-boundary	ba=锁,本
+account	账号	account	1	n.	账号；账户	/əˈkaʊnt/	word-boundary	
+software	软件	software	1	n.	软件；程序	/ˈsɔftwer/	word-boundary	
+app	应用	app	1	n.	应用；程序	/æp/	word-boundary	ba=商店
+webpage	网页	webpage	1	n.	网页；页面	/ˈwebˌpeɪdʒ/	word-boundary	
+video	视频	video	1	n.	视频；录像	/ˈvɪdioʊ/	word-boundary	
+photo	照片	photo	1	n.	照片；相片	/ˈfoʊtoʊ/	word-boundary	ba=馆,墙
+music	音乐	music	1	n.	音乐；乐曲	/ˈmjuzɪk/	word-boundary	ba=厅,节
+news	新闻	news	1	n.	新闻；报道	/nuz/	word-boundary	
+newspaper	报纸	newspaper	1	n.	报纸；报刊	/ˈnuzˌpeɪpər/	word-boundary	
+magazine	杂志	magazine	1	n.	杂志；刊物	/ˈmæɡəˌzin/	word-boundary	
+book-item	书籍	books	1	n.	书籍；书册	/bʊks/	word-boundary	
+novel	小说	novel	1	n.	小说；长篇	/ˈnɑvəl/	word-boundary	
+diary	日记	diary	1	n.	日记；手记	/ˈdaɪəri/	word-boundary	
+pen	钢笔	pen	1	n.	钢笔；水笔	/pen/	word-boundary	
+pencil	铅笔	pencil	1	n.	铅笔	/ˈpensəl/	word-boundary	ba=盒
+eraser	橡皮	eraser	1	n.	橡皮；擦子	/ɪˈreɪsər/	word-boundary	ba=筋
+scissors	剪刀	scissors	1	n.	剪刀	/ˈsɪzərz/	word-boundary	
+glue	胶水	glue	1	n.	胶水；粘胶	/ɡlu/	word-boundary	
+keyring	钥匙串	keychain	2	n.	钥匙串	/ˈkiˌtʃeɪn/	word-boundary	
+wallet	钱包	wallet	1	n.	钱包；皮夹	/ˈwɑlɪt/	word-boundary	
+bankcard	银行卡	bank card	1	n.	银行卡	/bæŋk kɑrd/	word-boundary	
+cash	现金	cash	1	n.	现金；现钞	/kæʃ/	word-boundary	
+coin	硬币	coin	1	n.	硬币；金属币	/kɔɪn/	word-boundary	
+bill-note	纸币	banknote	2	n.	纸币；钞票	/ˈbæŋkˌnoʊt/	word-boundary	
+bill	账单	bill	1	n.	账单；票据	/bɪl/	word-boundary	
+invoice	发票	invoice	2	n.	发票；收款单	/ˈɪnvɔɪs/	word-boundary	
+rent	租金	rent	1	n.	租金；房租	/rent/	word-boundary	
+deposit	押金	deposit	2	n.	押金；定金	/dɪˈpɑzət/	word-boundary	
+courier	快递	delivery	1	n.	快递；寄送	/dɪˈlɪvəri/	word-boundary	ba=员,站
+package	包裹	package	1	n.	包裹；邮包	/ˈpækɪdʒ/	word-boundary	
+takeout	外卖	takeout	1	n.	外卖；外送	/ˈteɪkaʊt/	word-boundary	ba=员
+menu	菜单	menu	1	n.	菜单；菜谱	/ˈmenju/	word-boundary	ba=栏
+breakfast	早餐	breakfast	1	n.	早餐；早饭	/ˈbrekfəst/	word-boundary	
+lunch	午餐	lunch	1	n.	午餐；午饭	/lʌntʃ/	word-boundary	
+dinner	晚餐	dinner	1	n.	晚餐；晚饭	/ˈdɪnər/	word-boundary	
+late-snack	夜宵	midnight snack	2	n.	夜宵；宵夜	/ˈmɪdnaɪt snæk/	word-boundary	
+rice	米饭	rice	1	n.	米饭；白饭	/raɪs/	word-boundary	
+noodle	面条	noodles	1	n.	面条；汤面	/ˈnudəlz/	word-boundary	
+dumpling	饺子	dumplings	1	n.	饺子；水饺	/ˈdʌmplɪŋz/	word-boundary	
+bun	包子	steamed bun	1	n.	包子	/stimd bʌn/	word-boundary	
+bread	面包	bread	1	n.	面包	/bred/	word-boundary	ba=车
+milk	牛奶	milk	1	n.	牛奶；鲜奶	/mɪlk/	word-boundary	
+coffee	咖啡	coffee	1	n.	咖啡	/ˈkɔfi/	word-boundary	ba=馆,店,厅
+green-tea	绿茶	green tea	1	n.	绿茶	/ɡrin ti/	word-boundary	
+black-tea	红茶	black tea	1	n.	红茶	/blæk ti/	word-boundary	
+beverage	饮料	drink	1	n.	饮料；饮品	/drɪŋk/	word-boundary	
+juice	果汁	juice	1	n.	果汁	/dʒus/	word-boundary	
+clear-water	清水	clean water	1	n.	清水；净水	/klin ˈwɔtər/	word-boundary	
+hot-water	热水	hot water	1	n.	热水；开水	/hɑt ˈwɔtər/	word-boundary	ba=瓶,器
+cold-water	冷水	cold water	1	n.	冷水；凉水	/koʊld ˈwɔtər/	word-boundary	
+ice-cube	冰块	ice cube	1	n.	冰块	/aɪs kjub/	word-boundary	
+liquor	白酒	liquor	2	n.	白酒；烈酒	/ˈlɪkər/	word-boundary	
+beer	啤酒	beer	1	n.	啤酒	/bɪr/	word-boundary	
+wine	葡萄酒	wine	1	n.	葡萄酒；红酒	/waɪn/	word-boundary	
+sugar	白糖	sugar	1	n.	白糖；砂糖	/ˈʃʊɡər/	word-boundary	
+soy-sauce	酱油	soy sauce	1	n.	酱油	/sɔɪ sɔs/	word-boundary	
+vegetable	蔬菜	vegetables	1	n.	蔬菜；青菜	/ˈvedʒtəbəlz/	word-boundary	
+fruit	水果	fruit	1	n.	水果；鲜果	/frut/	word-boundary	
+apple	苹果	apple	1	n.	苹果	/ˈæpəl/	word-boundary	ba=公司
+banana	香蕉	banana	1	n.	香蕉	/bəˈnænə/	word-boundary	
+orange	橙子	orange	1	n.	橙子	/ˈɔrəndʒ/	word-boundary	
+egg	鸡蛋	eggs	1	n.	鸡蛋	/eɡz/	word-boundary	
+pork	猪肉	pork	1	n.	猪肉	/pɔrk/	word-boundary	
+beef	牛肉	beef	1	n.	牛肉	/bif/	word-boundary	
+chicken	鸡肉	chicken	1	n.	鸡肉	/ˈtʃɪkən/	word-boundary	
+fish-meat	鱼肉	fish	1	n.	鱼肉	/fɪʃ/	word-boundary	
+cake	蛋糕	cake	1	n.	蛋糕；糕点	/keɪk/	word-boundary	
+chocolate	巧克力	chocolate	1	n.	巧克力	/ˈtʃɑklət/	word-boundary	
+snack	零食	snacks	1	n.	零食；点心	/snæks/	word-boundary	
+clothes	衣服	clothes	1	n.	衣服；衣物	/kloʊðz/	word-boundary	
+shirt	衬衫	shirt	1	n.	衬衫；衬衣	/ʃɜrt/	word-boundary	
+sweater	毛衣	sweater	1	n.	毛衣；针织衫	/ˈswetər/	word-boundary	
+hoodie	卫衣	hoodie	2	n.	卫衣；连帽衫	/ˈhʊdi/	word-boundary	
+suit	西装	suit	1	n.	西装；西服	/sut/	word-boundary	
+dress	裙子	dress	1	n.	裙子；连衣裙	/dres/	word-boundary	
+pants	裤子	pants	1	n.	裤子；长裤	/pænts/	word-boundary	
+jeans	牛仔裤	jeans	1	n.	牛仔裤	/dʒinz/	word-boundary	
+socks	袜子	socks	1	n.	袜子	/sɑks/	word-boundary	
+shoes	鞋子	shoes	1	n.	鞋子；鞋履	/ʃuz/	word-boundary	
+leather-shoe	皮鞋	leather shoes	1	n.	皮鞋	/ˈleðər ʃuz/	word-boundary	
+sneakers	运动鞋	sneakers	1	n.	运动鞋；球鞋	/ˈsnikərz/	word-boundary	
+hat	帽子	hat	1	n.	帽子；礼帽	/hæt/	word-boundary	
+glasses	眼镜	glasses	1	n.	眼镜	/ˈɡlæsɪz/	word-boundary	ba=盒,店,框
+sunglasses	太阳镜	sunglasses	1	n.	太阳镜；墨镜	/ˈsʌnˌɡlæsɪz/	word-boundary	
+watch	手表	watch	1	n.	手表；腕表	/wɑtʃ/	word-boundary	
+necklace	项链	necklace	1	n.	项链；项圈	/ˈnekləs/	word-boundary	
+ring	戒指	ring	1	n.	戒指；指环	/rɪŋ/	word-boundary	
+earring	耳环	earrings	2	n.	耳环；耳饰	/ˈɪrˌrɪŋz/	word-boundary	
+bracelet	手镯	bracelet	2	n.	手镯；腕镯	/ˈbreɪslət/	word-boundary	
+backpack	背包	backpack	1	n.	背包；行囊	/ˈbækˌpæk/	word-boundary	
+schoolbag	书包	schoolbag	1	n.	书包	/ˈskulˌbæɡ/	word-boundary	
+suitcase	行李箱	suitcase	1	n.	行李箱；皮箱	/ˈsutˌkeɪs/	word-boundary	
+handbag	手提包	handbag	1	n.	手提包；拎包	/ˈhændˌbæɡ/	word-boundary	
+raincoat	雨衣	raincoat	1	n.	雨衣	/ˈreɪnˌkoʊt/	word-boundary	
+bedsheet	床单	bedsheet	1	n.	床单；褥单	/ˈbedˌʃit/	word-boundary	
+quilt	被子	blanket	1	n.	被子；棉被	/ˈblæŋkɪt/	word-boundary	
+mattress	床垫	mattress	1	n.	床垫	/ˈmætrəs/	word-boundary	
+sofa	沙发	sofa	1	n.	沙发；长椅	/ˈsoʊfə/	word-boundary	
+coffee-table	茶几	coffee table	1	n.	茶几	/ˈkɔfi ˌteɪbəl/	word-boundary	
+desk	书桌	desk	1	n.	书桌；写字台	/desk/	word-boundary	
+dining-table	餐桌	dining table	1	n.	餐桌；饭桌	/ˈdaɪnɪŋ ˌteɪbəl/	word-boundary	
+hanger	衣架	hanger	1	n.	衣架	/ˈhæŋər/	word-boundary	
+fridge	冰箱	fridge	1	n.	冰箱；冰柜	/frɪdʒ/	word-boundary	
+air-cond	空调	air conditioner	1	n.	空调	/er kənˈdɪʃənər/	word-boundary	
+washer	洗衣机	washing machine	1	n.	洗衣机	/ˈwɑʃɪŋ məˈʃin/	word-boundary	
+television	电视	TV	1	n.	电视；电视机	/ˌtiˈvi/	word-boundary	ba=台,剧,机
+microwave	微波炉	microwave	1	n.	微波炉	/ˈmaɪkrəˌweɪv/	word-boundary	
+rice-cooker	电饭锅	rice cooker	1	n.	电饭锅	/raɪs ˈkʊkər/	word-boundary	
+stove	炉灶	stove	2	n.	炉灶；灶台	/stoʊv/	word-boundary	
+faucet	水龙头	faucet	1	n.	水龙头	/ˈfɔsət/	word-boundary	
+shower	花洒	showerhead	2	n.	花洒；喷头	/ˈʃaʊərˌhed/	word-boundary	
+toothbrush	牙刷	toothbrush	1	n.	牙刷	/ˈtuθˌbrʌʃ/	word-boundary	
+toothpaste	牙膏	toothpaste	1	n.	牙膏	/ˈtuθˌpeɪst/	word-boundary	
+soap	香皂	soap	1	n.	香皂；肥皂	/soʊp/	word-boundary	
+shampoo	洗发水	shampoo	1	n.	洗发水	/ʃæmˈpu/	word-boundary	
+tissue	纸巾	tissue	1	n.	纸巾；面巾纸	/ˈtɪʃu/	word-boundary	
+trash-can	垃圾桶	trash can	1	n.	垃圾桶；废纸篓	/træʃ kæn/	word-boundary	
+broom	扫把	broom	1	n.	扫把；扫帚	/brum/	word-boundary	
+key	钥匙	key	1	n.	钥匙；锁匙	/ki/	word-boundary	ba=孔,串,扣
+father	父亲	father	1	n.	父亲；家父	/ˈfɑðər/	word-boundary	
+mother	母亲	mother	1	n.	母亲；家母	/ˈmʌðər/	word-boundary	
+dad	爸爸	dad	1	n.	爸爸；爹	/dæd/	word-boundary	
+mom	妈妈	mom	1	n.	妈妈；娘	/mɑm/	word-boundary	
+grandpa	爷爷	grandpa	1	n.	爷爷；祖父	/ˈɡrænˌpɑ/	word-boundary	
+grandma	奶奶	grandma	1	n.	奶奶；祖母	/ˈɡrænˌmɑ/	word-boundary	
+m-grandpa	外公	grandfather	1	n.	外公；外祖父	/ˈɡrændˌfɑðər/	word-boundary	
+m-grandma	外婆	grandmother	1	n.	外婆；外祖母	/ˈɡrændˌmʌðər/	word-boundary	
+older-bro	哥哥	older brother	1	n.	哥哥；兄长	/ˈoʊldər ˈbrʌðər/	word-boundary	
+older-sis	姐姐	older sister	1	n.	姐姐；阿姐	/ˈoʊldər ˈsɪstər/	word-boundary	
+younger-bro	弟弟	younger brother	1	n.	弟弟；舍弟	/ˈjʌŋɡər ˈbrʌðər/	word-boundary	
+younger-sis	妹妹	younger sister	1	n.	妹妹；舍妹	/ˈjʌŋɡər ˈsɪstər/	word-boundary	
+uncle	叔叔	uncle	1	n.	叔叔；伯叔	/ˈʌŋkəl/	word-boundary	
+aunt	阿姨	aunt	1	n.	阿姨；姑姨	/ænt/	word-boundary	
+husband	丈夫	husband	1	n.	丈夫；夫君	/ˈhʌzbənd/	word-boundary	
+wife	妻子	wife	1	n.	妻子；夫人	/waɪf/	word-boundary	
+son	儿子	son	1	n.	儿子；爱子	/sʌn/	word-boundary	
+daughter	女儿	daughter	1	n.	女儿；千金	/ˈdɔtər/	word-boundary	
+friend	朋友	friend	1	n.	朋友；好友	/frend/	word-boundary	ba=圈
+classmate	同学	classmate	1	n.	同学；同窗	/ˈklæsˌmeɪt/	word-boundary	
+roommate	室友	roommate	1	n.	室友；舍友	/ˈrumˌmeɪt/	word-boundary	
+neighbor	邻居	neighbor	1	n.	邻居；街坊	/ˈneɪbər/	word-boundary	
+stranger	陌生人	stranger	1	n.	陌生人；外人	/ˈstreɪndʒər/	word-boundary	
+guest	客人	guest	1	n.	客人；来宾	/ɡest/	word-boundary	
+host	主人	host	1	n.	主人；东主	/hoʊst/	word-boundary	
+doctor	医生	doctor	1	n.	医生；大夫	/ˈdɑktər/	word-boundary	
+nurse	护士	nurse	1	n.	护士；护工	/nɜrs/	word-boundary	
+teacher	老师	teacher	1	n.	老师；教师	/ˈtitʃər/	word-boundary	
+student	学生	student	1	n.	学生；学子	/ˈstudənt/	word-boundary	ba=会,证,党
+police	警察	police	1	n.	警察；警员	/pəˈlis/	word-boundary	ba=局,署
+lawyer	律师	lawyer	1	n.	律师；大状	/ˈlɔjər/	word-boundary	
+judge-person	法官	judge	2	n.	法官；审判官	/dʒʌdʒ/	word-boundary	
+reporter	记者	reporter	1	n.	记者；采编	/rɪˈpɔrtər/	word-boundary	
+actor	演员	actor	1	n.	演员；艺人	/ˈæktər/	word-boundary	
+singer	歌手	singer	1	n.	歌手；歌者	/ˈsɪŋər/	word-boundary	
+painter	画家	painter	1	n.	画家；画师	/ˈpeɪntər/	word-boundary	
+writer	作家	writer	1	n.	作家；作者	/ˈraɪtər/	word-boundary	
+driver	司机	driver	1	n.	司机；驾驶员	/ˈdraɪvər/	word-boundary	
+chef	厨师	chef	1	n.	厨师；大厨	/ʃef/	word-boundary	
+guard-person	保安	security guard	1	n.	保安；门卫	/sɪˈkjʊrəti ɡɑrd/	word-boundary	
+waiter	服务员	waiter	1	n.	服务员；侍者	/ˈweɪtər/	word-boundary	
+engineer	工程师	engineer	1	n.	工程师	/ˌendʒəˈnɪr/	word-boundary	
+scientist	科学家	scientist	1	n.	科学家	/ˈsaɪəntɪst/	word-boundary	
+researcher	研究员	researcher	2	n.	研究员；学者	/ˈrisɜrtʃər/	word-boundary	
+soldier	士兵	soldier	1	n.	士兵；战士	/ˈsoʊldʒər/	word-boundary	
+captain	队长	captain	1	n.	队长；头领	/ˈkæptən/	word-boundary	
+member	队员	member	1	n.	队员；成员	/ˈmembər/	word-boundary	
+resident	居民	resident	1	n.	居民；住户	/ˈrezɪdənt/	word-boundary	
+citizen	市民	citizen	1	n.	市民；百姓	/ˈsɪtəzən/	word-boundary	
+audience	观众	audience	1	n.	观众；看客	/ˈɔdiəns/	word-boundary	
+reader	读者	reader	1	n.	读者	/ˈridər/	word-boundary	
+passenger	乘客	passenger	1	n.	乘客；旅客	/ˈpæsəndʒər/	word-boundary	
+customer	顾客	customer	1	n.	顾客；客人	/ˈkʌstəmər/	word-boundary	
+child	孩子	child	1	n.	孩子；孩童	/tʃaɪld/	word-boundary	
+boy	男孩	boy	1	n.	男孩；少年郎	/bɔɪ/	word-boundary	
+girl	女孩	girl	1	n.	女孩；姑娘	/ɡɜrl/	word-boundary	
+teen	少年	teenager	1	n.	少年；年轻子弟	/ˈtinˌeɪdʒər/	word-boundary	
+woman	女人	woman	1	n.	女人；女子	/ˈwʊmən/	word-boundary	
+man	男人	man	1	n.	男人；男子	/mæn/	word-boundary	
+elder	老人	elderly person	1	n.	老人；长者	/ˈeldərli ˈpɜrsən/	word-boundary	
+family	家人	family	1	n.	家人；亲人	/ˈfæməli/	word-boundary	
+relative	亲戚	relative	1	n.	亲戚；亲属	/ˈrelətɪv/	word-boundary	
+couple	情侣	couple	1	n.	情侣；恋人	/ˈkʌpəl/	word-boundary	
+lover	爱人	loved one	2	n.	爱人；心上人	/lʌvd wʌn/	word-boundary	
+wedding	婚礼	wedding	1	n.	婚礼；喜宴	/ˈwedɪŋ/	word-boundary	
+birthday	生日	birthday	1	n.	生日；生辰	/ˈbɜrθˌdeɪ/	word-boundary	
+holiday	节日	holiday	1	n.	节日；佳节	/ˈhɑləˌdeɪ/	word-boundary	
+gift	礼物	gift	1	n.	礼物；礼盒	/ɡɪft/	word-boundary	
+memory-keep	纪念品	souvenir	2	n.	纪念品	/ˌsuvəˈnɪr/	word-boundary	
+suitcase-box	箱子	box	1	n.	箱子；木箱	/bɑks/	word-boundary	
+plastic-bag	塑料袋	plastic bag	1	n.	塑料袋	/ˈplæstɪk bæɡ/	word-boundary	
+paper-box	盒子	box	1	n.	盒子；匣子	/bɑks/	word-boundary	
+drawer-lock	抽屉锁	drawer lock	2	n.	抽屉锁	/drɔr lɑk/	word-boundary	
+bulb	灯泡	light bulb	1	n.	灯泡；电灯	/laɪt bʌlb/	word-boundary	
+lamp	台灯	desk lamp	1	n.	台灯；案灯	/desk læmp/	word-boundary	
+mirror-plain	镜子	mirror	1	n.	镜子；铜镜	/ˈmɪrər/	word-boundary	
+comb	梳子	comb	1	n.	梳子；木梳	/koʊm/	word-boundary	
+towel	毛巾	towel	1	n.	毛巾；手巾	/ˈtaʊəl/	word-boundary	
+teapot	茶壶	teapot	1	n.	茶壶；酒壶	/ˈtiˌpɑt/	word-boundary	
+teacup	茶杯	teacup	1	n.	茶杯；茶盏	/ˈtiˌkʌp/	word-boundary	
+bowl	瓷碗	ceramic bowl	2	n.	瓷碗；饭碗	/səˈræmɪk boʊl/	word-boundary	
+chopsticks	筷子	chopsticks	1	n.	筷子	/ˈtʃɑpˌstɪks/	word-boundary	
+spoon	勺子	spoon	1	n.	勺子；调羹	/spun/	word-boundary	
+knife-kitchen	菜刀	kitchen knife	1	n.	菜刀；厨刀	/ˈkɪtʃən naɪf/	word-boundary	
+plate	盘子	plate	1	n.	盘子；餐盘	/pleɪt/	word-boundary	
+pan	锅盖	pot lid	2	n.	锅盖	/pɑt lɪd/	word-boundary	
+bucket	水桶	bucket	1	n.	水桶；提桶	/ˈbʌkɪt/	word-boundary	
+clock	时钟	clock	1	n.	时钟；挂钟	/klɑk/	word-boundary	
+alarm	闹钟	alarm clock	1	n.	闹钟	/əˈlɑrm klɑk/	word-boundary	
+battery-cell	充电宝	power bank	1	n.	充电宝	/ˈpaʊər bæŋk/	word-boundary	
+camera	相机	camera	1	n.	相机；照相机	/ˈkæmərə/	word-boundary	
+umbrella	雨伞	umbrella	1	n.	雨伞；油纸伞	/ʌmˈbrelə/	word-boundary	
+chair	椅子	chair	1	n.	椅子；座椅	/tʃer/	word-boundary	
+stool	凳子	stool	1	n.	凳子；板凳	/stul/	word-boundary	
+table	桌子	table	1	n.	桌子；案几	/ˈteɪbəl/	word-boundary	
+bed	木床	bed	1	n.	木床；榻床	/bed/	word-boundary	
+pillow	枕头	pillow	1	n.	枕头；软枕	/ˈpɪloʊ/	word-boundary	
+sheet-cloth	毯子	blanket	1	n.	毯子；毛毯	/ˈblæŋkɪt/	word-boundary	
+ticket	车票	ticket	1	n.	车票；船票	/ˈtɪkɪt/	word-boundary	
+passport	护照	passport	1	n.	护照	/ˈpæspɔrt/	word-boundary	
+id-card	身份证	ID card	1	n.	身份证	/ˌaɪˈdi kɑrd/	word-boundary	
+map	地图	map	1	n.	地图；舆图	/mæp/	word-boundary	
+letter	信件	letter	1	n.	信件；书信	/ˈletər/	word-boundary	
+postcard	明信片	postcard	1	n.	明信片	/ˈpoʊstˌkɑrd/	word-boundary	
+stamp	邮票	stamp	1	n.	邮票	/stæmp/	word-boundary	
+money	钱财	money	1	n.	钱财；钱款	/ˈmʌni/	word-boundary	
+price	价格	price	1	n.	价格；价钱	/praɪs/	word-boundary	
+expense	费用	expense	1	n.	费用；开支	/ɪkˈspens/	word-boundary	
+profit	利润	profit	2	n.	利润；盈利	/ˈprɑfɪt/	word-boundary	
+debt	债务	debt	2	n.	债务；欠款	/det/	word-boundary	
+income	收入	income	1	n.	收入；进账	/ˈɪnˌkʌm/	word-boundary	
+tax	税费	tax	2	n.	税费；赋税	/tæks/	word-boundary	
+bank-loan	贷款	loan	2	n.	贷款；借款	/loʊn/	word-boundary	
+insurance	保险	insurance	1	n.	保险	/ɪnˈʃʊrəns/	word-boundary	ba=丝
+business	生意	business	1	n.	生意；买卖	/ˈbɪznəs/	word-boundary	
+industry	行业	industry	1	n.	行业；行当	/ˈɪndəstri/	word-boundary	
+shop-owner	店主	shopkeeper	2	n.	店主；掌铺	/ˈʃɑpˌkipər/	word-boundary	
+medicine	药物	medicine	1	n.	药物；药剂	/ˈmedəsən/	word-boundary	
+pill	药片	pill	1	n.	药片；片剂	/pɪl/	word-boundary	
+bandage	绷带	bandage	1	n.	绷带；纱布	/ˈbændɪdʒ/	word-boundary	
+first-aid	急救箱	first aid kit	2	n.	急救箱	/fɜrst eɪd kɪt/	word-boundary	
+mask	口罩	mask	1	n.	口罩；面罩	/mæsk/	word-boundary	
+perfume	香水	perfume	1	n.	香水；香露	/ˈpɜrfjum/	word-boundary	
+lipstick	口红	lipstick	1	n.	口红；唇膏	/ˈlɪpˌstɪk/	word-boundary	
+cigarette	香烟	cigarette	1	n.	香烟；卷烟	/ˌsɪɡəˈret/	word-boundary	
+lighter	打火机	lighter	1	n.	打火机；火折	/ˈlaɪtər/	word-boundary	
+match	火柴	match	1	n.	火柴	/mætʃ/	word-boundary	
+candle	蜡烛	candle	1	n.	蜡烛；烛火	/ˈkændəl/	word-boundary	
+lantern-oil	油灯	oil lamp	2	n.	油灯；菜油灯	/ɔɪl læmp/	word-boundary	
+torch	火把	torch	2	n.	火把；火炬	/tɔrtʃ/	word-boundary	
+bell	铃铛	bell	1	n.	铃铛；铜铃	/bel/	word-boundary	
+whistle	哨子	whistle	2	n.	哨子；口哨	/ˈwɪsəl/	word-boundary	
+flag	旗帜	flag	1	n.	旗帜；旌旗	/flæɡ/	word-boundary	
+photo-frame	相框	photo frame	1	n.	相框；画框	/ˈfoʊtoʊ freɪm/	word-boundary	
+painting	油画	painting	1	n.	油画；画作	/ˈpeɪntɪŋ/	word-boundary	
+sculpture	雕塑	sculpture	2	n.	雕塑；雕像	/ˈskʌlptʃər/	word-boundary	
+toy	玩具	toy	1	n.	玩具；玩意儿	/tɔɪ/	word-boundary	
+gift-box	礼盒	gift box	1	n.	礼盒	/ɡɪft bɑks/	word-boundary	
+flower-vase	花瓶	vase	1	n.	花瓶	/veɪs/	word-boundary	
+pot	花盆	flowerpot	1	n.	花盆	/ˈflaʊərˌpɑt/	word-boundary	
+notebook-note	纸条	note	1	n.	纸条；字条	/noʊt/	word-boundary	
+badge	徽章	badge	2	n.	徽章；胸章	/bædʒ/	word-boundary	
+ribbon	丝带	ribbon	2	n.	丝带；缎带	/ˈrɪbən/	word-boundary	
+button	纽扣	button	1	n.	纽扣；衣扣	/ˈbʌtən/	word-boundary	
+zipper	拉链	zipper	1	n.	拉链	/ˈzɪpər/	word-boundary	
+belt	皮带	belt	1	n.	皮带；腰带	/belt/	word-boundary	
+shoe-sole	鞋底	sole	2	n.	鞋底	/soʊl/	word-boundary	
+heel	鞋跟	heel	2	n.	鞋跟	/hil/	word-boundary	
+gloves-work	手套儿	mittens	3	n.	厚手套	/ˈmɪtənz/	word-boundary	
+phone-case	手机壳	phone case	1	n.	手机壳	/foʊn keɪs/	word-boundary	
+socket	插座	outlet	1	n.	插座；插口	/ˈaʊtˌlet/	word-boundary	
+switch	开关	switch	1	n.	开关；电闸	/swɪtʃ/	word-boundary	
+wire	电线	wire	1	n.	电线；线缆	/waɪər/	word-boundary	
+pipe	水管	pipe	1	n.	水管；管道	/paɪp/	word-boundary	
+nail	钉子	nail	1	n.	钉子；铁钉	/neɪl/	word-boundary	
+screw	螺丝	screw	1	n.	螺丝；螺钉	/skru/	word-boundary	
+hammer	锤子	hammer	1	n.	锤子；铁锤	/ˈhæmər/	word-boundary	
+wrench	扳手	wrench	2	n.	扳手	/rentʃ/	word-boundary	
+ladder	梯子	ladder	1	n.	梯子；木梯	/ˈlædər/	word-boundary	
+chain	铁链	chain	1	n.	铁链；锁链	/tʃeɪn/	word-boundary	
+padlock	锁头	padlock	2	n.	锁头；挂锁	/ˈpædˌlɑk/	word-boundary	
+basket	篮子	basket	1	n.	篮子；竹篮	/ˈbæskɪt/	word-boundary	
+bucket-basin	脸盆	washbasin	2	n.	脸盆；铜盆	/ˈwɑʃˌbeɪsən/	word-boundary	
+cloth	抹布	rag	1	n.	抹布；布巾	/ræɡ/	word-boundary	
+string	绳索	cord	2	n.	绳索；缆绳	/kɔrd/	word-boundary	
+tape-roll	胶带	tape	1	n.	胶带；封箱带	/teɪp/	word-boundary	
+needle	绣花针	needle	2	n.	绣花针；针	/ˈnidəl/	word-boundary	
+thread-sewing	细线	thread	2	n.	细线；棉线	/θred/	word-boundary	
+sack	麻袋	burlap sack	2	n.	麻袋；布袋	/ˈbɜrlæp sæk/	word-boundary	
+wheel	车轮	wheel	1	n.	车轮；轮子	/wil/	word-boundary	
+steering	方向盘	steering wheel	1	n.	方向盘	/ˈstɪrɪŋ wil/	word-boundary	
+seatbelt	安全带	seatbelt	1	n.	安全带	/ˈsitˌbelt/	word-boundary	
+license	驾照	driver's license	1	n.	驾照；驾驶证	/ˈdraɪvərz ˈlaɪsəns/	word-boundary	
+mirror-side	后视镜	rearview mirror	2	n.	后视镜	/ˈrɪrvju ˈmɪrər/	word-boundary	
+trunk	后备箱	trunk	2	n.	后备箱；车尾箱	/trʌŋk/	word-boundary	
+headlight	车灯	headlight	1	n.	车灯；前灯	/ˈhedˌlaɪt/	word-boundary	
+horn	喇叭	horn	1	n.	喇叭；车笛	/hɔrn/	word-boundary	
+gasoline	汽油	gasoline	1	n.	汽油；燃油	/ˌɡæsəˈlin/	word-boundary	
+traffic-light	红绿灯	traffic light	1	n.	红绿灯；信号灯	/ˈtræfɪk laɪt/	word-boundary	
+traffic	交通	traffic	1	n.	交通；车流	/ˈtræfɪk/	word-boundary	ba=灯,局
+jam	堵车	traffic jam	1	n.	堵车；塞车	/ˈtræfɪk dʒæm/	word-boundary	
+subway-card	交通卡	transit card	2	n.	交通卡	/ˈtrænsɪt kɑrd/	word-boundary	
+backpacker	背包客	backpacker	3	n.	背包客	/ˈbækˌpækər/	word-boundary	
+tent	帐篷	tent	1	n.	帐篷；营帐	/tent/	word-boundary	
+sleeping-bag	睡袋	sleeping bag	2	n.	睡袋	/ˈslipɪŋ bæɡ/	word-boundary	
+compass	指南针	compass	2	n.	指南针；罗盘	/ˈkʌmpəs/	word-boundary	
+binoculars	望远镜	binoculars	2	n.	望远镜	/bəˈnɑkjələrz/	word-boundary	
+thermos	保温杯	thermos	1	n.	保温杯；热水壶	/ˈθɜrməs/	word-boundary	
+lunchbox	饭盒	lunchbox	1	n.	饭盒；食盒	/ˈlʌntʃˌbɑks/	word-boundary	
+napkin	餐巾	napkin	2	n.	餐巾；餐巾纸	/ˈnæpkɪn/	word-boundary	
+tray	托盘	tray	1	n.	托盘；茶盘	/treɪ/	word-boundary	
+bottle-cap	瓶盖	bottle cap	1	n.	瓶盖	/ˈbɑtəl kæp/	word-boundary	
+straw	吸管	straw	1	n.	吸管	/strɔ/	word-boundary	
+bottle	玻璃瓶	glass bottle	1	n.	玻璃瓶；酒瓶	/ɡlæs ˈbɑtəl/	word-boundary	
+can-tin	易拉罐	soda can	2	n.	易拉罐	/ˈsoʊdə kæn/	word-boundary	
+jar	陶罐	clay jar	2	n.	陶罐；瓦罐	/kleɪ dʒɑr/	word-boundary	
+barrel	木桶	wooden barrel	2	n.	木桶；酒桶	/ˈwʊdən ˈbærəl/	word-boundary	
+crate	木箱	wooden crate	2	n.	木箱；货箱	/ˈwʊdən kreɪt/	word-boundary	
+cushion	坐垫	cushion	1	n.	坐垫；软垫	/ˈkʊʃən/	word-boundary	
+rug	小地毯	rug	2	n.	小地毯；脚垫	/rʌɡ/	word-boundary	
+ashtray	烟灰缸	ashtray	2	n.	烟灰缸	/ˈæʃˌtreɪ/	word-boundary	
+calendar-wall	挂历	wall calendar	2	n.	挂历	/wɔl ˈkæləndər/	word-boundary	
+seal-stamp	印章	stamp	2	n.	印章；图章	/stæmp/	word-boundary	
+ink	墨水	ink	1	n.	墨水；墨汁	/ɪŋk/	word-boundary	
+brush-pen	毛笔	ink brush	2	n.	毛笔；狼毫	/ɪŋk brʌʃ/	word-boundary	
+folder	文件夹	folder	1	n.	文件夹；文档夹	/ˈfoʊldər/	word-boundary	
+clip	回形针	paper clip	2	n.	回形针	/ˈpeɪpər klɪp/	word-boundary	
+stapler	订书机	stapler	2	n.	订书机	/ˈsteɪplər/	word-boundary	
+sticker	便利贴	sticky note	2	n.	便利贴；便签	/ˈstɪki noʊt/	word-boundary	
+calculator	计算器	calculator	1	n.	计算器	/ˈkælkjəˌleɪtər/	word-boundary	
+printer	打印机	printer	1	n.	打印机	/ˈprɪntər/	word-boundary	
+projector	投影仪	projector	2	n.	投影仪	/prəˈdʒektər/	word-boundary	
+whiteboard	白板	whiteboard	1	n.	白板	/ˈwaɪtˌbɔrd/	word-boundary	
+badge-id	工牌	ID badge	1	n.	工牌；工作证	/ˌaɪˈdi bædʒ/	word-boundary	
+uniform	制服	uniform	1	n.	制服；工服	/ˈjunəˌfɔrm/	word-boundary	
+apron	围裙	apron	1	n.	围裙	/ˈeɪprən/	word-boundary	
+helmet	安全帽	helmet	1	n.	安全帽；头盔	/ˈhelmət/	word-boundary	
+vest	背心	vest	1	n.	背心；马甲	/vest/	word-boundary	
+robe	浴袍	bathrobe	2	n.	浴袍；睡袍	/ˈbæθˌroʊb/	word-boundary	
+pajamas	睡衣	pajamas	1	n.	睡衣	/pəˈdʒɑməz/	word-boundary	
+slippers	拖鞋	slippers	1	n.	拖鞋	/ˈslɪpərz/	word-boundary	
+sandals	凉鞋	sandals	1	n.	凉鞋	/ˈsændəlz/	word-boundary	
+tie-neck	领带	necktie	1	n.	领带	/ˈnekˌtaɪ/	word-boundary	
+bow-tie	领结	bow tie	2	n.	领结	/boʊ taɪ/	word-boundary	
+pocket-watch	怀表	pocket watch	2	n.	怀表	/ˈpɑkɪt wɑtʃ/	word-boundary	
+fan	折扇	folding fan	2	n.	折扇；扇子	/ˈfoʊldɪŋ fæn/	word-boundary	
+cane	拐杖	walking cane	2	n.	拐杖；手杖	/ˈwɔkɪŋ keɪn/	word-boundary	
+crutch	双拐	crutches	3	n.	双拐	/ˈkrʌtʃɪz/	word-boundary	
+wheelchair	轮椅	wheelchair	1	n.	轮椅	/ˈwilˌtʃer/	word-boundary	
+guitar	吉他	guitar	1	n.	吉他	/ɡɪˈtɑr/	word-boundary	
+piano	钢琴	piano	1	n.	钢琴	/piˈænoʊ/	word-boundary	
+violin	小提琴	violin	2	n.	小提琴	/ˌvaɪəˈlɪn/	word-boundary	
+flute	长笛	flute	2	n.	长笛；笛子	/flut/	word-boundary	
+drum	鼓面	drumhead	2	n.	鼓面；大鼓	/ˈdrʌmˌhed/	word-boundary	
+chess	棋盘	chessboard	2	n.	棋盘	/ˈtʃesˌbɔrd/	word-boundary	
+dice	骰子	dice	2	n.	骰子；色子	/daɪs/	word-boundary	
+poker	扑克	playing cards	2	n.	扑克；纸牌	/ˈpleɪɪŋ kɑrdz/	word-boundary	
+mahjong	麻将	mahjong	2	n.	麻将	/ˈmɑˌdʒɔŋ/	word-boundary	
+candleholder	蜡台	candleholder	2	n.	蜡台；灯台	/ˈkændəlˌhoʊldər/	word-boundary	
+incense	香炉	incense burner	2	n.	香炉；熏炉	/ˈɪnsens ˈbɜrnər/	word-boundary	
+statue	神像	statue	2	n.	神像；佛像	/ˈstætʃu/	word-boundary	
+tablet-wood	牌位	memorial tablet	3	n.	牌位；灵位	/məˈmɔriəl ˈtæblət/	word-boundary	
+grave	坟墓	grave	2	n.	坟墓；冢墓	/ɡreɪv/	word-boundary	
+coffin	棺材	coffin	2	n.	棺材；灵柩	/ˈkɔfən/	word-boundary	

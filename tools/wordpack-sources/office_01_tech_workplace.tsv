@@ -1,0 +1,119 @@
+# Office, product, and software engineering documentation terms (~105 entries, pack: office-tech)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+latency	延迟	latency	2	n.	延迟；响应耗时	/ˈleɪtənsi/	word-boundary	
+throughput	吞吐量	throughput	2	n.	吞吐量；处理能力	/ˈθruˌpʊt/	word-boundary	
+deprecated	已废弃	deprecated	2	adj.	已废弃；不推荐使用	/ˈdeprəˌkeɪtɪd/	word-boundary	
+idempotent	幂等	idempotent	3	adj.	幂等的；重复执行结果一致	/ˌaɪdəmˈpoʊtənt/	word-boundary	
+paradigm	范式	paradigm	3	n.	范式；典型模式	/ˈperəˌdaɪm/	word-boundary	
+trade-off	权衡	trade-off	2	n.	权衡；取舍	/ˈtreɪdˌɔf/	word-boundary	
+mitigate	缓解	mitigate	2	v.	缓解；减轻风险	/ˈmɪtəˌɡeɪt/	word-boundary	
+heuristic	启发式	heuristic	3	adj.	启发式的；经验法则	/hjʊˈrɪstɪk/	word-boundary	
+consensus	共识	consensus	2	n.	共识；一致意见	/kənˈsensəs/	word-boundary	
+payload	载荷	payload	2	n.	载荷；有效数据体	/ˈpeɪˌloʊd/	word-boundary	
+rollback	回滚	rollback	2	v.	回滚；撤销至旧版本	/ˈroʊlˌbæk/	word-boundary	
+observability	可观测性	observability	3	n.	可观测性	/əbˌzɜrvəˈbɪləti/	word-boundary	
+telemetry	遥测	telemetry	3	n.	遥测；运行指标采集	/təˈlemətri/	word-boundary	
+regression	回归测试	regression	2	n.	回归；旧功能退化	/rɪˈɡreʃən/	word-boundary	
+schema	模式定义	schema	2	n.	数据结构定义；模式	/ˈskimə/	word-boundary	
+endpoint	端点	endpoint	2	n.	端点；接口地址	/ˈendˌpɔɪnt/	word-boundary	
+concurrency	并发	concurrency	2	n.	并发；同时执行	/kənˈkɜrənsi/	word-boundary	
+asynchronous	异步	asynchronous	2	adj.	异步的；非阻塞	/eɪˈsɪŋkrənəs/	word-boundary	
+benchmark	基准测试	benchmark	2	n.	基准测试；性能标杆	/ˈbentʃˌmɑrk/	word-boundary	
+scalability	可扩展性	scalability	2	n.	可扩展性；伸缩能力	/ˌskeɪləˈbɪləti/	word-boundary	
+resilience	弹性	resilience	2	n.	弹性；恢复韧性	/rɪˈzɪljəns/	word-boundary	
+deterministic	确定性	deterministic	3	adj.	确定性的；结果可复现	/dɪˌtɜrməˈnɪstɪk/	word-boundary	
+abstraction	抽象	abstraction	2	n.	抽象；抽象层概念	/æbˈstrækʃən/	word-boundary	
+refactor	重构	refactor	2	v.	重构；优化代码结构	/riˈfæktər/	word-boundary	
+orchestration	编排	orchestration	3	n.	编排；协同调度	/ˌɔrkəˈstreɪʃən/	word-boundary	
+granularity	粒度	granularity	3	n.	粒度；精细程度	/ˌɡrænjəˈlærəti/	word-boundary	
+pragmatic	务实	pragmatic	2	adj.	务实的；注重实效	/præɡˈmætɪk/	word-boundary	
+stakeholder	利益相关方	stakeholder	2	n.	利益相关方；干系人	/ˈsteɪkˌhoʊldər/	word-boundary	
+milestone	里程碑	milestone	1	n.	里程碑；关键节点	/ˈmaɪlˌstoʊn/	word-boundary	
+deliverable	交付物	deliverable	2	n.	交付物；阶段产出	/dɪˈlɪvərəbəl/	word-boundary	
+roadmap	路线图	roadmap	1	n.	路线图；规划表	/ˈroʊdˌmæp/	word-boundary	
+alignment	对齐	alignment	1	n.	对齐；达成一致	/əˈlaɪnmənt/	word-boundary	
+priority	优先级	priority	1	n.	优先级；轻重缓急	/praɪˈɔrəti/	word-boundary	
+escalate	升级处理	escalate	2	v.	升级处理；上报	/ˈeskəˌleɪt/	word-boundary	
+delegate	委派	delegate	2	v.	委派；分派任务	/ˈdeləˌɡeɪt/	word-boundary	
+feasibility	可行性	feasibility	2	n.	可行性	/ˌfizəˈbɪləti/	word-boundary	
+compliance	合规	compliance	2	n.	合规；符合规范	/kəmˈplaɪəns/	word-boundary	
+governance	治理	governance	2	n.	治理；管控体系	/ˈɡʌvərnəns/	word-boundary	
+audit	审计	audit	2	n.	审计；核查	/ˈɔdɪt/	word-boundary	
+reconcile	对账	reconcile	2	v.	对账；核对一致	/ˈrekənˌsaɪl/	word-boundary	
+backlog	待办清单	backlog	2	n.	待办清单；积压任务	/ˈbækˌlɔɡ/	word-boundary	
+retrospective	复盘	retrospective	2	n.	复盘；回顾总结	/ˌretrəˈspektɪv/	word-boundary	
+onboarding	入职	onboarding	2	n.	入职；新成员上手	/ˈɑnˌbɔrdɪŋ/	word-boundary	
+handoff	交接	handoff	2	n.	交接；任务移交	/ˈhændˌɔf/	word-boundary	
+runbook	运维手册	runbook	3	n.	运维手册；排障指南	/ˈrʌnˌbʊk/	word-boundary	
+postmortem	故障复盘	postmortem	3	n.	事后故障复盘	/ˌpoʊstˈmɔrtəm/	word-boundary	
+incident	事件	incident	2	n.	事件；线上事故	/ˈɪnsədənt/	word-boundary	
+outage	宕机	outage	2	n.	宕机；服务中断	/ˈaʊtɪdʒ/	word-boundary	
+failover	故障转移	failover	3	n.	故障转移；主备切换	/ˈfeɪlˌoʊvər/	word-boundary	
+throttle	限流	throttle	2	v.	限流；节流控制	/ˈθrɑtəl/	word-boundary	
+debounce	防抖	debounce	3	v.	防抖；合并高频触发	/diˈbaʊns/	word-boundary	
+memoize	记忆化	memoize	3	v.	记忆化；缓存计算结果	/ˈmemoʊˌaɪz/	word-boundary	
+serialize	序列化	serialize	2	v.	序列化	/ˈsɪriəˌlaɪz/	word-boundary	
+deserialize	反序列化	deserialize	2	v.	反序列化	/ˌdiˈsɪriəˌlaɪz/	word-boundary	
+stateless	无状态	stateless	2	adj.	无状态的	/ˈsteɪtləs/	word-boundary	
+ephemeral	临时性	ephemeral	3	adj.	临时性的；短暂存在	/ɪˈfemərəl/	word-boundary	
+canonical	规范的	canonical	3	adj.	规范的；标准唯一	/kəˈnɑnɪkəl/	word-boundary	
+empirical	实证的	empirical	3	adj.	实证的；基于数据的	/ɪmˈpɪrɪkəl/	word-boundary	
+variance	方差	variance	2	n.	方差；波动差异	/ˈveriəns/	word-boundary	
+correlation	相关性	correlation	2	n.	相关性；关联度	/ˌkɔrəˈleɪʃən/	word-boundary	
+iteration	迭代	iteration	1	n.	迭代；循环版本	/ˌɪtəˈreɪʃən/	word-boundary	
+convergence	收敛	convergence	3	n.	收敛；趋同	/kənˈvɜrdʒəns/	word-boundary	
+divergence	发散	divergence	3	n.	发散；分歧	/dəˈvɜrdʒəns/	word-boundary	
+overhead	开销	overhead	2	n.	开销；额外损耗	/ˈoʊvərˌhed/	word-boundary	
+amortized	摊销	amortized	3	adj.	摊销的；均摊成本	/ˈæmərˌtaɪzd/	word-boundary	
+invariant	不变量	invariant	3	n.	不变量；恒成立条件	/ɪnˈveriənt/	word-boundary	
+assertion	断言	assertion	2	n.	断言；校验条件	/əˈsɜrʃən/	word-boundary	
+artifact	产物	artifact	2	n.	构建产物；制品	/ˈɑrtəˌfækt/	word-boundary	
+provenance	溯源	provenance	3	n.	溯源；来源记录	/ˈprɑvənəns/	word-boundary	
+checksum	校验和	checksum	2	n.	校验和；完整性校验	/ˈtʃekˌsʌm/	word-boundary	
+manifest	清单	manifest	2	n.	清单；配置描述文件	/ˈmænəˌfest/	word-boundary	
+snapshot	快照	snapshot	1	n.	快照；瞬时副本	/ˈsnæpˌʃɑt/	word-boundary	
+namespace	命名空间	namespace	2	n.	命名空间	/ˈneɪmˌspeɪs/	word-boundary	
+middleware	中间件	middleware	2	n.	中间件	/ˈmɪdəlˌwer/	word-boundary	
+gateway	网关	gateway	2	n.	网关；接入层	/ˈɡeɪtˌweɪ/	word-boundary	
+sandbox	沙箱	sandbox	2	n.	沙箱；隔离环境	/ˈsændˌbɑks/	word-boundary	
+microservice	微服务	microservice	2	n.	微服务	/ˈmaɪkroʊˌsɜrvəs/	word-boundary	
+consistency	一致性	consistency	2	n.	一致性	/kənˈsɪstənsi/	word-boundary	
+availability	可用性	availability	2	n.	可用性	/əˌveɪləˈbɪləti/	word-boundary	
+sharding	分片	sharding	3	n.	分片；水平拆分	/ˈʃɑrdɪŋ/	word-boundary	
+replica	副本	replica	2	n.	副本；只读镜像	/ˈreplɪkə/	word-boundary	
+index-db	索引	index	1	n.	索引；检索目录	/ˈɪndeks/	word-boundary	
+transaction	事务	transaction	2	n.	事务；原子操作组	/trænˈzækʃən/	word-boundary	
+deadlock	死锁	deadlock	2	n.	死锁；相互等待	/ˈdedˌlɑk/	word-boundary	
+pipeline	管道	pipeline	2	n.	管道；流水线	/ˈpaɪpˌlaɪn/	word-boundary	
+compile	编译	compile	1	v.	编译；构建	/kəmˈpaɪl/	word-boundary	
+deploy	部署	deploy	1	v.	部署；上线发布	/dɪˈplɔɪ/	word-boundary	
+backpressure	背压	backpressure	3	n.	背压；反压控速	/ˈbækˌpreʃər/	word-boundary	
+degradation	降级	degradation	2	n.	降级；优雅退化	/ˌdeɡrəˈdeɪʃən/	word-boundary	
+quota	配额	quota	2	n.	配额；限额	/ˈkwoʊtə/	word-boundary	
+authentication	鉴权	authentication	2	n.	鉴权；身份验证	/ɔˌθentəˈkeɪʃən/	word-boundary	
+authorization	授权	authorization	2	n.	授权；权限校验	/ˌɔθərəˈzeɪʃən/	word-boundary	
+certificate	证书	certificate	2	n.	证书；数字凭证	/sərˈtɪfɪkət/	word-boundary	
+hash	哈希	hash	2	n.	哈希；散列值	/hæʃ/	word-boundary	
+signature	签名	signature	1	n.	签名；数字签章	/ˈsɪɡnətʃər/	word-boundary	
+coupling	耦合	coupling	2	n.	耦合；依赖紧密度	/ˈkʌplɪŋ/	word-boundary	
+cohesion	内聚	cohesion	2	n.	内聚；职责集中度	/koʊˈhiʒən/	word-boundary	
+modular	模块化	modular	2	adj.	模块化的	/ˈmɑdʒələr/	word-boundary	
+polymorphism	多态	polymorphism	3	n.	多态；多种形态	/ˌpɑliˈmɔrfɪzəm/	word-boundary	
+encapsulation	封装	encapsulation	2	n.	封装；隐藏实现细节	/ɪnˌkæpsəˈleɪʃən/	word-boundary	
+hotfix	热修复	hotfix	2	n.	热修复；紧急补丁	/ˈhɑtˌfɪks/	word-boundary	
+coverage	覆盖率	coverage	2	n.	覆盖率	/ˈkʌvərɪdʒ/	word-boundary	
+debug	调试	debug	1	v.	调试；排查故障	/diˈbʌɡ/	word-boundary	
+profiling	性能剖析	profiling	3	n.	性能剖析；热点采样	/ˈproʊfaɪlɪŋ/	word-boundary	
+optimize	优化	optimize	1	v.	优化；调优	/ˈɑptəˌmaɪz/	word-boundary	
+redundancy	冗余	redundancy	2	n.	冗余；重复备份	/rɪˈdʌndənsi/	word-boundary	
+streamline	精简	streamline	2	v.	精简；顺滑流程	/ˈstrimˌlaɪn/	word-boundary	
+baseline	基线	baseline	2	n.	基线；参考标准	/ˈbeɪsˌlaɪn/	word-boundary	
+legacy-sys	遗留系统	legacy system	2	名词短语	遗留系统	/ˈleɡəsi ˈsɪstəm/	word-boundary	
+breaking-change	重大变更	breaking change	2	名词短语	重大不兼容变更	/ˈbreɪkɪŋ tʃeɪndʒ/	word-boundary	
+pull-request	合并请求	pull request	2	名词短语	合并请求；PR	/pʊl rɪˈkwest/	word-boundary	
+code-review	代码审查	code review	2	名词短语	代码审查	/koʊd rɪˈvju/	word-boundary	
+rate-limit	限流策略	rate limit	2	名词短语	速率限制；限流	/reɪt ˈlɪmɪt/	word-boundary	
+circuit-breaker	熔断器	circuit breaker	3	名词短语	熔断器	/ˈsɜrkət ˈbreɪkər/	word-boundary	
+race-condition	竞态条件	race condition	3	名词短语	竞态条件	/reɪs kənˈdɪʃən/	word-boundary	
+memory-leak	内存泄漏	memory leak	2	名词短语	内存泄漏	/ˈmeməri lik/	word-boundary	
+garbage-collect	垃圾回收	garbage collection	2	名词短语	垃圾回收；GC	/ˈɡɑrbɪdʒ kəˈlekʃən/	word-boundary	

@@ -1,0 +1,647 @@
+[
+  {
+    "schemaVersion": 1,
+    "id": "novel-daily",
+    "version": 1,
+    "sourceLanguage": "zh",
+    "targetLanguage": "en",
+    "domain": "general",
+    "entries": [
+      {
+        "id": "smiled",
+        "source": "笑了笑",
+        "target": "smiled",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "笑了笑",
+        "context": "completed-action",
+        "phonetic": "/smaɪld/"
+      },
+      {
+        "id": "waved",
+        "source": "挥了挥手",
+        "target": "waved",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "挥了挥手",
+        "context": "completed-action",
+        "phonetic": "/weɪvd/"
+      },
+      {
+        "id": "hesitated",
+        "source": "犹豫了一下",
+        "target": "hesitated for a moment",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "犹豫了一下",
+        "context": "completed-action",
+        "phonetic": "/ˈhezɪteɪtɪd fər ə ˈmoʊmənt/"
+      },
+      {
+        "id": "looked-away",
+        "source": "移开了目光",
+        "target": "looked away",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "移开了目光",
+        "context": "completed-action",
+        "phonetic": "/lʊkt əˈweɪ/"
+      },
+      {
+        "id": "looked-back",
+        "source": "回过头来",
+        "target": "turned back",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "回过头来",
+        "context": "completed-action",
+        "phonetic": "/tɜrnd bæk/"
+      },
+      {
+        "id": "turned-around",
+        "source": "转过身来",
+        "target": "turned around",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "转过身来",
+        "context": "completed-action",
+        "phonetic": "/tɜrnd əˈraʊnd/"
+      },
+      {
+        "id": "stepped-aside",
+        "source": "退到了一旁",
+        "target": "stepped aside",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "退到了一旁",
+        "context": "completed-action",
+        "phonetic": "/stept əˈsaɪd/"
+      },
+      {
+        "id": "sat-up",
+        "source": "坐直了身子",
+        "target": "sat up straight",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "坐直了身子",
+        "context": "completed-action",
+        "phonetic": "/sæt ʌp streɪt/"
+      },
+      {
+        "id": "leaned-back",
+        "source": "向后靠了靠",
+        "target": "leaned back",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "向后靠了靠",
+        "context": "completed-action",
+        "phonetic": "/lind bæk/"
+      },
+      {
+        "id": "stood-up",
+        "source": "站了起来",
+        "target": "stood up",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "站了起来",
+        "context": "completed-action",
+        "phonetic": "/stʊd ʌp/"
+      },
+      {
+        "id": "sat-down",
+        "source": "坐了下去",
+        "target": "sat down",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "坐了下去",
+        "context": "completed-action",
+        "phonetic": "/sæt daʊn/"
+      },
+      {
+        "id": "stood-still",
+        "source": "停下了脚步",
+        "target": "stopped walking",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "停下了脚步",
+        "context": "completed-action",
+        "phonetic": "/stɑpt ˈwɔkɪŋ/"
+      },
+      {
+        "id": "held-breath",
+        "source": "屏住了气息",
+        "target": "held their breath",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "屏住了气息",
+        "context": "completed-action",
+        "phonetic": "/held ðer breθ/"
+      },
+      {
+        "id": "wiped-face",
+        "source": "擦了擦脸",
+        "target": "wiped their face",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "擦了擦脸",
+        "context": "completed-action",
+        "phonetic": "/waɪpt ðer feɪs/"
+      },
+      {
+        "id": "rubbed-hands",
+        "source": "搓了搓手",
+        "target": "rubbed their hands",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "搓了搓手",
+        "context": "completed-action",
+        "phonetic": "/rʌbd ðer hændz/"
+      },
+      {
+        "id": "clapped-hands",
+        "source": "拍了拍手",
+        "target": "clapped their hands",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "拍了拍手",
+        "context": "completed-action",
+        "phonetic": "/klæpt ðer hændz/"
+      },
+      {
+        "id": "nodded-again",
+        "source": "又点了点头",
+        "target": "nodded again",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "又点了点头",
+        "context": "completed-action",
+        "phonetic": "/ˈnɑdɪd əˈɡen/"
+      },
+      {
+        "id": "smiled-again",
+        "source": "又笑了笑",
+        "target": "smiled again",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "又笑了笑",
+        "context": "completed-action",
+        "phonetic": "/smaɪld əˈɡen/"
+      },
+      {
+        "id": "squinted",
+        "source": "眯起了眼睛",
+        "target": "narrowed their eyes",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "眯起了眼睛",
+        "context": "completed-action",
+        "phonetic": "/ˈnæroʊd ðer aɪz/"
+      },
+      {
+        "id": "opened-mouth",
+        "source": "张了张嘴",
+        "target": "opened their mouth",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "张了张嘴",
+        "context": "completed-action",
+        "phonetic": "/ˈoʊpənd ðer maʊθ/"
+      },
+      {
+        "id": "pressed-lips",
+        "source": "抿了抿嘴唇",
+        "target": "pressed their lips together",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "抿了抿嘴唇",
+        "context": "completed-action",
+        "phonetic": "/prest ðer lɪps təˈɡeðər/"
+      },
+      {
+        "id": "raised-eyebrows",
+        "source": "扬了扬眉",
+        "target": "raised their eyebrows",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "扬了扬眉",
+        "context": "completed-action",
+        "phonetic": "/reɪzd ðer ˈaɪbraʊz/"
+      },
+      {
+        "id": "scratched-head",
+        "source": "挠了挠头",
+        "target": "scratched their head",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "挠了挠头",
+        "context": "completed-action",
+        "phonetic": "/skrætʃt ðer hed/"
+      },
+      {
+        "id": "patted-chest",
+        "source": "拍了拍胸口",
+        "target": "patted their chest",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "拍了拍胸口",
+        "context": "completed-action",
+        "phonetic": "/ˈpætɪd ðer tʃest/"
+      },
+      {
+        "id": "shook-hands",
+        "source": "甩了甩手",
+        "target": "shook their hands",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "甩了甩手",
+        "context": "completed-action",
+        "phonetic": "/ʃʊk ðer hændz/"
+      },
+      {
+        "id": "stretched",
+        "source": "伸了个懒腰",
+        "target": "stretched",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "伸了个懒腰",
+        "context": "completed-action",
+        "phonetic": "/stretʃt/"
+      },
+      {
+        "id": "shivered",
+        "source": "打了个寒战",
+        "target": "shivered",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "打了个寒战",
+        "context": "completed-action",
+        "phonetic": "/ˈʃɪvərd/"
+      },
+      {
+        "id": "swallowed",
+        "source": "咽了咽口水",
+        "target": "swallowed",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "咽了咽口水",
+        "context": "completed-action",
+        "phonetic": "/ˈswɑloʊd/"
+      },
+      {
+        "id": "coughed",
+        "source": "咳嗽了一声",
+        "target": "coughed",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "咳嗽了一声",
+        "context": "completed-action",
+        "phonetic": "/kɔft/"
+      },
+      {
+        "id": "laughed-softly",
+        "source": "轻轻笑了一声",
+        "target": "laughed softly",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "轻轻笑了一声",
+        "context": "completed-action",
+        "phonetic": "/læft ˈsɔftli/"
+      },
+      {
+        "id": "sighed-softly",
+        "source": "轻轻叹了口气",
+        "target": "sighed softly",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "轻轻叹了口气",
+        "context": "completed-action",
+        "phonetic": "/saɪd ˈsɔftli/"
+      },
+      {
+        "id": "knocked-door",
+        "source": "敲了敲门",
+        "target": "knocked on the door",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "敲了敲门",
+        "context": "completed-action",
+        "phonetic": "/nɑkt ɑn ðə dɔr/"
+      },
+      {
+        "id": "closed-door",
+        "source": "关上了门",
+        "target": "closed the door",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "关上了门",
+        "context": "completed-action",
+        "phonetic": "/kloʊzd ðə dɔr/"
+      },
+      {
+        "id": "opened-door",
+        "source": "打开了门",
+        "target": "opened the door",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "打开了门",
+        "context": "completed-action",
+        "phonetic": "/ˈoʊpənd ðə dɔr/"
+      },
+      {
+        "id": "turned-light-off",
+        "source": "关掉了灯",
+        "target": "turned off the light",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "关掉了灯",
+        "context": "completed-action",
+        "phonetic": "/tɜrnd ɔf ðə laɪt/"
+      },
+      {
+        "id": "turned-light-on",
+        "source": "打开了灯",
+        "target": "turned on the light",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "打开了灯",
+        "context": "completed-action",
+        "phonetic": "/tɜrnd ɑn ðə laɪt/"
+      },
+      {
+        "id": "picked-phone",
+        "source": "拿起了手机",
+        "target": "picked up their phone",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "拿起了手机",
+        "context": "completed-action",
+        "phonetic": "/pɪkt ʌp ðer foʊn/"
+      },
+      {
+        "id": "put-phone-away",
+        "source": "收起了手机",
+        "target": "put away their phone",
+        "level": 3,
+        "partOfSpeech": "短语",
+        "meaning": "收起了手机",
+        "context": "completed-action",
+        "phonetic": "/pʊt əˈweɪ ðer foʊn/"
+      },
+      {
+        "id": "a-key",
+        "source": "一把钥匙",
+        "target": "a key",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一把钥匙",
+        "context": "anchored",
+        "before": [
+          "拿出",
+          "取出",
+          "找到",
+          "递给她",
+          "递给他"
+        ],
+        "after": [
+          "，",
+          "。",
+          "放在",
+          "塞进"
+        ],
+        "phonetic": "/ə ki/"
+      },
+      {
+        "id": "a-towel",
+        "source": "一条毛巾",
+        "target": "a towel",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一条毛巾",
+        "context": "anchored",
+        "before": [
+          "拿来",
+          "递来",
+          "递给她",
+          "递给他",
+          "取出"
+        ],
+        "after": [
+          "，",
+          "。",
+          "擦"
+        ],
+        "phonetic": "/ə ˈtaʊəl/"
+      },
+      {
+        "id": "a-cup",
+        "source": "一只杯子",
+        "target": "a cup",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一只杯子",
+        "context": "anchored",
+        "before": [
+          "拿起",
+          "放下",
+          "递来",
+          "拿来"
+        ],
+        "after": [
+          "，",
+          "。",
+          "放在"
+        ],
+        "phonetic": "/ə kʌp/"
+      },
+      {
+        "id": "a-coat",
+        "source": "一件外套",
+        "target": "a coat",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一件外套",
+        "context": "anchored",
+        "before": [
+          "拿起",
+          "穿上",
+          "披上",
+          "脱下"
+        ],
+        "after": [
+          "，",
+          "。",
+          "递给"
+        ],
+        "phonetic": "/ə koʊt/"
+      },
+      {
+        "id": "a-letter",
+        "source": "一封信",
+        "target": "a letter",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一封信",
+        "context": "anchored",
+        "before": [
+          "收到",
+          "拿出",
+          "取出",
+          "写了"
+        ],
+        "after": [
+          "，",
+          "。",
+          "放在"
+        ],
+        "phonetic": "/ə ˈletər/"
+      },
+      {
+        "id": "a-map",
+        "source": "一张地图",
+        "target": "a map",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一张地图",
+        "context": "anchored",
+        "before": [
+          "拿出",
+          "展开",
+          "收起",
+          "找到"
+        ],
+        "after": [
+          "，",
+          "。",
+          "放在"
+        ],
+        "phonetic": "/ə mæp/"
+      },
+      {
+        "id": "a-candle",
+        "source": "一支蜡烛",
+        "target": "a candle",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一支蜡烛",
+        "context": "anchored",
+        "before": [
+          "点燃",
+          "吹灭",
+          "拿来",
+          "找到"
+        ],
+        "after": [
+          "，",
+          "。",
+          "放在"
+        ],
+        "phonetic": "/ə ˈkændəl/"
+      },
+      {
+        "id": "a-mirror",
+        "source": "一面镜子",
+        "target": "a mirror",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一面镜子",
+        "context": "anchored",
+        "before": [
+          "拿起",
+          "放下",
+          "找到",
+          "搬来"
+        ],
+        "after": [
+          "，",
+          "。",
+          "放在"
+        ],
+        "phonetic": "/ə ˈmɪrər/"
+      },
+      {
+        "id": "a-pillow",
+        "source": "一个枕头",
+        "target": "a pillow",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一个枕头",
+        "context": "anchored",
+        "before": [
+          "拿来",
+          "抱着",
+          "放下",
+          "拿起"
+        ],
+        "after": [
+          "，",
+          "。",
+          "放在"
+        ],
+        "phonetic": "/ə ˈpɪloʊ/"
+      },
+      {
+        "id": "a-blanket",
+        "source": "一条毯子",
+        "target": "a blanket",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一条毯子",
+        "context": "anchored",
+        "before": [
+          "拿来",
+          "抱着",
+          "找到",
+          "拿起"
+        ],
+        "after": [
+          "，",
+          "。",
+          "盖在"
+        ],
+        "phonetic": "/ə ˈblæŋkɪt/"
+      },
+      {
+        "id": "a-bottle",
+        "source": "一个瓶子",
+        "target": "a bottle",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一个瓶子",
+        "context": "anchored",
+        "before": [
+          "拿起",
+          "放下",
+          "找到",
+          "拿来"
+        ],
+        "after": [
+          "，",
+          "。",
+          "放在"
+        ],
+        "phonetic": "/ə ˈbɑtəl/"
+      },
+      {
+        "id": "a-chair",
+        "source": "一把椅子",
+        "target": "a chair",
+        "level": 1,
+        "partOfSpeech": "名词短语",
+        "meaning": "一把椅子",
+        "context": "anchored",
+        "before": [
+          "搬来",
+          "搬走",
+          "拿来",
+          "挪来"
+        ],
+        "after": [
+          "，",
+          "。",
+          "放在"
+        ],
+        "phonetic": "/ə tʃer/"
+      }
+    ]
+  }
+]

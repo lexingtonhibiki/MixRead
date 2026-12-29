@@ -1,0 +1,262 @@
+# Sci-Fi, cyberpunk, mystery, thriller, and espionage terms (~195 entries)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+starship	星舰	starship	2	n.	星舰；母舰级	/ˈstɑrˌʃɪp/	word-boundary	
+spaceship	飞船	spaceship	1	n.	飞船；太空船	/ˈspeɪsˌʃɪp/	word-boundary	
+warship	战舰	warship	1	n.	战舰；军舰	/ˈwɔrˌʃɪp/	word-boundary	
+mothership	母舰	mothership	2	n.	母舰；旗舰	/ˈmʌðərˌʃɪp/	word-boundary	
+outer-space	太空	outer space	1	n.	太空；宇宙空间	/ˈaʊtər speɪs/	word-boundary	
+universe	宇宙	universe	1	n.	宇宙；寰宇	/ˈjunəˌvɜrs/	word-boundary	
+galaxy	星系	galaxy	2	n.	星系；星河	/ˈɡæləksi/	word-boundary	
+milky-way	银河	Milky Way	2	n.	银河；银汉	/ˈmɪlki weɪ/	word-boundary	
+star-body	恒星	star	2	n.	恒星；日星	/stɑr/	word-boundary	
+planet	行星	planet	1	n.	行星；星球	/ˈplænət/	word-boundary	
+satellite	卫星	satellite	1	n.	卫星；同步星	/ˈsætəˌlaɪt/	word-boundary	
+orbit	轨道	orbit	1	n.	轨道；星轨	/ˈɔrbɪt/	word-boundary	
+warp	跃迁	warp jump	3	v.	跃迁；空间跳跃	/wɔrp dʒʌmp/	word-boundary	
+wormhole	虫洞	wormhole	2	n.	虫洞；时空门	/ˈwɜrmˌhoʊl/	word-boundary	
+black-hole	黑洞	black hole	1	n.	黑洞	/blæk hoʊl/	word-boundary	
+grav-wave	引力波	gravity wave	3	n.	引力波	/ˈɡrævəti weɪv/	word-boundary	
+radar	雷达	radar	1	n.	雷达；侦测仪	/ˈreɪdɑr/	word-boundary	
+sensor	传感器	sensor	2	n.	传感器；感应器	/ˈsensər/	word-boundary	
+detector	探测器	detector	2	n.	探测器；侦测器	/dɪˈtektər/	word-boundary	
+scanner	扫描仪	scanner	2	n.	扫描仪	/ˈskænər/	word-boundary	
+console	控制台	console	2	n.	控制台；操盘台	/ˈkɑnsoʊl/	word-boundary	
+cockpit	驾驶舱	cockpit	2	n.	驾驶舱；座舱	/ˈkɑkˌpɪt/	word-boundary	
+engine	引擎	engine	1	n.	引擎；发动机	/ˈendʒən/	word-boundary	
+reactor	反应堆	reactor	2	n.	反应堆；核堆	/riˈæktər/	word-boundary	
+energy-src	能源	energy source	1	n.	能源；动力源	/ˈenərdʒi sɔrs/	word-boundary	
+battery-pack	电池组	battery pack	2	n.	电池组	/ˈbætəri pæk/	word-boundary	
+fuel	燃料	fuel	1	n.	燃料；推进剂	/ˈfjuəl/	word-boundary	
+energy-shield	护盾	shield	2	n.	护盾；能量罩	/ʃild/	word-boundary	
+force-field	力场	force field	2	n.	力场；磁力罩	/fɔrs fild/	word-boundary	
+hull-armor	装甲	armor plating	2	n.	装甲；护甲	/ˈɑrmər ˈpleɪtɪŋ/	word-boundary	
+laser	激光	laser	1	n.	激光；镭射	/ˈleɪzər/	word-boundary	
+beam	光束	beam	2	n.	光束；射线	/bim/	word-boundary	
+pulse-wave	脉冲	pulse	2	n.	脉冲；震荡波	/pʌls/	word-boundary	
+missile	导弹	missile	1	n.	导弹；飞弹	/ˈmɪsəl/	word-boundary	
+turret	炮塔	turret	2	n.	炮塔；机炮台	/ˈtɜrət/	word-boundary	
+mecha	机甲	mech	2	n.	机甲；战甲机	/mek/	word-boundary	
+robot	机器人	robot	1	n.	机器人；机械体	/ˈroʊbɑt/	word-boundary	
+android	仿生人	android	2	n.	仿生人；人造人	/ˈænˌdrɔɪd/	word-boundary	
+ai-core	人工智能	AI	1	名词短语	人工智能	/ˌeɪˈaɪ/	word-boundary	
+chip	芯片	chip	1	n.	芯片；晶片	/tʃɪp/	word-boundary	
+processor	处理器	processor	2	n.	处理器；主控芯	/ˈprɑsesər/	word-boundary	
+terminal	终端	terminal	2	n.	终端；操作台	/ˈtɜrmənəl/	word-boundary	
+hologram	全息	hologram	2	n.	全息；立体影像	/ˈhɑləˌɡræm/	word-boundary	
+projection	投影	projection	2	n.	投影；虚像	/prəˈdʒekʃən/	word-boundary	
+virtual	虚拟	virtual	1	adj.	虚拟的；仿真的	/ˈvɜrtʃuəl/	word-boundary	
+data	数据	data	1	n.	数据；数值	/ˈdeɪtə/	word-boundary	
+code	代码	code	1	n.	代码；程序码	/koʊd/	word-boundary	
+algorithm	算法	algorithm	2	n.	算法；运算式	/ˈælɡəˌrɪðəm/	word-boundary	
+protocol	协议号	protocol	2	n.	协议；通信规程	/ˈproʊtəˌkɑl/	word-boundary	
+database	数据库	database	2	n.	数据库；资料库	/ˈdeɪtəˌbeɪs/	word-boundary	
+server	服务器	server	1	n.	服务器；主机	/ˈsɜrvər/	word-boundary	
+firewall	防火墙	firewall	2	n.	防火墙	/ˈfaɪərˌwɔl/	word-boundary	
+hacker	黑客	hacker	1	n.	黑客；骇客	/ˈhækər/	word-boundary	
+trojan	木马	Trojan horse	2	n.	木马；潜入程序	/ˈtroʊdʒən hɔrs/	word-boundary	
+virus	病毒	virus	1	n.	病毒；毒株	/ˈvaɪrəs/	word-boundary	
+encrypt	加密	encrypt	2	v.	加密；密锁	/ɪnˈkrɪpt/	word-boundary	
+decrypt	解密	decrypt	2	v.	解密；破译	/diˈkrɪpt/	word-boundary	
+backup	备份	backup	1	n.	备份；副本	/ˈbækˌʌp/	word-boundary	
+permission	权限	access level	2	n.	权限；许可权	/ˈækses ˈlevəl/	word-boundary	
+bug-vuln	漏洞	flaw	2	n.	漏洞；破绽点	/flɔ/	word-boundary	
+sys-crash	系统崩溃	system crash	2	名词短语	系统崩溃	/ˈsɪstəm kræʃ/	word-boundary	
+lab	实验室	laboratory	1	n.	实验室；研究所	/ˈlæbrəˌtɔri/	word-boundary	
+gene	基因	gene	1	n.	基因；遗传码	/dʒin/	word-boundary	
+cell	细胞	cell	1	n.	细胞；胞体	/sel/	word-boundary	
+mutation	突变	mutation	2	n.	突变；变异	/mjuˈteɪʃən/	word-boundary	
+evolution	进化	evolution	1	n.	进化；演化	/ˌevəˈluʃən/	word-boundary	
+vaccine	疫苗	vaccine	1	n.	疫苗	/vækˈsin/	word-boundary	
+serum	血清	serum	2	n.	血清；药剂液	/ˈsɪrəm/	word-boundary	
+sample	样本	sample	1	n.	样本；采样	/ˈsæmpəl/	word-boundary	
+petri-dish	培养皿	petri dish	3	n.	培养皿	/ˈpitri dɪʃ/	word-boundary	
+microscope	显微镜	microscope	2	n.	显微镜	/ˈmaɪkrəˌskoʊp/	word-boundary	
+radiation	辐射	radiation	2	n.	辐射；射线污染	/ˌreɪdiˈeɪʃən/	word-boundary	
+pollution	污染	contamination	2	n.	污染；污浊	/kənˌtæməˈneɪʃən/	word-boundary	
+doomsday	末日	doomsday	2	n.	末日；终局	/ˈdumzˌdeɪ/	word-boundary	
+shelter	避难所	shelter	2	n.	避难所；安全屋	/ˈʃeltər/	word-boundary	
+oxygen	氧气	oxygen	1	n.	氧气；氧仓	/ˈɑksədʒən/	word-boundary	
+air-pressure	气压	air pressure	2	n.	气压	/er ˈpreʃər/	word-boundary	
+hatch	舱门	airlock hatch	2	n.	舱门；闸门	/ˈerlɑk hætʃ/	word-boundary	
+alarm-alert	警报	alarm	1	n.	警报；警示音	/əˈlɑrm/	word-boundary	
+countdown	倒计时	countdown	1	n.	倒计时	/ˈkaʊntˌdaʊn/	word-boundary	
+launch	发射	launch	1	v.	发射；升空	/lɔntʃ/	word-boundary	
+landing	着陆	landing	2	v.	着陆；迫降	/ˈlændɪŋ/	word-boundary	
+lost-contact	失联	lost contact	2	v.	失联；断讯	/lɔst ˈkɑntækt/	word-boundary	
+malfunction	故障	malfunction	2	n.	故障；失灵	/mælˈfʌŋkʃən/	word-boundary	
+maintenance	维修	maintenance	1	v.	维修；检修	/ˈmeɪntənəns/	word-boundary	
+upgrade	升级	upgrade	1	v.	升级；改装	/ˈʌpˌɡreɪd/	word-boundary	
+module	模块	module	2	n.	模块；组件	/ˈmɑdʒul/	word-boundary	
+plugin	插件	plugin	2	n.	插件；外挂	/ˈplʌɡˌɪn/	word-boundary	
+interface	界面	UI screen	2	n.	界面；视窗	/ˈjuˈaɪ skrin/	word-boundary	
+suspect	嫌疑人	suspect	1	n.	嫌疑人；嫌犯	/ˈsʌspekt/	word-boundary	
+eyewitness	目击者	eyewitness	2	n.	目击者；证人	/ˈaɪˌwɪtnəs/	word-boundary	
+detective	侦探	detective	1	n.	侦探；神探	/dɪˈtektɪv/	word-boundary	
+coroner	法医	coroner	2	n.	法医；验尸官	/ˈkɔrənər/	word-boundary	
+culprit	凶手	culprit	1	n.	凶手；真凶	/ˈkʌlprɪt/	word-boundary	
+criminal	罪犯	criminal	1	n.	罪犯；歹徒	/ˈkrɪmənəl/	word-boundary	
+inmate	犯人	prisoner	1	n.	犯人；囚犯	/ˈprɪzənər/	word-boundary	
+prison	监狱	prison	1	n.	监狱；牢狱	/ˈprɪzən/	word-boundary	
+interrogate	审讯	interrogate	2	v.	审讯；讯问	/ɪnˈterəˌɡeɪt/	word-boundary	
+transcript	笔录	transcript	2	n.	笔录；记录本	/ˈtrænskrɪpt/	word-boundary	
+testimony	口供	testimony	2	n.	口供；证词	/ˈtestəˌmoʊni/	word-boundary	
+alibi	不在场证明	alibi	2	名词短语	不在场证明	/ˈæləˌbaɪ/	word-boundary	
+motive	动机	motive	2	n.	动机；缘由	/ˈmoʊtɪv/	word-boundary	
+crime-act	作案	commit a crime	2	v.	作案；行凶	/kəˈmɪt ə kraɪm/	word-boundary	
+fingerprint	指纹	fingerprint	1	n.	指纹；指印	/ˈfɪŋɡərˌprɪnt/	word-boundary	
+bloodstain	血迹	bloodstain	2	n.	血迹；血渍	/ˈblʌdˌsteɪn/	word-boundary	
+strand-hair	毛发	hair sample	2	n.	毛发	/her ˈsæmpəl/	word-boundary	
+surveillance	监控	surveillance	1	n.	监控；探头	/sərˈveɪləns/	word-boundary	
+footage	录像	recording	1	n.	录像；视频记录	/rɪˈkɔrdɪŋ/	word-boundary	
+voice-pen	录音笔	voice recorder	2	n.	录音笔	/vɔɪs rɪˈkɔrdər/	word-boundary	
+crime-scene	现场	crime scene	1	n.	现场；案发现场	/kraɪm sin/	word-boundary	
+lockdown	封锁	lockdown	2	v.	封锁；戒严	/ˈlɑkˌdaʊn/	word-boundary	
+autopsy	尸检	autopsy	2	n.	尸检；验尸	/ˈɔˌtɑpsi/	word-boundary	
+poisoned	中毒	poisoned	2	v.	中毒；中招	/ˈpɔɪzənd/	word-boundary	
+missing-person	失踪	missing	1	v.	失踪；下落不明	/ˈmɪsɪŋ/	word-boundary	
+kidnap	绑架	kidnap	2	v.	绑架；绑票	/ˈkɪdˌnæp/	word-boundary	
+blackmail	勒索	blackmail	2	v.	勒索；要挟	/ˈblækˌmeɪl/	word-boundary	
+extort	敲诈	extort	3	v.	敲诈；讹诈	/ɪkˈstɔrt/	word-boundary	
+fraud	诈骗	fraud	2	n.	诈骗；欺诈	/frɔd/	word-boundary	
+theft	盗窃	theft	2	n.	盗窃；失窃	/θeft/	word-boundary	
+robbery	抢劫	robbery	2	n.	抢劫；劫案	/ˈrɑbəri/	word-boundary	
+smuggle	走私	smuggle	2	v.	走私；偷运	/ˈsmʌɡəl/	word-boundary	
+launder	洗钱	launder money	3	v.	洗钱	/ˈlɔndər ˈmʌni/	word-boundary	
+case-file	案件	case	1	n.	案件；案子	/keɪs/	word-boundary	
+case-detail	案情	case details	2	n.	案情	/keɪs ˈditeɪlz/	word-boundary	
+dossier	卷宗	dossier	3	n.	卷宗；案卷	/ˈdɑsiˌeɪ/	word-boundary	
+cold-case	悬案	cold case	2	n.	悬案；旧案	/koʊld keɪs/	word-boundary	
+code-lock	密码锁	keypad lock	2	n.	密码锁	/ˈkiˌpæd lɑk/	word-boundary	
+safe-box	保险箱	safe	1	n.	保险箱；保险柜	/seɪf/	word-boundary	
+keycard	钥匙卡	keycard	2	n.	钥匙卡；门禁卡	/ˈkiˌkɑrd/	word-boundary	
+pass-card	通行证	access pass	2	n.	通行证；路引	/ˈækses pæs/	word-boundary	
+disguise-face	易容	disguise	2	v.	易容；变装	/dɪsˈɡaɪz/	word-boundary	
+tracker	追踪器	tracker	2	n.	追踪器；定位器	/ˈtrækər/	word-boundary	
+wiretap	窃听器	wiretap	2	n.	窃听器；暗桩	/ˈwaɪərˌtæp/	word-boundary	
+sniper	狙击手	sniper	2	n.	狙击手；神枪手	/ˈsnaɪpər/	word-boundary	
+casing	弹壳	shell casing	2	n.	弹壳；空壳	/ʃel ˈkeɪsɪŋ/	word-boundary	
+bullet	子弹	bullet	1	n.	子弹；弹丸	/ˈbʊlət/	word-boundary	
+gunshot	枪声	gunshot	1	n.	枪声；炮声	/ˈɡʌnˌʃɑt/	word-boundary	
+gunpowder	火药	gunpowder	2	n.	火药；炸药	/ˈɡʌnˌpaʊdər/	word-boundary	
+smoke-bomb	烟雾弹	smoke bomb	2	n.	烟雾弹	/smoʊk bɑm/	word-boundary	
+handcuffs	手铐	handcuffs	2	n.	手铐；铁铐	/ˈhændˌkʌfs/	word-boundary	
+police-badge	警徽	police badge	2	n.	警徽	/pəˈlis bædʒ/	word-boundary	
+siren	警笛	siren	2	n.	警笛；鸣笛	/ˈsaɪrən/	word-boundary	
+patrol	巡逻	patrol	2	v.	巡逻；巡视	/pəˈtroʊl/	word-boundary	
+manhunt	追捕	manhunt	2	v.	追捕；围捕	/ˈmænˌhʌnt/	word-boundary	
+wanted-notice	通缉令	wanted poster	2	n.	通缉令；海捕文书	/ˈwɑntəd ˈpoʊstər/	word-boundary	
+undercover	卧底	undercover	2	n.	卧底；潜伏者	/ˌʌndərˈkʌvər/	word-boundary	
+informant	线人	informant	2	n.	线人；眼线	/ɪnˈfɔrmənt/	word-boundary	
+rendezvous	接头	secret meetup	2	v.	接头；暗会	/ˈsikrət ˈmitˌʌp/	word-boundary	
+cipher-word	暗号	code phrase	2	n.	暗号；切口	/koʊd freɪz/	word-boundary	
+codebook	密码本	codebook	2	n.	密码本	/ˈkoʊdˌbʊk/	word-boundary	
+agent	特工	agent	1	n.	特工；密探	/ˈeɪdʒənt/	word-boundary	
+intel-agency	情报局	agency	2	n.	情报局；密局	/ˈeɪdʒənsi/	word-boundary	
+archive	档案	archive	1	n.	档案；档册	/ˈɑrˌkaɪv/	word-boundary	
+top-secret	绝密	top secret	2	adj.	绝密；极密	/tɑp ˈsikrət/	word-boundary	
+classified	机密	classified	2	adj.	机密；秘档	/ˈklæsəˌfaɪd/	word-boundary	
+cryo-pod	休眠舱	cryo pod	3	n.	休眠舱；冷冻舱	/ˈkraɪoʊ pɑd/	word-boundary	
+nebula	星云	nebula	3	n.	星云；星尘带	/ˈnebjələ/	word-boundary	
+meteor	流星	meteor	2	n.	流星；陨星	/ˈmitiər/	word-boundary	
+asteroid	小行星	asteroid	3	n.	小行星；陨石带	/ˈæstəˌrɔɪd/	word-boundary	
+space-station	空间站	space station	2	n.	空间站；太空港	/speɪs ˈsteɪʃən/	word-boundary	
+beacon	信标	beacon	2	n.	信标；航标	/ˈbikən/	word-boundary	
+drone	无人机	drone	1	n.	无人机；侦察机	/droʊn/	word-boundary	
+nanobot	纳米	nanotech	2	n.	纳米；微米科技	/ˈnænoʊˌtek/	word-boundary	
+quantum	量子	quantum	2	n.	量子；微元	/ˈkwɑntəm/	word-boundary	
+clone	克隆	clone	2	v.	克隆；复制体	/kloʊn/	word-boundary	
+cyborg	义体	cybernetic limb	3	n.	义体；机械肢	/ˌsaɪbərˈnetɪk lɪm/	word-boundary	
+neural-link	神经接口	neural link	3	名词短语	神经接口	/ˈnʊrəl lɪŋk/	word-boundary	
+matrix-sim	模拟舱	sim pod	3	n.	模拟舱	/sɪm pɑd/	word-boundary	
+energy-core	能量核心	energy core	2	名词短语	能量核心	/ˈenərdʒi kɔr/	word-boundary	
+anti-matter	反物质	antimatter	3	n.	反物质	/ˈæntiˌmætər/	word-boundary	
+light-year	光年	light-year	2	n.	光年	/ˈlaɪt jɪr/	word-boundary	
+parsec-dist	星际	interstellar	2	adj.	星际；跨星系	/ˌɪntərˈstelər/	word-boundary	
+alien	外星人	alien	1	n.	外星人；异星客	/ˈeɪliən/	word-boundary	
+xeno	异形	xenomorph	3	n.	异形；异兽	/ˈzinoʊˌmɔrf/	word-boundary	
+plague	瘟疫	plague	2	n.	瘟疫；疫病	/pleɪɡ/	word-boundary	
+quarantine	隔离	quarantine	2	v.	隔离；隔绝	/ˈkwɔrənˌtin/	word-boundary	
+wasteland	废土	wasteland	2	n.	废土；荒原	/ˈweɪstˌlænd/	word-boundary	
+bunker	地堡	bunker	2	n.	地堡；掩体	/ˈbʌŋkər/	word-boundary	
+air-mask	防毒面具	gas mask	2	名词短语	防毒面具	/ɡæs mæsk/	word-boundary	
+beacon-sos	求救信号	SOS signal	2	名词短语	求救信号	/ˌesˌoʊˈes ˈsɪɡnəl/	word-boundary	
+timeline	时间线	timeline	2	n.	时间线；时序	/ˈtaɪmˌlaɪn/	word-boundary	
+time-loop	时间循环	time loop	3	名词短语	时间循环	/taɪm lup/	word-boundary	
+paradox	悖论	paradox	3	n.	悖论；死循环	/ˈperəˌdɑks/	word-boundary	
+portal	传送门	portal	2	n.	传送门；星门	/ˈpɔrtəl/	word-boundary	
+dimension	维度	dimension	2	n.	维度；次元	/dəˈmenʃən/	word-boundary	
+parallel	平行世界	parallel world	3	名词短语	平行世界	/ˈperəˌlel wɜrld/	word-boundary	
+forensic	物证	physical evidence	2	n.	物证；实证	/ˈfɪzɪkəl ˈevədəns/	word-boundary	
+gene-sequence	基因序列	gene sequence	2	n.	基因序列；DNA 序列	/dʒin ˈsikwəns/	word-boundary	
+polygraph	测谎仪	lie detector	3	n.	测谎仪	/laɪ dɪˈtektər/	word-boundary	
+warrant	搜查令	search warrant	2	n.	搜查令	/sɜrtʃ ˈwɔrənt/	word-boundary	
+evidence-bag	证物袋	evidence bag	2	n.	证物袋	/ˈevədəns bæɡ/	word-boundary	
+laser-grid	红外线	infrared beam	2	n.	红外线	/ˌɪnfrəˈred bim/	word-boundary	
+lockpick	撬锁	pick a lock	2	v.	撬锁；开暗锁	/pɪk ə lɑk/	word-boundary	
+escape-pod	逃生舱	escape pod	2	n.	逃生舱	/ɪˈskeɪp pɑd/	word-boundary	
+signal-jam	干扰器	jammer	3	n.	干扰器；屏蔽器	/ˈdʒæmər/	word-boundary	
+decrypt-key	密钥	encryption key	2	n.	密钥；秘钥	/ɪnˈkrɪpʃən ki/	word-boundary	
+server-room	机房	server room	2	n.	机房；主机室	/ˈsɜrvər rum/	word-boundary	
+cyber-space	赛博	cyber	2	adj.	赛博；网络空间	/ˈsaɪbər/	word-boundary	
+neon-light	霓虹灯	neon lights	2	n.	霓虹灯；霓虹	/ˈniɑn laɪts/	word-boundary	
+underground	黑市	black market	2	n.	黑市；暗市	/blæk ˈmɑrkɪt/	word-boundary	
+syndicate	财阀	conglomerate	3	n.	财阀；巨企	/kənˈɡlɑmərət/	word-boundary	
+bounty-job	委托任务	contract job	2	名词短语	委托任务	/ˈkɑntrækt dʒɑb/	word-boundary	
+safe-house	安全屋	safehouse	2	n.	安全屋；藏身处	/ˈseɪfˌhaʊs/	word-boundary	
+dead-drop	暗箱	dead drop	3	n.	暗箱；死信箱	/ded drɑp/	word-boundary	
+silencer	消音器	silencer	2	n.	消音器；消声器	/ˈsaɪlənsər/	word-boundary	
+flashbang	闪光弹	flashbang	3	n.	闪光弹；震爆弹	/ˈflæʃˌbæŋ/	word-boundary	
+flare	信号弹	flare	2	n.	信号弹；照明弹	/fler/	word-boundary	
+radio	对讲机	walkie-talkie	1	n.	对讲机；无线电	/ˌwɔkiˈtɔki/	word-boundary	
+headset	耳麦	headset	2	n.	耳麦；通话器	/ˈhedˌset/	word-boundary	
+satellite-img	卫星图	satellite map	3	n.	卫星图；航拍图	/ˈsætəˌlaɪt mæp/	word-boundary	
+coordinate	坐标	coordinates	2	n.	坐标；经纬	/koʊˈɔrdənəts/	word-boundary	
+altitude	海拔	altitude	2	n.	海拔；高度	/ˈæltəˌtud/	word-boundary	
+azimuth	方位角	bearing	3	n.	方位角	/ˈberɪŋ/	word-boundary	
+radar-blip	红点	blip	3	n.	红点；雷达点	/blɪp/	word-boundary	
+blackbox	黑匣子	black box	2	n.	黑匣子；飞行记录仪	/blæk bɑks/	word-boundary	
+time-bomb	定时炸弹	time bomb	2	名词短语	定时炸弹	/taɪm bɑm/	word-boundary	
+detonator	引爆器	detonator	3	n.	引爆器；起爆器	/ˈdetəˌneɪtər/	word-boundary	
+fuse	引线	fuse	2	n.	引线；导火索	/fjuz/	word-boundary	
+blueprint	蓝图	blueprint	2	n.	蓝图；设计图	/ˈbluˌprɪnt/	word-boundary	
+prototype	原型机	prototype	2	n.	原型机；试作机	/ˈproʊtəˌtaɪp/	word-boundary	
+lab-coat	白大褂	lab coat	2	n.	白大褂；实验服	/læb koʊt/	word-boundary	
+bio-hazard	生化	biohazard	3	n.	生化；生物危害	/ˈbaɪoʊˌhæzərd/	word-boundary	
+capsule	胶囊	capsule	2	n.	胶囊；药囊	/ˈkæpsəl/	word-boundary	
+syringe	注射器	syringe	2	n.	注射器；针筒	/səˈrɪndʒ/	word-boundary	
+sedative	镇定剂	sedative	2	n.	镇定剂；安眠药	/ˈsedətɪv/	word-boundary	
+monitor-wave	心电图	heartbeat graph	3	n.	心电图	/ˈhɑrtbit ɡræf/	word-boundary	
+xray	X光	X-ray	2	n.	X 光；透视片	/ˈeksˌreɪ/	word-boundary	
+scanner-dna	基因检测	DNA test	2	名词短语	基因检测	/ˌdiˌenˈeɪ test/	word-boundary	
+anomaly	异常	anomaly	2	n.	异常；异象	/əˈnɑməli/	word-boundary	
+glitch	错乱	glitch	2	n.	错乱；失真	/ɡlɪtʃ/	word-boundary	
+reboot	重启	reboot	1	v.	重启；重新启动	/riˈbut/	word-boundary	
+shutdown	关机	shut down	1	v.	关机；断电	/ʃʌt daʊn/	word-boundary	
+overload	过载	overload	2	v.	过载；超负荷	/ˌoʊvərˈloʊd/	word-boundary	
+short-circuit	短路	short circuit	2	v.	短路；烧毁	/ʃɔrt ˈsɜrkət/	word-boundary	
+blackout	停电	blackout	1	v.	停电；断电	/ˈblækˌaʊt/	word-boundary	
+power-grid	电网	power grid	2	n.	电网；供电网	/ˈpaʊər ɡrɪd/	word-boundary	
+generator	发电机	generator	2	n.	发电机；备电源	/ˈdʒenəˌreɪtər/	word-boundary	
+solar	太阳能	solar power	2	n.	太阳能；光伏	/ˈsoʊlər ˈpaʊər/	word-boundary	
+nuclear	核能	nuclear energy	2	n.	核能；原子能	/ˈnukliər ˈenərdʒi/	word-boundary	
+radiation-suit	防护服	hazmat suit	3	n.	防护服；防化服	/ˈhæzmæt sut/	word-boundary	
+air-filter	滤芯	air filter	2	n.	滤芯；过滤网	/er ˈfɪltər/	word-boundary	
+water-purifier	净水器	water purifier	2	n.	净水器；滤水机	/ˈwɔtər ˈpjʊrəˌfaɪər/	word-boundary	
+ration	口粮	rations	2	n.	口粮；配给粮	/ˈræʃənz/	word-boundary	
+canned-food	罐头	canned food	1	n.	罐头；铁罐粮	/kænd fud/	word-boundary	
+flare-gun	信号枪	flare gun	3	n.	信号枪	/fler ɡʌn/	word-boundary	
+night-vision	夜视仪	night vision	2	n.	夜视仪；暗视镜	/naɪt ˈvɪʒən/	word-boundary	
+magnet-boot	磁力靴	mag boots	3	n.	磁力靴	/mæɡ buts/	word-boundary	
+thruster	推进器	thruster	3	n.	推进器；喷口	/ˈθrʌstər/	word-boundary	
+airlock	气闸	airlock	3	n.	气闸；减压舱	/ˈerˌlɑk/	word-boundary	
+gravity-well	失重	zero gravity	2	n.	失重；零重力	/ˈzɪroʊ ˈɡrævəti/	word-boundary	
+comet	彗星	comet	2	n.	彗星；扫帚星	/ˈkɑmət/	word-boundary	
+eclipse	日食	eclipse	2	n.	日食；天蚀	/ɪˈklɪps/	word-boundary	
+aurora	极光	aurora	2	n.	极光；天光幕	/əˈrɔrə/	word-boundary	
+supernova	超新星	supernova	3	n.	超新星	/ˌsupərˈnoʊvə/	word-boundary	
+singularity	奇点	singularity	3	n.	奇点	/ˌsɪŋɡjəˈlærəti/	word-boundary	
+entropy	熵增	entropy	3	n.	熵增；热寂	/ˈentrəpi/	word-boundary	
+terraform	改造计划	terraforming	3	名词短语	星球改造	/ˈterəˌfɔrmɪŋ/	word-boundary	
+colony	殖民地	colony	2	n.	殖民地；拓殖站	/ˈkɑləni/	word-boundary	
+fleet	舰队	fleet	1	n.	舰队；星舰群	/flit/	word-boundary	
+armada	星海	sea of stars	3	n.	星海；太空域	/si əv stɑrz/	word-boundary	

@@ -1,0 +1,306 @@
+# MixRead novel-genre extension 03: hard sci-fi, astrophysics, military, xianxia, mystery, medicine & law
+# Columns: id	source	target	level	pos	meaning	phonetic	context	args
+# Covers ALL remaining 《面壁者》 real-novel blind spots plus cross-genre high-frequency vocabulary
+g3-matter	物质	matter	2	n.	客观存在的物质	/ˈmætər/	word-boundary	
+g3-lightspeed	光速	speed of light	2	名词短语	光在真空的速度	/spid əv laɪt/	word-boundary	
+g3-ftl	超光速	faster-than-light	4	adj.	超过光速的	/ˈfæstər ðæn laɪt/	word-boundary	
+g3-fiber	纤维	fiber	3	n.	细长丝状材料或结构	/ˈfaɪbər/	word-boundary	
+g3-federation	联邦	federation	3	n.	星际或国家联合体	/ˌfedəˈreɪʃən/	word-boundary	
+g3-carbon-based	碳基	carbon-based	4	adj.	以碳为骨架的生命	/ˈkɑrbən beɪst/	word-boundary	
+g3-silicon-based	硅基	silicon-based	4	adj.	以硅为骨架的生命	/ˈsɪlɪkən beɪst/	word-boundary	
+g3-silicon-alt	矽基	silicon-based	4	adj.	硅基生命的异写	/ˈsɪlɪkən beɪst/	word-boundary	
+g3-electromag	电磁	electromagnetic	3	adj.	电与磁相互作用的	/ɪˌlektroʊmæɡˈnetɪk/	word-boundary	
+g3-army	军队	army	1	n.	成建制武装力量	/ˈɑrmi/	word-boundary	
+g3-deity	神明	deity	3	n.	超凡主宰或神祇	/ˈdiəti/	word-boundary	
+g3-milky-way	银河系	Milky Way	2	名词短语	太阳所在棒旋星系	/ˈmɪlki weɪ/	word-boundary	
+g3-solar-sys	太阳系	solar system	2	名词短语	太阳及其行星系统	/ˈsoʊlər ˈsɪstəm/	word-boundary	
+g3-swarm-cl	集群	cluster	3	n.	密集协同的群体	/ˈklʌstər/	word-boundary	
+g3-physics	物理	physics	2	n.	研究物质运动规律	/ˈfɪzɪks/	word-boundary	
+g3-era-epoch	纪元	era	3	n.	重大历史或星际时代	/ˈɪrə/	word-boundary	
+g3-wallbreak	破壁	wall-breaking	4	n.	打破认知与战略壁垒	/wɔl ˈbreɪkɪŋ/	word-boundary	
+g3-wallbreaker	破壁人	wallbreaker	4	n.	破解面壁计划者	/ˈwɔlˌbreɪkər/	word-boundary	
+g3-mini-univ	小宇宙	pocket universe	4	名词短语	独立封闭微型宇宙	/ˈpɑkɪt ˈjunəvɜrs/	word-boundary	
+g3-nascent-soul	元婴期	Nascent Soul	4	名词短语	修真凝聚元婴之境	/ˈnæsənt soʊl/	word-boundary	
+g3-god-tier	神级	god-tier	4	adj.	顶峰至高文明级	/ˈɡɑd tɪr/	word-boundary	
+g3-dark-matter	暗物质	dark matter	4	名词短语	不可见引力物质	/dɑrk ˈmætər/	word-boundary	
+g3-dark-energy	暗能量	dark energy	4	名词短语	推动宇宙加速膨胀	/dɑrk ˈenərdʒi/	word-boundary	
+g3-event-horiz	事件视界	event horizon	4	名词短语	黑洞不可逃逸边界	/ɪˈvent həˈraɪzən/	word-boundary	
+g3-pulsar	脉冲星	pulsar	4	n.	周期辐射中子星	/ˈpʌlsɑr/	word-boundary	
+g3-quasar	类星体	quasar	4	n.	极亮遥远活动星系核	/ˈkweɪzɑr/	word-boundary	
+g3-red-giant	红巨星	red giant	4	名词短语	演化晚期膨胀恒星	/red ˈdʒaɪənt/	word-boundary	
+g3-white-dwarf	白矮星	white dwarf	4	名词短语	致密恒星残骸	/waɪt dwɔrf/	word-boundary	
+g3-constell	星座	constellation	3	n.	夜空群星划分	/ˌkɑnstəˈleɪʃən/	word-boundary	
+g3-spacetime	时空	spacetime	3	n.	时间与空间统一体	/ˈspeɪstaɪm/	word-boundary	
+g3-relativity	相对论	relativity	3	n.	时空引力理论	/ˌreləˈtɪvəti/	word-boundary	
+g3-entangle	纠缠	entanglement	4	n.	量子非定域关联	/ɪnˈtæŋɡəlmənt/	word-boundary	
+g3-photon	光子	photon	3	n.	电磁辐射基本粒子	/ˈfoʊtɑn/	word-boundary	
+g3-neutron	中子	neutron	3	n.	原子核中性粒子	/ˈnutrɑn/	word-boundary	
+g3-proton	质子	proton	3	n.	原子核带正电粒子	/ˈproʊtɑn/	word-boundary	
+g3-electron	电子	electron	2	n.	带负电基本粒子	/ɪˈlektrɑn/	word-boundary	
+g3-atom	原子	atom	2	n.	化学元素最小微粒	/ˈætəm/	word-boundary	
+g3-molecule	分子	molecule	2	n.	构成物质的微粒	/ˈmɑləkjul/	word-boundary	
+g3-particle	粒子	particle	3	n.	微观物质基本单元	/ˈpɑrtɪkəl/	word-boundary	
+g3-isotope	同位素	isotope	4	n.	同质子不同中子核	/ˈaɪsətoʊp/	word-boundary	
+g3-fusion	核聚变	nuclear fusion	3	名词短语	轻核聚合释放能量	/ˈnukliər ˈfjuʒən/	word-boundary	
+g3-fission	核裂变	nuclear fission	3	名词短语	重核分裂释放能量	/ˈnukliər ˈfɪʃən/	word-boundary	
+g3-plasma	等离子体	plasma	4	n.	高度电离物质态	/ˈplæzmə/	word-boundary	
+g3-wavelength	波长	wavelength	3	n.	相邻波峰间距	/ˈweɪvleŋθ/	word-boundary	
+g3-vacuum	真空	vacuum	2	n.	无物质绝对空间	/ˈvækjum/	word-boundary	
+g3-thermodyn	热力学	thermodynamics	4	n.	研究能量转换规律	/ˌθɜrmoʊdaɪˈnæmɪks/	word-boundary	
+g3-magnetic	磁场	magnetic field	3	名词短语	磁力作用空间	/mæɡˈnetɪk fild/	word-boundary	
+g3-supercond	超导	superconductor	4	n.	零电阻导电材料	/ˌsupərkənˈdʌktər/	word-boundary	
+g3-cryosleep	冬眠舱	cryopod	4	n.	低温休眠维生舱	/ˈkraɪoʊpɑd/	word-boundary	
+g3-spacecraft	航天器	spacecraft	3	n.	太空航行载具	/ˈspeɪskræft/	word-boundary	
+g3-warp	曲率	curvature	4	n.	空间弯曲程度	/ˈkɜrvətʃər/	word-boundary	
+g3-habitat	生态圈	biosphere	4	n.	封闭生命维持系统	/ˈbaɪəsfɪr/	word-boundary	
+g3-terraforming	地球化	terraforming	4	n.	改造星球适居环境	/ˈterəfɔrmɪŋ/	word-boundary	
+g3-exoplanet	系外行星	exoplanet	4	n.	太阳系外行星	/ˈeksoʊˌplænɪt/	word-boundary	
+g3-cyborg	改造人	cyborg	3	n.	机械增强生命体	/ˈsaɪbɔrɡ/	word-boundary	
+g3-neural-lnk	脑机接口	neural interface	4	名词短语	神经与设备直连	/ˈnʊrəl ˈɪntərfeɪs/	word-boundary	
+g3-higher-dim	高维	higher-dimensional	4	adj.	超越三维的空间	/ˈhaɪər dɪˈmenʃənəl/	word-boundary	
+g3-multiverse	多元宇宙	multiverse	4	n.	平行宇宙集合	/ˈmʌltivɜrs/	word-boundary	
+g3-deterrence	威慑	deterrence	4	n.	以力量制衡阻止冲突	/dɪˈtɜrəns/	word-boundary	
+g3-flagship	旗舰	flagship	3	n.	舰队指挥主力舰	/ˈflæɡʃɪp/	word-boundary	
+g3-battleship	战列舰	battleship	3	n.	重型主力战舰	/ˈbætəlʃɪp/	word-boundary	
+g3-cruiser	巡洋舰	cruiser	3	n.	远洋高速战舰	/ˈkruzər/	word-boundary	
+g3-destroyer	驱逐舰	destroyer	3	n.	多用途护卫战舰	/dɪˈstrɔɪər/	word-boundary	
+g3-carrier	航母	aircraft carrier	3	名词短语	舰载机母舰	/ˈerkræft ˈkæriər/	word-boundary	
+g3-artillery	炮兵	artillery	3	n.	重型火炮部队	/ɑrˈtɪləri/	word-boundary	
+g3-torpedo	鱼雷	torpedo	3	n.	水下自航爆炸武器	/tɔrˈpidoʊ/	word-boundary	
+g3-sonar	声呐	sonar	3	n.	水下声波探测仪	/ˈsoʊnɑr/	word-boundary	
+g3-recon	侦察	reconnaissance	4	n.	敌情搜集探测	/rɪˈkɑnəsəns/	word-boundary	
+g3-fortress	堡垒	fortress	3	n.	坚固防御工事	/ˈfɔrtrəs/	word-boundary	
+g3-bunker	掩体	bunker	3	n.	加固防护避难室	/ˈbʌŋkər/	word-boundary	
+g3-trench	战壕	trench	3	n.	野战挖掘防御沟	/trentʃ/	word-boundary	
+g3-siege	围攻	siege	3	n.	长期封锁攻城	/sidʒ/	word-boundary	
+g3-flank	侧翼	flank	3	n.	部队阵线两侧	/flæŋk/	word-boundary	
+g3-regiment	军团	legion	3	n.	大型建制部队	/ˈlidʒən/	word-boundary	
+g3-brigade	旅部	brigade	3	n.	旅级军事编制	/brɪˈɡeɪd/	word-boundary	
+g3-platoon	排长	platoon	3	n.	基础战术分队	/pləˈtun/	word-boundary	
+g3-admiral	上将	admiral	3	n.	海军或星舰最高将领	/ˈædmərəl/	word-boundary	
+g3-marshal	元帅	marshal	3	n.	军衔最高统帅	/ˈmɑrʃəl/	word-boundary	
+g3-munition	弹药	ammunition	3	n.	枪炮子弹爆炸物	/ˌæmjəˈnɪʃən/	word-boundary	
+g3-armory	军火库	armory	4	n.	储存武器弹药处	/ˈɑrməri/	word-boundary	
+g3-ceasefire	停火	ceasefire	3	n.	暂停武装交战	/ˈsisfaɪər/	word-boundary	
+g3-annihilate	歼灭	annihilate	4	v.	彻底消灭敌军	/əˈnaɪəleɪt/	word-boundary	
+g3-allied	盟军	allies	2	n.	结盟协同部队	/ˈælaɪz/	word-boundary	
+g3-decipher	破译	decipher	4	v.	解开加密电文	/dɪˈsaɪfər/	word-boundary	
+g3-cipher-txt	密电	cipher text	4	名词短语	加密通讯报文	/ˈsaɪfər tekst/	word-boundary	
+g3-sea-of-con	识海	mind sea	4	名词短语	神魂栖居意识之海	/maɪnd si/	word-boundary	
+g3-immortal-pt	仙界	immortal realm	4	名词短语	仙神栖居之界	/ɪˈmɔrtəl relm/	word-boundary	
+g3-mortal-rlm	凡尘	mortal world	4	名词短语	俗世红尘人间	/ˈmɔrtəl wɜrld/	word-boundary	
+g3-netherworld	幽冥	netherworld	4	n.	阴间鬼神之界	/ˈneðərwɜrld/	word-boundary	
+g3-talisman-2	符文	rune	3	n.	神秘铭文符号	/run/	word-boundary	
+g3-enlighten	顿悟	epiphany	4	n.	瞬间透彻领悟	/ɪˈpɪfəni/	word-boundary	
+g3-cauldron	药鼎	cauldron	3	n.	炼丹熬药古器	/ˈkɔldrən/	word-boundary	
+g3-array-form	法阵	magic array	4	名词短语	符文禁制阵势	/ˈmædʒɪk əˈreɪ/	word-boundary	
+g3-demon-lord	魔尊	demon lord	4	名词短语	魔道至高首领	/ˈdimən lɔrd/	word-boundary	
+g3-totem	图腾	totem	3	n.	氏族信仰徽记	/ˈtoʊtəm/	word-boundary	
+g3-prophecy	预言	prophecy	3	n.	揭示未来之语	/ˈprɑfəsi/	word-boundary	
+g3-oracle	神谕	oracle	4	n.	神明降下的启示	/ˈɔrəkəl/	word-boundary	
+g3-ritual	祭祀	ritual	3	n.	庄重礼敬典礼	/ˈrɪtʃuəl/	word-boundary	
+g3-altar	祭坛	altar	3	n.	献祭祈祷高台	/ˈɔltər/	word-boundary	
+g3-shrine	神龛	shrine	3	n.	供奉神像之处	/ʃraɪn/	word-boundary	
+g3-pilgrim	朝圣	pilgrimage	4	n.	虔诚拜谒圣地	/ˈpɪlɡrəmɪdʒ/	word-boundary	
+g3-curse-sp	诅咒	curse	2	n.	降祸怨毒咒语	/kɜrs/	word-boundary	
+g3-summon	召唤	summon	3	v.	呼唤降临现身	/ˈsʌmən/	word-boundary	
+g3-phantom	幻影	phantom	3	n.	虚幻鬼魅影像	/ˈfæntəm/	word-boundary	
+g3-undead	亡灵	undead	3	n.	死后复生灵体	/ˌʌnˈded/	word-boundary	
+g3-vampire	吸血鬼	vampire	2	n.	传说噬血夜族	/ˈvæmpaɪər/	word-boundary	
+g3-werewolf	狼人	werewolf	3	n.	月圆化狼怪物	/ˈwerwʊlf/	word-boundary	
+g3-dragon	巨龙	dragon	1	n.	传说鳞翼神兽	/ˈdræɡən/	word-boundary	
+g3-unicorn	独角兽	unicorn	2	n.	额生螺旋角骏马	/ˈjunəkɔrn/	word-boundary	
+g3-alchemy	炼金	alchemy	4	n.	古代点石成金术	/ˈælkəmi/	word-boundary	
+g3-potion	药剂	potion	3	n.	调配神奇液剂	/ˈpoʊʃən/	word-boundary	
+g3-sorcerer	法师	sorcerer	3	n.	施展法术之人	/ˈsɔrsərər/	word-boundary	
+g3-paladin	圣骑	paladin	4	n.	信奉光明的骑士	/ˈpælədɪn/	word-boundary	
+g3-throne	王座	throne	2	n.	君王登临宝座	/θroʊn/	word-boundary	
+g3-crown	王冠	crown	2	n.	象征王权冠冕	/kraʊn/	word-boundary	
+g3-scepter	权杖	scepter	4	n.	君主执掌礼杖	/ˈseptər/	word-boundary	
+g3-emperor	帝王	emperor	2	n.	帝国最高君主	/ˈempərər/	word-boundary	
+g3-rebellion	叛乱	rebellion	3	n.	武装反抗统治	/rɪˈbeljən/	word-boundary	
+g3-treason	叛国	treason	4	n.	背叛国家君主	/ˈtrizən/	word-boundary	
+g3-alibi	不在场	alibi	4	n.	案发异地证明	/ˈæləbaɪ/	word-boundary	
+g3-testimony	证词	testimony	3	n.	法庭陈述证据	/ˈtestəˌmoʊni/	word-boundary	
+g3-verdict	裁决	verdict	3	n.	审判最终结论	/ˈvɜrdɪkt/	word-boundary	
+g3-sentence-law	判刑	sentence	2	v.	法官宣告刑罚	/ˈsentəns/	word-boundary	
+g3-dna-sample	血样	blood sample	2	名词短语	检验用血液样本	/blʌd ˈsæmpəl/	word-boundary	
+g3-venom	毒液	venom	3	n.	蛇虫分泌毒素	/ˈvenəm/	word-boundary	
+g3-antidote	解毒剂	antidote	4	n.	中和毒性药剂	/ˈæntɪdoʊt/	word-boundary	
+g3-confession	供述	confession	3	n.	承认罪行陈述	/kənˈfeʃən/	word-boundary	
+g3-hostage	人质	hostage	3	n.	被挟持要挟者	/ˈhɑstɪdʒ/	word-boundary	
+g3-ransom	赎金	ransom	3	n.	释放人质索款	/ˈrænsəm/	word-boundary	
+g3-forged	伪造	forgery	3	n.	假造证件书画	/ˈfɔrdʒəri/	word-boundary	
+g3-bribe	贿赂	bribe	3	n.	不正当利益收买	/braɪb/	word-boundary	
+g3-statute	法条	statute	4	n.	成文法律条文	/ˈstætʃut/	word-boundary	
+g3-treaty	条约	treaty	3	n.	国与国正式协定	/ˈtriti/	word-boundary	
+g3-sanction	制裁	sanction	3	n.	经济或外交惩罚	/ˈsæŋkʃən/	word-boundary	
+g3-sovereignty	主权	sovereignty	4	n.	国家独立最高权	/ˈsɑvrənti/	word-boundary	
+g3-regime	政权	regime	3	n.	统治体系与政府	/rəˈʒim/	word-boundary	
+g3-parliament	议会	parliament	3	n.	国家立法代表机关	/ˈpɑrləmənt/	word-boundary	
+g3-senate	参议院	senate	3	n.	议会高层机构	/ˈsenət/	word-boundary	
+g3-democracy	民主	democracy	3	n.	公民参政制度	/dɪˈmɑkrəsi/	word-boundary	
+g3-republic	共和国	republic	3	n.	共和政体国家	/rɪˈpʌblɪk/	word-boundary	
+g3-ideology	意识形态	ideology	4	n.	群体观念信仰体系	/ˌaɪdiˈɑlədʒi/	word-boundary	
+g3-propaganda	宣传战	propaganda	4	n.	舆论引导灌输	/ˌprɑpəˈɡændə/	word-boundary	
+g3-revolution	革命	revolution	2	n.	剧烈社会变革	/ˌrevəˈluʃən/	word-boundary	
+g3-census	普查	census	3	n.	全国人口调查	/ˈsensəs/	word-boundary	
+g3-currency	货币	currency	2	n.	法定流通金钱	/ˈkɜrənsi/	word-boundary	
+g3-commodity	大宗商品	commodity	3	n.	标准交易原材料	/kəˈmɑdəti/	word-boundary	
+g3-derivative	衍生品	derivative	4	n.	金融契约工具	/dɪˈrɪvətɪv/	word-boundary	
+g3-stock-mkt	股市	stock market	2	名词短语	股票交易市场	/stɑk ˈmɑrkɪt/	word-boundary	
+g3-diagnosis	诊断	diagnosis	3	n.	医学病因判定	/ˌdaɪəɡˈnoʊsɪs/	word-boundary	
+g3-surgery	外科	surgery	2	n.	手术治疗学科	/ˈsɜrdʒəri/	word-boundary	
+g3-anesthesia	麻醉	anesthesia	4	n.	手术无痛镇静	/ˌænəsˈθiʒə/	word-boundary	
+g3-antibiotic	抗生素	antibiotic	3	n.	抑菌消炎药物	/ˌæntibaɪˈɑtɪk/	word-boundary	
+g3-immunity	免疫	immunity	3	n.	抵御病原能力	/ɪˈmjunəti/	word-boundary	
+g3-organ	器官	organ	2	n.	机体功能结构	/ˈɔrɡən/	word-boundary	
+g3-tissue	组织液	tissue	2	n.	生物细胞群	/ˈtɪʃu/	word-boundary	
+g3-neuron	神经元	neuron	3	n.	神经传导细胞	/ˈnʊrɑn/	word-boundary	
+g3-chromosome	染色体	chromosome	4	n.	遗传信息载体	/ˈkroʊməˌsoʊm/	word-boundary	
+g3-ecosystem	生态	ecosystem	2	n.	生物与环境系统	/ˈikoʊˌsɪstəm/	word-boundary	
+g3-extinction	灭绝	extinction	3	n.	物种彻底消亡	/ɪkˈstɪŋkʃən/	word-boundary	
+g3-fossil	化石	fossil	2	n.	远古生物遗迹	/ˈfɑsəl/	word-boundary	
+g3-geology	地质	geology	3	n.	地球岩层科学	/dʒiˈɑlədʒi/	word-boundary	
+g3-tectonic	板块	tectonic	4	adj.	地壳构造运动	/tekˈtɑnɪk/	word-boundary	
+g3-tsunami	海啸	tsunami	3	n.	海底地震巨浪	/tsuˈnɑmi/	word-boundary	
+g3-atmosphere	大气层	atmosphere	2	n.	包裹星球气体层	/ˈætməsfɪr/	word-boundary	
+g3-ozone	臭氧	ozone	3	n.	吸收紫外线气体	/ˈoʊzoʊn/	word-boundary	
+g3-famine	饥荒	famine	3	n.	大范围粮食匮乏	/ˈfæmən/	word-boundary	
+g3-harvest	丰收	harvest	2	n.	庄稼成熟收获	/ˈhɑrvəst/	word-boundary	
+g3-metaphor	隐喻	metaphor	3	n.	跨领域比喻修辞	/ˈmetəfɔr/	word-boundary	
+g3-hypothesis	假说	hypothesis	3	n.	待验证科学假设	/haɪˈpɑθəsɪs/	word-boundary	
+g3-axiom	公理	axiom	4	n.	不证自明前提	/ˈæksiəm/	word-boundary	
+g3-theorem	定理	theorem	3	n.	经推导证明命题	/ˈθiərəm/	word-boundary	
+g3-calculus	微积分	calculus	3	n.	研究变化率数学	/ˈkælkjələs/	word-boundary	
+g3-algebra	代数	algebra	2	n.	符号运算数学分支	/ˈældʒəbrə/	word-boundary	
+g3-geometry	几何	geometry	2	n.	空间形状数学分支	/dʒiˈɑmətri/	word-boundary	
+g3-probability	概率	probability	3	n.	事件发生可能性	/ˌprɑbəˈbɪləti/	word-boundary	
+g3-equation	方程	equation	2	n.	含未知数等式	/ɪˈkweɪʒən/	word-boundary	
+g3-variable	变量	variable	2	n.	可取不同值的量	/ˈveriəbəl/	word-boundary	
+g3-constant	常量	constant	3	n.	固定不变的数值	/ˈkɑnstənt/	word-boundary	
+g3-topology	拓扑	topology	4	n.	空间连续变形学	/təˈpɑlədʒi/	word-boundary	
+g3-symmetry	对称	symmetry	3	n.	变换下保持不变	/ˈsɪmətri/	word-boundary	
+g3-infinity	无穷	infinity	3	n.	无边无际的极限	/ɪnˈfɪnəti/	word-boundary	
+g3-dialectic	辩证	dialectic	4	adj.	矛盾统一思辨法	/ˌdaɪəˈlektɪk/	word-boundary	
+g3-existential	存在主义	existentialism	4	n.	探讨存在意义哲学	/ˌeɡzəˈstenʃəlɪzəm/	word-boundary	
+g3-nihilism	虚无	nihilism	4	n.	否定价值与意义	/ˈnaɪəˌlɪzəm/	word-boundary	
+g3-utopia	乌托邦	utopia	4	n.	理想完美社会	/juˈtoʊpiə/	word-boundary	
+g3-dystopia	反乌托邦	dystopia	4	n.	压抑极权未来社会	/dɪsˈtoʊpiə/	word-boundary	
+g3-renaissance	文艺复兴	renaissance	3	n.	人文思想复兴时代	/ˈrenəsɑns/	word-boundary	
+g3-archaeology	考古	archaeology	3	n.	发掘研究古遗址	/ˌɑrkiˈɑlədʒi/	word-boundary	
+g3-artifact-h	文物	relic	3	n.	历史遗留器物	/ˈrelɪk/	word-boundary	
+g3-manuscript	手稿	manuscript	3	n.	手写原始文献	/ˈmænjəˌskrɪpt/	word-boundary	
+g3-chronicle	编年史	chronicle	4	n.	按年记载史书	/ˈkrɑnɪkəl/	word-boundary	
+g3-sonnet	十四行诗	sonnet	4	n.	格律抒情诗体	/ˈsɑnɪt/	word-boundary	
+g3-cathedral	大教堂	cathedral	3	n.	宏伟宗教建筑	/kəˈθidrəl/	word-boundary	
+g3-canvas	画布	canvas	2	n.	油画绘制织物	/ˈkænvəs/	word-boundary	
+g3-porcelain	青花瓷	porcelain	3	n.	细密洁白瓷器	/ˈpɔrsələn/	word-boundary	
+g3-scroll	画卷	scroll	3	n.	卷轴书画作品	/skroʊl/	word-boundary	
+g3-lacquer	漆器	lacquerware	4	n.	生漆涂饰器物	/ˈlækərwer/	word-boundary	
+g3-brocade	锦缎	brocade	4	n.	提花华美丝织品	/broʊˈkeɪd/	word-boundary	
+g3-alchemy-elx	仙丹	immortal pill	4	名词短语	延年证道灵丹	/ɪˈmɔrtəl pɪl/	word-boundary	
+g3-maze	迷宫	labyrinth	3	n.	错综复杂通道	/ˈlæbərɪnθ/	word-boundary	
+g3-mirage	海市蜃楼	mirage	3	n.	光折射虚幻景象	/məˈrɑʒ/	word-boundary	
+g3-crater	陨石坑	crater	3	n.	天体撞击凹坑	/ˈkreɪtər/	word-boundary	
+g3-zenith	天顶	zenith	4	n.	天空最高之点	/ˈzinɪθ/	word-boundary	
+g3-meridian-g	子午线	meridian line	4	名词短语	地球南北经线	/məˈrɪdiən laɪn/	word-boundary	
+g3-equator	赤道	equator	2	n.	地球零度纬线	/ɪˈkweɪtər/	word-boundary	
+g3-latitude	纬度	latitude	3	n.	南北地理坐标	/ˈlætəˌtud/	word-boundary	
+g3-longitude	经度	longitude	3	n.	东西地理坐标	/ˈlɑndʒəˌtud/	word-boundary	
+g3-sextant	六分仪	sextant	4	n.	航海天文测角仪	/ˈsekstənt/	word-boundary	
+g3-anchor-ship	船锚	anchor	2	n.	系泊停船铁锚	/ˈæŋkər/	word-boundary	
+g3-helm	船舵	helm	3	n.	控制航向舵盘	/helm/	word-boundary	
+g3-voyage	远航	voyage	2	n.	跨海或太空长行	/ˈvɔɪɪdʒ/	word-boundary	
+g3-expedition	远征	expedition	3	n.	探险或军事出征	/ˌekspəˈdɪʃən/	word-boundary	
+g3-pioneer	先驱	pioneer	3	n.	开拓未知领域者	/ˌpaɪəˈnɪr/	word-boundary	
+g3-prototype-g	雏形	prototype	2	n.	事物早期形态	/ˈproʊtətaɪp/	word-boundary	
+g3-catalyst	催化剂	catalyst	3	n.	加速变化关键物	/ˈkætəlɪst/	word-boundary	
+g3-equilibrium	均衡	equilibrium	4	n.	多方力量平衡态	/ˌikwəˈlɪbriəm/	word-boundary	
+g3-accel	加速度	acceleration	3	n.	速度变化快慢	/ækˌseləˈreɪʃən/	word-boundary	
+g3-resonance	共振	resonance	4	n.	同频剧烈响应	/ˈrezənəns/	word-boundary	
+g3-amplitude	振幅	amplitude	4	n.	波动最大偏离	/ˈæmpləˌtud/	word-boundary	
+g3-refraction	折射	refraction	4	n.	光线跨介质偏折	/rɪˈfrækʃən/	word-boundary	
+g3-diffraction	衍射	diffraction	4	n.	波绕障碍传播	/dɪˈfrækʃən/	word-boundary	
+g3-conduct	导体	conductor	3	n.	易于导电物质	/kənˈdʌktər/	word-boundary	
+g3-insulator	绝缘体	insulator	4	n.	阻碍导电物质	/ˈɪnsəˌleɪtər/	word-boundary	
+g3-semicond	半导体	semiconductor	3	n.	芯片基础材料	/ˌsemikənˈdʌktər/	word-boundary	
+g3-alloy	合金	alloy	3	n.	多种金属熔合材	/ˈælɔɪ/	word-boundary	
+g3-polymer	聚合物	polymer	4	n.	高分子链材料	/ˈpɑləmər/	word-boundary	
+g3-crystal	晶体	crystal	2	n.	原子规则排布体	/ˈkrɪstəl/	word-boundary	
+g3-prism	棱镜	prism	3	n.	分光折射玻璃体	/ˈprɪzəm/	word-boundary	
+g3-lens	透镜	lens	2	n.	聚光成像光学件	/lenz/	word-boundary	
+g3-turbine	涡轮	turbine	3	n.	流体驱动旋转机	/ˈtɜrbən/	word-boundary	
+g3-circuit	电路	circuit	2	n.	闭合电流通路	/ˈsɜrkɪt/	word-boundary	
+g3-resistor	电阻	resistance	2	n.	阻碍电流特性	/rɪˈzɪstəns/	word-boundary	
+g3-capacitor	电容	capacitor	4	n.	储存电荷元件	/kəˈpæsətər/	word-boundary	
+g3-hydraulics	液压	hydraulic	4	adj.	液体压力传动	/haɪˈdrɔlɪk/	word-boundary	
+g3-gyroscope	陀螺仪	gyroscope	4	n.	维持姿态导航仪	/ˈdʒaɪrəˌskoʊp/	word-boundary	
+g3-pendulum	钟摆	pendulum	3	n.	周期往复摆锤	/ˈpendʒələm/	word-boundary	
+g3-obsidian	黑曜石	obsidian	4	n.	火山玻璃玄黑矿	/əbˈsɪdiən/	word-boundary	
+g3-meteorite	陨铁	meteorite	3	n.	坠落地面星际铁	/ˈmitiəˌraɪt/	word-boundary	
+g3-titanium	钛合金	titanium	3	n.	轻质高强耐蚀金属	/taɪˈteɪniəm/	word-boundary	
+g3-carbon-fib	碳纤维	carbon fiber	3	名词短语	高强轻量复合材料	/ˈkɑrbən ˈfaɪbər/	word-boundary	
+g3-nanofiber	纳米丝	nanowire	4	n.	纳米级细微导线	/ˈnænoʊˌwaɪər/	word-boundary	
+g3-dyson	戴森球	Dyson sphere	4	名词短语	包裹恒星采能巨构	/ˈdaɪsən sfɪr/	word-boundary	
+g3-ark-ship	方舟	ark	3	n.	末世文明避难巨舰	/ɑrk/	word-boundary	
+g3-cryo-sleep	冷冻休眠	cryosleep	4	n.	长期低温生命暂停	/ˈkraɪoʊslip/	word-boundary	
+g3-hive-mind	蜂巢意识	hive mind	4	名词短语	高度统一集体意识	/haɪv maɪnd/	word-boundary	
+g3-singul-ai	奇点纪元	singularity era	4	名词短语	智能爆炸转折时代	/ˌsɪŋɡjəˈlærəti ˈɪrə/	word-boundary	
+g3-terraform-c	生态穹顶	biodome	4	n.	密闭生态建筑罩	/ˈbaɪoʊdoʊm/	word-boundary	
+g3-orbit-ring	轨道环	orbital ring	4	名词短语	环绕行星巨型环带	/ˈɔrbɪtəl rɪŋ/	word-boundary	
+g3-space-elev	太空电梯	space elevator	3	名词短语	天地缆索运输巨构	/speɪs ˈeləˌveɪtər/	word-boundary	
+g3-solar-sail	光帆	solar sail	4	名词短语	借光压推进巨帆	/ˈsoʊlər seɪl/	word-boundary	
+g3-ion-drive	离子引擎	ion drive	4	名词短语	高比冲电推进器	/ˈaɪən draɪv/	word-boundary	
+g3-droplet	水滴	droplet	3	n.	强相互作用平滑探测器	/ˈdrɑplət/	word-boundary	
+g3-dual-vector	二向箔	vector foil	4	名词短语	降维打击平面工具	/ˈvektər fɔɪl/	word-boundary	
+g3-dark-forest	黑暗森林	dark forest	3	名词短语	宇宙生存威慑法则	/dɑrk ˈfɔrəst/	word-boundary	
+g3-wallfacer	面壁者	wallfacer	4	n.	独掌战略秘密之人	/ˈwɔlˌfeɪsər/	word-boundary	
+g3-apocalypse	启示录	apocalypse	4	n.	浩劫末世大灾难	/əˈpɑkəlɪps/	word-boundary	
+g3-cataclysm	浩劫	cataclysm	4	n.	毁天灭地大灾变	/ˈkætəˌklɪzəm/	word-boundary	
+g3-aftermath	余波	aftermath	3	n.	大灾难之后果	/ˈæftərmæθ/	word-boundary	
+g3-exodus	大迁徙	exodus	4	n.	举族逃离迁徙	/ˈeksədəs/	word-boundary	
+g3-obelisk	方尖碑	obelisk	4	n.	高耸四棱纪念石碑	/ˈɑbəlɪsk/	word-boundary	
+g3-monolith-g	巨碑	monolith	4	n.	庞然一体神秘石碑	/ˈmɑnəlɪθ/	word-boundary	
+g3-citadel	要塞	citadel	4	n.	高耸中心防御城	/ˈsɪtədel/	word-boundary	
+g3-catapult	投石机	catapult	4	n.	古代抛射攻城器	/ˈkætəpʌlt/	word-boundary	
+g3-crossbow	弩箭	crossbow	3	n.	机械发射强弓	/ˈkrɔsboʊ/	word-boundary	
+g3-halberd	长戟	halberd	4	n.	勾刺两用古长兵器	/ˈhælbərd/	word-boundary	
+g3-gauntlet	护手	gauntlet	4	n.	甲胄金属手甲	/ˈɡɔntlət/	word-boundary	
+g3-armor	铠甲	armor	2	n.	护身金属战甲	/ˈɑrmər/	word-boundary	
+g3-spear	长矛	spear	2	n.	长杆尖刃突刺兵器	/spɪr/	word-boundary	
+g3-quiver	箭袋	quiver	4	n.	盛放箭矢的背囊	/ˈkwɪvər/	word-boundary	
+g3-cavalry	骑兵	cavalry	3	n.	策马冲锋部队	/ˈkævəlri/	word-boundary	
+g3-banner	旌旗	banner	2	n.	军阵标示旗帜	/ˈbænər/	word-boundary	
+g3-granary	粮仓	granary	4	n.	屯储军民粮食处	/ˈɡrænəri/	word-boundary	
+g3-edict	诏书	imperial edict	4	名词短语	帝王颁布圣旨	/ɪmˈpɪriəl ˈidɪkt/	word-boundary	
+g3-prefect	太守	governor	3	n.	一州一郡长官	/ˈɡʌvərnər/	word-boundary	
+g3-envoy	使节	envoy	4	n.	出使邦国代表	/ˈenvɔɪ/	word-boundary	
+g3-concubine	妃子	concubine	4	n.	宫廷侍奉女眷	/ˈkɑŋkjəbaɪn/	word-boundary	
+g3-pardon	赦免	pardon	3	v.	免除罪行刑罚	/ˈpɑrdən/	word-boundary	
+g3-execution	处决	execution	3	n.	依法执行死刑	/ˌeksəˈkjuʃən/	word-boundary	
+g3-guillotine	断头台	guillotine	4	n.	处决重犯刑具	/ˈɡɪlətin/	word-boundary	
+g3-alchemy-fur	丹炉	alchemy furnace	4	名词短语	熔炼灵丹妙炉	/ˈælkəmi ˈfɜrnəs/	word-boundary	
+g3-void-tear	空间裂缝	spatial rift	4	名词短语	虚空撕裂通道	/ˈspeɪʃəl rɪft/	word-boundary	
+g3-mutant	变种	mutant	3	n.	基因变异生物	/ˈmjutənt/	word-boundary	
+g3-symbiosis	共生	symbiosis	4	n.	互利共存关系	/ˌsɪmbaɪˈoʊsɪs/	word-boundary	
+g3-parasite	寄生	parasite	3	n.	依附宿主摄取营养	/ˈpærəsaɪt/	word-boundary	
+g3-spore	孢子	spore	3	n.	菌藻休眠繁殖体	/spɔr/	word-boundary	
+g3-mycelium	菌丝	mycelium	4	n.	真菌网状营养体	/maɪˈsiliəm/	word-boundary	
+g3-enzyme	酶促	enzyme	3	n.	生物催化蛋白	/ˈenzaɪm/	word-boundary	
+g3-amino	氨基酸	amino acid	4	名词短语	组成蛋白质单元	/əˈminoʊ ˈæsɪd/	word-boundary	
+g3-membrane	细胞膜	cell membrane	3	名词短语	包裹细胞选择屏障	/sel ˈmembreɪn/	word-boundary	
+g3-stem-cell	干细胞	stem cell	3	名词短语	多向分化潜能细胞	/stem sel/	word-boundary	
+g3-cortex	皮层	cortex	4	n.	大脑或器官外层	/ˈkɔrteks/	word-boundary	
+g3-synapse	突触	synapse	4	n.	神经元信息传递点	/ˈsɪnæps/	word-boundary	
+g3-dopamine	多巴胺	dopamine	4	n.	奖赏愉悦神经递质	/ˈdoʊpəmin/	word-boundary	
+g3-adrenaline	肾上腺素	adrenaline	3	n.	应激亢奋激素	/əˈdrenələn/	word-boundary	
+g3-metabolism-2	脊椎	spine	2	n.	背部中轴骨骼	/spaɪn/	word-boundary	
+g3-ribcage	肋骨	rib	2	n.	护卫胸腔弓形骨	/rɪb/	word-boundary	
+g3-skull	头骨	skull	2	n.	保护脑部骨壳	/skʌl/	word-boundary	
+g3-artery	动脉	artery	3	n.	离心脏输送血管	/ˈɑrtəri/	word-boundary	
+g3-vein	静脉	vein	3	n.	回心脏输送血管	/veɪn/	word-boundary	
+g3-plasma-bld	血浆	blood plasma	3	名词短语	血液淡黄液体成分	/blʌd ˈplæzmə/	word-boundary	
+g3-marrow	骨髓	marrow	4	n.	骨骼造血组织	/ˈmæroʊ/	word-boundary	
+g3-tendon	肌腱	tendon	4	n.	连接肌肉骨骼索带	/ˈtendən/	word-boundary	
+g3-ligament	韧带	ligament	4	n.	固定关节弹性组织	/ˈlɪɡəmənt/	word-boundary	

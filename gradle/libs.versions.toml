@@ -1,0 +1,86 @@
+[versions]
+# MixRead v2 — pinned strictly to versions already cached in E:\DevTools\GradleCache.
+# Compose train must move together: material3 1.5.0-beta01 requires foundation 1.13.x,
+# and 1.13.0-beta01 contains the RectList LayoutNode crash fix (b/549552303).
+agp = "9.4.1"
+kotlin = "2.4.20"
+ksp = "2.3.12"
+room = "2.8.5"
+
+composeBom = "2026.09.00"
+composeTrain = "1.13.0-beta01"
+material3 = "1.5.0-beta01"
+
+activity = "1.13.0"
+lifecycle = "2.11.0"
+core = "1.19.0"
+annotation = "1.10.0"
+collection = "1.6.0"
+documentfile = "1.1.0"
+
+coroutines = "1.11.0"
+kotlinxSerialization = "1.11.0"
+
+okhttp = "5.5.0"
+# Issue #3811: keep jsoup pinned to avoid breaking changes with JsoupXpath / AnalyzeByJSoup.
+jsoup = "1.16.2"
+jsoupxpath = "2.5.5"
+jsonPath = "3.0.0"
+# Book-source JS invokes Packages.cn.hutool.* directly; keep pinned.
+hutool = "5.8.22"
+rhino = "1.8.1"
+
+junit = "4.13.2"
+
+[libraries]
+# Pure Kotlin / JVM core
+kotlinx-coroutines-core = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-core", version.ref = "coroutines" }
+kotlinx-coroutines-android = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-android", version.ref = "coroutines" }
+kotlinx-coroutines-test = { module = "org.jetbrains.kotlinx:kotlinx-coroutines-test", version.ref = "coroutines" }
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "kotlinxSerialization" }
+
+# AndroidX core (no AppCompat, no Views Material, no Navigation3)
+core-ktx = { module = "androidx.core:core-ktx", version.ref = "core" }
+androidx-annotation = { module = "androidx.annotation:annotation", version.ref = "annotation" }
+androidx-collection = { module = "androidx.collection:collection", version.ref = "collection" }
+androidx-documentfile = { module = "androidx.documentfile:documentfile", version.ref = "documentfile" }
+activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity" }
+androidx-lifecycle-runtime-compose = { module = "androidx.lifecycle:lifecycle-runtime-compose", version.ref = "lifecycle" }
+
+# Pure Material 3 Compose (no material-icons-extended, no miuix)
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "composeBom" }
+androidx-compose-animation = { module = "androidx.compose.animation:animation", version.ref = "composeTrain" }
+androidx-compose-foundation = { module = "androidx.compose.foundation:foundation", version.ref = "composeTrain" }
+androidx-compose-foundation-layout = { module = "androidx.compose.foundation:foundation-layout", version.ref = "composeTrain" }
+androidx-compose-material-ripple = { module = "androidx.compose.material:material-ripple", version.ref = "composeTrain" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3", version.ref = "material3" }
+androidx-compose-runtime = { module = "androidx.compose.runtime:runtime", version.ref = "composeTrain" }
+androidx-compose-ui = { module = "androidx.compose.ui:ui", version.ref = "composeTrain" }
+androidx-compose-ui-text = { module = "androidx.compose.ui:ui-text", version.ref = "composeTrain" }
+androidx-compose-ui-tooling = { module = "androidx.compose.ui:ui-tooling", version.ref = "composeTrain" }
+androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview", version.ref = "composeTrain" }
+androidx-compose-ui-util = { module = "androidx.compose.ui:ui-util", version.ref = "composeTrain" }
+
+# Room (minimal 8-table schema)
+room-compiler = { module = "androidx.room:room-compiler", version.ref = "room" }
+room-ktx = { module = "androidx.room:room-ktx", version.ref = "room" }
+room-runtime = { module = "androidx.room:room-runtime", version.ref = "room" }
+
+# Book-source engine & networking (no Gson, no Cronet, no libarchive, no Ktor)
+okhttp = { module = "com.squareup.okhttp3:okhttp", version.ref = "okhttp" }
+jsoup = { module = "org.jsoup:jsoup", version.ref = "jsoup" }
+jsoupxpath = { module = "cn.wanghaomiao:JsoupXpath", version.ref = "jsoupxpath" }
+json-path = { module = "com.jayway.jsonpath:json-path", version.ref = "jsonPath" }
+hutool-crypto = { module = "cn.hutool:hutool-crypto", version.ref = "hutool" }
+mozilla-rhino = { module = "org.mozilla:rhino", version.ref = "rhino" }
+
+# Unit tests
+junit = { module = "junit:junit", version.ref = "junit" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+android-library = { id = "com.android.library", version.ref = "agp" }
+compose-compiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+room = { id = "androidx.room", version.ref = "room" }
