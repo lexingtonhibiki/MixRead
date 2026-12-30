@@ -39,6 +39,16 @@ object MixReadLexicon {
     const val MAX_COMPRESSED_BYTES = MixReadGzipUtils.DEFAULT_MAX_COMPRESSED_BYTES
     const val MAX_RAW_BYTES = MixReadGzipUtils.DEFAULT_MAX_DECOMPRESSED_BYTES
 
+    const val PACK_DOMAIN_TECH = "domain-tech"
+    const val PACK_DOMAIN_ECOMMERCE = "domain-ecommerce"
+    const val PACK_DOMAIN_ACADEMIC = "domain-academic"
+
+    val VERTICAL_DOMAIN_PACK_IDS: List<String> = listOf(
+        PACK_DOMAIN_TECH,
+        PACK_DOMAIN_ECOMMERCE,
+        PACK_DOMAIN_ACADEMIC,
+    )
+
     private val jsonFormat = Json { ignoreUnknownKeys = true }
     private val manifest by lazy { loadManifest() }
     private val tierSidecar: Map<String, Int> by lazy { loadTierSidecar() }
@@ -149,6 +159,7 @@ object MixReadLexicon {
 
     private fun reservedBuiltInIds(): Set<String> = buildSet {
         addAll(MixReadPackIds.builtInOrder)
+        addAll(VERTICAL_DOMAIN_PACK_IDS)
         addAll(MixReadCustomPackParser.RESERVED_PACK_IDS)
         addAll(bundled.packs.map { it.id })
         manifest.resources.mapNotNullTo(this) { it.packId }
@@ -252,6 +263,9 @@ object MixReadLexicon {
             MixReadPackIds.NOVEL_DAILY to Triple("日常高频", "汇集 G1–G3 高频日常与基础叙事表达（含原日常词包）。", listOf("daily", "general")),
             MixReadPackIds.NOVEL_GENRE to Triple("题材高频 · 仙侠/科幻/悬疑", "硬科幻、仙侠古风与悬疑常见高频词汇。", listOf("genre", "general")),
             MixReadPackIds.OFFICE_TECH to Triple("职场与技术", "研发、软件架构、产品协作与现代职场高频词汇。", listOf("technical", "office")),
+            PACK_DOMAIN_TECH to Triple("程序员 · 技术文档", "分布式系统、并发、架构、存储与可观测性高频技术文档词。", listOf("vertical", "tech", "engineering")),
+            PACK_DOMAIN_ECOMMERCE to Triple("跨境电商 · 选品与运营", "选品卖点、履约物流、转化留存、关税合规与售后运营词。", listOf("vertical", "ecommerce", "business")),
+            PACK_DOMAIN_ACADEMIC to Triple("留学 · 学术写作", "论文论证、实证方法、文献综述与学术写作高频高分词汇。", listOf("vertical", "academic", "writing")),
         )
         val builtIns = builtInDescriptors.mapNotNull { (packId, info) ->
             val items = builtInEntriesForPack(packId)
@@ -616,6 +630,9 @@ object MixReadLexicon {
         MixReadPackIds.EXAM_PRACTICE -> "四六级备考"
         MixReadPackIds.NOVEL_GENRE -> "题材高频"
         MixReadPackIds.OFFICE_TECH -> "职场科技"
+        PACK_DOMAIN_TECH -> "程序员 · 技术文档"
+        PACK_DOMAIN_ECOMMERCE -> "跨境电商 · 选品与运营"
+        PACK_DOMAIN_ACADEMIC -> "留学 · 学术写作"
         else -> packId
     }
 
@@ -624,6 +641,9 @@ object MixReadLexicon {
         MixReadPackIds.EXAM_PRACTICE -> "常见备考抽象名词及自然小说语境搭配。"
         MixReadPackIds.NOVEL_GENRE -> "硬科幻、仙侠与悬疑常见高频词汇。"
         MixReadPackIds.OFFICE_TECH -> "研发、软件与现代职场高频词汇。"
+        PACK_DOMAIN_TECH -> "分布式系统、并发、架构、存储与可观测性高频技术文档词。"
+        PACK_DOMAIN_ECOMMERCE -> "选品卖点、履约物流、转化留存、关税合规与售后运营词。"
+        PACK_DOMAIN_ACADEMIC -> "论文论证、实证方法、文献综述与学术写作高频高分词汇。"
         else -> ""
     }
 

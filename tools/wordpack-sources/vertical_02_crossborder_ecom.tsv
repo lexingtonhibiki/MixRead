@@ -1,0 +1,106 @@
+# MixRead vertical domain pack 02: 跨境电商 · 选品与运营 (pack: domain-ecommerce)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+ergonomic	人体工学	ergonomic	3	adj.	人体工学的	/ˌɜrɡəˈnɑmɪk/	word-boundary	
+breathable	透气	breathable	2	adj.	透气的	/ˈbriðəbəl/	word-boundary	
+fulfillment	履约	fulfillment	3	n.	订单履约	/fʊlˈfɪlmənt/	word-boundary	
+chargeback	拒付	chargeback	4	n.	信用卡拒付	/ˈtʃɑrdʒˌbæk/	word-boundary	
+conversion	转化率	conversion	2	n.	转化率	/kənˈvɜrʒən/	word-boundary	
+inventory	库存	inventory	1	n.	库存	/ˈɪnvənˌtɔri/	word-boundary	
+retention	留存率	retention	2	n.	留存率	/rɪˈtenʃən/	word-boundary	
+procurement	采购	procurement	2	n.	采购	/prəˈkjʊrmənt/	word-boundary	
+durable	耐用	durable	1	adj.	耐用的	/ˈdʊrəbəl/	word-boundary	
+waterproof	防水	waterproof	1	adj.	防水的	/ˈwɔtərˌpruf/	word-boundary	
+lightweight	轻便	lightweight	1	adj.	轻便的	/ˈlaɪtˌweɪt/	word-boundary	
+versatile	多功能	versatile	2	adj.	多功能的	/ˈvɜrsətəl/	word-boundary	
+packaging	包装	packaging	1	n.	包装	/ˈpækɪdʒɪŋ/	word-boundary	
+logistics	物流	logistics	1	n.	物流	/ləˈdʒɪstɪks/	word-boundary	
+warranty	质保	warranty	2	n.	质保	/ˈwɔrənti/	word-boundary	
+compliance	合规	compliance	2	n.	合规	/kəmˈplaɪəns/	word-boundary	
+wholesale	批发	wholesale	1	n.	批发	/ˈhoʊlˌseɪl/	word-boundary	
+margin	利润率	margin	2	n.	利润率	/ˈmɑrdʒən/	word-boundary	
+merchandising	陈列	merchandising	3	n.	商品陈列	/ˈmɜrtʃənˌdaɪzɪŋ/	word-boundary	
+customizable	可定制	customizable	2	adj.	可定制的	/ˌkʌstəˈmaɪzəbəl/	word-boundary	
+hypoallergenic	低致敏	hypoallergenic	4	adj.	低致敏的	/ˌhaɪpoʊˌælərˈdʒenɪk/	word-boundary	
+biodegradable	可降解	biodegradable	3	adj.	可降解的	/ˌbaɪoʊdɪˈɡreɪdəbəl/	word-boundary	
+compact	小巧	compact	2	adj.	小巧紧凑	/kəmˈpækt/	word-boundary	
+detachable	可拆卸	detachable	2	adj.	可拆卸的	/dɪˈtætʃəbəl/	word-boundary	
+rechargeable	可充电	rechargeable	1	adj.	可充电的	/riˈtʃɑrdʒəbəl/	word-boundary	
+slip-resistant	防滑	slip-resistant	2	adj.	防滑的	/slɪp rɪˈzɪstənt/	word-boundary	
+reimbursement	赔付	reimbursement	3	n.	赔付报销	/ˌriɪmˈbɜrsmənt/	word-boundary	
+refund	退款	refund	1	n.	退款	/ˈrifʌnd/	word-boundary	
+tariff	关税	tariff	2	n.	关税	/ˈtærɪf/	word-boundary	
+clearance	清仓	clearance	2	n.	清仓特卖	/ˈklɪrəns/	word-boundary	
+customs-clearance	清关	customs clearance	3	名词短语	清关	/ˈkʌstəmz ˈklɪrəns/	word-boundary	
+portable	便携	portable	1	adj.	便携的	/ˈpɔrtəbəl/	word-boundary	
+foldable	可折叠	foldable	1	adj.	可折叠的	/ˈfoʊldəbəl/	word-boundary	
+stackable	可叠放	stackable	2	adj.	可叠放的	/ˈstækəbəl/	word-boundary	
+washable	可水洗	washable	1	adj.	可水洗的	/ˈwɑʃəbəl/	word-boundary	
+reusable	可复用	reusable	1	adj.	可复用的	/riˈjuzəbəl/	word-boundary	
+eco-friendly	环保	eco-friendly	1	adj.	环保的	/ˌikoʊ ˈfrendli/	word-boundary	
+non-toxic	无毒	non-toxic	2	adj.	无毒的	/nɑn ˈtɑksɪk/	word-boundary	
+odorless	无异味	odorless	2	adj.	无异味的	/ˈoʊdərləs/	word-boundary	
+stain-resistant	防污	stain-resistant	3	adj.	防污的	/steɪn rɪˈzɪstənt/	word-boundary	
+scratch-resistant	防刮	scratch-resistant	3	adj.	防刮的	/skrætʃ rɪˈzɪstənt/	word-boundary	
+rustproof	防锈	rustproof	2	adj.	防锈的	/ˈrʌstˌpruf/	word-boundary	
+shockproof	防震	shockproof	2	adj.	防震的	/ˈʃɑkˌpruf/	word-boundary	
+leakproof	防漏	leakproof	2	adj.	防漏的	/ˈlikˌpruf/	word-boundary	
+dustproof	防尘	dustproof	2	adj.	防尘的	/ˈdʌstˌpruf/	word-boundary	
+insulated	保温	insulated	2	adj.	保温隔热	/ˈɪnsəˌleɪtɪd/	word-boundary	
+adjustable	可调节	adjustable	1	adj.	可调节的	/əˈdʒʌstəbəl/	word-boundary	
+stretchable	高弹力	stretchable	2	adj.	有弹性的	/ˈstretʃəbəl/	word-boundary	
+skin-friendly	亲肤	skin-friendly	2	adj.	亲肤的	/skɪn ˈfrendli/	word-boundary	
+moisture-wicking	吸湿排汗	moisture-wicking	4	adj.	吸湿排汗	/ˈmɔɪstʃər ˈwɪkɪŋ/	word-boundary	
+quick-drying	速干	quick-drying	2	adj.	速干的	/kwɪk ˈdraɪɪŋ/	word-boundary	
+wear-resistant	耐磨	wear-resistant	2	adj.	耐磨的	/wer rɪˈzɪstənt/	word-boundary	
+heavy-duty	重型	heavy-duty	3	adj.	重型耐用	/ˌhevi ˈduti/	word-boundary	
+cordless	无线	cordless	1	adj.	无线的	/ˈkɔrdləs/	word-boundary	
+matte	哑光	matte	2	adj.	哑光的	/mæt/	word-boundary	
+minimalist	极简	minimalist	2	adj.	极简的	/ˈmɪnəməlɪst/	word-boundary	
+sturdy	结实	sturdy	2	adj.	结实的	/ˈstɜrdi/	word-boundary	
+cushioned	缓震	cushioned	3	adj.	缓震的	/ˈkʊʃənd/	word-boundary	
+warehousing	仓储	warehousing	2	n.	仓储	/ˈwerˌhaʊzɪŋ/	word-boundary	
+freight	货运	freight	2	n.	货运	/freɪt/	word-boundary	
+consignment	寄售	consignment	4	n.	寄售	/kənˈsaɪnmənt/	word-boundary	
+brokerage	报关代理	brokerage	4	n.	报关代理	/ˈbroʊkərɪdʒ/	word-boundary	
+lead-time	交货周期	lead time	2	名词短语	交货周期	/lid taɪm/	word-boundary	
+restock	补货	restock	1	v.	补货	/riˈstɑk/	word-boundary	
+backorder	缺货预订	backorder	3	n.	缺货预订	/ˈbækˌɔrdər/	word-boundary	
+stockout	断货	stockout	3	n.	断货	/ˈstɑkˌaʊt/	word-boundary	
+pallet	托盘	pallet	3	n.	托盘	/ˈpælɪt/	word-boundary	
+parcel	包裹	parcel	1	n.	包裹	/ˈpɑrsəl/	word-boundary	
+dropshipping	一件代发	dropshipping	3	n.	一件代发	/ˈdrɑpˌʃɪpɪŋ/	word-boundary	
+supplier	供应商	supplier	1	n.	供应商	/səˈplaɪər/	word-boundary	
+sourcing	选品	sourcing	2	n.	选品采购	/ˈsɔrsɪŋ/	word-boundary	
+inspection	质检	inspection	2	n.	质检	/ɪnˈspekʃən/	word-boundary	
+defect	瑕疵	defect	2	n.	瑕疵	/ˈdifekt/	word-boundary	
+dispatch	发货	dispatch	2	v.	发货	/dɪˈspætʃ/	word-boundary	
+carrier	承运商	carrier	2	n.	承运商	/ˈkæriər/	word-boundary	
+last-mile	尾程派送	last-mile	3	n.	尾程派送	/læst maɪl/	word-boundary	
+bonded	保税	bonded	3	adj.	保税的	/ˈbɑndɪd/	word-boundary	
+waybill	运单	waybill	3	n.	运单	/ˈweɪˌbɪl/	word-boundary	
+surcharge	附加费	surcharge	3	n.	附加费	/ˈsɜrˌtʃɑrdʒ/	word-boundary	
+quotation	报价	quotation	2	n.	报价	/kwoʊˈteɪʃən/	word-boundary	
+listing	商品页	listing	2	n.	商品页	/ˈlɪstɪŋ/	word-boundary	
+storefront	店铺	storefront	1	n.	店铺	/ˈstɔrˌfrʌnt/	word-boundary	
+niche	细分市场	niche	3	n.	细分市场	/nitʃ/	word-boundary	
+bestseller	爆款	bestseller	1	n.	爆款	/ˌbestˈselər/	word-boundary	
+bundle	套装	bundle	1	n.	捆绑套装	/ˈbʌndəl/	word-boundary	
+upsell	追加销售	upsell	3	v.	追加销售	/ˈʌpˌsel/	word-boundary	
+voucher	优惠券	voucher	1	n.	优惠券	/ˈvaʊtʃər/	word-boundary	
+rebate	返利	rebate	3	n.	返利	/ˈriˌbeɪt/	word-boundary	
+markdown	降价促销	markdown	3	n.	降价促销	/ˈmɑrkˌdaʊn/	word-boundary	
+preorder	预售	preorder	1	n.	预售	/priˈɔrdər/	word-boundary	
+checkout	结账	checkout	1	n.	结账	/ˈtʃekˌaʊt/	word-boundary	
+bounce-rate	跳出率	bounce rate	3	名词短语	跳出率	/baʊns reɪt/	word-boundary	
+impression	曝光量	impression	2	n.	曝光量	/ɪmˈpreʃən/	word-boundary	
+attribution	归因分析	attribution	4	n.	归因分析	/ˌætrəˈbjuʃən/	word-boundary	
+retargeting	再营销	retargeting	4	n.	再营销	/riˈtɑrɡɪtɪŋ/	word-boundary	
+affiliate	联盟营销	affiliate	3	n.	联盟营销	/əˈfɪliət/	word-boundary	
+influencer	达人	influencer	2	n.	红人达人	/ˈɪnfluənsər/	word-boundary	
+sponsored	广告推广	sponsored	2	adj.	广告推广	/ˈspɑnsərd/	word-boundary	
+churn	流失率	churn	3	n.	流失率	/tʃɜrn/	word-boundary	
+settlement	结算	settlement	2	n.	结算	/ˈsetəlmənt/	word-boundary	
+invoice	发票	invoice	1	n.	发票	/ˈɪnvɔɪs/	word-boundary	
+dispute	纠纷	dispute	2	n.	售后纠纷	/dɪˈspjut/	word-boundary	
+counterfeit	仿品	counterfeit	4	n.	假冒仿品	/ˈkaʊntərˌfɪt/	word-boundary	
+infringement	侵权	infringement	3	n.	侵权	/ɪnˈfrɪndʒmənt/	word-boundary	

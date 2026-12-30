@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MixRead v3</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <span class="brand-title">MixRead</span>
+      <span class="brand-version">v3</span>
+    </div>
+    <label class="switch" title="启用或关闭 MixRead">
+      <input type="checkbox" id="toggle-enabled" />
+      <span class="switch-label" id="enabled-label">已开启</span>
+    </label>
+  </header>
+
+  <section class="site-bar">
+    <span class="site-host" id="site-host">当前页面</span>
+    <button type="button" class="btn-subtle" id="btn-pause-site">暂停此站点</button>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">阅读模式</h2>
+    <div class="mode-group" role="radiogroup" aria-label="阅读模式">
+      <label class="mode-card">
+        <input type="radio" name="mode" value="modeA_ZhToTarget" />
+        <div>
+          <div class="mode-name">模式 A · 中文稀疏内嵌</div>
+          <div class="mode-desc">在中文正文中轻度内嵌目标外文词与小字注译</div>
+        </div>
+      </label>
+      <label class="mode-card">
+        <input type="radio" name="mode" value="modeB_EnDocKeep" />
+        <div>
+          <div class="mode-name">模式 B · 英文留词不译</div>
+          <div class="mode-desc">标记 3%–5% 目标词为 notranslate，协同浏览器/沉浸式翻译</div>
+        </div>
+      </label>
+      <label class="mode-card">
+        <input type="radio" name="mode" value="modeC_LightTranslateKeep" />
+        <div>
+          <div class="mode-name">模式 C · 轻译单流留词</div>
+          <div class="mode-desc">视口惰性翻译（本地 PII 脱敏），单阅读流保留目标词</div>
+        </div>
+      </label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="row-between">
+      <h2 class="section-title">稀疏密度</h2>
+      <span class="badge" id="density-label">3 档 · ~4%</span>
+    </div>
+    <input type="range" id="slider-density" min="1" max="5" step="1" value="3" />
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">领域词包（零联网离线）</h2>
+    <div class="pack-grid" id="pack-list">
+      <label class="check-row"><input type="checkbox" value="core-zh-en" /><span>核心通用 · Core</span></label>
+      <label class="check-row"><input type="checkbox" value="domain-tech" /><span>程序员 · 技术文档</span></label>
+      <label class="check-row"><input type="checkbox" value="domain-ecommerce" /><span>跨境电商 · 选品运营</span></label>
+      <label class="check-row"><input type="checkbox" value="domain-academic" /><span>留学 · 学术写作</span></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">编辑排印与朗读</h2>
+    <div class="toggles">
+      <label class="check-row">
+        <input type="checkbox" id="toggle-italic" />
+        <span>微斜体排印（-6° 克制强调，无蓝底药丸）</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="toggle-ruby" />
+        <span>上标小字注译（Ruby 低对比度）</span>
+      </label>
+      <div class="row-between accent-row">
+        <span>发音口音</span>
+        <div class="seg-control">
+          <button type="button" class="seg-btn" data-accent="en-US">美式 US</button>
+          <button type="button" class="seg-btn" data-accent="en-GB">英式 UK</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="privacy-note">纯本地运行 · 零隐私上报</span>
+    <button type="button" class="link-btn" id="btn-open-options">词库管理与 BYOK 设置 →</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -115,7 +115,7 @@ plugins {
 val expectedReleaseCertSha256 =
     "c7f4e0edf08ca7efae0c8d26b4f3f4123fbb7b6f07388e836d8d442032313b5a"
 
-val projectVersionName = "1.0.5"
+val projectVersionName = "1.1.0"
 val enableAbiSplits = providers.gradleProperty("enableAbiSplits")
     .map(String::toBoolean)
     .getOrElse(true)
@@ -172,8 +172,8 @@ android {
         applicationId = "io.mixread.reader"
         minSdk = 26
         targetSdk = 37
-        versionCode = 32666
-        versionName = "$projectVersionName-v2"
+        versionCode = 32670
+        versionName = "$projectVersionName-v3"
 
         buildConfigField("String", "RELEASE_CERT_SHA256", "\"$expectedReleaseCertSha256\"")
         buildConfigField("boolean", "EPHEMERAL_SIGNING_ALLOWED", "$isEphemeralSigningAllowed")

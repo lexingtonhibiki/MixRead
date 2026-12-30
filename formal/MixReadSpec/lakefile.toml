@@ -1,0 +1,5 @@
+name = "MixReadSpec"
+defaultTargets = ["MixReadSpec"]
+
+[[lean_lib]]
+name = "MixReadSpec"

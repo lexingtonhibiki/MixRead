@@ -38,3 +38,9 @@ signing.properties
 # Local user fixtures (e.g. 2,380 real book sources — NEVER commit to Git)
 /local-fixtures/
 bookSource_*.json
+
+# v3 formal proofs / browser extension / iOS generated artifacts
+formal/MixReadSpec/.lake/
+extensions/mixread-browser/dist/
+ios/MixReadApp/.build/
+ios/MixReadApp/*.xcodeproj/

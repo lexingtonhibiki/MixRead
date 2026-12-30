@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -30,14 +31,17 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,6 +49,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalClipboard
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -52,6 +58,8 @@ import androidx.compose.ui.unit.sp
 import io.mixread.app.ui.icons.MixReadIcons
 import io.mixread.app.ui.theme.MixReadTheme
 import io.mixread.source.classics.WikisourceClassics
+import io.mixread.source.web.UrlArticleExtractor
+import kotlinx.coroutines.launch
 
 @Immutable
 data class BookshelfBookItem(
@@ -144,10 +152,12 @@ fun BookshelfScreen(
     onTogglePin: (BookshelfBookItem) -> Unit,
     onClearCache: (BookshelfBookItem) -> Unit,
     onDeleteBook: (BookshelfBookItem) -> Unit,
+    onImportUrlClick: (url: String, asNovelSource: Boolean) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
 ) {
     val extended = MixReadTheme.colors
     var actionBook by remember { mutableStateOf<BookshelfBookItem?>(null) }
+    var showPasteUrlDialog by remember { mutableStateOf(false) }
 
     val continueBook = remember(books) {
         books.maxByOrNull { it.lastReadTimeMillis }
@@ -174,44 +184,72 @@ fun BookshelfScreen(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = "书架",
                     style = MaterialTheme.typography.headlineMedium,
                     color = MaterialTheme.colorScheme.onBackground,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 if (books.isNotEmpty()) {
                     Text(
                         text = "${books.size} 本在读 · 长按管理",
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
             }
 
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onSearchClick) {
+                IconButton(
+                    onClick = onSearchClick,
+                    modifier = Modifier.size(40.dp),
+                ) {
                     Icon(
                         imageVector = MixReadIcons.Search,
                         contentDescription = "搜索书籍",
                         tint = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.size(22.dp),
+                        modifier = Modifier.size(21.dp),
                     )
                 }
-                IconButton(onClick = onImportLocalClick) {
+                Surface(
+                    onClick = { showPasteUrlDialog = true },
+                    shape = RoundedCornerShape(10.dp),
+                    color = extended.chipBg,
+                    modifier = Modifier.padding(horizontal = 2.dp),
+                ) {
+                    Text(
+                        text = "粘贴网址",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = extended.chipText,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                    )
+                }
+                IconButton(
+                    onClick = onImportLocalClick,
+                    modifier = Modifier.size(40.dp),
+                ) {
                     Icon(
                         imageVector = MixReadIcons.Import,
                         contentDescription = "导入本地 TXT / EPUB",
                         tint = MaterialTheme.colorScheme.onBackground,
-                        modifier = Modifier.size(22.dp),
+                        modifier = Modifier.size(21.dp),
                     )
                 }
-                IconButton(onClick = onToggleViewMode) {
+                IconButton(
+                    onClick = onToggleViewMode,
+                    modifier = Modifier.size(40.dp),
+                ) {
                     Icon(
                         imageVector = if (isGridView) MixReadIcons.ListView else MixReadIcons.GridView,
                         contentDescription = if (isGridView) "切换列表视图" else "切换网格视图",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.size(21.dp),
+                        modifier = Modifier.size(20.dp),
                     )
                 }
             }
@@ -417,6 +455,188 @@ fun BookshelfScreen(
             }
         }
     }
+
+    if (showPasteUrlDialog) {
+        PasteUrlImportDialog(
+            onDismiss = { showPasteUrlDialog = false },
+            onConfirm = { url, asNovelSource ->
+                showPasteUrlDialog = false
+                onImportUrlClick(url, asNovelSource)
+            },
+        )
+    }
+}
+
+@Composable
+private fun PasteUrlImportDialog(
+    onDismiss: () -> Unit,
+    onConfirm: (url: String, asNovelSource: Boolean) -> Unit,
+) {
+    val context = LocalContext.current
+    val clipboard = LocalClipboard.current
+    val scope = rememberCoroutineScope()
+    val extended = MixReadTheme.colors
+
+    var urlInput by remember { mutableStateOf("") }
+    var asNovelSource by remember { mutableStateOf(false) }
+
+    val normalizedUrl = remember(urlInput) { extractNormalizedHttpUrl(urlInput) }
+    val isWeChatUrl = remember(normalizedUrl) {
+        normalizedUrl.isNotEmpty() && UrlArticleExtractor.isWeChatOfficialUrl(normalizedUrl)
+    }
+    val urlValid = normalizedUrl.startsWith("http://", ignoreCase = true) ||
+        normalizedUrl.startsWith("https://", ignoreCase = true)
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("粘贴网址阅读") },
+        text = {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                OutlinedTextField(
+                    value = urlInput,
+                    onValueChange = { raw ->
+                        urlInput = raw
+                        val candidate = extractNormalizedHttpUrl(raw)
+                        if (candidate.isNotEmpty() && UrlArticleExtractor.isWeChatOfficialUrl(candidate)) {
+                            asNovelSource = false
+                        }
+                    },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = false,
+                    maxLines = 3,
+                    label = { Text("公众号 / 网页文章 / 小说站链接") },
+                    placeholder = { Text("https://mp.weixin.qq.com/s/...") },
+                    trailingIcon = {
+                        if (urlInput.isNotEmpty()) {
+                            IconButton(onClick = { urlInput = "" }) {
+                                Icon(MixReadIcons.Close, contentDescription = "清空", modifier = Modifier.size(18.dp))
+                            }
+                        }
+                    },
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = if (isWeChatUrl) "已识别微信公众号，默认直读" else "选择打开方式",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = if (isWeChatUrl) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    TextButton(
+                        onClick = {
+                            scope.launch {
+                                val clip = clipboard.getClipEntry()?.clipData
+                                    ?.takeIf { it.itemCount > 0 }
+                                    ?.getItemAt(0)
+                                    ?.coerceToText(context)
+                                    ?.toString()
+                                    .orEmpty()
+                                    .trim()
+                                if (clip.isNotEmpty()) {
+                                    urlInput = clip
+                                    val candidate = extractNormalizedHttpUrl(clip)
+                                    if (candidate.isNotEmpty() && UrlArticleExtractor.isWeChatOfficialUrl(candidate)) {
+                                        asNovelSource = false
+                                    }
+                                }
+                            }
+                        },
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 2.dp),
+                    ) {
+                        Text("粘贴剪贴板")
+                    }
+                }
+
+                UrlModeOptionCard(
+                    title = "按文章/公众号直读",
+                    subtitle = if (isWeChatUrl) {
+                        "自动提取公众号正文与作者，保存离线直入阅读"
+                    } else {
+                        "自动抽取网页正文并保存为离线文章，即刻混合阅读"
+                    },
+                    selected = !asNovelSource,
+                    cardBorderColor = extended.cardBorder,
+                    selectedBg = extended.chipSelectedBg,
+                    onClick = { asNovelSource = false },
+                )
+
+                UrlModeOptionCard(
+                    title = "探测为小说书源",
+                    subtitle = "自动识别目录与正文选择器，保存书源后可调优",
+                    selected = asNovelSource,
+                    cardBorderColor = extended.cardBorder,
+                    selectedBg = extended.chipSelectedBg,
+                    onClick = { asNovelSource = true },
+                )
+            }
+        },
+        confirmButton = {
+            Button(
+                enabled = urlValid,
+                onClick = { onConfirm(normalizedUrl, asNovelSource) },
+            ) {
+                Text(if (asNovelSource) "开始探测" else "抓取并阅读")
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("取消")
+            }
+        },
+    )
+}
+
+@Composable
+private fun UrlModeOptionCard(
+    title: String,
+    subtitle: String,
+    selected: Boolean,
+    cardBorderColor: Color,
+    selectedBg: Color,
+    onClick: () -> Unit,
+) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        color = if (selected) selectedBg else MaterialTheme.colorScheme.surface,
+        border = BorderStroke(
+            width = if (selected) 1.4.dp else 1.dp,
+            color = if (selected) MaterialTheme.colorScheme.primary else cardBorderColor,
+        ),
+    ) {
+        Column(
+            modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            Text(
+                text = if (selected) "✓ $title" else title,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
+}
+
+private val HTTP_URL_REGEX = Regex("""https?://[^\s<>"'\]）)]+""", RegexOption.IGNORE_CASE)
+
+private fun extractNormalizedHttpUrl(raw: String): String {
+    val trimmed = raw.trim()
+    if (trimmed.isEmpty()) return ""
+    HTTP_URL_REGEX.find(trimmed)?.value?.let { return it }
+    if (!trimmed.contains(' ') && !trimmed.contains('\n') && trimmed.contains('.')) {
+        return "https://$trimmed"
+    }
+    return trimmed
 }
 
 @Composable

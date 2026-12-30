@@ -49,7 +49,7 @@ import io.mixread.core.model.VocabTier
 
 /**
  * Lightweight bottom lookup card showing target word, IPA/kana, meaning, context snippet,
- * first-encounter vocabulary footprint, pronunciation trigger, and "太简单 · 不再出现" mute action.
+ * first-encounter vocabulary footprint, pronunciation trigger, and "太简单 · 暂缓复现" FSRS-5 dormancy action.
  */
 @Composable
 fun MixReadWordLookupCard(
@@ -219,7 +219,7 @@ fun MixReadWordLookupCard(
                         onDismiss()
                     }) {
                         Text(
-                            text = if (current.muted) "取消忽略" else "太简单 · 不再出现",
+                            text = if (current.muted) "恢复出现" else "太简单 · 暂缓复现",
                             style = MaterialTheme.typography.labelLarge,
                         )
                     }

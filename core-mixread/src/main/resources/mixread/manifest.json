@@ -34,6 +34,21 @@
       "file": "novel-genre-ext.json.gz",
       "bundle": "optional",
       "packId": "novel-genre"
+    },
+    {
+      "file": "domain-tech.json.gz",
+      "bundle": "optional",
+      "packId": "domain-tech"
+    },
+    {
+      "file": "domain-ecommerce.json.gz",
+      "bundle": "optional",
+      "packId": "domain-ecommerce"
+    },
+    {
+      "file": "domain-academic.json.gz",
+      "bundle": "optional",
+      "packId": "domain-academic"
     }
   ]
 }

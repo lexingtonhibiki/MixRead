@@ -53,6 +53,9 @@ import io.mixread.app.ui.mixread.MixReadWordLookupCard
 import io.mixread.app.ui.mixread.MixReadWordLookupUi
 import io.mixread.app.ui.theme.MixReadTheme
 import io.mixread.core.engine.MixReadDensityPolicy
+import io.mixread.core.fsrs.Fsrs5Scheduler
+import io.mixread.core.fsrs.FsrsCardState
+import io.mixread.core.fsrs.WordVisibilityStatus
 import io.mixread.core.lexicon.MixReadLexicon
 import io.mixread.core.review.EncounterInput
 import io.mixread.core.review.InvitationState
@@ -138,6 +141,7 @@ class ReaderActivity : ComponentActivity() {
     private var currentChapterIndex: Int = 0
     private var currentPageIndex: Int = 0
     private var pendingCrossChapterSide: TurnDirection? = null
+    private var pendingRelayoutAnchor: PendingRelayoutAnchor? = null
     private var streamingChapterIndex: Int = -1
     private var streamingPage: MixReadPage? = null
     private var contentRevision: Long = 1L
@@ -352,6 +356,15 @@ class ReaderActivity : ComponentActivity() {
             initialLayoutConfig = initialLayoutConfig,
             purifier = readerBridge.contentPurifier,
             firstFrameTracker = firstFrameTracker,
+            pageOffsetResolver = { pages, charOffset ->
+                if (pages.isEmpty()) {
+                    0
+                } else {
+                    val target = charOffset.coerceAtLeast(0)
+                    val idx = pages.indexOfFirst { target < it.endCharOffset }
+                    if (idx >= 0) idx else pages.lastIndex
+                }
+            },
         )
     }
 
@@ -420,7 +433,20 @@ class ReaderActivity : ComponentActivity() {
                 charOffset = requestedCharOffset.coerceAtLeast(0),
             )
         } else {
-            pipeline.updateLayoutConfig(layoutConfig, reloadActiveWindow = true)
+            val anchor = currentAnchorCharOffset()
+            val prevGen = pipeline.currentGeneration()
+            val nextGen = pipeline.updateLayoutConfig(
+                newConfig = layoutConfig,
+                reloadActiveWindow = true,
+                anchorCharOffset = anchor,
+            )
+            if (nextGen > prevGen) {
+                pendingRelayoutAnchor = PendingRelayoutAnchor(
+                    chapterIndex = currentChapterIndex,
+                    charOffset = anchor,
+                    generation = nextGen,
+                )
+            }
         }
     }
 
@@ -498,30 +524,56 @@ class ReaderActivity : ComponentActivity() {
                         val nextCur = window.currentChapter
                         if (nextCur != null) {
                             val isSameChapter = currentPrepared?.chapter?.chapterIndex == nextCur.chapter.chapterIndex
-                            val prevPageCount = currentPrepared?.pages?.size ?: 0
-                            currentPrepared = nextCur
-                            currentChapterIndex = nextCur.chapter.chapterIndex
-                            streamingPage = null
-                            streamingChapterIndex = -1
-                            if (!isSameChapter) {
-                                currentPageIndex = when (pendingCrossChapterSide) {
-                                    TurnDirection.PREVIOUS -> (nextCur.pages.size - 1).coerceAtLeast(0)
-                                    TurnDirection.NEXT -> 0
-                                    null -> nextCur.initialPageIndex.coerceIn(0, (nextCur.pages.size - 1).coerceAtLeast(0))
-                                }
-                                pendingCrossChapterSide = null
-                                contentRevision++
-                            } else if (nextCur.isComplete && prevPageCount <= 1 && currentPageIndex == 0) {
-                                currentPageIndex = nextCur.initialPageIndex.coerceIn(0, (nextCur.pages.size - 1).coerceAtLeast(0))
-                                contentRevision++
-                            } else {
-                                currentPageIndex = currentPageIndex.coerceIn(0, (nextCur.pages.size - 1).coerceAtLeast(0))
+                            val pendingRelayout = pendingRelayoutAnchor?.takeIf {
+                                it.chapterIndex == nextCur.chapter.chapterIndex
                             }
-                            syncPageWindowToView()
-                            saveReadingProgressDebounced()
+                            val deferPartialDuringRelayout = isSameChapter &&
+                                currentPrepared != null &&
+                                pendingRelayout != null &&
+                                !nextCur.isComplete
+                            if (!deferPartialDuringRelayout) {
+                                val prevPageCount = currentPrepared?.pages?.size ?: 0
+                                currentPrepared = nextCur
+                                currentChapterIndex = nextCur.chapter.chapterIndex
+                                streamingPage = null
+                                streamingChapterIndex = -1
+                                val maxPageIdx = (nextCur.pages.size - 1).coerceAtLeast(0)
+                                if (!isSameChapter) {
+                                    currentPageIndex = when (pendingCrossChapterSide) {
+                                        TurnDirection.PREVIOUS -> maxPageIdx
+                                        TurnDirection.NEXT -> 0
+                                        null -> nextCur.initialPageIndex.coerceIn(0, maxPageIdx)
+                                    }
+                                    pendingCrossChapterSide = null
+                                    pendingRelayoutAnchor = null
+                                    contentRevision++
+                                } else if (pendingRelayout != null &&
+                                    nextCur.isComplete &&
+                                    nextCur.generation >= pendingRelayout.generation
+                                ) {
+                                    currentPageIndex = nextCur.initialPageIndex.coerceIn(0, maxPageIdx)
+                                    pendingRelayoutAnchor = null
+                                    contentRevision++
+                                } else if (nextCur.isComplete && prevPageCount <= 1 && currentPageIndex == 0) {
+                                    currentPageIndex = nextCur.initialPageIndex.coerceIn(0, maxPageIdx)
+                                    contentRevision++
+                                } else {
+                                    currentPageIndex = currentPageIndex.coerceIn(0, maxPageIdx)
+                                }
+                                syncPageWindowToView()
+                                saveReadingProgressDebounced()
+                            }
+                        } else if (window.error != null) {
+                            val pending = pendingRelayoutAnchor
+                            if (pending != null && window.generation >= pending.generation) {
+                                pendingRelayoutAnchor = null
+                            }
                         }
                         hudState = hudState.copy(
-                            loading = window.isLoading && nextCur == null && streamingPage == null,
+                            loading = window.isLoading &&
+                                nextCur == null &&
+                                streamingPage == null &&
+                                pendingRelayoutAnchor == null,
                             errorMessage = if (nextCur == null && streamingPage == null) window.error?.reason else null,
                         )
                         updateChapterBoundaryFlags()
@@ -611,15 +663,19 @@ class ReaderActivity : ComponentActivity() {
         when (direction) {
             TurnDirection.NEXT -> {
                 if (currentPageIndex + 1 < pages.size) {
+                    pendingRelayoutAnchor = null
                     currentPageIndex++
+                    requestedCharOffset = pages[currentPageIndex].startCharOffset
                     syncPageWindowToView()
                     saveReadingProgressDebounced()
                 } else {
                     val nextIdx = currentChapterIndex + 1
                     if (chapters.isEmpty() || nextIdx < chapters.size) {
                         val preloaded = nextPrepared?.takeIf { it.chapter.chapterIndex == nextIdx }
+                        pendingRelayoutAnchor = null
                         pendingCrossChapterSide = TurnDirection.NEXT
                         currentChapterIndex = nextIdx
+                        requestedCharOffset = 0
                         if (preloaded != null) {
                             currentPrepared = preloaded
                             currentPageIndex = 0
@@ -635,14 +691,18 @@ class ReaderActivity : ComponentActivity() {
 
             TurnDirection.PREVIOUS -> {
                 if (currentPageIndex - 1 >= 0) {
+                    pendingRelayoutAnchor = null
                     currentPageIndex--
+                    requestedCharOffset = pages[currentPageIndex].startCharOffset
                     syncPageWindowToView()
                     saveReadingProgressDebounced()
                 } else if (currentChapterIndex > 0) {
                     val prevIdx = currentChapterIndex - 1
                     val preloaded = previousPrepared?.takeIf { it.chapter.chapterIndex == prevIdx }
+                    pendingRelayoutAnchor = null
                     pendingCrossChapterSide = TurnDirection.PREVIOUS
                     currentChapterIndex = prevIdx
+                    requestedCharOffset = preloaded?.pages?.lastOrNull()?.startCharOffset ?: (Int.MAX_VALUE / 4)
                     if (preloaded != null && preloaded.pages.isNotEmpty()) {
                         currentPrepared = preloaded
                         currentPageIndex = preloaded.pages.lastIndex
@@ -969,9 +1029,7 @@ class ReaderActivity : ComponentActivity() {
         )
         persistReceiptAndRollup(receipt, activeReviewItems.size, activeReviewRecognizedCount)
         receiptUi = receipt.toUi(isNightSummary = false)
-        if (initialOpenDispatched) {
-            pipeline.bumpGeneration(reloadActiveWindow = true)
-        }
+        requestGenerationRelayout()
     }
 
     private fun skipReviewAndReturn() {
@@ -981,9 +1039,7 @@ class ReaderActivity : ComponentActivity() {
         if (receipt != null) {
             persistReceiptAndRollup(receipt, 0, 0)
         }
-        if (initialOpenDispatched) {
-            pipeline.bumpGeneration(reloadActiveWindow = true)
-        }
+        requestGenerationRelayout()
     }
 
     private fun ensureReviewIndex() {
@@ -1239,6 +1295,25 @@ class ReaderActivity : ComponentActivity() {
         pageView.applyEyeCareKelvin(effective)
     }
 
+    private fun currentAnchorCharOffset(): Int =
+        (activePage()?.startCharOffset
+            ?: pendingRelayoutAnchor?.takeIf { it.chapterIndex == currentChapterIndex }?.charOffset
+            ?: requestedCharOffset).coerceAtLeast(0)
+
+    private fun requestGenerationRelayout() {
+        if (!initialOpenDispatched) return
+        val anchor = currentAnchorCharOffset()
+        val nextGen = pipeline.bumpGeneration(
+            reloadActiveWindow = true,
+            anchorCharOffset = anchor,
+        )
+        pendingRelayoutAnchor = PendingRelayoutAnchor(
+            chapterIndex = currentChapterIndex,
+            charOffset = anchor,
+            generation = nextGen,
+        )
+    }
+
     private fun pushLayoutConfigUpdate() {
         if (viewportWidthPx <= 0 || viewportHeightPx <= 0) return
         val preset = ReaderPaperPresets.find(prefsToPresetId(currentPrefs.themeId, currentPrefs.bgAsset))
@@ -1251,7 +1326,82 @@ class ReaderActivity : ComponentActivity() {
             viewportHeightPx = viewportHeightPx,
             density = resources.displayMetrics.density,
         )
-        pipeline.updateLayoutConfig(nextConfig, reloadActiveWindow = true)
+        val anchor = currentAnchorCharOffset()
+        val prevGen = pipeline.currentGeneration()
+        val nextGen = pipeline.updateLayoutConfig(
+            newConfig = nextConfig,
+            reloadActiveWindow = true,
+            anchorCharOffset = anchor,
+        )
+        if (nextGen > prevGen) {
+            pendingRelayoutAnchor = PendingRelayoutAnchor(
+                chapterIndex = currentChapterIndex,
+                charOffset = anchor,
+                generation = nextGen,
+            )
+        }
+    }
+
+    private fun handleToggleWordDormancy(wordId: String, defer: Boolean) {
+        if (wordId.isBlank()) return
+        val nowMs = System.currentTimeMillis()
+        val cached = wordStateEntities[wordId]
+        persistScope.launch {
+            val existing = container.learningRepository.findWordState(wordId) ?: cached
+            val base = existing ?: WordStateEntity(wordId = wordId)
+            if (defer) {
+                val fsrsState = FsrsCardState(
+                    stabilityDays = (base.intervalMillis.toDouble() / Fsrs5Scheduler.DAY_MILLIS.toDouble())
+                        .coerceAtLeast(0.0),
+                    reps = base.streak.coerceAtLeast(0),
+                    lapses = (base.exposures - base.correct).coerceAtLeast(0),
+                    lastReviewMillis = base.lastReviewedMillis.coerceAtLeast(0L),
+                    dueMillis = if (base.dueMillis == Long.MAX_VALUE) 0L else base.dueMillis.coerceAtLeast(0L),
+                    status = if (base.muted) WordVisibilityStatus.DORMANT else WordVisibilityStatus.ACTIVE,
+                )
+                val deferred = Fsrs5Scheduler.deferAsTooEasy(fsrsState, nowMs)
+                val daysRemaining = Fsrs5Scheduler.dormancyDaysRemaining(deferred, nowMs)
+                    .coerceAtLeast(1)
+                val nextIntervalMillis = (deferred.dueMillis - nowMs)
+                    .coerceAtLeast(Fsrs5Scheduler.MIN_EASY_DORMANCY_DAYS * Fsrs5Scheduler.DAY_MILLIS)
+                val updated = base.copy(
+                    dueMillis = deferred.dueMillis,
+                    intervalMillis = nextIntervalMillis,
+                    familiar = true,
+                    muted = true,
+                    lastReviewedMillis = nowMs,
+                    masteredAtMillis = if (base.masteredAtMillis == 0L) nowMs else base.masteredAtMillis,
+                    stage = 3,
+                )
+                container.learningRepository.upsertWordState(updated)
+                runOnUiThread {
+                    Toast.makeText(
+                        this@ReaderActivity,
+                        "已暂缓 $daysRemaining 天，遗忘前再轻检",
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+            } else {
+                val restoredStage = when {
+                    base.familiar && base.streak >= 3 -> 2
+                    base.familiar || base.exposures >= 2 -> 1
+                    else -> 0
+                }
+                val updated = base.copy(
+                    muted = false,
+                    dueMillis = nowMs,
+                    stage = restoredStage,
+                )
+                container.learningRepository.upsertWordState(updated)
+                runOnUiThread {
+                    Toast.makeText(
+                        this@ReaderActivity,
+                        "已恢复出现",
+                        Toast.LENGTH_SHORT,
+                    ).show()
+                }
+            }
+        }
     }
 
     private fun applyWordStates(entities: List<WordStateEntity>) {
@@ -1475,9 +1625,7 @@ class ReaderActivity : ComponentActivity() {
                     englishAccent = prefs.englishAccent,
                     onSpeak = { w -> speakWord(w.wordId, w.target, userInitiated = true) },
                     onToggleMute = { wordId, muted ->
-                        persistScope.launch {
-                            container.learningRepository.setWordMuted(wordId, muted)
-                        }
+                        handleToggleWordDormancy(wordId, muted)
                     },
                     onDismiss = { dismissLookupCard() },
                     modifier = Modifier
@@ -1570,9 +1718,11 @@ class ReaderActivity : ComponentActivity() {
                         currentChapterIndex = currentChapterIndex,
                         onChapterSelected = { index ->
                             showTocSheet = false
+                            pendingRelayoutAnchor = null
                             pendingCrossChapterSide = TurnDirection.NEXT
                             currentChapterIndex = index
                             currentPageIndex = 0
+                            requestedCharOffset = 0
                             pipeline.openBook(bookUrl, index, 0)
                         },
                         onDismiss = { showTocSheet = false },
@@ -1613,6 +1763,12 @@ class ReaderActivity : ComponentActivity() {
             }
         }
     }
+
+    private data class PendingRelayoutAnchor(
+        val chapterIndex: Int,
+        val charOffset: Int,
+        val generation: Long,
+    )
 
     private data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
 

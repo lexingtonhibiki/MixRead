@@ -42,25 +42,61 @@ import io.mixread.core.lexicon.MixReadLexicon
 import io.mixread.core.model.MixReadRule
 import io.mixread.core.model.MixReadRuleOrigin
 import io.mixread.core.model.VocabTier
+import java.util.Locale
+
+enum class PackPreviewSortMode(val label: String) {
+    DEFAULT("默认"),
+    BY_TIER("按分级"),
+    BY_LENGTH("按词长"),
+    ALPHABETICAL("按字母 A–Z"),
+    DEFERRED("已暂缓"),
+}
 
 /**
- * Pure JVM-testable filter for [MixReadPackPreviewSheet].
- * Matches [query] case-insensitively against source, target, and gloss, and optionally restricts by tier.
+ * Pure JVM-testable filter & sorter for [MixReadPackPreviewSheet].
+ * Matches [query] case-insensitively against source, target, and gloss, optionally restricts
+ * by tier or deferred status, and orders results according to [sortMode].
  */
 internal fun filterPackPreviewRules(
     rules: List<MixReadRule>,
     query: String,
     tierFilter: Int?,
+    sortMode: PackPreviewSortMode = PackPreviewSortMode.DEFAULT,
+    mutedWordIds: Set<String> = emptySet(),
 ): List<MixReadRule> {
     val trimmed = query.trim()
     val hasQuery = trimmed.isNotEmpty()
-    if (!hasQuery && tierFilter == null) return rules
-    return rules.filter { rule ->
-        if (tierFilter != null && rule.tier != tierFilter) return@filter false
-        if (!hasQuery) return@filter true
-        rule.source.contains(trimmed, ignoreCase = true) ||
-            rule.target.contains(trimmed, ignoreCase = true) ||
-            rule.gloss.orEmpty().contains(trimmed, ignoreCase = true)
+    val filtered = if (!hasQuery && tierFilter == null && sortMode != PackPreviewSortMode.DEFERRED) {
+        rules
+    } else {
+        rules.filter { rule ->
+            if (sortMode == PackPreviewSortMode.DEFERRED && rule.id !in mutedWordIds) return@filter false
+            if (tierFilter != null && rule.tier != tierFilter) return@filter false
+            if (!hasQuery) return@filter true
+            rule.source.contains(trimmed, ignoreCase = true) ||
+                rule.target.contains(trimmed, ignoreCase = true) ||
+                rule.gloss.orEmpty().contains(trimmed, ignoreCase = true)
+        }
+    }
+    return when (sortMode) {
+        PackPreviewSortMode.DEFAULT -> filtered
+        PackPreviewSortMode.BY_TIER -> filtered.sortedWith(
+            compareBy<MixReadRule> { it.tier }
+                .thenBy { it.target.trim().lowercase(Locale.ROOT) },
+        )
+        PackPreviewSortMode.BY_LENGTH -> filtered.sortedWith(
+            compareBy<MixReadRule> { it.target.trim().length }
+                .thenBy { it.tier }
+                .thenBy { it.target.trim().lowercase(Locale.ROOT) },
+        )
+        PackPreviewSortMode.ALPHABETICAL -> filtered.sortedWith(
+            compareBy<MixReadRule> { it.target.trim().lowercase(Locale.ROOT) }
+                .thenBy { it.source },
+        )
+        PackPreviewSortMode.DEFERRED -> filtered.sortedWith(
+            compareBy<MixReadRule> { it.tier }
+                .thenBy { it.target.trim().lowercase(Locale.ROOT) },
+        )
     }
 }
 
@@ -80,6 +116,7 @@ fun MixReadPackPreviewSheet(
     mutedWordIds: Set<String> = emptySet(),
     onSpeakWord: (wordId: String, text: String) -> Unit,
     onDismiss: () -> Unit,
+    onToggleMute: ((wordId: String, muted: Boolean) -> Unit)? = null,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val externalRevision = MixReadLexicon.externalRevision.value
@@ -88,6 +125,7 @@ fun MixReadPackPreviewSheet(
     }
     var searchQuery by remember(packId) { mutableStateOf("") }
     var selectedTier by remember(packId) { mutableStateOf<Int?>(null) }
+    var selectedSort by remember(packId) { mutableStateOf(PackPreviewSortMode.DEFAULT) }
 
     val tierCounts = remember(allRules) {
         val counts = IntArray(VocabTier.MAX + 1)
@@ -96,6 +134,9 @@ fun MixReadPackPreviewSheet(
             counts[t]++
         }
         counts
+    }
+    val deferredInPackCount = remember(allRules, mutedWordIds) {
+        allRules.count { it.id in mutedWordIds }
     }
     val effectiveCount = remember(allRules, isBuiltIn, vocabFloorTier, vocabCeilingTier, mutedWordIds) {
         if (!isBuiltIn) {
@@ -108,8 +149,14 @@ fun MixReadPackPreviewSheet(
             }
         }
     }
-    val filteredRules = remember(allRules, searchQuery, selectedTier) {
-        filterPackPreviewRules(allRules, searchQuery, selectedTier)
+    val filteredRules = remember(allRules, searchQuery, selectedTier, selectedSort, mutedWordIds) {
+        filterPackPreviewRules(
+            rules = allRules,
+            query = searchQuery,
+            tierFilter = selectedTier,
+            sortMode = selectedSort,
+            mutedWordIds = mutedWordIds,
+        )
     }
 
     ModalBottomSheet(
@@ -175,6 +222,26 @@ fun MixReadPackPreviewSheet(
                 },
             )
 
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                for (mode in PackPreviewSortMode.entries) {
+                    val label = if (mode == PackPreviewSortMode.DEFERRED && deferredInPackCount > 0) {
+                        "${mode.label} ($deferredInPackCount)"
+                    } else {
+                        mode.label
+                    }
+                    SelectablePillButton(
+                        text = label,
+                        selected = selectedSort == mode,
+                        onClick = { selectedSort = mode },
+                    )
+                }
+            }
+
             if (isBuiltIn) {
                 Row(
                     modifier = Modifier
@@ -210,7 +277,11 @@ fun MixReadPackPreviewSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Text(
-                        text = "没有匹配的词条",
+                        text = if (selectedSort == PackPreviewSortMode.DEFERRED && deferredInPackCount == 0) {
+                            "当前词包暂无已暂缓词条"
+                        } else {
+                            "没有匹配的词条"
+                        },
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -239,6 +310,9 @@ fun MixReadPackPreviewSheet(
                             isMuted = isMuted,
                             isBelowFloor = isBelowFloor,
                             onSpeak = { onSpeakWord(rule.id, rule.target) },
+                            onToggleMute = onToggleMute?.let { toggle ->
+                                { toggle(rule.id, !isMuted) }
+                            },
                         )
                     }
                     item { Spacer(Modifier.height(4.dp)) }
@@ -255,6 +329,7 @@ private fun PackPreviewWordRow(
     isMuted: Boolean,
     isBelowFloor: Boolean,
     onSpeak: () -> Unit,
+    onToggleMute: (() -> Unit)? = null,
 ) {
     Surface(
         modifier = Modifier.fillMaxWidth(),
@@ -293,7 +368,7 @@ private fun PackPreviewWordRow(
                         label = if (rule.isRegex) "正则" else VocabTier.shortLabelZh(rule.tier),
                     )
                     if (isMuted) {
-                        PreviewTag(label = "已忽略")
+                        PreviewTag(label = "已暂缓")
                     } else if (isBelowFloor) {
                         PreviewTag(label = "低于起点")
                     }
@@ -309,6 +384,20 @@ private fun PackPreviewWordRow(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            if (onToggleMute != null) {
+                Surface(
+                    onClick = onToggleMute,
+                    shape = RoundedCornerShape(8.dp),
+                    color = MixReadTheme.colors.quietBadgeBg,
+                ) {
+                    Text(
+                        text = if (isMuted) "恢复" else "暂缓",
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.primary,
                     )
                 }
             }

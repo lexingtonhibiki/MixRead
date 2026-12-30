@@ -1,0 +1,92 @@
+name: MixReadApp
+options:
+  bundleIdPrefix: io.mixread.reader
+  deploymentTarget:
+    iOS: "16.0"
+  xcodeVersion: "15.4"
+  minimumXcodeGenVersion: "2.38.0"
+  createIntermediateGroups: true
+  defaultConfig: Debug
+
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEVELOPMENT_LANGUAGE: zh-Hans
+    MARKETING_VERSION: "3.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+
+targets:
+  MixReadCore:
+    type: framework
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources/MixReadCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.mixread.reader.ios.core
+        GENERATE_INFOPLIST_FILE: YES
+        DEFINES_MODULE: YES
+        SKIP_INSTALL: YES
+
+  MixReadApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: App
+    dependencies:
+      - target: MixReadCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.mixread.reader.ios
+        PRODUCT_NAME: MixRead
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: MixRead
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: YES
+
+  MixReadCoreTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Tests/MixReadCoreTests
+    dependencies:
+      - target: MixReadCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.mixread.reader.ios.core.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+schemes:
+  MixReadApp:
+    build:
+      targets:
+        MixReadCore: all
+        MixReadApp: all
+        MixReadCoreTests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - MixReadCoreTests
+    archive:
+      config: Release
+
+  MixReadCoreTests:
+    build:
+      targets:
+        MixReadCore: all
+        MixReadCoreTests: [test]
+    test:
+      config: Debug
+      targets:
+        - MixReadCoreTests

@@ -142,11 +142,13 @@ class ChapterWindowPipeline<TPlan, TPage>(
     /**
      * Applies a new layout/MixRead config. When changed, increments `generation`,
      * cancels all obsolete in-flight jobs, drops stale layout cache entries,
-     * preserves raw text cache, and reloads the active 3-chapter window.
+     * preserves raw text cache, and reloads the active 3-chapter window anchored
+     * at [anchorCharOffset] (falling back to the stored active anchor offset).
      */
     fun updateLayoutConfig(
         newConfig: ChapterLayoutConfig,
         reloadActiveWindow: Boolean = true,
+        anchorCharOffset: Int? = null,
     ): Long {
         val jobsToCancel: List<Job>
         val nextGen: Long
@@ -155,16 +157,21 @@ class ChapterWindowPipeline<TPlan, TPage>(
         val charOffset: Int
 
         synchronized(stateLock) {
+            val resolvedOffset = (anchorCharOffset ?: activeCharOffset).coerceAtLeast(0)
             if (newConfig == currentLayoutConfig) {
+                if (anchorCharOffset != null) {
+                    activeCharOffset = resolvedOffset
+                }
                 return currentGeneration
             }
             currentLayoutConfig = newConfig
+            activeCharOffset = resolvedOffset
             nextGen = ++currentGeneration
             layoutLru.clear()
             jobsToCancel = drainAllInFlightLocked()
             bookId = activeBookId
             chapterIndex = activeChapterIndex
-            charOffset = activeCharOffset
+            charOffset = resolvedOffset
         }
 
         cancelJobs(jobsToCancel, "Superseded by generation $nextGen")
@@ -177,7 +184,10 @@ class ChapterWindowPipeline<TPlan, TPage>(
                 tracker = null,
             )
         } else {
-            _windowState.value = _windowState.value.copy(generation = nextGen)
+            _windowState.value = _windowState.value.copy(
+                generation = nextGen,
+                targetCharOffset = charOffset,
+            )
         }
         return nextGen
     }
@@ -186,7 +196,10 @@ class ChapterWindowPipeline<TPlan, TPage>(
      * Forces a generation bump even if [ChapterLayoutConfig] fields match
      * (for example, after word familiarity stage transitions or external lexicon edits).
      */
-    fun bumpGeneration(reloadActiveWindow: Boolean = true): Long {
+    fun bumpGeneration(
+        reloadActiveWindow: Boolean = true,
+        anchorCharOffset: Int? = null,
+    ): Long {
         val jobsToCancel: List<Job>
         val nextGen: Long
         val bookId: String?
@@ -194,12 +207,14 @@ class ChapterWindowPipeline<TPlan, TPage>(
         val charOffset: Int
 
         synchronized(stateLock) {
+            val resolvedOffset = (anchorCharOffset ?: activeCharOffset).coerceAtLeast(0)
+            activeCharOffset = resolvedOffset
             nextGen = ++currentGeneration
             layoutLru.clear()
             jobsToCancel = drainAllInFlightLocked()
             bookId = activeBookId
             chapterIndex = activeChapterIndex
-            charOffset = activeCharOffset
+            charOffset = resolvedOffset
         }
 
         cancelJobs(jobsToCancel, "Generation bumped to $nextGen")

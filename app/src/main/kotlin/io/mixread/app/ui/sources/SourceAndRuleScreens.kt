@@ -39,6 +39,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -65,15 +66,18 @@ fun SourceManageScreen(
     onToggleEnabled: (url: String, enabled: Boolean) -> Unit,
     onDeleteSource: (url: String) -> Unit,
     onRestoreBuiltInClassics: suspend () -> String,
+    onAutoDetectFromUrl: ((String) -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val clipboard = LocalClipboard.current
     val scope = rememberCoroutineScope()
 
     var query by remember { mutableStateOf("") }
     var selectedGroup by remember { mutableStateOf("全部") }
     var statusText by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
+    var showDetectUrlDialog by remember { mutableStateOf(false) }
 
     val groups = remember(sources) {
         val set = linkedSetOf("全部")
@@ -163,7 +167,14 @@ fun SourceManageScreen(
                         }
                     },
                 ) {
-                    Text("恢复 4 本内置名著")
+                    Text("恢复 4 本内置名著", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                }
+                OutlinedButton(
+                    enabled = !busy,
+                    modifier = Modifier.weight(1f),
+                    onClick = { showDetectUrlDialog = true },
+                ) {
+                    Text("从网址探测书源", maxLines = 1, overflow = TextOverflow.Ellipsis)
                 }
             }
             if (groups.size > 1) {
@@ -234,6 +245,74 @@ fun SourceManageScreen(
             }
             item { Spacer(Modifier.height(64.dp)) }
         }
+    }
+
+    if (showDetectUrlDialog) {
+        var urlInput by remember { mutableStateOf("") }
+        val normalized = remember(urlInput) {
+            val trimmed = urlInput.trim()
+            val match = Regex("""https?://[^\s<>"'\]）)]+""", RegexOption.IGNORE_CASE).find(trimmed)?.value
+            when {
+                match != null -> match
+                trimmed.isNotEmpty() && !trimmed.contains(' ') && trimmed.contains('.') -> "https://$trimmed"
+                else -> trimmed
+            }
+        }
+        val valid = normalized.startsWith("http://", ignoreCase = true) ||
+            normalized.startsWith("https://", ignoreCase = true)
+
+        AlertDialog(
+            onDismissRequest = { showDetectUrlDialog = false },
+            title = { Text("从网址探测书源") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    OutlinedTextField(
+                        value = urlInput,
+                        onValueChange = { urlInput = it },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = false,
+                        maxLines = 3,
+                        label = { Text("小说目录页或正文页网址") },
+                        placeholder = { Text("https://...") },
+                    )
+                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
+                        TextButton(
+                            onClick = {
+                                scope.launch {
+                                    val clip = clipboard.getClipEntry()?.clipData
+                                        ?.takeIf { it.itemCount > 0 }
+                                        ?.getItemAt(0)
+                                        ?.coerceToText(context)
+                                        ?.toString()
+                                        .orEmpty()
+                                        .trim()
+                                    if (clip.isNotEmpty()) {
+                                        urlInput = clip
+                                    }
+                                }
+                            },
+                        ) {
+                            Text("粘贴剪贴板")
+                        }
+                    }
+                }
+            },
+            confirmButton = {
+                Button(
+                    enabled = valid,
+                    onClick = {
+                        showDetectUrlDialog = false
+                        statusText = "正在探测书源：$normalized"
+                        onAutoDetectFromUrl?.invoke(normalized)
+                    },
+                ) {
+                    Text("开始探测")
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showDetectUrlDialog = false }) { Text("取消") }
+            },
+        )
     }
 }
 

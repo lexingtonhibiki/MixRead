@@ -1,0 +1,41 @@
+# Citation File Format (CFF 1.2.0)
+# Note on licensing scope:
+#   - `license: CC-BY-SA-4.0` applies to MixRead's documentation, Selective Inline
+#     Immersion reading paradigm specifications, and formal design documents under
+#     `docs/` (see `docs/LICENSE-DOCS`).
+#   - Source code licensing is governed separately by the root `LICENSE` file
+#     (currently MIT for the v2 baseline; final source code license for the v3
+#     public refresh is pending maintainer decision on the `v3-formal` branch).
+
+cff-version: 1.2.0
+message: >-
+  If you reference MixRead's Selective Inline Immersion reading paradigm,
+  FSRS-5 finite-dormancy memory model, or formally-specified hexagonal
+  architecture documentation, please cite it using the metadata below.
+title: "MixRead: Selective Inline Immersion Reading Paradigm & Formally-Specified Architecture"
+type: software
+authors:
+  - alias: "lexingtonhibiki"
+repository-code: "https://github.com/lexingtonhibiki/MixRead"
+url: "https://github.com/lexingtonhibiki/MixRead"
+license: CC-BY-SA-4.0
+keywords:
+  - selective-inline-immersion
+  - diglot-weave
+  - language-learning
+  - reading-interface
+  - fsrs-5
+  - spaced-repetition
+  - lean4
+  - formal-verification
+  - hexagonal-architecture
+abstract: >-
+  MixRead defines and implements the Selective Inline Immersion reading
+  paradigm: preserving a single native reading stream while sparsely embedding
+  3%–5% target-language vocabulary with low-contrast editorial typography,
+  progressive scaffolding attenuation, deterministic O(N) matching with
+  compound/code shields, FSRS-5 finite dormancy (30–365 days), and a
+  Lean 4 machine-checked hexagonal architecture spanning Android, MV3 browser
+  extensions, and iOS. Documentation and design specifications under `docs/`
+  are licensed under CC-BY-SA-4.0; source code licensing is governed separately
+  by `LICENSE` and will be finalized for the v3 public refresh.

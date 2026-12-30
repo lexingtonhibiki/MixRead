@@ -1,0 +1,46 @@
+import MixReadSpec.HexagonalDag
+import MixReadSpec.MatcherSafety
+import MixReadSpec.RelayoutAnchor
+import MixReadSpec.FsrsMemory
+import MixReadSpec.ReviewSessionFsm
+import MixReadSpec.DualModeWeb
+
+/-!
+# MixRead v3 Formal Specification Root (`MixReadSpec`)
+
+Imports all six pure Lean 4 specification modules and prints the exact kernel axiom
+footprint of every core safety theorem during `lake build`.
+
+Expected result: ZERO `sorryAx`, ZERO custom axioms (only standard Lean 4 kernel axioms
+such as `propext`, `Quot.sound`, or none at all).
+-/
+
+-- 1. Hexagonal Architecture DAG & PII Redaction Gateway
+#print axioms MixReadSpec.HexagonalDag.architecture_is_acyclic
+#print axioms MixReadSpec.HexagonalDag.core_independent_of_platforms
+#print axioms MixReadSpec.HexagonalDag.remote_translation_requires_pii_redaction
+
+-- 2. Sparse Inline Matcher Safety
+#print axioms MixReadSpec.MatcherSafety.selected_respects_cap
+#print axioms MixReadSpec.MatcherSafety.selected_never_intersects_protected
+#print axioms MixReadSpec.MatcherSafety.selected_disjoint_and_sorted
+
+-- 3. Relayout Anchor Preservation
+#print axioms MixReadSpec.RelayoutAnchor.relayout_preserves_anchor
+
+-- 4. FSRS-5 Memory & Finite Dormancy
+#print axioms MixReadSpec.FsrsMemory.easy_defer_finite_dormancy
+#print axioms MixReadSpec.FsrsMemory.reinforcement_never_upgrades_mastery
+#print axioms MixReadSpec.FsrsMemory.floor_exclusion_reversible
+#print axioms MixReadSpec.FsrsMemory.retrievability_monotone_decreasing
+
+-- 5. Review Session FSM & Bounded Reinforcement Queue
+#print axioms MixReadSpec.ReviewSessionFsm.receipt_non_blocking_universal
+#print axioms MixReadSpec.ReviewSessionFsm.hud_back_exits_to_bookshelf
+#print axioms MixReadSpec.ReviewSessionFsm.reinforcement_queue_bounded
+#print axioms MixReadSpec.ReviewSessionFsm.skip_zero_penalty
+
+-- 6. Dual-Mode Web DOM & Immersive Translate Bridge
+#print axioms MixReadSpec.DualModeWeb.code_nodes_invariant
+#print axioms MixReadSpec.DualModeWeb.notranslate_wrap_idempotent
+#print axioms MixReadSpec.DualModeWeb.process_list_preserves_length

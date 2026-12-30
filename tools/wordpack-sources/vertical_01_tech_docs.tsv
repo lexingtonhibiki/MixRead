@@ -1,0 +1,126 @@
+# MixRead vertical domain pack 01: 程序员 · 技术文档 (pack: domain-tech)
+# Format: id	source	target	level	pos	meaning	phonetic	context	args
+idempotent	幂等	idempotent	3	adj.	幂等的	/ˌaɪdəmˈpoʊtənt/	word-boundary	
+backpressure	背压	backpressure	4	n.	背压控速	/ˈbækˌpreʃər/	word-boundary	
+contention	争用	contention	3	n.	资源争用	/kənˈtenʃən/	word-boundary	
+reconcile	调和	reconcile	3	v.	状态调和	/ˈrekənˌsaɪl/	word-boundary	
+throughput	吞吐量	throughput	2	n.	吞吐量	/ˈθruˌpʊt/	word-boundary	
+latency	延迟	latency	1	n.	延迟	/ˈleɪtənsi/	word-boundary	
+invariant	不变量	invariant	4	n.	不变量	/ɪnˈveriənt/	word-boundary	
+serialization	序列化	serialization	2	n.	序列化	/ˌsɪriələˈzeɪʃən/	word-boundary	
+deterministic	确定性	deterministic	3	adj.	确定性的	/dɪˌtɜrməˈnɪstɪk/	word-boundary	
+ephemeral	临时性	ephemeral	4	adj.	短暂临时的	/ɪˈfemərəl/	word-boundary	
+observability	可观测性	observability	3	n.	可观测性	/əbˌzɜrvəˈbɪləti/	word-boundary	
+orchestration	编排	orchestration	3	n.	编排调度	/ˌɔrkəˈstreɪʃən/	word-boundary	
+concurrency	并发	concurrency	2	n.	并发	/kənˈkɜrənsi/	word-boundary	
+bottleneck	瓶颈	bottleneck	1	n.	性能瓶颈	/ˈbɑtəlˌnek/	word-boundary	
+amortized	均摊	amortized	4	adj.	均摊的	/ˈæmərˌtaɪzd/	word-boundary	
+abstraction	抽象层	abstraction	2	n.	抽象层	/æbˈstrækʃən/	word-boundary	
+decouple	解耦	decouple	2	v.	解耦	/diˈkʌpəl/	word-boundary	
+refactor	重构	refactor	1	v.	代码重构	/riˈfæktər/	word-boundary	
+telemetry	遥测	telemetry	3	n.	遥测	/təˈlemətri/	word-boundary	
+sharding	分片	sharding	3	n.	数据分片	/ˈʃɑrdɪŋ/	word-boundary	
+failover	故障转移	failover	3	n.	故障转移	/ˈfeɪlˌoʊvər/	word-boundary	
+circuit-breaker	熔断器	circuit breaker	3	名词短语	熔断器	/ˈsɜrkɪt ˈbreɪkər/	word-boundary	
+deadlock	死锁	deadlock	2	n.	死锁	/ˈdedˌlɑk/	word-boundary	
+mutex	互斥锁	mutex	3	n.	互斥锁	/ˈmjuteks/	word-boundary	
+heuristic	启发式	heuristic	3	adj.	启发式的	/hjʊˈrɪstɪk/	word-boundary	
+cardinality	基数	cardinality	4	n.	基数	/ˌkɑrdəˈnæləti/	word-boundary	
+partition	分区	partition	2	n.	分区	/pɑrˈtɪʃən/	word-boundary	
+replica	副本	replica	2	n.	副本	/ˈreplɪkə/	word-boundary	
+quorum	法定人数	quorum	4	n.	法定多数	/ˈkwɔrəm/	word-boundary	
+checkpoint	检查点	checkpoint	2	n.	检查点	/ˈtʃekˌpɔɪnt/	word-boundary	
+deserialization	反序列化	deserialization	2	n.	反序列化	/ˌdisɪriələˈzeɪʃən/	word-boundary	
+asynchronous	异步	asynchronous	1	adj.	异步的	/eɪˈsɪŋkrənəs/	word-boundary	
+synchronous	同步	synchronous	1	adj.	同步的	/ˈsɪŋkrənəs/	word-boundary	
+non-blocking	非阻塞	non-blocking	2	adj.	非阻塞的	/nɑn ˈblɑkɪŋ/	word-boundary	
+race-condition	竞态条件	race condition	3	名词短语	竞态条件	/reɪs kənˈdɪʃən/	word-boundary	
+livelock	活锁	livelock	4	n.	活锁	/ˈlaɪvˌlɑk/	word-boundary	
+starvation	线程饥饿	starvation	3	n.	线程饥饿	/stɑrˈveɪʃən/	word-boundary	
+semaphore	信号量	semaphore	3	n.	信号量	/ˈseməfɔr/	word-boundary	
+coroutine	协程	coroutine	2	n.	协程	/ˌkoʊruˈtin/	word-boundary	
+thread-safe	线程安全	thread-safe	2	adj.	线程安全的	/θred seɪf/	word-boundary	
+lock-free	无锁	lock-free	3	adj.	无锁的	/lɑk fri/	word-boundary	
+atomicity	原子性	atomicity	3	n.	原子性	/ˌætəˈmɪsəti/	word-boundary	
+consistency	一致性	consistency	2	n.	一致性	/kənˈsɪstənsi/	word-boundary	
+isolation	隔离性	isolation	2	n.	隔离性	/ˌaɪsəˈleɪʃən/	word-boundary	
+durability	持久性	durability	2	n.	持久性	/ˌdʊrəˈbɪləti/	word-boundary	
+availability	可用性	availability	1	n.	可用性	/əˌveɪləˈbɪləti/	word-boundary	
+consensus	共识机制	consensus	3	n.	共识机制	/kənˈsensəs/	word-boundary	
+linearizability	线性一致	linearizability	4	n.	线性一致性	/ˌlɪniəˌraɪzəˈbɪləti/	word-boundary	
+replication	主从复制	replication	2	n.	主从复制	/ˌrepləˈkeɪʃən/	word-boundary	
+split-brain	脑裂	split-brain	4	n.	脑裂故障	/splɪt breɪn/	word-boundary	
+heartbeat	心跳检测	heartbeat	2	n.	心跳检测	/ˈhɑrtˌbit/	word-boundary	
+lease	租约	lease	3	n.	分布式租约	/lis/	word-boundary	
+compaction	日志压缩	compaction	4	n.	压缩合并	/kəmˈpækʃən/	word-boundary	
+snapshot	快照	snapshot	1	n.	快照	/ˈsnæpˌʃɑt/	word-boundary	
+tombstone	墓碑标记	tombstone	4	n.	删除墓碑	/ˈtumˌstoʊn/	word-boundary	
+write-ahead-log	预写日志	write-ahead log	4	名词短语	预写日志	/raɪt əˈhed lɔɡ/	word-boundary	
+rollback	回滚	rollback	1	n.	回滚	/ˈroʊlˌbæk/	word-boundary	
+backfill	回填	backfill	3	v.	数据回填	/ˈbækˌfɪl/	word-boundary	
+throttling	限流	throttling	2	n.	限流	/ˈθrɑtlɪŋ/	word-boundary	
+rate-limiting	速率限制	rate limiting	2	名词短语	速率限制	/reɪt ˈlɪmɪtɪŋ/	word-boundary	
+load-balancing	负载均衡	load balancing	2	名词短语	负载均衡	/loʊd ˈbælənsɪŋ/	word-boundary	
+degradation	降级	degradation	2	n.	服务降级	/ˌdeɡrəˈdeɪʃən/	word-boundary	
+resilience	韧性	resilience	2	n.	容错韧性	/rɪˈzɪljəns/	word-boundary	
+fault-tolerant	容错	fault-tolerant	2	adj.	容错的	/fɔlt ˈtɑlərənt/	word-boundary	
+redundancy	冗余	redundancy	2	n.	冗余	/rɪˈdʌndənsi/	word-boundary	
+canary	灰度发布	canary	3	n.	灰度发布	/kəˈneri/	word-boundary	
+drain	排空	drain	3	v.	排空摘流	/dreɪn/	word-boundary	
+outage	宕机	outage	2	n.	宕机	/ˈaʊtɪdʒ/	word-boundary	
+incident	线上事故	incident	2	n.	线上事故	/ˈɪnsədənt/	word-boundary	
+postmortem	故障复盘	postmortem	3	n.	故障复盘	/ˌpoʊstˈmɔrtəm/	word-boundary	
+runbook	运维手册	runbook	3	n.	运维手册	/ˈrʌnˌbʊk/	word-boundary	
+instrumentation	插桩	instrumentation	4	n.	埋点插桩	/ˌɪnstrəmənˈteɪʃən/	word-boundary	
+tracing	链路追踪	tracing	3	n.	链路追踪	/ˈtreɪsɪŋ/	word-boundary	
+profiling	性能剖析	profiling	3	n.	性能剖析	/ˈproʊfaɪlɪŋ/	word-boundary	
+flame-graph	火焰图	flame graph	4	名词短语	火焰图	/fleɪm ɡræf/	word-boundary	
+tail-latency	尾延迟	tail latency	4	名词短语	尾延迟	/teɪl ˈleɪtənsi/	word-boundary	
+jitter	抖动	jitter	3	n.	时延抖动	/ˈdʒɪtər/	word-boundary	
+overhead	开销	overhead	2	n.	额外开销	/ˈoʊvərˌhed/	word-boundary	
+saturation	饱和度	saturation	3	n.	饱和度	/ˌsætʃəˈreɪʃən/	word-boundary	
+cold-start	冷启动	cold start	2	名词短语	冷启动	/koʊld stɑrt/	word-boundary	
+cache-miss	缓存未命中	cache miss	2	名词短语	缓存未命中	/kæʃ mɪs/	word-boundary	
+eviction	淘汰策略	eviction	3	n.	缓存驱逐	/ɪˈvɪkʃən/	word-boundary	
+prefetch	预取	prefetch	3	v.	预取	/priˈfetʃ/	word-boundary	
+zero-copy	零拷贝	zero-copy	4	adj.	零拷贝	/ˈzɪroʊ ˈkɑpi/	word-boundary	
+pipelining	流水线化	pipelining	3	n.	流水线化	/ˈpaɪpˌlaɪnɪŋ/	word-boundary	
+pagination	分页	pagination	1	n.	分页	/ˌpædʒəˈneɪʃən/	word-boundary	
+cursor	游标	cursor	2	n.	游标	/ˈkɜrsər/	word-boundary	
+schema	数据结构	schema	2	n.	模式定义	/ˈskimə/	word-boundary	
+payload	载荷	payload	2	n.	载荷	/ˈpeɪˌloʊd/	word-boundary	
+endpoint	端点	endpoint	1	n.	接口端点	/ˈendˌpɔɪnt/	word-boundary	
+middleware	中间件	middleware	2	n.	中间件	/ˈmɪdəlˌwer/	word-boundary	
+gateway	网关	gateway	1	n.	网关	/ˈɡeɪtˌweɪ/	word-boundary	
+webhook	回调钩子	webhook	2	n.	回调钩子	/ˈwebˌhʊk/	word-boundary	
+reverse-proxy	反向代理	reverse proxy	2	名词短语	反向代理	/rɪˈvɜrs ˈprɑksi/	word-boundary	
+ingress	入口流量	ingress	3	n.	入口流量	/ˈɪnɡres/	word-boundary	
+egress	出口流量	egress	3	n.	出口流量	/ˈiɡres/	word-boundary	
+sidecar	边车代理	sidecar	4	n.	边车代理	/ˈsaɪdˌkɑr/	word-boundary	
+service-mesh	服务网格	service mesh	4	名词短语	服务网格	/ˈsɜrvɪs meʃ/	word-boundary	
+container	容器	container	1	n.	容器	/kənˈteɪnər/	word-boundary	
+namespace	命名空间	namespace	2	n.	命名空间	/ˈneɪmˌspeɪs/	word-boundary	
+sandbox	沙箱	sandbox	1	n.	沙箱	/ˈsændˌbɑks/	word-boundary	
+provisioning	资源编配	provisioning	3	n.	资源开通	/prəˈvɪʒənɪŋ/	word-boundary	
+immutable	不可变	immutable	2	adj.	不可变的	/ɪˈmjutəbəl/	word-boundary	
+stateless	无状态	stateless	2	adj.	无状态的	/ˈsteɪtləs/	word-boundary	
+stateful	有状态	stateful	2	adj.	有状态的	/ˈsteɪtfəl/	word-boundary	
+canonical	规范形式	canonical	3	adj.	规范的	/kəˈnɑnɪkəl/	word-boundary	
+polymorphism	多态	polymorphism	3	n.	多态	/ˌpɑliˈmɔrfɪzəm/	word-boundary	
+encapsulation	封装	encapsulation	2	n.	封装	/ɪnˌkæpsəˈleɪʃən/	word-boundary	
+cohesion	内聚	cohesion	3	n.	内聚	/koʊˈhiʒən/	word-boundary	
+coupling	耦合	coupling	2	n.	耦合	/ˈkʌplɪŋ/	word-boundary	
+modularity	模块化	modularity	2	n.	模块化	/ˌmɑdʒəˈlærəti/	word-boundary	
+deprecated	已弃用	deprecated	2	adj.	已弃用	/ˈdeprəˌkeɪtɪd/	word-boundary	
+breaking-change	破坏性变更	breaking change	2	名词短语	破坏性变更	/ˈbreɪkɪŋ tʃeɪndʒ/	word-boundary	
+assertion	断言	assertion	2	n.	断言	/əˈsɜrʃən/	word-boundary	
+regression	回归缺陷	regression	2	n.	回归缺陷	/rɪˈɡreʃən/	word-boundary	
+flaky	偶发失败	flaky	3	adj.	不稳定的	/ˈfleɪki/	word-boundary	
+checksum	校验和	checksum	2	n.	校验和	/ˈtʃekˌsʌm/	word-boundary	
+artifact	构建产物	artifact	2	n.	构建产物	/ˈɑrtəˌfækt/	word-boundary	
+provenance	溯源	provenance	4	n.	构建溯源	/ˈprɑvənəns/	word-boundary	
+daemon	守护进程	daemon	3	n.	守护进程	/ˈdimən/	word-boundary	
+scheduler	调度器	scheduler	2	n.	调度器	/ˈskedʒulər/	word-boundary	
+debounce	防抖	debounce	3	v.	防抖	/diˈbaʊns/	word-boundary	
+memoization	记忆化	memoization	4	n.	记忆化	/ˌmemoʊəˈzeɪʃən/	word-boundary	
+bloom-filter	布隆过滤器	bloom filter	4	名词短语	布隆过滤器	/blum ˈfɪltər/	word-boundary	
