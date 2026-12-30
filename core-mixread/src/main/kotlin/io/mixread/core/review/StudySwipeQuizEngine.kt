@@ -1,5 +1,8 @@
 package io.mixread.core.review
 
+import io.mixread.core.fsrs.Fsrs5Scheduler
+import io.mixread.core.fsrs.FsrsCardState
+import io.mixread.core.fsrs.WordVisibilityStatus
 import kotlin.math.abs
 
 data class StudyQuizSnippet(
@@ -16,7 +19,19 @@ data class StudyQuizWordCandidate(
     val dueMillis: Long,
     val lastSeenMillis: Long,
     val snippet: StudyQuizSnippet?,
-)
+) {
+    /** Explicit permanent user mute: never auto-wakes. */
+    fun isExplicitlySuppressed(): Boolean =
+        muted && (dueMillis == Long.MAX_VALUE || dueMillis <= 0L)
+
+    /** Finite FSRS-5 dormancy still active at [nowMillis] (`nowMillis < dueMillis`). */
+    fun isDormantAt(nowMillis: Long): Boolean =
+        muted && dueMillis in 1L until Long.MAX_VALUE && nowMillis < dueMillis
+
+    /** Finite FSRS-5 dormancy expired at [nowMillis] (`nowMillis >= dueMillis`) and ready for recheck. */
+    fun isDormancyExpiredAt(nowMillis: Long): Boolean =
+        muted && dueMillis in 1L until Long.MAX_VALUE && nowMillis >= dueMillis
+}
 
 data class StudyQuizOption(
     val optionId: String,
@@ -204,7 +219,10 @@ object StudySwipeQuizEngine {
         val targetCount = deckSize.coerceIn(1, 50)
         val eligible = candidates
             .asSequence()
-            .filter { !it.muted && it.entry.target.isNotBlank() && it.entry.meaning.isNotBlank() }
+            .filter { candidate ->
+                val isVisible = !candidate.muted || candidate.isDormancyExpiredAt(nowMillis)
+                isVisible && candidate.entry.target.isNotBlank() && candidate.entry.meaning.isNotBlank()
+            }
             .distinctBy { it.entry.id }
             .toList()
         if (eligible.isEmpty()) return emptyList()
@@ -218,7 +236,10 @@ object StudySwipeQuizEngine {
                     .thenBy { it.entry.id },
             )
         val encounteredFamiliar = eligible
-            .filter { it.exposures > 0 && it.familiar }
+            .filter {
+                (it.exposures > 0 && it.familiar) ||
+                    (it.exposures <= 0 && it.isDormancyExpiredAt(nowMillis))
+            }
             .sortedWith(
                 compareBy<StudyQuizWordCandidate> { it.dueMillis }
                     .thenByDescending { it.lastSeenMillis }
@@ -226,7 +247,7 @@ object StudySwipeQuizEngine {
             )
         val unencountered = spreadAcrossTiers(
             eligible
-                .filter { it.exposures <= 0 }
+                .filter { it.exposures <= 0 && !it.isDormancyExpiredAt(nowMillis) }
                 .sortedWith(
                     compareBy<StudyQuizWordCandidate> { it.entry.tier }
                         .thenBy { ((it.entry.id.hashCode().toLong() xor nowMillis) and Long.MAX_VALUE) },
@@ -296,7 +317,8 @@ object StudySwipeQuizEngine {
 
     /**
      * Applies a swipe or 4-choice quiz decision and returns `(updatedProgress, shouldMute)`.
-     * Right swipe ("太简单") marks the word familiar and mutes it from future novel replacements.
+     * Right swipe ("太简单") schedules finite FSRS-5 dormancy (`30..365` days via [Fsrs5Scheduler.deferAsTooEasy])
+     * with `muted = true` and `shouldMute = true` so the word pauses cleanly and wakes on expiry.
      * When [isReinforcement] is true, only [StudySwipeAction.SWIPE_RIGHT_TOO_EASY] mutates state
      * so reinforcement never erases a first-attempt miss or upgrades streak/familiar/interval.
      */
@@ -312,16 +334,48 @@ object StudySwipeQuizEngine {
         }
         return when (action) {
             StudySwipeAction.SWIPE_RIGHT_TOO_EASY -> {
-                val graded = MixReadReviewPolicy.grade(
-                    current = current,
-                    known = true,
-                    attemptId = attemptId,
-                    nowMillis = nowMillis,
+                if (attemptId.isNotBlank() && current.lastReviewAttemptId == attemptId) {
+                    return current to current.muted
+                }
+                val fsrsState = FsrsCardState(
+                    stabilityDays = if (current.intervalMillis > 0L) {
+                        current.intervalMillis.toDouble() / Fsrs5Scheduler.DAY_MILLIS.toDouble()
+                    } else {
+                        0.0
+                    },
+                    reps = current.streak.coerceAtLeast(0),
+                    lapses = (current.exposures - current.correct).coerceAtLeast(0),
+                    lastReviewMillis = current.lastReviewedMillis.coerceAtLeast(0L),
+                    dueMillis = if (current.dueMillis == Long.MAX_VALUE) 0L else current.dueMillis.coerceAtLeast(0L),
+                    status = if (current.muted) WordVisibilityStatus.DORMANT else WordVisibilityStatus.ACTIVE,
                 )
-                val mastered = graded.copy(
+                val deferred = Fsrs5Scheduler.deferAsTooEasy(fsrsState, nowMillis)
+                val minDormancyMillis = Fsrs5Scheduler.MIN_EASY_DORMANCY_DAYS * Fsrs5Scheduler.DAY_MILLIS
+                val maxDormancyMillis = Fsrs5Scheduler.MAX_EASY_DORMANCY_DAYS * Fsrs5Scheduler.DAY_MILLIS
+                val nextIntervalMillis = (deferred.dueMillis - nowMillis)
+                    .coerceIn(minDormancyMillis, maxDormancyMillis)
+                val nextDueMillis = if (nowMillis > Long.MAX_VALUE - nextIntervalMillis) {
+                    Long.MAX_VALUE - 1L
+                } else {
+                    nowMillis + nextIntervalMillis
+                }
+                val nextStreak = maxOf(
+                    (current.streak + 1).coerceAtMost(1000),
+                    MixReadScaffoldingPolicy.STAGE_2_MIN_STREAK,
+                )
+                val safeFirstSeen = if (current.firstSeenMillis > 0L) current.firstSeenMillis else nowMillis
+                val mastered = current.copy(
+                    correct = if (current.correct < Int.MAX_VALUE) current.correct + 1 else current.correct,
+                    streak = nextStreak,
+                    intervalMillis = nextIntervalMillis,
+                    dueMillis = nextDueMillis,
                     familiar = true,
-                    streak = maxOf(graded.streak, MixReadScaffoldingPolicy.STAGE_2_MIN_STREAK),
-                    masteredAtMillis = if (graded.masteredAtMillis > 0L) graded.masteredAtMillis else nowMillis,
+                    muted = true,
+                    lastReviewAttemptId = attemptId,
+                    lastReviewAttemptCorrect = true,
+                    firstSeenMillis = safeFirstSeen,
+                    lastReviewedMillis = nowMillis,
+                    masteredAtMillis = if (current.masteredAtMillis > 0L) current.masteredAtMillis else nowMillis,
                 )
                 mastered to true
             }

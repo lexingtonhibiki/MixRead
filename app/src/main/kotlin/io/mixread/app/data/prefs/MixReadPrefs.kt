@@ -117,7 +117,31 @@ data class MixReadPrefsState(
     val leftHandMode: Boolean = false,
     val swipeUpAction: String = MixReadPrefs.SWIPE_ACTION_NEXT_PAGE,
     val swipeDownAction: String = MixReadPrefs.SWIPE_ACTION_TOGGLE_BOOKMARK,
-)
+    val aiEnabled: Boolean = false,
+    val aiProvider: String = MixReadPrefs.AI_PROVIDER_OPENAI,
+    val aiBaseUrl: String = "",
+    val aiApiKey: String = "",
+    val aiModel: String = "",
+) {
+    override fun toString(): String =
+        "MixReadPrefsState(" +
+            "onboardingDone=$onboardingDone, mixreadEnabled=$mixreadEnabled, " +
+            "densityLevel=$densityLevel, vocabFloorTier=$vocabFloorTier, " +
+            "vocabCeilingTier=$vocabCeilingTier, languagePair=$languagePair, " +
+            "enabledPacks=$enabledPacks, hintsEnabled=$hintsEnabled, " +
+            "englishAccent=$englishAccent, autoSpeak=$autoSpeak, " +
+            "reviewMinutes=$reviewMinutes, reviewEnabled=$reviewEnabled, " +
+            "reviewVoice=$reviewVoice, protectedWords=$protectedWords, " +
+            "quotePolicy=$quotePolicy, fontSizeSp=$fontSizeSp, " +
+            "lineSpacingEm=$lineSpacingEm, pageTurnMode=$pageTurnMode, " +
+            "themeId=$themeId, isDark=$isDark, bgAsset=$bgAsset, " +
+            "eyeCareEnabled=$eyeCareEnabled, eyeCareKelvin=$eyeCareKelvin, " +
+            "updateMirrorUrl=$updateMirrorUrl, tokenItalic=$tokenItalic, " +
+            "leftHandMode=$leftHandMode, swipeUpAction=$swipeUpAction, " +
+            "swipeDownAction=$swipeDownAction, aiEnabled=$aiEnabled, " +
+            "aiProvider=$aiProvider, aiBaseUrl=$aiBaseUrl, " +
+            "aiApiKey=${if (aiApiKey.isEmpty()) "" else "***"}, aiModel=$aiModel)"
+}
 
 /**
  * Lightweight, zero-blocking preference store backed by `SharedPreferences`.
@@ -251,6 +275,26 @@ class MixReadPrefs(
         get() = current.swipeDownAction
         set(value) = update { it.copy(swipeDownAction = normalizeSwipeAction(value, SWIPE_ACTION_TOGGLE_BOOKMARK)) }
 
+    var aiEnabled: Boolean
+        get() = current.aiEnabled
+        set(value) = update { it.copy(aiEnabled = value) }
+
+    var aiProvider: String
+        get() = current.aiProvider
+        set(value) = update { it.copy(aiProvider = normalizeAiProvider(value)) }
+
+    var aiBaseUrl: String
+        get() = current.aiBaseUrl
+        set(value) = update { it.copy(aiBaseUrl = normalizeAiBaseUrl(value)) }
+
+    var aiApiKey: String
+        get() = current.aiApiKey
+        set(value) = update { it.copy(aiApiKey = value.trim()) }
+
+    var aiModel: String
+        get() = current.aiModel
+        set(value) = update { it.copy(aiModel = value.trim()) }
+
     @Synchronized
     fun update(transform: (MixReadPrefsState) -> MixReadPrefsState) {
         val next = normalize(transform(_state.value))
@@ -301,6 +345,11 @@ class MixReadPrefs(
             leftHandMode = store.getBoolean(KEY_LEFT_HAND_MODE, false),
             swipeUpAction = store.getString(KEY_SWIPE_UP_ACTION, SWIPE_ACTION_NEXT_PAGE),
             swipeDownAction = store.getString(KEY_SWIPE_DOWN_ACTION, SWIPE_ACTION_TOGGLE_BOOKMARK),
+            aiEnabled = store.getBoolean(KEY_AI_ENABLED, false),
+            aiProvider = store.getString(KEY_AI_PROVIDER, AI_PROVIDER_OPENAI),
+            aiBaseUrl = store.getString(KEY_AI_BASE_URL, ""),
+            aiApiKey = store.getString(KEY_AI_API_KEY, ""),
+            aiModel = store.getString(KEY_AI_MODEL, ""),
         ),
     )
 
@@ -334,6 +383,11 @@ class MixReadPrefs(
             putBoolean(KEY_LEFT_HAND_MODE, s.leftHandMode)
             putString(KEY_SWIPE_UP_ACTION, s.swipeUpAction)
             putString(KEY_SWIPE_DOWN_ACTION, s.swipeDownAction)
+            putBoolean(KEY_AI_ENABLED, s.aiEnabled)
+            putString(KEY_AI_PROVIDER, s.aiProvider)
+            putString(KEY_AI_BASE_URL, s.aiBaseUrl)
+            putString(KEY_AI_API_KEY, s.aiApiKey)
+            putString(KEY_AI_MODEL, s.aiModel)
         }
     }
 
@@ -368,6 +422,11 @@ class MixReadPrefs(
         const val KEY_LEFT_HAND_MODE = "left_hand_mode"
         const val KEY_SWIPE_UP_ACTION = "swipe_up_action"
         const val KEY_SWIPE_DOWN_ACTION = "swipe_down_action"
+        const val KEY_AI_ENABLED = "ai_enabled"
+        const val KEY_AI_PROVIDER = "ai_provider"
+        const val KEY_AI_BASE_URL = "ai_base_url"
+        const val KEY_AI_API_KEY = "ai_api_key"
+        const val KEY_AI_MODEL = "ai_model"
 
         const val DEFAULT_DENSITY_LEVEL = 2
         const val DEFAULT_VOCAB_FLOOR_TIER = 1
@@ -405,6 +464,11 @@ class MixReadPrefs(
         const val SWIPE_ACTION_TOGGLE_BOOKMARK = "toggle_bookmark"
         const val SWIPE_ACTION_OPEN_MENU = "open_menu"
 
+        const val AI_PROVIDER_OPENAI = "openai"
+        const val AI_PROVIDER_DEEPSEEK = "deepseek"
+        const val AI_PROVIDER_GEMINI = "gemini"
+        const val AI_PROVIDER_OLLAMA = "ollama"
+
         val DEFAULT_ENABLED_PACKS: Set<String> = setOf("core-novel", "novel-core-ext", "office-tech")
 
         private val ALLOWED_QUOTE_POLICIES = setOf(
@@ -424,6 +488,12 @@ class MixReadPrefs(
             SWIPE_ACTION_PREV_PAGE,
             SWIPE_ACTION_TOGGLE_BOOKMARK,
             SWIPE_ACTION_OPEN_MENU,
+        )
+        private val ALLOWED_AI_PROVIDERS = setOf(
+            AI_PROVIDER_OPENAI,
+            AI_PROVIDER_DEEPSEEK,
+            AI_PROVIDER_GEMINI,
+            AI_PROVIDER_OLLAMA,
         )
 
         fun fromContext(context: Context): MixReadPrefs {
@@ -453,6 +523,10 @@ class MixReadPrefs(
                 updateMirrorUrl = normalizeMirrorUrl(raw.updateMirrorUrl),
                 swipeUpAction = normalizeSwipeAction(raw.swipeUpAction, SWIPE_ACTION_NEXT_PAGE),
                 swipeDownAction = normalizeSwipeAction(raw.swipeDownAction, SWIPE_ACTION_TOGGLE_BOOKMARK),
+                aiProvider = normalizeAiProvider(raw.aiProvider),
+                aiBaseUrl = normalizeAiBaseUrl(raw.aiBaseUrl),
+                aiApiKey = raw.aiApiKey.trim(),
+                aiModel = raw.aiModel.trim(),
             )
         }
 
@@ -494,6 +568,14 @@ class MixReadPrefs(
             val scheme = uri.scheme?.lowercase()
             return if (scheme == "https" && !uri.host.isNullOrBlank()) cleaned else ""
         }
+
+        fun normalizeAiProvider(value: String?): String {
+            val cleaned = value?.trim()?.lowercase().orEmpty()
+            return if (cleaned in ALLOWED_AI_PROVIDERS) cleaned else AI_PROVIDER_OPENAI
+        }
+
+        fun normalizeAiBaseUrl(value: String?): String =
+            value?.trim().orEmpty().trimEnd('/')
 
         private fun normalizeStringSet(values: Set<String>): Set<String> =
             values.map(String::trim).filter(String::isNotEmpty).toSet()

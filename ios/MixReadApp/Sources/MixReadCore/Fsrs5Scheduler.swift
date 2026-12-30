@@ -63,6 +63,8 @@ public struct FsrsCardState: Equatable, Hashable, Codable, Sendable {
 /// - `easy_defer_finite_dormancy`: `deferAsTooEasy` always sets `.dormant` with a finite interval in `30...365` days.
 /// - `reinforcement_never_upgrades_mastery`: `review(..., isReinforcement: true)` returns `current` verbatim.
 /// - `floor_exclusion_reversible`: switching to `.floorExcluded` and calling `restoreActive` preserves memory history.
+/// - `dormant_word_wakes_on_expiry`: `.dormant` with finite `dueMillis` auto-wakes once `nowMillis >= dueMillis`;
+///   explicit `.userSuppressed` never auto-wakes.
 public enum Fsrs5Scheduler {
     public static let dayMillis: Int64 = 86_400_000
     public static let minEasyDormancyDays: Int = 30
@@ -239,6 +241,35 @@ public enum Fsrs5Scheduler {
         return max(1, days)
     }
 
+    /// Returns `true` iff a card in finite `.dormant` status has reached or passed its finite
+    /// `dueMillis` and should wake up for a gentle Stage 2 re-check.
+    ///
+    /// Formal invariant (`FsrsMemory.lean` `dormant_word_wakes_on_expiry`):
+    /// - `.dormant` with finite `dueMillis` (`< Int64.max`) wakes once `nowMillis >= dueMillis`.
+    /// - `.userSuppressed` (explicit permanent mute) NEVER auto-wakes for any `nowMillis`.
+    /// - `.active` and `.floorExcluded` are not awaiting dormancy wake-up (`false`).
+    public static func shouldWakeDormant(state: FsrsCardState, nowMillis: Int64) -> Bool {
+        switch state.status {
+        case .dormant:
+            return state.dueMillis < Int64.max && nowMillis >= state.dueMillis
+        case .userSuppressed, .active, .floorExcluded:
+            return false
+        }
+    }
+
+    /// Applies the dormancy wake-up check at `nowMillis`: restores expired `.dormant` cards back
+    /// to `.active` without mutating learned FSRS memory parameters; leaves all other cards
+    /// (including `.userSuppressed`) strictly untouched.
+    public static func wakeIfDormancyExpired(
+        state: FsrsCardState,
+        nowMillis: Int64
+    ) -> FsrsCardState {
+        guard shouldWakeDormant(state: state, nowMillis: nowMillis) else {
+            return state
+        }
+        return restoreActive(current: state)
+    }
+
     /// Updates only visibility status while preserving FSRS memory parameters verbatim.
     public static func setVisibility(
         current: FsrsCardState,
@@ -307,5 +338,13 @@ public struct Fsrs5MemorySchedulerAdapter: MemorySchedulerPort {
 
     public func dormancyDaysRemaining(state: FsrsCardState, nowMillis: Int64) -> Int {
         Fsrs5Scheduler.dormancyDaysRemaining(state: state, nowMillis: nowMillis)
+    }
+
+    public func shouldWakeDormant(state: FsrsCardState, nowMillis: Int64) -> Bool {
+        Fsrs5Scheduler.shouldWakeDormant(state: state, nowMillis: nowMillis)
+    }
+
+    public func wakeIfDormancyExpired(state: FsrsCardState, nowMillis: Int64) -> FsrsCardState {
+        Fsrs5Scheduler.wakeIfDormancyExpired(state: state, nowMillis: nowMillis)
     }
 }

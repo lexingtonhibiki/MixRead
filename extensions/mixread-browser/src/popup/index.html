@@ -23,6 +23,14 @@
     <button type="button" class="btn-subtle" id="btn-pause-site">暂停此站点</button>
   </section>
 
+  <section class="review-bar">
+    <div class="review-meta">
+      <span class="review-title">网页词卡轻复习</span>
+      <span class="review-sub">FSRS-5 自然相遇 · 跳过不扣进度</span>
+    </div>
+    <button type="button" class="btn-review" id="btn-light-review">轻复习（0 词待巩固）</button>
+  </section>
+
   <section class="panel">
     <h2 class="section-title">阅读模式</h2>
     <div class="mode-group" role="radiogroup" aria-label="阅读模式">
@@ -65,6 +73,29 @@
       <label class="check-row"><input type="checkbox" value="domain-tech" /><span>程序员 · 技术文档</span></label>
       <label class="check-row"><input type="checkbox" value="domain-ecommerce" /><span>跨境电商 · 选品运营</span></label>
       <label class="check-row"><input type="checkbox" value="domain-academic" /><span>留学 · 学术写作</span></label>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 class="section-title">AI 语境增强（BYOK / 本地 Ollama）</h2>
+    <div class="toggles">
+      <label class="check-row">
+        <input type="checkbox" id="toggle-ai-sparse" />
+        <span>AI 语境辅助替换（视口分批 · 离线兜底）</span>
+      </label>
+      <label class="check-row">
+        <input type="checkbox" id="toggle-ai-toolbar" />
+        <span>划词 AI 工具条（精讲 · 拆解 · 术语入库）</span>
+      </label>
+      <div class="row-between focus-row">
+        <label for="select-domain-focus">领域专注</label>
+        <select id="select-domain-focus" class="compact-select">
+          <option value="general">通用</option>
+          <option value="tech">程序员</option>
+          <option value="ecommerce">跨境电商</option>
+          <option value="academic">学术</option>
+        </select>
+      </div>
     </div>
   </section>
 

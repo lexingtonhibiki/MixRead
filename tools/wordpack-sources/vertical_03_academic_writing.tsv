@@ -104,3 +104,119 @@ heterogeneous	异质	heterogeneous	4	adj.	异质的	/ˌhetərəˈdʒiniəs/	word
 coherent	连贯	coherent	2	adj.	连贯的	/koʊˈhɪrənt/	word-boundary	
 negligible	可忽略	negligible	3	adj.	可忽略的	/ˈneɡlɪdʒəbəl/	word-boundary	
 interdisciplinary	跨学科	interdisciplinary	3	adj.	跨学科的	/ˌɪntərˈdɪsəpləˌneri/	word-boundary	
+ablation	消融实验	ablation study	4	名词短语	模块剔除消融实验	/əˈbleɪʃən ˈstʌdi/	word-boundary	
+significance	显著性	significance	2	n.	统计显著性	/sɪɡˈnɪfəkəns/	word-boundary	
+corroboration	相互印证	corroboration	4	n.	多源证据相互佐证	/kəˌrɑbəˈreɪʃən/	word-boundary	
+reproducibility	可重复性	reproducibility	3	n.	实验结果可复现性	/ˌriprəˌdusəˈbɪləti/	word-boundary	
+heterogeneity	异质性	heterogeneity	4	n.	样本或群体异质性	/ˌhetərədʒəˈniəti/	word-boundary	
+covariate	协变量	covariate	4	n.	回归控制协变量	/koʊˈveriət/	word-boundary	
+extrapolation	外推预测	extrapolation	4	n.	超出样本区间外推	/ɪkˌstræpəˈleɪʃən/	word-boundary	
+interpolation	插值估计	interpolation	4	n.	区间内数据插值	/ɪnˌtɜrpəˈleɪʃən/	word-boundary	
+asymptotic	渐近	asymptotic	4	adj.	极限渐近收敛的	/ˌæsəmˈtɑtɪk/	word-boundary	
+convergence	收敛	convergence	3	n.	迭代或序列收敛	/kənˈvɜrdʒəns/	word-boundary	
+divergence	发散	divergence	3	n.	序列发散或散度	/daɪˈvɜrdʒəns/	word-boundary	
+perturbation	扰动	perturbation	4	n.	输入或参数微扰	/ˌpɜrtərˈbeɪʃən/	word-boundary	
+regularization	正则化	regularization	3	n.	防过拟合正则约束	/ˌreɡjələrəˈzeɪʃən/	word-boundary	
+variance	方差	variance	2	n.	随机变量方差	/ˈveriəns/	word-boundary	
+bias	偏倚	bias	2	n.	系统性估计偏倚	/ˈbaɪəs/	word-boundary	
+estimator	估计量	estimator	4	n.	参数统计估计量	/ˈestəˌmeɪtər/	word-boundary	
+bayesian	贝叶斯	Bayesian	3	adj.	贝叶斯概率推断的	/ˈbeɪziən/	word-boundary	
+monotonic	单调	monotonic	4	adj.	严格单调增减的	/ˌmɑnəˈtɑnɪk/	word-boundary	
+stochastic	随机过程	stochastic	4	adj.	随机非确定性的	/stəˈkæstɪk/	word-boundary	
+probabilistic	概率性	probabilistic	3	adj.	基于概率分布的	/ˌprɑbəbəˈlɪstɪk/	word-boundary	
+parametric	参数化	parametric	3	adj.	基于参数假设的	/ˌpærəˈmetrɪk/	word-boundary	
+nonparametric	非参数	nonparametric	4	adj.	不预设分布的非参数	/ˌnɑnpærəˈmetrɪk/	word-boundary	
+null-hypothesis	零假设	null hypothesis	3	名词短语	统计检验原假设	/nʌl haɪˈpɑθəsɪs/	word-boundary	
+confidence-interval	置信区间	confidence interval	3	名词短语	参数估计置信区间	/ˈkɑnfədəns ˈɪntərvəl/	word-boundary	
+p-value	显著性水平值	p-value	3	n.	统计检验P值	/ˈpi ˌvælju/	word-boundary	
+control-group	对照组	control group	2	名词短语	实验基准对照组	/kənˈtroʊl ɡrup/	word-boundary	
+randomized	随机对照	randomized	3	adj.	随机分组实验的	/ˈrændəˌmaɪzd/	word-boundary	
+cross-sectional	横截面	cross-sectional	4	adj.	单一时点横断面的	/krɔs ˈsekʃənəl/	word-boundary	
+meta-analysis	荟萃分析	meta-analysis	4	n.	多研究综合元分析	/ˈmetə əˈnæləsɪs/	word-boundary	
+sensitivity-analysis	敏感性分析	sensitivity analysis	3	名词短语	参数扰动稳健检验	/ˌsensəˈtɪvəti əˈnæləsɪs/	word-boundary	
+counterfactual	反事实	counterfactual	4	adj.	因果反事实推断的	/ˌkaʊntərˈfæktʃuəl/	word-boundary	
+endogeneity	内生性	endogeneity	4	n.	计量经济内生性	/ˌendɑdʒəˈniəti/	word-boundary	
+multicollinearity	多重共线性	multicollinearity	4	n.	自变量高度共线性	/ˌmʌltikoʊˌlɪniˈærəti/	word-boundary	
+stratified	分层抽样	stratified	3	adj.	分层随机抽样的	/ˈstrætəˌfaɪd/	word-boundary	
+sampling-bias	抽样偏误	sampling bias	3	名词短语	样本选取偏差	/ˈsæmplɪŋ ˈbaɪəs/	word-boundary	
+generalizability	泛化能力	generalizability	4	n.	结论跨场景推广性	/ˌdʒenərəˌlaɪzəˈbɪləti/	word-boundary	
+dimensionality	维度规模	dimensionality	3	n.	特征空间维度	/dəˌmenʃəˈnæləti/	word-boundary	
+normalization	归一化	normalization	2	n.	数据尺度归一化	/ˌnɔrmələˈzeɪʃən/	word-boundary	
+skewness	偏度	skewness	4	n.	概率分布不对称度	/ˈskjunəs/	word-boundary	
+quantile	分位数	quantile	3	n.	排序分布分位点	/ˈkwɑntaɪl/	word-boundary	
+autocorrelation	自相关	autocorrelation	4	n.	时间序列自相关	/ˌɔtoʊˌkɔrəˈleɪʃən/	word-boundary	
+stationarity	平稳性	stationarity	4	n.	统计特性时间平稳性	/ˌsteɪʃəˈnærəti/	word-boundary	
+optimization	最优化	optimization	2	n.	目标函数寻优	/ˌɑptəməˈzeɪʃən/	word-boundary	
+convexity	凸性	convexity	4	n.	函数或集合凸性质	/kənˈveksəti/	word-boundary	
+tractable	可求解	tractable	4	adj.	多项式可计算的	/ˈtræktəbəl/	word-boundary	
+intractable	难以求解	intractable	4	adj.	计算或处理棘手的	/ɪnˈtræktəbəl/	word-boundary	
+inductive	归纳法	inductive	3	adj.	由特例推一般的	/ɪnˈdʌktɪv/	word-boundary	
+deductive	演绎法	deductive	3	adj.	由公理推演的	/dɪˈdʌktɪv/	word-boundary	
+axiomatic	公理化	axiomatic	4	adj.	基于公理体系的	/ˌæksiəˈmætɪk/	word-boundary	
+axiom	公理	axiom	3	n.	不证自明的基本公理	/ˈæksiəm/	word-boundary	
+corollary	推论定理	corollary	4	n.	直接衍生的推论	/ˈkɔrəˌleri/	word-boundary	
+lemma	引理	lemma	4	n.	证明主定理的辅助引理	/ˈlemə/	word-boundary	
+theorem	定理	theorem	2	n.	经严格证明的定理	/ˈθɪrəm/	word-boundary	
+epistemology	认识论	epistemology	4	n.	知识来源与边界理论	/ɪˌpɪstəˈmɑlədʒi/	word-boundary	
+ontology	本体论	ontology	4	n.	概念层级本体论	/ɑnˈtɑlədʒi/	word-boundary	
+construct	理论构念	construct	3	n.	抽象心理学或社科构念	/ˈkɑnstrʌkt/	word-boundary	
+typology	类型学	typology	4	n.	系统分类类型学	/taɪˈpɑlədʒi/	word-boundary	
+dialectic	辩证法	dialectic	4	n.	对立统一辩证分析	/ˌdaɪəˈlektɪk/	word-boundary	
+syllogism	三段论	syllogism	4	n.	演绎三段论推理	/ˈsɪləˌdʒɪzəm/	word-boundary	
+tautology	同义反复	tautology	4	n.	逻辑循环重言式	/tɔˈtɑlədʒi/	word-boundary	
+counterexample	反例	counterexample	3	n.	证伪命题的反例	/ˌkaʊntərɪɡˈzæmpəl/	word-boundary	
+falsifiable	可证伪	falsifiable	4	adj.	具备科学可证伪性的	/ˈfɔlsəˌfaɪəbəl/	word-boundary	
+parsimonious	简约的	parsimonious	4	adj.	模型简洁少假设的	/ˌpɑrsəˈmoʊniəs/	word-boundary	
+determinism	决定论	determinism	3	n.	因果必然决定论	/dɪˈtɜrməˌnɪzəm/	word-boundary	
+reductionism	还原论	reductionism	4	n.	拆解归约还原论	/rɪˈdʌkʃəˌnɪzəm/	word-boundary	
+holistic	整体视角	holistic	3	adj.	系统全局整体观的	/hoʊˈlɪstɪk/	word-boundary	
+normative	规范性	normative	4	adj.	涉及价值标准的	/ˈnɔrmətɪv/	word-boundary	
+descriptive	描述性	descriptive	2	adj.	客观刻画现状的	/dɪˈskrɪptɪv/	word-boundary	
+prescriptive	指导性	prescriptive	3	adj.	提出操作建议的	/prɪˈskrɪptɪv/	word-boundary	
+exploratory	探索性	exploratory	3	adj.	初步探索发现的	/ɪkˈsplɔrəˌtɔri/	word-boundary	
+confirmatory	验证性	confirmatory	4	adj.	检验既有假设的	/kənˈfɜrməˌtɔri/	word-boundary	
+mechanistic	机理层面	mechanistic	4	adj.	揭示内在机制的	/ˌmekəˈnɪstɪk/	word-boundary	
+literature-review	文献综述	literature review	2	名词短语	既有研究系统综述	/ˈlɪtərətʃər rɪˈvju/	word-boundary	
+peer-review	同行评审	peer review	2	名词短语	学术期刊匿名评审	/pɪr rɪˈvju/	word-boundary	
+limitation	局限性	limitation	2	n.	研究范围或方法局限	/ˌlɪməˈteɪʃən/	word-boundary	
+corpus	语料库	corpus	3	n.	大规模文本语料集	/ˈkɔrpəs/	word-boundary	
+annotation	数据标注	annotation	2	n.	语料或样本人工标注	/ˌænəˈteɪʃən/	word-boundary	
+inter-rater	标注者间	inter-rater	4	adj.	多评估者一致性的	/ˌɪntər ˈreɪtər/	word-boundary	
+manuscript	论文手稿	manuscript	2	n.	待审学术投稿手稿	/ˈmænjəˌskrɪpt/	word-boundary	
+preprint	预印本	preprint	2	n.	未经同行评议预印本	/ˈpriˌprɪnt/	word-boundary	
+rebuttal	审稿回复	rebuttal	3	n.	逐条回应审稿意见	/rɪˈbʌtəl/	word-boundary	
+erratum	勘误表	erratum	4	n.	期刊出版勘误声明	/ɪˈrɑtəm/	word-boundary	
+retraction	撤稿	retraction	3	n.	学术论文正式撤稿	/rɪˈtrækʃən/	word-boundary	
+plagiarism	学术抄袭	plagiarism	2	n.	剽窃他人成果行为	/ˈpleɪdʒəˌrɪzəm/	word-boundary	
+ethnography	民族志	ethnography	4	n.	田野沉浸观察研究	/eθˈnɑɡrəfi/	word-boundary	
+grounded-theory	扎根理论	grounded theory	4	名词短语	自下而上质性建构	/ˈɡraʊndɪd ˈθɪri/	word-boundary	
+triangulation	三角互证	triangulation	4	n.	多源证据交叉验证	/traɪˌæŋɡjəˈleɪʃən/	word-boundary	
+operationalize	操作化定义	operationalize	4	v.	将概念转化为可测指标	/ˌɑpəˈreɪʃənəˌlaɪz/	word-boundary	
+contextualize	语境化分析	contextualize	3	v.	置于特定背景考察	/kənˈtekstʃuəˌlaɪz/	word-boundary	
+disseminate	传播推广	disseminate	3	v.	广泛发布研究成果	/dɪˈseməˌneɪt/	word-boundary	
+synthesize	整合提炼	synthesize	3	v.	综合多篇研究结论	/ˈsɪnθəˌsaɪz/	word-boundary	
+seminal	开创性	seminal	4	adj.	奠基里程碑式的	/ˈsemənəl/	word-boundary	
+prominent	颇具影响力	prominent	2	adj.	领域内重要突出的	/ˈprɑmənənt/	word-boundary	
+nascent	萌芽期	nascent	4	adj.	尚处早期兴起阶段的	/ˈneɪsənt/	word-boundary	
+obsolete	过时淘汰	obsolete	3	adj.	已被替代不再适用的	/ˌɑbsəˈlit/	word-boundary	
+unprecedented	史无前例	unprecedented	2	adj.	空前未有的	/ʌnˈpresəˌdentɪd/	word-boundary	
+notwithstanding	尽管如此	notwithstanding	4	prep.	尽管存在某前提	/ˌnɑtwɪðˈstændɪŋ/	word-boundary	
+conversely	反之亦然	conversely	2	adv.	相反地对照而言	/kənˈvɜrsli/	word-boundary	
+consequently	因此导致	consequently	2	adv.	顺理成章结果上	/ˈkɑnsəˌkwentli/	word-boundary	
+furthermore	进一步而言	furthermore	1	adv.	此外更进一步	/ˌfɜrðərˈmɔr/	word-boundary	
+nonetheless	尽管那样	nonetheless	2	adv.	仍然不过	/ˌnʌnðəˈles/	word-boundary	
+thereby	借此	thereby	3	adv.	从而以此方式	/ˌðerˈbaɪ/	word-boundary	
+aforementioned	前述	aforementioned	4	adj.	上文已经提及的	/əˌfɔrˈmenʃənd/	word-boundary	
+hitherto	迄今为止	hitherto	4	adv.	到目前为止一直	/ˌhɪðərˈtu/	word-boundary	
+vis-a-vis	相对于	vis-à-vis	4	prep.	与之相对照而言	/ˌviz ə ˈvi/	word-boundary	
+ceteris-paribus	其他条件不变	ceteris paribus	4	短语	假定其余变量恒定	/ˈsetərɪs ˈpærəbəs/	word-boundary	
+ad-hoc	临时特设	ad hoc	3	adj.	为特定目的临时设定的	/æd ˈhɑk/	word-boundary	
+a-priori	先验	a priori	4	adj.	不依赖经验先验的	/ˌɑ priˈɔri/	word-boundary	
+a-posteriori	后验	a posteriori	4	adj.	基于经验观察后验的	/ˌɑ poʊˌstɪriˈɔri/	word-boundary	
+post-hoc	事后检验	post hoc	4	adj.	数据收集后追加分析	/poʊst ˈhɑk/	word-boundary	
+ex-ante	事前预期	ex ante	4	adj.	事件发生前预估的	/eks ˈænti/	word-boundary	
+ex-post	事后评估	ex post	4	adj.	事件发生后实测的	/eks ˈpoʊst/	word-boundary	
+interplay	相互作用	interplay	3	n.	多因素动态交互作用	/ˈɪntərˌpleɪ/	word-boundary	
+trade-off	权衡取舍	trade-off	2	n.	收益与代价折中权衡	/ˈtreɪd ˌɔf/	word-boundary	
+proxy	代理指标	proxy	3	n.	替代不可测量的代理变量	/ˈprɑksi/	word-boundary	
+granularity	粒度	granularity	3	n.	数据或分析细化程度	/ˌɡrænjəˈlærəti/	word-boundary	

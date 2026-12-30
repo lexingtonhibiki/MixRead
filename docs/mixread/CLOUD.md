@@ -1,66 +1,120 @@
-# MixRead Android 云端开发与构建指南
+# MixRead 云端开发、构建与质量门禁指南
 
-> **历史文档说明**：以下内容记录的是早期 `0.6.0-r14` 预览检查点的构建指南。当前公开开源的 MixRead v2（MIT 协议、4 模块净室架构、永久 RSA-4096 签名与公开更新清单）请参见 [V2-REWRITE-CHECKPOINT.md](V2-REWRITE-CHECKPOINT.md)、[UPDATE-API.md](UPDATE-API.md) 与 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)。
+> **文档许可协议**：CC BY-SA 4.0（详见 [../LICENSE-DOCS](../LICENSE-DOCS)）  
+> **源代码许可协议**：**Mozilla Public License 2.0（`MPL-2.0`）**（详见 [../../LICENSE](../../LICENSE)，MixRead v3 已由早期 v2 MIT 草案正式升级为 `MPL-2.0`；第三方依赖见 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)）  
+> **架构总览**：[V3-FORMAL-ARCHITECTURE.md](V3-FORMAL-ARCHITECTURE.md) · [FSRS-MEMORY-MODEL.md](FSRS-MEMORY-MODEL.md) · [UPDATE-API.md](UPDATE-API.md)
 
-当前（历史）检查点为 **`0.6.0-r14`**（`versionCode = 32649`，Tag: `r14-preview`，`applicationId = io.mixread.reader`）。Android 工程、Gradle Wrapper 与单元测试位于仓库根目录；当前仓库采用 **MIT 许可证**（见 [LICENSE](../../LICENSE) 与 [THIRD-PARTY-NOTICES.md](../../THIRD-PARTY-NOTICES.md)）。
+---
 
-> 详细架构根因、真机前后实测数据（OPD2407 与 OnePlus PMS110）、数据兼容契约与避坑清单见 **[R14-CHECKPOINT.md](R14-CHECKPOINT.md)**。
+## 一、MixRead v3 多端构建与验证总览
 
-## 所需工具链
+MixRead v3 包含 4 个可独立验证的子系统，本地或云端 CI 均应按以下门禁执行：
 
+### 1. 所需工具链
+
+- **Lean 4.16.0**（`elan` + `leanprover/lean4:v4.16.0`，用于 `formal/MixReadSpec/`，零 Mathlib 依赖）
 - **JDK 21**（推荐 Eclipse Temurin 21）
 - **Android SDK**，需安装以下组件：
-  - `platforms;android-37.1`（`compileSdk = 37`, `compileSdkMinor = 1`，Compose 1.13.0-beta01 AAR 元数据硬性要求，`android-37.0` 会被 `checkAarMetadata` 拒绝）
+  - `platforms;android-37.1`（`compileSdk = 37`, `compileSdkMinor = 1`，Compose `1.13.0-beta01` AAR 元数据硬性要求，`android-37.0` 会被 `checkAarMetadata` 拒绝）
   - `build-tools;37.0.0`（含 `apksigner`、`aapt2`、`dexdump`）
   - `platform-tools`（`adb`）
-- **Python 3**（用于打包校验脚本）与 **GitHub CLI (`gh`)**（用于下载 Release 或推送检查点）
+- **Node.js 20+ / npm**（用于 `extensions/mixread-browser/` MV3 浏览器扩展的 `tsc` / `vitest` / `esbuild`）
+- **Python 3**（用于词包确定性构建与校验 `tools/build-vertical-packs.py`）与 **GitHub CLI (`gh`)**（用于下载/发布 Release）
+- **macOS 15+ & Xcode 16+ & XcodeGen**（仅 iOS `ios/MixReadApp/` 验证；Windows/Linux 宿主不支持 `swift test` / `xcodebuild`）
 
-### Windows 跨盘构建约束
+### 2. v3 统一验证命令
 
-如果 `GRADLE_USER_HOME`（缓存目录）与 Android 仓库位于不同盘符（例如代码在 `E:` 而 Gradle 缓存在 `D:`），Glide 的 KSP 处理器会触发跨盘相对路径失败。接力机器上请尽量：
+#### Lean 4.16.0 形式化证明（8 模块 · 27 条核心定理）
+
+```bash
+cd formal/MixReadSpec
+lake clean
+lake build
+lake env lean MixReadSpec.lean
+```
+
+#### Android 4 模块（`:core-mixread` / `:core-source` / `:core-reader` / `:app`）
+
+```powershell
+# Windows PowerShell（Linux/macOS 请使用 ./gradlew）
+.\gradlew.bat :core-mixread:test :core-source:testDebugUnitTest :core-reader:testDebugUnitTest :app:testDebugUnitTest
+
+# 垂直词包质量、零冲突与确定性 GZIP 校验
+python tools/build-vertical-packs.py --check-only
+
+# 正式签名 Release APK（永久密钥库与 signing.properties 严禁入库）
+.\gradlew.bat :app:assembleRelease :app:verifyReleaseSigningFingerprint `
+  -PenableAbiSplits=true `
+  "-PmixreadSigningProps=E:/DevTools/Signing/signing.properties"
+```
+
+#### MV3 浏览器扩展（`extensions/mixread-browser/`）
+
+```bash
+cd extensions/mixread-browser
+npm ci
+npm run typecheck
+npm test
+npm run build
+```
+
+#### iOS SwiftUI + SwiftPM（仅限 macOS / GitHub Actions `macos-15`）
+
+```bash
+cd ios/MixReadApp
+swift test
+xcodegen generate
+xcodebuild build \
+  -project MixReadApp.xcodeproj \
+  -scheme MixReadApp \
+  -destination 'generic/platform=iOS Simulator' \
+  CODE_SIGNING_ALLOWED=NO
+```
+
+### 3. Windows 跨盘构建约束
+
+如果 `GRADLE_USER_HOME`（缓存目录）与 Android 仓库位于不同盘符（例如代码在 `E:` 而 Gradle 缓存在 `D:`），部分 KSP 处理器可能触发跨盘相对路径问题。接力机器上请尽量：
 
 - 将仓库克隆和 `GRADLE_USER_HOME` 放在**同一盘符**（例如都放在 `<DevTools>` 所在盘符），或通过构建镜像同步到同盘目录。
 - 设置环境变量 `JAVA_HOME`、`ANDROID_HOME`（及 `ANDROID_SDK_ROOT`）与 `GRADLE_USER_HOME` 指向对应目录。
 
-## 构建、测试与校验命令
+---
 
-### Linux / macOS
+## 二、CI 与打包门禁：数据与软件分离原则（Data vs. Software Separation Principle）
 
-```bash
-# 架构护栏 + 全量单元测试
-./gradlew :app:verifyConfigArchitecture :app:testAppDebugUnitTest
+在编写或审查 MixRead 的单元测试、打包脚本及 CI 门禁时，必须严格遵守**数据与软件分离原则**：
 
-# Debug APK（关闭 ABI 拆分生成通用包）
-./gradlew :app:assembleAppDebug -PenableAbiSplits=false
+1. **词库文件（`.json.gz`）属于语言数据，而非软件二进制膨胀**：
+   - 严禁在 Gradle 单测、Python 构建脚本或 CI 门禁中对词库总压缩体积施加 **`<= 200 KB`**（或垂直词包 `<= 35 KB`）等人为字节数硬帽。
+   - 体积优化门禁应当关注**软件代码层**（保持 4 模块零循环架构、零臃肿 UI/遥测 SDK、扩展零 React/Vue 运行时），而非牺牲词汇覆盖与释义品质。
+2. **词库数据必须通过的 5 项刚性正确性与安全门禁**：
+   - **真实阅读效果与信噪比**：高频实用，中文触发词避免误拆复合词或成语；
+   - **释义与美式 IPA 准确度**：100% 有效非空 `source`/`target`/`meaning`/`pos`/`reading`（`/…/`）与合法 `tier ∈ 1..6`；
+   - **全局零 ID 冲突**：跨 `CuratedWords` 与全部内置/垂直词包保持 `0` 冲突，严格守护 267 个历史核心 ID 不可变契约；
+   - **确定性 GZIP 封装**：规范 GZIP 魔数头（`1f 8b`）与固定时间戳以保障可重现构建；
+   - **有界防炸弹解压安全**：全部 `.json.gz` 资产必须通过 **`MixReadGzipUtils.decompressBounded`** 解压校验，从源头拦截 zip-bomb 内存耗尽攻击。
 
-# 签名 R8 Release APK（推荐：30.41 MB / 4 DEX，启用 minify & shrinkResources）
-./gradlew :app:assembleAppRelease -PenableAbiSplits=false \
-  -PRELEASE_STORE_FILE=/path/to/your.keystore \
-  -PRELEASE_STORE_PASSWORD=*** \
-  -PRELEASE_KEY_ALIAS=*** \
-  -PRELEASE_KEY_PASSWORD=***
-```
+---
 
-### Windows PowerShell
+## 三、签名与发版安全规范
 
-```powershell
-# 架构护栏 + 全量单元测试
-.\gradlew.bat :app:verifyConfigArchitecture :app:testAppDebugUnitTest
+- **切勿将任何 `.jks` / `.keystore`、`signing.properties` 或密码提交到 Git 仓库**。
+- MixRead 正式版 Android APK 统一使用永久 RSA-4096 证书签名，其公开 SHA-256 指纹为：
+  `c7f4e0edf08ca7efae0c8d26b4f3f4123fbb7b6f07388e836d8d442032313b5a`
+- 执行 `:app:verifyReleaseSigningFingerprint` 可自动调用 `apksigner` 校验产出 APK 证书指纹与永久指纹完全一致；若本地测试无正式密钥，仅可显式传入 `-PallowEphemeralSigning=true`（严禁外发官方渠道）。
+- 公开更新清单字段规范与发版校验清单见 [UPDATE-API.md](UPDATE-API.md)。
 
-# Debug APK
-.\gradlew.bat :app:assembleAppDebug -PenableAbiSplits=false
+---
 
-# 签名 R8 Release APK
-.\gradlew.bat :app:assembleAppRelease -PenableAbiSplits=false `
-  "-PRELEASE_STORE_FILE=C:\path\to\your.keystore" `
-  "-PRELEASE_STORE_PASSWORD=***" `
-  "-PRELEASE_KEY_ALIAS=***" `
-  "-PRELEASE_KEY_PASSWORD=***"
-```
+## 四、历史检查点归档说明（已由 v3 取代）
 
-- **版本号说明**：不传 `COMMIT_NUMBER` / `APP_VERSION_NAME` 时，默认 `versionCode = 32649`、`versionName = 0.6.0-r14`。若通过 CI 覆盖版本号，请保持 `app/build.gradle.kts` 中 `projectVersionName` 为严格 `X.Y.Z` 格式（兼容 `package-android.py` 校验）。
-- **单测隔离**：`app/build.gradle.kts` 配置了 `forkEvery = 1` / `maxParallelForks = 1`（隔离 Robolectric Compose Looper）；日常迭代可用 `--tests <PackageOrClassFilter>` 精准跑相关测试，合流/发版前跑全量 `:app:testAppDebugUnitTest`。
-- **Release 端到端启动埋点**：`ReaderFirstFrame` 默认仅在 Debug 输出日志，避免干扰正式体验。真机压测 R8 Release 时可按需开启：
+> 以下记录仅供查阅早期历史演进轨迹：
+> - **v2 净室重构基线**（曾使用早期 MIT 草案，现已在 v3 正式由 **`MPL-2.0`** 取代）：参见 [V2-REWRITE-CHECKPOINT.md](V2-REWRITE-CHECKPOINT.md)。
+> - **早期 `0.6.0-r14` 预览检查点**（`versionCode = 32649`，Tag: `r14-preview`，预览调试签名 SHA-256 `3a74a0a37c2c97d6e06d31ee6e1b9d15dfd897edec038104a65bd727383c03a7`，旧单模块 `:app:assembleAppRelease` 命令已随 v2 净室四模块重构废弃）：参见 [R14-CHECKPOINT.md](R14-CHECKPOINT.md) 与 [R15-CHECKPOINT.md](R15-CHECKPOINT.md)。
+
+### 真机启动性能对比埋点（按需调试）
+
+`ReaderFirstFrame` 默认仅在 Debug 输出日志，避免干扰正式体验。真机压测 R8 Release 时可按需开启：
 
 ```bash
 adb shell setprop log.tag.ReaderFirstFrame INFO
@@ -68,18 +122,13 @@ adb shell cmd package compile -m verify -f io.mixread.reader        # 对照未�
 adb shell cmd package compile -m speed-profile -f io.mixread.reader # 对照安装后常用态
 ```
 
-## 签名与外发内测说明
+## 参考资料
 
-- **切勿将任何 `.jks` / `.keystore` 或密码提交到 Git 仓库**。
-- R13（`r13-preview`）与 R14（`r14-preview`）预览包共用的公开证书 SHA-256 指纹为：`3a74a0a37c2c97d6e06d31ee6e1b9d15dfd897edec038104a65bd727383c03a7`（`CN=Android Debug`）。
-- **对外内测建议**：面向外部内测用户发包前，建议在仓库外单独生成并妥善备份**正式/内测专用 Keystore**（不同签名的包覆盖旧预览包时需先本地备份后重装；一旦确定内测签名请长期沿用以便后续无损覆盖升级）。
-- 本仓库不内置 CI 工作流；若需 CI，请在 GitHub Settings 中按需配置与保管签名 Secret。
-
-## 检查点与参考资料
-
-- [R14 重构检查点、真机数据与接力清单](R14-CHECKPOINT.md)
+- [v3 形式化架构规范与 27 定理追踪表](V3-FORMAL-ARCHITECTURE.md)
+- [FSRS-5 记忆调度与有限休眠模型](FSRS-MEMORY-MODEL.md)
 - [Android 使用说明](ANDROID-USE.md)
 - [词包结构与扩展说明](ANDROID-WORDPACKS.md)
-- [MixRead v2 重构检查点与永久签名](V2-REWRITE-CHECKPOINT.md)
 - [公开更新 API 规范](UPDATE-API.md)
+- [v2 重构检查点（历史归档）](V2-REWRITE-CHECKPOINT.md)
+- [R14 重构检查点（历史归档）](R14-CHECKPOINT.md)
 - [第三方许可与资产声明](../../THIRD-PARTY-NOTICES.md)

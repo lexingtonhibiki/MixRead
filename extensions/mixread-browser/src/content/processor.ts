@@ -1,9 +1,24 @@
 import {
+  MAX_BATCH_PARAGRAPHS,
+  MAX_SPARSE_CACHE_ENTRIES,
+  MAX_WORDS_PER_PARAGRAPH,
+  ViewportAiSparseQueue,
+  type SparseQueueItem,
+} from '../core/aiSparseSelector.ts';
+import {
+  findTextProtectedSpans,
   isProtectedElement,
   SparseMatcher,
 } from '../core/matcher.ts';
 import type { SafeRemoteTranslationGateway } from '../core/piiRedactor.ts';
-import type { ExtensionSettings, MatchHit, WordEntry } from '../core/types.ts';
+import type {
+  AiSparseCandidate,
+  DomainFocus,
+  ExtensionSettings,
+  MatchHit,
+  PackId,
+  WordEntry,
+} from '../core/types.ts';
 
 const BLOCK_SELECTOR = 'p, li, blockquote, h1, h2, h3, h4, dd, td, figcaption';
 const INLINE_PROTECTED_TAGS = new Set([
@@ -26,11 +41,45 @@ const IMMERSIVE_TARGET_SELECTOR =
 const KEEP_TOKEN_RE = /(?:\[\s*\[|【\s*【)\s*MR_KEEP_(\d+)\s*(?:\]\s*\]|】\s*】)/g;
 const ANY_PLACEHOLDER_RE = /(?:\[\s*\[|【\s*【)\s*MR_(KEEP|EL)_(\d+)\s*(?:\]\s*\]|】\s*】)/g;
 
+export interface RenderedTokenRecord {
+  readonly element: HTMLElement;
+  readonly entry: WordEntry;
+}
+
 export interface ProcessorOptions {
   settings: ExtensionSettings;
   entries: readonly WordEntry[];
   gateway?: SafeRemoteTranslationGateway;
   doc?: Document;
+  fetchAiSparseCandidates?: (item: SparseQueueItem) => Promise<readonly AiSparseCandidate[]>;
+  onTokensRendered?: (tokens: readonly RenderedTokenRecord[]) => void;
+}
+
+function domainToPackId(domain: DomainFocus): PackId {
+  switch (domain) {
+    case 'tech':
+      return 'domain-tech';
+    case 'ecommerce':
+      return 'domain-ecommerce';
+    case 'academic':
+      return 'domain-academic';
+    case 'general':
+    default:
+      return 'core-zh-en';
+  }
+}
+
+function aiCandidateId(source: string, target: string): string {
+  const slug = target
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+  let h = 0x811c9dc5;
+  const seed = `${source}|${target}`.toLowerCase();
+  for (let i = 0; i < seed.length; i++) {
+    h = Math.imul(h ^ seed.charCodeAt(i), 0x01000193) >>> 0;
+  }
+  return `ai:${slug || 'term'}-${h.toString(36)}`;
 }
 
 function getEnclosingBlock(node: Node, scopeRoot: Node): Element | null {
@@ -164,7 +213,8 @@ export function createTokenElement(
 }
 
 /**
- * Pure DOM processor implementing MixRead v3 Modes A, B, and C.
+ * Pure DOM processor implementing MixRead v3 Modes A, B, and C plus optional
+ * viewport-batched AI sparse vocabulary assist (`ViewportAiSparseQueue`).
  *
  * Formal invariants mirrored from Lean 4 `DualModeWeb.lean`:
  * - `code_nodes_invariant`: CODE/PRE/KBD/SAMP/TEXTAREA/INPUT/SVG/MATH/contenteditable untouched
@@ -175,37 +225,60 @@ export class MixReadDomProcessor {
   private settings: ExtensionSettings;
   private matcher: SparseMatcher;
   private gateway?: SafeRemoteTranslationGateway;
+  private fetchAiSparseCandidates?: (item: SparseQueueItem) => Promise<readonly AiSparseCandidate[]>;
+  private readonly onTokensRendered?: (tokens: readonly RenderedTokenRecord[]) => void;
+
   private readonly processedTextNodes = new WeakSet<Text>();
   private readonly originalModeCNodes = new WeakMap<Element, Node[]>();
+  private readonly dynamicEntries = new Map<string, WordEntry>();
   private intersectionObserver: IntersectionObserver | null = null;
+  private aiSparseObserver: IntersectionObserver | null = null;
+  private aiSparseQueue: ViewportAiSparseQueue | null = null;
 
   constructor(options: ProcessorOptions) {
     this.doc = options.doc ?? document;
     this.settings = options.settings;
     this.matcher = new SparseMatcher(options.entries);
     this.gateway = options.gateway;
+    this.fetchAiSparseCandidates = options.fetchAiSparseCandidates;
+    this.onTokensRendered = options.onTokensRendered;
   }
 
   updateConfig(
     settings: ExtensionSettings,
     entries: readonly WordEntry[],
     gateway?: SafeRemoteTranslationGateway,
+    fetchAiSparseCandidates?: (item: SparseQueueItem) => Promise<readonly AiSparseCandidate[]>,
   ): void {
     this.settings = settings;
     this.matcher = new SparseMatcher(entries);
     if (gateway !== undefined) {
       this.gateway = gateway;
     }
+    if (fetchAiSparseCandidates !== undefined) {
+      this.fetchAiSparseCandidates = fetchAiSparseCandidates;
+      this.aiSparseQueue?.clear();
+      this.aiSparseQueue = null;
+    }
+  }
+
+  getDynamicEntry(wordId: string): WordEntry | undefined {
+    return this.dynamicEntries.get(wordId);
   }
 
   /**
    * Entry point honoring the active `WebMode`.
-   * Mode A & B execute synchronously in < 3 ms; Mode C observes viewport paragraphs lazily.
+   * Mode A & B execute synchronously in < 3 ms; optional AI sparse assist and Mode C
+   * observe viewport paragraphs lazily without ever stalling the DOM.
    */
   apply(root: Node): number {
     if (!this.settings.enabled) return 0;
     if (this.settings.mode === 'modeA_ZhToTarget') {
-      return this.applyModeA(root);
+      const count = this.applyModeA(root);
+      if (this.settings.aiSparseAssist && this.fetchAiSparseCandidates) {
+        this.observeAiSparse(root);
+      }
+      return count;
     }
     if (this.settings.mode === 'modeB_EnDocKeep') {
       return this.applyModeB(root);
@@ -223,6 +296,7 @@ export class MixReadDomProcessor {
 
     const blockSeenWords = new WeakMap<Element, Set<string>>();
     const touchedBlocks = new Set<Element>();
+    const renderedTokens: RenderedTokenRecord[] = [];
     let replacedCount = 0;
 
     for (const textNode of textNodes) {
@@ -250,11 +324,21 @@ export class MixReadDomProcessor {
       });
       if (hits.length === 0) continue;
 
-      replacedCount += this.replaceTextNodeWithHits(textNode, value, hits, 'replace', 'mixread-mode-a');
+      replacedCount += this.replaceTextNodeWithHits(
+        textNode,
+        value,
+        hits,
+        'replace',
+        'mixread-mode-a',
+        renderedTokens,
+      );
     }
 
     for (const block of touchedBlocks) {
       block.setAttribute('data-mixread-scanned', 'modeA_ZhToTarget');
+    }
+    if (renderedTokens.length > 0) {
+      this.onTokensRendered?.(renderedTokens);
     }
     return replacedCount;
   }
@@ -270,6 +354,7 @@ export class MixReadDomProcessor {
 
     const blockSeenWords = new WeakMap<Element, Set<string>>();
     const touchedBlocks = new Set<Element>();
+    const renderedTokens: RenderedTokenRecord[] = [];
     let wrappedCount = 0;
 
     for (const textNode of textNodes) {
@@ -297,13 +382,186 @@ export class MixReadDomProcessor {
       });
       if (hits.length === 0) continue;
 
-      wrappedCount += this.replaceTextNodeWithHits(textNode, value, hits, 'keep', 'mixread-mode-b');
+      wrappedCount += this.replaceTextNodeWithHits(
+        textNode,
+        value,
+        hits,
+        'keep',
+        'mixread-mode-b',
+        renderedTokens,
+      );
     }
 
     for (const block of touchedBlocks) {
       block.setAttribute('data-mixread-scanned', 'modeB_EnDocKeep');
     }
+    if (renderedTokens.length > 0) {
+      this.onTokensRendered?.(renderedTokens);
+    }
     return wrappedCount;
+  }
+
+  /**
+   * Viewport-only AI sparse vocabulary assist (`ViewportAiSparseQueue`: max 3 paragraphs/batch,
+   * bounded LRU cache, silent offline fallback, never touches code/links/inputs).
+   */
+  observeAiSparse(root: Node): number {
+    this.disconnectAiSparseObserver();
+    if (!this.settings.aiSparseAssist || !this.fetchAiSparseCandidates) return 0;
+
+    const blocks = this.collectAiSparseBlocks(root);
+    if (blocks.length === 0) return 0;
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      this.aiSparseObserver = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const target = entry.target;
+              this.aiSparseObserver?.unobserve(target);
+              void this.applyAiSparseBlock(target);
+            }
+          }
+        },
+        { rootMargin: '150px 0px', threshold: 0.05 },
+      );
+      for (const el of blocks) {
+        this.aiSparseObserver.observe(el);
+      }
+      return blocks.length;
+    }
+
+    // Fallback when IntersectionObserver is unavailable: queue first batch lazily
+    for (const el of blocks.slice(0, MAX_BATCH_PARAGRAPHS)) {
+      void this.applyAiSparseBlock(el);
+    }
+    return blocks.length;
+  }
+
+  /**
+   * Runs AI sparse selection for a single Chinese prose block via `ViewportAiSparseQueue`,
+   * wrapping accepted spans cleanly with subtle `-6deg` italic `<ruby>` matching Mode A aesthetics.
+   */
+  async applyAiSparseBlock(block: Element): Promise<number> {
+    if (!this.settings.aiSparseAssist || !this.fetchAiSparseCandidates) return 0;
+    if (isProtectedElement(block) || block.closest('a')) return 0;
+    if (
+      block.getAttribute('data-mixread-ai-done') === '1' ||
+      block.getAttribute('data-mixread-ai-queued') === '1'
+    ) {
+      return 0;
+    }
+
+    const eligibleNodes = this.collectAiEligibleTextNodes(block);
+    if (eligibleNodes.length === 0) return 0;
+
+    const paragraphText = eligibleNodes
+      .map((n) => n.nodeValue ?? '')
+      .join('')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (paragraphText.length < 12 || !hasCjkChars(paragraphText)) return 0;
+
+    block.setAttribute('data-mixread-ai-queued', '1');
+
+    const existingTargets = Array.from(block.querySelectorAll('.mixread-token .mixread-word'))
+      .map((el) => el.textContent?.trim() ?? '')
+      .filter(Boolean);
+
+    const remainingBudget = Math.max(0, MAX_WORDS_PER_PARAGRAPH - Math.min(2, existingTargets.length));
+    if (remainingBudget === 0) {
+      block.setAttribute('data-mixread-ai-done', '1');
+      block.removeAttribute('data-mixread-ai-queued');
+      return 0;
+    }
+
+    const queue = this.ensureAiSparseQueue();
+    let candidates: AiSparseCandidate[];
+    try {
+      candidates = await queue.enqueue({
+        paragraph: paragraphText,
+        lang: 'zh',
+        domainFocus: this.settings.aiDomainFocus,
+        maxCount: remainingBudget,
+        existingTargets,
+        protectedSpans: findTextProtectedSpans(paragraphText),
+      });
+    } catch {
+      candidates = [];
+    }
+
+    block.removeAttribute('data-mixread-ai-queued');
+    if (!block.isConnected || !this.settings.enabled || candidates.length === 0) {
+      block.setAttribute('data-mixread-ai-done', '1');
+      return 0;
+    }
+
+    const renderedTokens: RenderedTokenRecord[] = [];
+    const usedSources = new Set<string>();
+    let wrapped = 0;
+
+    for (const cand of candidates) {
+      if (usedSources.has(cand.source)) continue;
+      const freshNodes = this.collectAiEligibleTextNodes(block);
+      for (const textNode of freshNodes) {
+        const val = textNode.nodeValue ?? '';
+        const idx = val.indexOf(cand.source);
+        if (idx === -1) continue;
+
+        const parent = textNode.parentNode;
+        if (!parent) continue;
+
+        const entry: WordEntry = {
+          id: aiCandidateId(cand.source, cand.target),
+          packId: domainToPackId(this.settings.aiDomainFocus),
+          source: cand.source,
+          target: cand.target,
+          ipa: cand.reading || '',
+          pos: cand.pos || 'n.',
+          zhMeaning: cand.meaning || cand.source,
+          tier: 4,
+        };
+        this.dynamicEntries.set(entry.id, entry);
+
+        const frag = this.doc.createDocumentFragment();
+        if (idx > 0) {
+          const before = this.doc.createTextNode(val.slice(0, idx));
+          this.processedTextNodes.add(before);
+          frag.appendChild(before);
+        }
+
+        const tokenEl = createTokenElement(
+          this.doc,
+          entry,
+          entry.target,
+          cand.source,
+          'replace',
+          'mixread-mode-a',
+          this.settings,
+        );
+        tokenEl.setAttribute('data-mixread-ai', '1');
+        frag.appendChild(tokenEl);
+
+        const afterIdx = idx + cand.source.length;
+        if (afterIdx < val.length) {
+          const after = this.doc.createTextNode(val.slice(afterIdx));
+          this.processedTextNodes.add(after);
+          frag.appendChild(after);
+        }
+
+        parent.replaceChild(frag, textNode);
+        renderedTokens.push({ element: tokenEl, entry });
+        usedSources.add(cand.source);
+        wrapped++;
+        break;
+      }
+    }
+
+    block.setAttribute('data-mixread-ai-done', '1');
+    if (renderedTokens.length > 0) {
+      this.onTokensRendered?.(renderedTokens);
+    }
+    return wrapped;
   }
 
   /**
@@ -448,6 +706,7 @@ export class MixReadDomProcessor {
 
       // Build calm single reading stream strictly via DOM nodes (zero innerHTML)
       const fragment = this.doc.createDocumentFragment();
+      const renderedTokens: RenderedTokenRecord[] = [];
       let cursor = 0;
       ANY_PLACEHOLDER_RE.lastIndex = 0;
       const usedKeepIndices = new Set<number>();
@@ -464,17 +723,17 @@ export class MixReadDomProcessor {
         if (kind === 'KEEP' && idx < keptHits.length && !usedKeepIndices.has(idx)) {
           usedKeepIndices.add(idx);
           const item = keptHits[idx]!;
-          fragment.appendChild(
-            createTokenElement(
-              this.doc,
-              item.entry,
-              item.matchedText,
-              item.matchedText,
-              'keep',
-              'mixread-mode-c',
-              this.settings,
-            ),
+          const tokenEl = createTokenElement(
+            this.doc,
+            item.entry,
+            item.matchedText,
+            item.matchedText,
+            'keep',
+            'mixread-mode-c',
+            this.settings,
           );
+          renderedTokens.push({ element: tokenEl, entry: item.entry });
+          fragment.appendChild(tokenEl);
         } else if (kind === 'EL' && idx < protectedElements.length && !usedElIndices.has(idx)) {
           usedElIndices.add(idx);
           fragment.appendChild(protectedElements[idx]!);
@@ -507,6 +766,9 @@ export class MixReadDomProcessor {
       block.setAttribute('data-mixread-translated', '1');
       block.setAttribute('data-mixread-scanned', 'modeC_LightTranslateKeep');
       block.removeAttribute('data-mixread-translating');
+      if (renderedTokens.length > 0) {
+        this.onTokensRendered?.(renderedTokens);
+      }
       return true;
     } catch {
       block.removeAttribute('data-mixread-translating');
@@ -536,6 +798,9 @@ export class MixReadDomProcessor {
    */
   restore(root: ParentNode): void {
     this.disconnectModeCObserver();
+    this.disconnectAiSparseObserver();
+    this.aiSparseQueue?.clear();
+    this.dynamicEntries.clear();
 
     // 1. Restore Mode C translated blocks
     const translatedBlocks = Array.from(root.querySelectorAll('[data-mixread-translated="1"]'));
@@ -554,25 +819,31 @@ export class MixReadDomProcessor {
       block.removeAttribute('data-mixread-translating');
     }
 
-    // 2. Unwrap Mode A / Mode B inline tokens
-    const tokens = Array.from(root.querySelectorAll('[data-mixread]'));
+    // 2. Unwrap Mode A / Mode B / AI inline tokens
+    const tokens = Array.from(root.querySelectorAll('.mixread-token[data-mixread]'));
     for (const token of tokens) {
       const original = token.getAttribute('data-mixread-original') ?? token.textContent ?? '';
       token.replaceWith(this.doc.createTextNode(original));
     }
 
-    // 3. Clear idempotency stamps
+    // 3. Clear idempotency & AI sparse stamps
     const stamped = Array.from(
-      root.querySelectorAll('[data-mixread-scanned], [data-mixread-bridged]'),
+      root.querySelectorAll(
+        '[data-mixread-scanned], [data-mixread-bridged], [data-mixread-ai-queued], [data-mixread-ai-done]',
+      ),
     );
     for (const el of stamped) {
       el.removeAttribute('data-mixread-scanned');
       el.removeAttribute('data-mixread-bridged');
+      el.removeAttribute('data-mixread-ai-queued');
+      el.removeAttribute('data-mixread-ai-done');
     }
     if (root instanceof Element) {
       root.removeAttribute('data-mixread-scanned');
       root.removeAttribute('data-mixread-bridged');
       root.removeAttribute('data-mixread-translated');
+      root.removeAttribute('data-mixread-ai-queued');
+      root.removeAttribute('data-mixread-ai-done');
     }
   }
 
@@ -581,6 +852,26 @@ export class MixReadDomProcessor {
       this.intersectionObserver.disconnect();
       this.intersectionObserver = null;
     }
+  }
+
+  disconnectAiSparseObserver(): void {
+    if (this.aiSparseObserver) {
+      this.aiSparseObserver.disconnect();
+      this.aiSparseObserver = null;
+    }
+  }
+
+  private ensureAiSparseQueue(): ViewportAiSparseQueue {
+    if (!this.aiSparseQueue) {
+      this.aiSparseQueue = new ViewportAiSparseQueue({
+        fetchCandidates: (item) =>
+          this.fetchAiSparseCandidates ? this.fetchAiSparseCandidates(item) : Promise.resolve([]),
+        maxBatchSize: MAX_BATCH_PARAGRAPHS,
+        batchIntervalMs: 160,
+        maxCacheEntries: MAX_SPARSE_CACHE_ENTRIES,
+      });
+    }
+    return this.aiSparseQueue;
   }
 
   private collectEligibleTextNodes(root: Node, mode: ExtensionSettings['mode']): Text[] {
@@ -608,6 +899,56 @@ export class MixReadDomProcessor {
       out.push(textNode);
     }
     return out;
+  }
+
+  /**
+   * Collects eligible text nodes inside a prose block for AI sparse assist,
+   * strictly excluding code, inputs, links (`<a>`), and already-wrapped MixRead tokens.
+   */
+  private collectAiEligibleTextNodes(block: Element): Text[] {
+    const walker = this.doc.createTreeWalker(block, 4 /* NodeFilter.SHOW_TEXT */);
+    const out: Text[] = [];
+    let current: Node | null;
+    while ((current = walker.nextNode()) !== null) {
+      const textNode = current as Text;
+      const parent = textNode.parentElement;
+      if (!parent || isProtectedElement(parent) || parent.closest('a')) continue;
+      if (!textNode.nodeValue || !textNode.nodeValue.trim()) continue;
+      out.push(textNode);
+    }
+    return out;
+  }
+
+  private collectAiSparseBlocks(root: Node): Element[] {
+    const blocks: Element[] = [];
+    const seen = new Set<Element>();
+
+    const consider = (el: Element): void => {
+      if (seen.has(el)) return;
+      if (isProtectedElement(el) || el.closest('a')) return;
+      if (
+        el.getAttribute('data-mixread-ai-done') === '1' ||
+        el.getAttribute('data-mixread-ai-queued') === '1'
+      ) {
+        return;
+      }
+      if (el.querySelector('p, blockquote, ul, ol, table')) return;
+      const text = (el.textContent ?? '').replace(/\s+/g, ' ').trim();
+      if (text.length < 16 || !hasCjkChars(text)) return;
+      seen.add(el);
+      blocks.push(el);
+    };
+
+    if (root.nodeType === 1) {
+      const rootEl = root as Element;
+      if (rootEl.matches(BLOCK_SELECTOR)) consider(rootEl);
+      for (const el of Array.from(rootEl.querySelectorAll(BLOCK_SELECTOR))) consider(el);
+    } else if ('querySelectorAll' in root) {
+      for (const el of Array.from((root as ParentNode).querySelectorAll(BLOCK_SELECTOR))) {
+        consider(el);
+      }
+    }
+    return blocks;
   }
 
   private collectModeCBlocks(root: Node): Element[] {
@@ -648,6 +989,7 @@ export class MixReadDomProcessor {
     hits: readonly MatchHit[],
     tokenMode: 'replace' | 'keep',
     modeClass: 'mixread-mode-a' | 'mixread-mode-b',
+    renderedOut?: RenderedTokenRecord[],
   ): number {
     const parent = textNode.parentNode;
     if (!parent) return 0;
@@ -672,6 +1014,7 @@ export class MixReadDomProcessor {
         modeClass,
         this.settings,
       );
+      renderedOut?.push({ element: tokenEl, entry: hit.entry });
       fragment.appendChild(tokenEl);
       cursor = hit.end;
     }

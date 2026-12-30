@@ -3,6 +3,7 @@ package io.mixread.app.ui.settings
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -29,6 +31,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -39,11 +42,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.unit.dp
 import io.mixread.app.BuildConfig
+import io.mixread.app.data.ai.MixReadAiGateway
+import io.mixread.app.data.prefs.MixReadPrefs
 import io.mixread.app.data.prefs.MixReadPrefsState
 import io.mixread.app.ui.icons.MixReadIcons
 import io.mixread.app.ui.mixread.SelectablePillButton
+import io.mixread.app.ui.mixread.SettingSwitchRow
 import io.mixread.app.ui.theme.MixReadTheme
 import io.mixread.app.ui.theme.MixReadThemeMode
 import io.mixread.app.update.AppSigningInspector
@@ -87,6 +96,27 @@ fun SettingsHubScreen(
     var signatureMismatch by remember { mutableStateOf<UpdateDownloadVerifyResult.SignatureMismatch?>(null) }
     var selectedChannel by remember { mutableStateOf(UpdateChannel.OFFICIAL) }
     var mirrorInput by remember(prefs.updateMirrorUrl) { mutableStateOf(prefs.updateMirrorUrl) }
+    var aiExpanded by remember { mutableStateOf(false) }
+    var aiBaseUrlInput by remember { mutableStateOf(prefs.aiBaseUrl) }
+    var aiApiKeyInput by remember { mutableStateOf(prefs.aiApiKey) }
+    var aiModelInput by remember { mutableStateOf(prefs.aiModel) }
+    var showAiApiKey by remember { mutableStateOf(false) }
+
+    LaunchedEffect(prefs.aiBaseUrl) {
+        if (prefs.aiBaseUrl != aiBaseUrlInput.trim().trimEnd('/')) {
+            aiBaseUrlInput = prefs.aiBaseUrl
+        }
+    }
+    LaunchedEffect(prefs.aiApiKey) {
+        if (prefs.aiApiKey != aiApiKeyInput.trim()) {
+            aiApiKeyInput = prefs.aiApiKey
+        }
+    }
+    LaunchedEffect(prefs.aiModel) {
+        if (prefs.aiModel != aiModelInput.trim()) {
+            aiModelInput = prefs.aiModel
+        }
+    }
 
     Column(
         modifier = modifier
@@ -198,6 +228,172 @@ fun SettingsHubScreen(
                 subtitle = "本地离线优先，零统计、零广告、零云端上传",
                 onClick = { showPrivacySheet = true },
             )
+        }
+
+        // Optional collapsible BYOK AI assistant card
+        val providerLabel = when (prefs.aiProvider) {
+            MixReadPrefs.AI_PROVIDER_DEEPSEEK -> "DeepSeek"
+            MixReadPrefs.AI_PROVIDER_GEMINI -> "Gemini"
+            MixReadPrefs.AI_PROVIDER_OLLAMA -> "本地 Ollama"
+            else -> "OpenAI"
+        }
+        val aiSummary = when {
+            !prefs.aiEnabled -> "默认关闭 · 完全离线运行"
+            MixReadAiGateway.isConfigured(prefs) -> "已开启 · $providerLabel · 已就绪"
+            else -> "已开启 · $providerLabel · 待填写密钥"
+        }
+        SettingsCard {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable { aiExpanded = !aiExpanded }
+                    .padding(horizontal = 16.dp, vertical = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "AI 语境助手（可选 BYOK）",
+                        style = MaterialTheme.typography.titleSmall,
+                        fontWeight = FontWeight.Medium,
+                    )
+                    Spacer(Modifier.height(2.dp))
+                    Text(
+                        text = aiSummary,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Text(
+                    text = if (aiExpanded) "收起" else "展开",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                )
+            }
+            AnimatedVisibility(visible = aiExpanded) {
+                Column(
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    HorizontalDivider(color = MixReadTheme.colors.subtleDivider)
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                        verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        SettingSwitchRow(
+                            title = "启用 AI 语境精讲",
+                            subtitle = "仅在查词卡主动点击时触发，日常阅读零后台请求",
+                            checked = prefs.aiEnabled,
+                            onCheckedChange = { enabled ->
+                                onUpdatePrefs { it.copy(aiEnabled = enabled) }
+                            },
+                        )
+
+                        Text(
+                            text = "模型提供方",
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        val providerRows = listOf(
+                            listOf(
+                                MixReadPrefs.AI_PROVIDER_OPENAI to "OpenAI",
+                                MixReadPrefs.AI_PROVIDER_DEEPSEEK to "DeepSeek",
+                            ),
+                            listOf(
+                                MixReadPrefs.AI_PROVIDER_GEMINI to "Gemini",
+                                MixReadPrefs.AI_PROVIDER_OLLAMA to "本地 Ollama",
+                            ),
+                        )
+                        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                            for (row in providerRows) {
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                                ) {
+                                    for ((id, label) in row) {
+                                        SelectablePillButton(
+                                            text = label,
+                                            selected = prefs.aiProvider == id,
+                                            modifier = Modifier.weight(1f),
+                                            onClick = {
+                                                onUpdatePrefs { it.copy(aiProvider = id) }
+                                            },
+                                        )
+                                    }
+                                }
+                            }
+                        }
+
+                        OutlinedTextField(
+                            value = aiBaseUrlInput,
+                            onValueChange = { next ->
+                                aiBaseUrlInput = next
+                                onUpdatePrefs { it.copy(aiBaseUrl = next) }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            label = { Text("接口地址 Base URL（可选）") },
+                            placeholder = { Text("默认 ${MixReadAiGateway.defaultBaseUrl(prefs.aiProvider)}") },
+                        )
+
+                        OutlinedTextField(
+                            value = aiApiKeyInput,
+                            onValueChange = { next ->
+                                aiApiKeyInput = next
+                                onUpdatePrefs { it.copy(aiApiKey = next) }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            label = {
+                                Text(
+                                    if (prefs.aiProvider == MixReadPrefs.AI_PROVIDER_OLLAMA) {
+                                        "API Key（本地 Ollama 通常留空）"
+                                    } else {
+                                        "API Key（仅存本机）"
+                                    },
+                                )
+                            },
+                            placeholder = { Text("sk-...") },
+                            visualTransformation = if (showAiApiKey) {
+                                VisualTransformation.None
+                            } else {
+                                PasswordVisualTransformation()
+                            },
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+                            trailingIcon = {
+                                TextButton(onClick = { showAiApiKey = !showAiApiKey }) {
+                                    Text(if (showAiApiKey) "隐藏" else "显示")
+                                }
+                            },
+                        )
+
+                        OutlinedTextField(
+                            value = aiModelInput,
+                            onValueChange = { next ->
+                                aiModelInput = next
+                                onUpdatePrefs { it.copy(aiModel = next) }
+                            },
+                            modifier = Modifier.fillMaxWidth(),
+                            singleLine = true,
+                            label = { Text("模型名称（可选）") },
+                            placeholder = { Text("默认 ${MixReadAiGateway.defaultModel(prefs.aiProvider)}") },
+                        )
+
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                        ) {
+                            Text(
+                                text = "默认完全离线；远程请求自动先经本地 PII 脱敏，密钥仅存本机",
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MixReadTheme.colors.hintText,
+                            )
+                        }
+                    }
+                }
+            }
         }
 
         Spacer(Modifier.height(80.dp))

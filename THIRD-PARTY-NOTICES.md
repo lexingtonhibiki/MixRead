@@ -1,12 +1,17 @@
 # Third-Party Notices
 
-This document lists the licensing status of MixRead's first-party source code, runtime dependencies, bundled literary texts, and bundled offline pronunciation assets.
+This document lists the licensing status of MixRead's first-party source code, documentation & design corpus, runtime dependencies, build/verification toolchains, bundled literary texts, and bundled offline pronunciation assets.
 
 ---
 
-## 1. MixRead Source Code (MIT License)
+## 1. MixRead First-Party Licensing (`MPL-2.0` + `CC BY-SA 4.0`)
 
-All first-party source code in this repository's clean-room MixRead v2 4-module codebase (`:core-mixread`, `:core-source`, `:core-reader`, `:app`) is licensed under the **MIT License** — see [LICENSE](LICENSE).
+MixRead v3 locks a clear dual-track license boundary:
+
+- **Source Code (`MPL-2.0`)**: All first-party source code in this repository — including the Android 4-module codebase (`:core-mixread`, `:core-source`, `:core-reader`, `:app`), the Lean 4.16.0 formal specification (`formal/MixReadSpec/`), the MV3 browser extension (`extensions/mixread-browser/`), the iOS SwiftUI/SwiftPM codebase (`ios/MixReadApp/`), and repository tooling (`tools/`) — is licensed under the **Mozilla Public License Version 2.0 (`MPL-2.0`)** (see [LICENSE](LICENSE)). Earlier v2 drafts that carried an MIT notice are superseded by `MPL-2.0` in MixRead v3.
+- **Documentation & Design Corpus (`CC BY-SA 4.0`)**: All design documents, paradigm treatises, formal architecture specifications, and cognitive/memory model documentation under `docs/` (including `docs/mixread/*.md`) are licensed under the **Creative Commons Attribution-ShareAlike 4.0 International Public License (`CC BY-SA 4.0`)** (see [docs/LICENSE-DOCS](docs/LICENSE-DOCS)). Citation metadata is provided in [CITATION.cff](CITATION.cff).
+
+Clean-room provenance guarantees:
 
 - Zero GPL-2.0 `:modules:rhino` code remains (script sandboxing is implemented directly over MPL-2.0 `org.mozilla:rhino`).
 - Zero legacy Legado UI, architecture, or framework code remains.
@@ -14,7 +19,7 @@ All first-party source code in this repository's clean-room MixRead v2 4-module 
 
 ---
 
-## 2. Runtime Dependencies
+## 2. Android Runtime Dependencies
 
 Exact versions match [`gradle/libs.versions.toml`](gradle/libs.versions.toml). Each dependency remains licensed under its own upstream terms:
 
@@ -31,15 +36,16 @@ Exact versions match [`gradle/libs.versions.toml`](gradle/libs.versions.toml). E
 | **JsonPath** | `com.jayway.jsonpath:json-path` | `3.0.0` | Apache-2.0 |
 | **Hutool Crypto** | `cn.hutool:hutool-crypto` | `5.8.22` | MulanPSL-2.0 |
 
-### Build & Test-Only Dependencies
+### Build, Formal-Verification & Test-Only Toolchains
 
-The following are used only during compilation or automated unit tests and are not shipped as runtime libraries:
+The following are used only during compilation, formal proof checking, or automated unit tests and are not shipped as runtime libraries:
 
-- Android Gradle Plugin (`9.4.1`), Kotlin / Compose Compiler / Serialization Plugin (`2.4.20`), KSP (`2.3.12`) — Apache-2.0
-- `org.jetbrains.kotlinx:kotlinx-coroutines-test` (`1.11.0`) — Apache-2.0
-- `junit:junit` (`4.13.2`) — EPL-1.0
+- **Android / JVM**: Android Gradle Plugin (`9.4.1`), Kotlin / Compose Compiler / Serialization Plugin (`2.4.20`), KSP (`2.3.12`), `org.jetbrains.kotlinx:kotlinx-coroutines-test` (`1.11.0`) — Apache-2.0; `junit:junit` (`4.13.2`) — EPL-1.0.
+- **Browser Extension (`extensions/mixread-browser/`)**: Zero runtime UI frameworks bundled (pure TypeScript compiled to native DOM). Dev/test-only dependencies: `esbuild` (`^0.25.0`, MIT), `happy-dom` (`^17.4.4`, MIT), `typescript` (`^5.8.2`, Apache-2.0), `vitest` (`^3.1.1`, MIT).
+- **Formal Specification (`formal/MixReadSpec/`)**: Lean `v4.16.0` (`leanprover/lean4:v4.16.0`, Apache-2.0), pure `Init` core library with **zero Mathlib dependency**.
+- **iOS (`ios/MixReadApp/`)**: Pure Swift 5.9+ Foundation & SwiftUI with **zero CocoaPods or third-party Swift package dependencies**.
 
-Transitive dependencies resolved by Gradle (such as the Kotlin standard library and Okio) retain their respective upstream licenses.
+Transitive dependencies resolved by Gradle or npm (such as the Kotlin standard library and Okio) retain their respective upstream licenses.
 
 ---
 

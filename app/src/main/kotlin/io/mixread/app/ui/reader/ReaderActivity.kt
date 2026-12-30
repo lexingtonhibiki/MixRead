@@ -34,6 +34,8 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import io.mixread.app.MixReadApp
+import io.mixread.app.data.ai.MixReadAiGateway
+import io.mixread.app.data.ai.MixReadAiLookupUi
 import io.mixread.app.data.db.BookmarkEntity
 import io.mixread.app.data.db.ChapterEntity
 import io.mixread.app.data.db.WordStateEntity
@@ -45,8 +47,6 @@ import io.mixread.app.ui.mixread.MixReadInvitationUi
 import io.mixread.app.ui.mixread.MixReadLightReviewCard
 import io.mixread.app.ui.mixread.MixReadPackChip
 import io.mixread.app.ui.mixread.MixReadReadingReceiptCard
-import io.mixread.app.ui.mixread.MixReadReceiptUi
-import io.mixread.app.ui.mixread.MixReadReviewCardUi
 import io.mixread.app.ui.mixread.MixReadReviewMode as UiReviewMode
 import io.mixread.app.ui.mixread.MixReadSettingsSheet
 import io.mixread.app.ui.mixread.MixReadWordLookupCard
@@ -158,18 +158,14 @@ class ReaderActivity : ComponentActivity() {
     private var activeReviewNewFamiliarCount: Int = 0
     private var activeReviewRecognizedCount: Int = 0
     private var saveProgressJob: Job? = null
+    private var lookupAiJob: Job? = null
 
-    // Compose overlay UI states
+    // Compose overlay UI states (single exclusive overlay state machine)
+    private var overlayState by mutableStateOf<ReaderOverlayState>(ReaderOverlayState.CleanReading)
     private var hudState by mutableStateOf(ReaderHudUiState())
     private var styleState by mutableStateOf(ReaderStyleUiState())
     private var effectiveKelvinState by mutableStateOf<Int?>(null)
-    private var showStyleSheet by mutableStateOf(false)
-    private var showTocSheet by mutableStateOf(false)
-    private var showMixReadSheet by mutableStateOf(false)
-    private var lookupCardUi by mutableStateOf<MixReadWordLookupUi?>(null)
     private var invitationUi by mutableStateOf<MixReadInvitationUi?>(null)
-    private var reviewCardUi by mutableStateOf<MixReadReviewCardUi?>(null)
-    private var receiptUi by mutableStateOf<MixReadReceiptUi?>(null)
     private var availablePacksState by mutableStateOf<List<MixReadPackChip>>(emptyList())
     private var availableLanguagePairsState by mutableStateOf<List<String>>(listOf("zh-en"))
     private var chapterItemsState by mutableStateOf<List<ReaderChapterItem>>(emptyList())
@@ -280,7 +276,7 @@ class ReaderActivity : ComponentActivity() {
             verticalSwipeDownMode = toVerticalGestureMode(currentPrefs.swipeDownAction, ReaderSwipeAction.TOGGLE_BOOKMARK)
             onTokenTapped = { ref -> handleTokenTapped(ref) }
             onTokenLongPressed = { ref -> handleTokenLongPressed(ref) }
-            onMenuZoneTapped = { toggleHud() }
+            onMenuZoneTapped = { dispatchOverlay(ReaderOverlayEvent.TapCenter) }
             onPageTurnRequested = { dir -> handlePageTurn(dir) }
             onVerticalSwipeUp = { dispatchSwipeAction(currentPrefs.swipeUpAction) }
             onVerticalSwipeDown = { dispatchSwipeAction(currentPrefs.swipeDownAction) }
@@ -489,12 +485,19 @@ class ReaderActivity : ComponentActivity() {
                             }
                         }
                         if (previous.isDark != prefs.isDark) {
-                            updateSystemBars(showBars = hudState.visible)
+                            updateSystemBars(showBars = overlayState is ReaderOverlayState.HudVisible)
                         }
                         if (previous.reviewVoice != prefs.reviewVoice) {
                             val effectiveAudio = prefs.reviewVoice && !EyeCareViewEffect.isNightQuietActive()
                             activeReviewCardModel = activeReviewCardModel?.copy(audioEnabled = effectiveAudio)
-                            reviewCardUi = reviewCardUi?.copy(voiceEnabled = effectiveAudio)
+                            val activeReview = overlayState as? ReaderOverlayState.LightReview
+                            if (activeReview != null) {
+                                dispatchOverlay(
+                                    ReaderOverlayEvent.UpdateReview(
+                                        activeReview.ui.copy(voiceEnabled = effectiveAudio),
+                                    ),
+                                )
+                            }
                         }
                         hudState = hudState.copy(
                             mixReadEnabled = prefs.mixreadEnabled,
@@ -604,13 +607,7 @@ class ReaderActivity : ComponentActivity() {
                     val deltaSec = ((nowElapsed - lastTickMs) / 1000.0).coerceIn(0.0, 5.0)
                     lastTickMs = nowElapsed
                     val page = activePage()
-                    val quietForReading = !hudState.visible &&
-                        !showStyleSheet &&
-                        !showTocSheet &&
-                        !showMixReadSheet &&
-                        lookupCardUi == null &&
-                        reviewCardUi == null &&
-                        receiptUi == null
+                    val quietForReading = overlayState is ReaderOverlayState.CleanReading
                     if (page != null && quietForReading) {
                         val pageKey = currentPageKey(page)
                         sessionTracker.observeForegroundDwell(
@@ -633,10 +630,8 @@ class ReaderActivity : ComponentActivity() {
     }
 
     private fun handlePageTurn(direction: TurnDirection) {
-        dismissReceipt()
-        if (lookupCardUi != null) {
-            dismissLookupCard()
-        }
+        val transition = dispatchOverlay(ReaderOverlayEvent.PageTurn)
+        if (transition.state !is ReaderOverlayState.CleanReading) return
         val leavingPage = activePage()
         val nowMs = System.currentTimeMillis()
         if (leavingPage != null) {
@@ -646,7 +641,7 @@ class ReaderActivity : ComponentActivity() {
                 pageKey = currentPageKey(leavingPage),
                 atChapterEnd = isChapterEnd,
                 isPageBoundary = true,
-                uiQuiet = !hudState.visible && !showStyleSheet && !showTocSheet && !showMixReadSheet && reviewCardUi == null,
+                uiQuiet = overlayState is ReaderOverlayState.CleanReading,
                 eyeCareKelvin = effectiveKelvinState ?: currentPrefs.eyeCareKelvin.takeIf { currentPrefs.eyeCareEnabled } ?: EyeCareColorTemp.MAX_KELVIN,
                 nightQuietOverride = EyeCareViewEffect.isNightQuietActive(),
                 nowMillis = nowMs,
@@ -718,12 +713,38 @@ class ReaderActivity : ComponentActivity() {
         updateChapterBoundaryFlags()
     }
 
+    private fun dispatchOverlay(event: ReaderOverlayEvent): OverlayTransition {
+        val transition = ReaderOverlayFsm.reduce(overlayState, event)
+        overlayState = transition.state
+        val nextHudVisible = transition.state is ReaderOverlayState.HudVisible
+        if (hudState.visible != nextHudVisible) {
+            hudState = hudState.copy(visible = nextHudVisible)
+        }
+        for (effect in transition.effects) {
+            when (effect) {
+                OverlayEffect.ExitToBookshelf -> finishWithSessionFlush()
+                OverlayEffect.DismissReceiptTracker -> sessionTracker.dismissReceipt()
+                OverlayEffect.ClearTokenSelection -> {
+                    lookupAiJob?.cancel()
+                    lookupAiJob = null
+                    pageView.setSelectedToken(null)
+                }
+                OverlayEffect.ShowSystemBars -> updateSystemBars(showBars = true)
+                OverlayEffect.HideSystemBars -> updateSystemBars(showBars = false)
+            }
+        }
+        return transition
+    }
+
     private fun handleTokenTapped(ref: MixReadTokenRef) {
-        dismissReceipt()
         val nowMs = System.currentTimeMillis()
-        pageView.setSelectedToken(ref)
         val existingState = wordStateEntities[ref.tokenId]
-        lookupCardUi = buildWordLookupUi(ref, existingState, currentPrefs.languagePair)
+        val lookupUi = buildWordLookupUi(ref, existingState, currentPrefs.languagePair)
+        lookupAiJob?.cancel()
+        lookupAiJob = null
+        val transition = dispatchOverlay(ReaderOverlayEvent.TapToken(lookupUi))
+        if (transition.state !is ReaderOverlayState.WordLookup) return
+        pageView.setSelectedToken(ref)
         sessionTracker.recordActiveLookup(
             wordId = ref.tokenId,
             bookKey = bookUrl,
@@ -751,18 +772,49 @@ class ReaderActivity : ComponentActivity() {
 
     private fun handleTokenLongPressed(ref: MixReadTokenRef) {
         handleTokenTapped(ref)
-        speakWord(wordId = ref.tokenId, text = ref.targetText, userInitiated = true)
+        if (overlayState is ReaderOverlayState.WordLookup) {
+            speakWord(wordId = ref.tokenId, text = ref.targetText, userInitiated = true)
+        }
     }
 
-    private fun dismissLookupCard() {
-        lookupCardUi = null
-        pageView.setSelectedToken(null)
-    }
-
-    private fun dismissReceipt() {
-        if (receiptUi != null) {
-            sessionTracker.dismissReceipt()
-            receiptUi = null
+    private fun requestLookupAiExplain(lookup: MixReadWordLookupUi) {
+        val tokenId = lookup.wordId
+        val prefsSnapshot = currentPrefs
+        if (!MixReadAiGateway.isConfigured(prefsSnapshot)) {
+            dispatchOverlay(
+                ReaderOverlayEvent.UpdateLookupAi(
+                    tokenId = tokenId,
+                    aiState = MixReadAiLookupUi.Error("请先在设置 → AI 语境助手配置密钥或本地 Ollama"),
+                ),
+            )
+            return
+        }
+        lookupAiJob?.cancel()
+        dispatchOverlay(
+            ReaderOverlayEvent.UpdateLookupAi(
+                tokenId = tokenId,
+                aiState = MixReadAiLookupUi.Loading,
+            ),
+        )
+        lookupAiJob = lifecycleScope.launch {
+            val result = MixReadAiGateway.explainWordInContext(
+                word = lookup.target,
+                source = lookup.source,
+                sentence = lookup.snippet,
+                prefs = prefsSnapshot,
+            )
+            val nextAiState = result.fold(
+                onSuccess = { explain -> MixReadAiLookupUi.Ready(explain) },
+                onFailure = { err ->
+                    MixReadAiLookupUi.Error(err.message?.takeIf(String::isNotBlank) ?: "AI 语境分析暂不可用")
+                },
+            )
+            dispatchOverlay(
+                ReaderOverlayEvent.UpdateLookupAi(
+                    tokenId = tokenId,
+                    aiState = nextAiState,
+                ),
+            )
         }
     }
 
@@ -812,29 +864,20 @@ class ReaderActivity : ComponentActivity() {
         )
     }
 
-    private fun toggleHud() {
-        if (receiptUi != null) {
-            dismissReceipt()
-            return
-        }
-        if (lookupCardUi != null) {
-            dismissLookupCard()
-            return
-        }
-        val nextVisible = !hudState.visible
-        hudState = hudState.copy(visible = nextVisible)
-        updateSystemBars(showBars = nextVisible)
-    }
-
     private fun dispatchSwipeAction(actionId: String) {
-        dismissReceipt()
         val action = ReaderSwipeAction.fromId(actionId, ReaderSwipeAction.NONE)
+        if (action == ReaderSwipeAction.OPEN_MENU) {
+            dispatchOverlay(ReaderOverlayEvent.TapCenter)
+            return
+        }
+        val transition = dispatchOverlay(ReaderOverlayEvent.SwipeAction)
+        if (transition.state !is ReaderOverlayState.CleanReading) return
         when (action) {
             ReaderSwipeAction.NONE -> Unit
             ReaderSwipeAction.NEXT_PAGE -> pageView.turnNext()
             ReaderSwipeAction.PREV_PAGE -> pageView.turnPrevious()
             ReaderSwipeAction.TOGGLE_BOOKMARK -> toggleBookmark()
-            ReaderSwipeAction.OPEN_MENU -> toggleHud()
+            ReaderSwipeAction.OPEN_MENU -> Unit
         }
     }
 
@@ -862,9 +905,7 @@ class ReaderActivity : ComponentActivity() {
     }
 
     private fun openLearningSummaryOrReview() {
-        dismissReceipt()
-        hudState = hudState.copy(visible = false)
-        updateSystemBars(showBars = false)
+        dispatchOverlay(ReaderOverlayEvent.Dismiss)
         val nowMs = System.currentTimeMillis()
         val state = sessionTracker.startReviewNow(nowMs, mutedWordIds)
         if (state is InvitationState.Reviewing) {
@@ -894,18 +935,18 @@ class ReaderActivity : ComponentActivity() {
             activeReviewIndex = 0
             activeReviewNewFamiliarCount = 0
             activeReviewRecognizedCount = 0
-            showCurrentReviewCard()
+            showCurrentReviewCard(isInitialOpen = true)
         }
     }
 
-    private fun showCurrentReviewCard() {
+    private fun showCurrentReviewCard(isInitialOpen: Boolean = false) {
         val item = activeReviewItems.getOrNull(activeReviewIndex) ?: run {
             finishReviewSession()
             return
         }
         val word = cachedReviewEntries[item.wordId] ?: run {
             activeReviewIndex++
-            showCurrentReviewCard()
+            showCurrentReviewCard(isInitialOpen = isInitialOpen)
             return
         }
         val index = cachedDistractorIndex ?: return
@@ -919,13 +960,19 @@ class ReaderActivity : ComponentActivity() {
             familiar = !item.isReinforcement && wordStateEntities[item.wordId]?.familiar == true,
         )
         activeReviewCardModel = card
-        reviewCardUi = card.toUi(
+        val cardUi = card.toUi(
             index = activeReviewIndex,
             total = activeReviewItems.size,
             revealed = false,
             answeredCorrect = null,
         )
-        if (card.audioEnabled) {
+        val event = if (isInitialOpen) {
+            ReaderOverlayEvent.OpenReview(cardUi)
+        } else {
+            ReaderOverlayEvent.UpdateReview(cardUi)
+        }
+        val transition = dispatchOverlay(event)
+        if (transition.state is ReaderOverlayState.LightReview && card.audioEnabled) {
             speakWord(wordId = card.wordId, text = card.target, userInitiated = false)
         }
     }
@@ -934,7 +981,7 @@ class ReaderActivity : ComponentActivity() {
         val item = activeReviewItems.getOrNull(activeReviewIndex) ?: return
         val updated = item.copy(mode = uiMode.toCoreMode())
         activeReviewItems = activeReviewItems.toMutableList().apply { set(activeReviewIndex, updated) }
-        showCurrentReviewCard()
+        showCurrentReviewCard(isInitialOpen = false)
     }
 
     private fun handleReviewAnswer(selectedOptionId: String?) {
@@ -965,12 +1012,16 @@ class ReaderActivity : ComponentActivity() {
                 }
             }
         }
-        reviewCardUi = revealed.toUi(
-            index = activeReviewIndex,
-            total = activeReviewItems.size,
-            revealed = true,
-            answeredCorrect = known,
-            reinforcementQueued = reinforcementQueued,
+        dispatchOverlay(
+            ReaderOverlayEvent.UpdateReview(
+                revealed.toUi(
+                    index = activeReviewIndex,
+                    total = activeReviewItems.size,
+                    revealed = true,
+                    answeredCorrect = known,
+                    reinforcementQueued = reinforcementQueued,
+                ),
+            ),
         )
         if (known && !card.isReinforcement) {
             activeReviewRecognizedCount++
@@ -1000,11 +1051,15 @@ class ReaderActivity : ComponentActivity() {
 
     private fun handleReviewRevealFlashcard() {
         val card = activeReviewCardModel ?: return
-        reviewCardUi = card.toUi(
-            index = activeReviewIndex,
-            total = activeReviewItems.size,
-            revealed = true,
-            answeredCorrect = null,
+        dispatchOverlay(
+            ReaderOverlayEvent.UpdateReview(
+                card.toUi(
+                    index = activeReviewIndex,
+                    total = activeReviewItems.size,
+                    revealed = true,
+                    answeredCorrect = null,
+                ),
+            ),
         )
     }
 
@@ -1014,12 +1069,11 @@ class ReaderActivity : ComponentActivity() {
         if (activeReviewIndex >= activeReviewItems.size) {
             finishReviewSession()
         } else {
-            showCurrentReviewCard()
+            showCurrentReviewCard(isInitialOpen = false)
         }
     }
 
     private fun finishReviewSession() {
-        reviewCardUi = null
         activeReviewCardModel = null
         val receipt = sessionTracker.completeReview(
             reviewedCount = activeReviewItems.size,
@@ -1028,14 +1082,14 @@ class ReaderActivity : ComponentActivity() {
             nowMillis = System.currentTimeMillis(),
         )
         persistReceiptAndRollup(receipt, activeReviewItems.size, activeReviewRecognizedCount)
-        receiptUi = receipt.toUi(isNightSummary = false)
+        dispatchOverlay(ReaderOverlayEvent.ShowReceipt(receipt.toUi(isNightSummary = false)))
         requestGenerationRelayout()
     }
 
-    private fun skipReviewAndReturn() {
+    private fun skipReviewAndReturn(event: ReaderOverlayEvent = ReaderOverlayEvent.Dismiss) {
         val receipt = sessionTracker.returnToText(System.currentTimeMillis(), activeReviewNewFamiliarCount)
-        reviewCardUi = null
         activeReviewCardModel = null
+        dispatchOverlay(event)
         if (receipt != null) {
             persistReceiptAndRollup(receipt, 0, 0)
         }
@@ -1080,7 +1134,7 @@ class ReaderActivity : ComponentActivity() {
             }
             is InvitationState.Receipt -> {
                 invitationUi = null
-                receiptUi = state.receipt.toUi(isNightSummary = false)
+                dispatchOverlay(ReaderOverlayEvent.ShowReceipt(state.receipt.toUi(isNightSummary = false)))
             }
             is InvitationState.NightReceipt -> {
                 invitationUi = null
@@ -1116,14 +1170,13 @@ class ReaderActivity : ComponentActivity() {
     }
 
     private fun handleBackAction() {
-        when {
-            showStyleSheet -> showStyleSheet = false
-            showTocSheet -> showTocSheet = false
-            showMixReadSheet -> showMixReadSheet = false
-            reviewCardUi != null -> skipReviewAndReturn()
-            receiptUi != null -> dismissReceipt()
-            lookupCardUi != null -> dismissLookupCard()
-            else -> finishWithSessionFlush()
+        when (overlayState) {
+            is ReaderOverlayState.LightReview -> skipReviewAndReturn(ReaderOverlayEvent.SystemBack)
+            is ReaderOverlayState.StyleSheet -> {
+                EyeProtectionPreviewState.clear()
+                dispatchOverlay(ReaderOverlayEvent.SystemBack)
+            }
+            else -> dispatchOverlay(ReaderOverlayEvent.SystemBack)
         }
     }
 
@@ -1406,12 +1459,20 @@ class ReaderActivity : ComponentActivity() {
 
     private fun applyWordStates(entities: List<WordStateEntity>) {
         wordStateEntities = entities.associateBy(WordStateEntity::wordId)
-        val newMuted = entities.asSequence().filter { it.muted }.map { it.wordId }.toSet()
-        val mutedChanged = newMuted != mutedWordIds
-        mutedWordIds = newMuted
+        val nowMs = System.currentTimeMillis()
+        val permanentlySuppressedIds = entities.asSequence()
+            .filter { it.muted && (it.dueMillis == Long.MAX_VALUE || it.dueMillis <= 0L) }
+            .map { it.wordId }
+            .toSet()
+        val activeSuppressedIds = entities.asSequence()
+            .filter { it.muted && (it.dueMillis == Long.MAX_VALUE || it.dueMillis <= 0L || nowMs < it.dueMillis) }
+            .map { it.wordId }
+            .toSet()
+        val mutedChanged = activeSuppressedIds != mutedWordIds
+        mutedWordIds = activeSuppressedIds
         readerBridge.updateWordStates(
             states = entities.associate { it.wordId to it.toWordMatchState() },
-            mutedIds = newMuted,
+            mutedIds = permanentlySuppressedIds,
         )
         if (mutedChanged && initialOpenDispatched) {
             hintTierVersion++
@@ -1521,6 +1582,7 @@ class ReaderActivity : ComponentActivity() {
             EyeProtectionPreviewState.clear()
         }
         saveProgressJob?.cancel()
+        lookupAiJob?.cancel()
         if (::pipeline.isInitialized) pipeline.cancelAll()
         if (::speech.isInitialized) speech.close()
         if (::pageView.isInitialized) pageView.release()
@@ -1532,19 +1594,15 @@ class ReaderActivity : ComponentActivity() {
     }
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent?): Boolean {
-        val overlayOpen = showStyleSheet || showTocSheet || showMixReadSheet || reviewCardUi != null
-        if (!overlayOpen) {
-            when (keyCode) {
-                KeyEvent.KEYCODE_VOLUME_DOWN -> {
-                    dismissReceipt()
+        if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN || keyCode == KeyEvent.KEYCODE_VOLUME_UP) {
+            val transition = dispatchOverlay(ReaderOverlayEvent.VolumeKey)
+            if (transition.state is ReaderOverlayState.CleanReading) {
+                if (keyCode == KeyEvent.KEYCODE_VOLUME_DOWN) {
                     pageView.turnNext()
-                    return true
-                }
-                KeyEvent.KEYCODE_VOLUME_UP -> {
-                    dismissReceipt()
+                } else {
                     pageView.turnPrevious()
-                    return true
                 }
+                return true
             }
         }
         return super.onKeyDown(keyCode, event)
@@ -1553,6 +1611,10 @@ class ReaderActivity : ComponentActivity() {
     @Composable
     private fun ReaderOverlayContent() {
         val prefs = prefsStateForCompose
+        val currentOverlay = overlayState
+        val lookupState = currentOverlay as? ReaderOverlayState.WordLookup
+        val reviewState = currentOverlay as? ReaderOverlayState.LightReview
+        val receiptState = currentOverlay as? ReaderOverlayState.ReadingReceipt
         val presetId = prefsToPresetId(prefs.themeId, prefs.bgAsset)
         val composeThemeId = if (presetId == "sage_green") "paper_sage" else "warm_white"
         val eyeCareModifier = Modifier.eyeCareSheetFilter(effectiveKelvinState)
@@ -1564,41 +1626,23 @@ class ReaderActivity : ComponentActivity() {
             Box(modifier = Modifier.fillMaxSize()) {
                 ReaderHudOverlay(
                     state = hudState,
-                    onBack = { finishWithSessionFlush() },
+                    onBack = { dispatchOverlay(ReaderOverlayEvent.HudBack) },
                     onToggleBookmark = { toggleBookmark() },
                     onOpenSummary = { openLearningSummaryOrReview() },
-                    onOpenToc = {
-                        dismissReceipt()
-                        hudState = hudState.copy(visible = false)
-                        updateSystemBars(showBars = false)
-                        showTocSheet = true
-                    },
+                    onOpenToc = { dispatchOverlay(ReaderOverlayEvent.OpenToc) },
                     onOpenMixRead = {
-                        dismissReceipt()
-                        hudState = hudState.copy(visible = false)
-                        updateSystemBars(showBars = false)
                         refreshPackCatalog()
-                        showMixReadSheet = true
+                        dispatchOverlay(ReaderOverlayEvent.OpenMixRead)
                     },
                     onToggleDayNight = {
                         container.prefs.update { cur -> cur.copy(isDark = !cur.isDark) }
-                        updateSystemBars(showBars = hudState.visible)
+                        updateSystemBars(showBars = overlayState is ReaderOverlayState.HudVisible)
                     },
-                    onOpenStyleAndEyeCare = {
-                        dismissReceipt()
-                        hudState = hudState.copy(visible = false)
-                        updateSystemBars(showBars = false)
-                        showStyleSheet = true
-                    },
+                    onOpenStyleAndEyeCare = { dispatchOverlay(ReaderOverlayEvent.OpenStyle) },
                     onToggleSpeech = { togglePageSpeech() },
-                    onDismiss = {
-                        hudState = hudState.copy(visible = false)
-                        updateSystemBars(showBars = false)
-                    },
+                    onDismiss = { dispatchOverlay(ReaderOverlayEvent.Dismiss) },
                     invitationBannerSlot = {
-                        val canShowBanner = !showStyleSheet && !showTocSheet && !showMixReadSheet &&
-                            lookupCardUi == null && reviewCardUi == null && receiptUi == null
-                        if (canShowBanner) {
+                        if (ReaderOverlayFsm.canShowInvitationBanner(currentOverlay)) {
                             MixReadBookmarkRibbonInvitation(
                                 invitation = invitationUi,
                                 onAcceptReview = {
@@ -1621,20 +1665,28 @@ class ReaderActivity : ComponentActivity() {
                 )
 
                 MixReadWordLookupCard(
-                    word = lookupCardUi,
+                    word = lookupState?.ui,
                     englishAccent = prefs.englishAccent,
                     onSpeak = { w -> speakWord(w.wordId, w.target, userInitiated = true) },
                     onToggleMute = { wordId, muted ->
                         handleToggleWordDormancy(wordId, muted)
                     },
-                    onDismiss = { dismissLookupCard() },
+                    onDismiss = { dispatchOverlay(ReaderOverlayEvent.Dismiss) },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
                         .then(eyeCareModifier),
+                    aiState = lookupState?.aiState,
+                    onRequestAiExplain = lookupState?.let { currentLookup ->
+                        if (MixReadAiGateway.isConfigured(prefs) || prefs.aiEnabled) {
+                            { requestLookupAiExplain(currentLookup.ui) }
+                        } else {
+                            null
+                        }
+                    },
                 )
 
                 MixReadLightReviewCard(
-                    card = reviewCardUi,
+                    card = reviewState?.ui,
                     onSpeak = { card -> speakWord(card.wordId, card.target, userInitiated = true) },
                     onSwitchMode = { mode -> handleReviewSwitchMode(mode) },
                     onAnswer = { optionId -> handleReviewAnswer(optionId) },
@@ -1646,7 +1698,14 @@ class ReaderActivity : ComponentActivity() {
                         container.prefs.update { it.copy(reviewVoice = nextVoice) }
                         val effectiveAudio = nextVoice && !EyeCareViewEffect.isNightQuietActive()
                         activeReviewCardModel = activeReviewCardModel?.copy(audioEnabled = effectiveAudio)
-                        reviewCardUi = reviewCardUi?.copy(voiceEnabled = effectiveAudio)
+                        val activeReview = overlayState as? ReaderOverlayState.LightReview
+                        if (activeReview != null) {
+                            dispatchOverlay(
+                                ReaderOverlayEvent.UpdateReview(
+                                    activeReview.ui.copy(voiceEnabled = effectiveAudio),
+                                ),
+                            )
+                        }
                     },
                     modifier = Modifier
                         .align(Alignment.BottomCenter)
@@ -1654,19 +1713,19 @@ class ReaderActivity : ComponentActivity() {
                 )
 
                 MixReadReadingReceiptCard(
-                    receipt = receiptUi,
-                    onDismiss = { dismissReceipt() },
+                    receipt = receiptState?.ui,
+                    onDismiss = { dispatchOverlay(ReaderOverlayEvent.Dismiss) },
                     modifier = Modifier
                         .align(Alignment.Center)
                         .then(eyeCareModifier),
                 )
 
-                if (showStyleSheet) {
+                if (currentOverlay is ReaderOverlayState.StyleSheet) {
                     ReaderStyleSheet(
                         state = styleState,
                         onDismiss = {
                             EyeProtectionPreviewState.clear()
-                            showStyleSheet = false
+                            dispatchOverlay(ReaderOverlayEvent.Dismiss)
                         },
                         onFontSizeChange = { size ->
                             container.prefs.update { it.copy(fontSizeSp = size) }
@@ -1711,13 +1770,13 @@ class ReaderActivity : ComponentActivity() {
                     )
                 }
 
-                if (showTocSheet) {
+                if (currentOverlay is ReaderOverlayState.TocSheet) {
                     ReaderTocSheet(
                         bookTitle = hudState.bookTitle,
                         chapters = chapterItemsState,
                         currentChapterIndex = currentChapterIndex,
                         onChapterSelected = { index ->
-                            showTocSheet = false
+                            dispatchOverlay(ReaderOverlayEvent.Dismiss)
                             pendingRelayoutAnchor = null
                             pendingCrossChapterSide = TurnDirection.NEXT
                             currentChapterIndex = index
@@ -1725,18 +1784,18 @@ class ReaderActivity : ComponentActivity() {
                             requestedCharOffset = 0
                             pipeline.openBook(bookUrl, index, 0)
                         },
-                        onDismiss = { showTocSheet = false },
+                        onDismiss = { dispatchOverlay(ReaderOverlayEvent.Dismiss) },
                         eyeCareSheetModifier = eyeCareModifier,
                     )
                 }
 
-                if (showMixReadSheet) {
+                if (currentOverlay is ReaderOverlayState.MixReadSheet) {
                     MixReadSettingsSheet(
                         show = true,
                         prefs = prefs,
                         availablePacks = availablePacksState,
                         availableLanguagePairs = availableLanguagePairsState,
-                        onDismiss = { showMixReadSheet = false },
+                        onDismiss = { dispatchOverlay(ReaderOverlayEvent.Dismiss) },
                         onUpdatePrefs = { transform -> container.prefs.update(transform) },
                         onPreviewAccent = { accent, sampleWord ->
                             speech.speak(
@@ -1747,11 +1806,11 @@ class ReaderActivity : ComponentActivity() {
                             )
                         },
                         onOpenManagePacks = {
-                            showMixReadSheet = false
+                            dispatchOverlay(ReaderOverlayEvent.Dismiss)
                             launchMainRoute("packs")
                         },
                         onOpenLearningStats = {
-                            showMixReadSheet = false
+                            dispatchOverlay(ReaderOverlayEvent.Dismiss)
                             launchMainRoute("learn")
                         },
                         mutedWordIds = mutedWordIds,

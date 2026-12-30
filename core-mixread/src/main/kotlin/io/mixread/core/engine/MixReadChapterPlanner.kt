@@ -24,6 +24,18 @@ data class WordMatchState(
     val lastReviewAttemptCorrect: Boolean? = null,
     val justTapped: Boolean = false,
 ) {
+    /** Explicit permanent user mute: never auto-wakes for any timestamp. */
+    fun isExplicitlySuppressed(): Boolean =
+        muted && (dueMillis == Long.MAX_VALUE || dueMillis <= 0L)
+
+    /** Finite FSRS-5 dormancy still active at [nowMillis] (`nowMillis < dueMillis`). */
+    fun isDormantAt(nowMillis: Long): Boolean =
+        muted && dueMillis in 1L until Long.MAX_VALUE && nowMillis < dueMillis
+
+    /** Finite FSRS-5 dormancy expired at [nowMillis] (`nowMillis >= dueMillis`) — eligible to wake as Stage 2. */
+    fun isDormancyExpiredAt(nowMillis: Long): Boolean =
+        muted && dueMillis in 1L until Long.MAX_VALUE && nowMillis >= dueMillis
+
     companion object {
         fun from(progress: MixReadWordProgress): WordMatchState = WordMatchState(
             exposures = progress.exposures,
@@ -67,7 +79,7 @@ data class PlannedReplacement(
  * - Single-pass CSR flat Aho-Corasick matching (O(N + Z)) + bounded safe regex channel
  * - R16 calibrated 1–4 density ladder with density-tiered dialogue quote unlocking
  * - Krashen i+1 6-tier vocabulary floor/ceiling filtering (`vocabFloorTier..vocabCeilingTier`)
- * - Permanent "too easy" mute filter (`mutedWordIds` / `state.muted`)
+ * - Finite FSRS-5 dormancy wake-up & permanent mute filter (`mutedWordIds` / `WordMatchState`)
  * - 4-stage progressive scaffolding attenuation via [MixReadScaffoldingPolicy]
  * - Bounded LRU engine cache (`max = 2`) with revision-safe keys
  */
@@ -328,7 +340,7 @@ object MixReadChapterPlanner {
                 if (rule.origin == MixReadRuleOrigin.BUILTIN && rule.tier !in floor..ceiling) return@scan
                 if (rule.id in mutedWordIds) return@scan
                 val st = states[rule.id]
-                if (st?.muted == true) return@scan
+                if (st != null && (st.isExplicitlySuppressed() || st.isDormantAt(nowMillis))) return@scan
                 if (!rule.unconstrained && rule.origin != MixReadRuleOrigin.USER_RULE &&
                     MixReadCompoundShield.isStrictlyInsideShield(compoundShields, start, end)
                 ) {
@@ -353,6 +365,7 @@ object MixReadChapterPlanner {
                         lastReviewAttemptCorrect = st.lastReviewAttemptCorrect,
                         justTapped = st.justTapped,
                         muted = st.muted,
+                        dueMillis = st.dueMillis,
                     )
                 }
                 if (decision.isMuted) return@scan
@@ -388,7 +401,10 @@ object MixReadChapterPlanner {
                 if (uniqueIds != null && rule.id in uniqueIds) continue
 
                 val st = states[rule.id]
-                val isDue = st != null && st.exposures > 0 && st.dueMillis <= nowMillis
+                val isDue = st != null && (
+                    st.isDormancyExpiredAt(nowMillis) ||
+                        (st.exposures > 0 && st.dueMillis <= nowMillis)
+                    )
                 val effectiveCooldown = MixReadScaffoldingPolicy.adjustedCooldownChars(baseCooldown, c.decision)
                 if (!isDue && effectiveCooldown > 0) {
                     val prev = lastSeenByRule[rule.id]
@@ -435,9 +451,12 @@ object MixReadChapterPlanner {
         return results
     }
 
-    /** Lower bucket wins: due(0) < Stage 0/1 new/learning(1) < Stage 2 bare(2) < Stage 3 retired(3). */
+    /** Lower bucket wins: due / woken dormant(0) < Stage 0/1 new/learning(1) < Stage 2 bare(2) < Stage 3 retired(3) < muted(4). */
     private fun selectionBucket(state: WordMatchState?, decision: ScaffoldingDecision, nowMillis: Long): Int = when {
-        state != null && state.exposures > 0 && state.dueMillis <= nowMillis && decision.stage.stage < 3 -> 0
+        decision.isMuted -> 4
+        state != null &&
+            (state.isDormancyExpiredAt(nowMillis) || (state.exposures > 0 && state.dueMillis <= nowMillis)) &&
+            decision.stage.stage < 3 -> 0
         decision.stage.stage <= 1 -> 1
         decision.stage.stage == 2 -> 2
         else -> 3

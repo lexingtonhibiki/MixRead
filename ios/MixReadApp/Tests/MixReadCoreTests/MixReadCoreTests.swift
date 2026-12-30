@@ -107,6 +107,59 @@ final class MixReadCoreTests: XCTestCase {
         XCTAssertEqual(restored.lapses, original.lapses)
     }
 
+    func testFsrsShouldWakeDormantAndUserSuppressedNeverAutoWakes() {
+        let startMillis: Int64 = 1_735_000_000_000
+        let baseCard = FsrsCardState(
+            stabilityDays: 12.0,
+            difficulty: 4.5,
+            reps: 4,
+            lapses: 1,
+            lastReviewMillis: startMillis - 5 * Fsrs5Scheduler.dayMillis,
+            dueMillis: startMillis,
+            status: .active
+        )
+
+        // 1. Finite dormancy from `deferAsTooEasy` does NOT wake before `dueMillis`,
+        //    and MUST wake once `nowMillis >= dueMillis` while preserving learned FSRS history.
+        let dormant = Fsrs5Scheduler.deferAsTooEasy(current: baseCard, nowMillis: startMillis)
+        XCTAssertEqual(dormant.status, .dormant)
+        XCTAssertFalse(Fsrs5Scheduler.shouldWakeDormant(state: dormant, nowMillis: startMillis))
+        XCTAssertFalse(Fsrs5Scheduler.shouldWakeDormant(state: dormant, nowMillis: dormant.dueMillis - 1))
+        XCTAssertEqual(
+            Fsrs5Scheduler.wakeIfDormancyExpired(state: dormant, nowMillis: dormant.dueMillis - 1),
+            dormant
+        )
+
+        XCTAssertTrue(Fsrs5Scheduler.shouldWakeDormant(state: dormant, nowMillis: dormant.dueMillis))
+        let woken = Fsrs5Scheduler.wakeIfDormancyExpired(state: dormant, nowMillis: dormant.dueMillis)
+        XCTAssertEqual(woken.status, .active)
+        XCTAssertEqual(woken.stabilityDays, dormant.stabilityDays)
+        XCTAssertEqual(woken.difficulty, dormant.difficulty)
+        XCTAssertEqual(woken.reps, dormant.reps)
+        XCTAssertEqual(woken.lapses, dormant.lapses)
+
+        // Guaranteed wake after 365 days (`easy_defer_eventually_wakes`)
+        let after365Days = startMillis + Int64(Fsrs5Scheduler.maxEasyDormancyDays) * Fsrs5Scheduler.dayMillis
+        XCTAssertTrue(Fsrs5Scheduler.shouldWakeDormant(state: dormant, nowMillis: after365Days))
+
+        // 2. Explicit permanent `.userSuppressed` NEVER auto-wakes for any timestamp!
+        let suppressed = Fsrs5Scheduler.setVisibility(current: baseCard, status: .userSuppressed)
+        XCTAssertFalse(Fsrs5Scheduler.shouldWakeDormant(state: suppressed, nowMillis: startMillis))
+        XCTAssertFalse(Fsrs5Scheduler.shouldWakeDormant(state: suppressed, nowMillis: after365Days))
+        XCTAssertFalse(Fsrs5Scheduler.shouldWakeDormant(state: suppressed, nowMillis: Int64.max - 1))
+        XCTAssertEqual(
+            Fsrs5Scheduler.wakeIfDormancyExpired(state: suppressed, nowMillis: after365Days),
+            suppressed
+        )
+
+        // 3. `.active`, `.floorExcluded`, and non-finite `Int64.max` sentinel do not wake
+        XCTAssertFalse(Fsrs5Scheduler.shouldWakeDormant(state: baseCard, nowMillis: after365Days))
+        let floorExcluded = Fsrs5Scheduler.setVisibility(current: baseCard, status: .floorExcluded)
+        XCTAssertFalse(Fsrs5Scheduler.shouldWakeDormant(state: floorExcluded, nowMillis: after365Days))
+        let infiniteSentinel = FsrsCardState(dueMillis: Int64.max, status: .dormant)
+        XCTAssertFalse(Fsrs5Scheduler.shouldWakeDormant(state: infiniteSentinel, nowMillis: Int64.max))
+    }
+
     // MARK: - 2. Hexagonal DAG, PII Redaction & Strict Accent Isolation (HexagonalDag.lean)
 
     func testHexagonalArchitectureAcyclicAndCoreIndependent() {
@@ -449,9 +502,418 @@ final class MixReadCoreTests: XCTestCase {
         let darkStage1 = HintStylePolicy.resolve(stage: 1, isDarkBackground: true)
         XCTAssertEqual(darkStage1.hintAlpha, 0.55, accuracy: 1e-9)
     }
+
+    // MARK: - 8. ReaderOverlayFsm (ReaderOverlayFsm.lean)
+
+    func testReaderOverlayFsmMutualExclusionNonBlockingReceiptAndHudBack() throws {
+        let sampleSpan = try XCTUnwrap(TextSpan(start: 0, stop: 2))
+        let sampleRule = try XCTUnwrap(StarterLexicon.rules.first)
+        let payload = WordLookupPayload(
+            tokenId: "tok-1",
+            match: SparseMatch(span: sampleSpan, rule: sampleRule),
+            sentence: sampleRule.sampleSentence
+        )
+        let receipt = ReadingReceipt(
+            id: "rcpt-1",
+            bookTitle: "故乡",
+            chapterTitle: "第 1 页",
+            effectiveMinutes: 12,
+            hanziCount: 1500,
+            encounteredTargets: ["memory"],
+            newFamiliarCount: 2,
+            isNightQuiet: false,
+            createdAtMillis: 1_735_000_000_000
+        )
+
+        let allStates: [ReaderOverlayState] = [
+            .cleanReading,
+            .hudVisible,
+            .wordLookup(payload: payload, aiState: .idle),
+            .lightReview,
+            .readingReceipt(receipt),
+            .styleSheet,
+            .tocSheet,
+            .mixReadSheet,
+        ]
+
+        let allEvents: [ReaderOverlayEvent] = [
+            .tapCenter,
+            .pageTurn,
+            .swipeAction,
+            .volumeKey,
+            .tapToken(payload),
+            .updateLookupAi(tokenId: "tok-1", state: .loading),
+            .openReview,
+            .showReceipt(receipt),
+            .openStyle,
+            .openToc,
+            .openMixRead,
+            .hudBack,
+            .systemBack,
+            .dismiss,
+        ]
+
+        // Theorem 1 & 5: Mutual exclusion + invitation banner strictly in `.cleanReading`
+        for state in allStates {
+            let count = ReaderOverlayFsm.activeCount(state)
+            XCTAssertLessThanOrEqual(count, 1)
+            XCTAssertEqual(count == 0, state == .cleanReading)
+            XCTAssertEqual(ReaderOverlayFsm.canShowInvitationBanner(state), state == .cleanReading)
+
+            // Every transition preserves mutual exclusion
+            for event in allEvents {
+                let next = ReaderOverlayFsm.reduce(state, event)
+                XCTAssertLessThanOrEqual(ReaderOverlayFsm.activeCount(next.state), 1)
+            }
+        }
+
+        // Theorem 2: Non-blocking reading receipt exits immediately on EVERY reading/nav event
+        for event in allEvents where ReaderOverlayFsm.isReadingOrNavEvent(event) {
+            let next = ReaderOverlayFsm.reduce(.readingReceipt(receipt), event)
+            XCTAssertNil(next.state.activeReceipt)
+            XCTAssertEqual(next.effect, .dismissReceiptTracker)
+        }
+
+        // Theorem 3: `hudVisible + hudBack -> (.cleanReading, .exitToBookshelf)`
+        XCTAssertEqual(
+            ReaderOverlayFsm.reduce(.hudVisible, .hudBack),
+            OverlayTransition(state: .cleanReading, effect: .exitToBookshelf)
+        )
+
+        // Theorem 4: `systemBack` exits from `.cleanReading`, collapses every active overlay to `.cleanReading`
+        XCTAssertEqual(
+            ReaderOverlayFsm.reduce(.cleanReading, .systemBack),
+            OverlayTransition(state: .cleanReading, effect: .exitToBookshelf)
+        )
+        for state in allStates where state != .cleanReading {
+            XCTAssertEqual(ReaderOverlayFsm.reduce(state, .systemBack).state, .cleanReading)
+        }
+    }
+
+    func testReaderOverlayFsmStaleTokenIdGuardForAsyncAiUpdate() throws {
+        let spanA = try XCTUnwrap(TextSpan(start: 0, stop: 2))
+        let spanB = try XCTUnwrap(TextSpan(start: 5, stop: 7))
+        let ruleA = StarterLexicon.rules[0]
+        let ruleB = StarterLexicon.rules[1]
+        let payloadA = WordLookupPayload(
+            tokenId: "page0:tokA",
+            match: SparseMatch(span: spanA, rule: ruleA),
+            sentence: ruleA.sampleSentence
+        )
+        let payloadB = WordLookupPayload(
+            tokenId: "page0:tokB",
+            match: SparseMatch(span: spanB, rule: ruleB),
+            sentence: ruleB.sampleSentence
+        )
+        let readyExplain = AiWordExplain(
+            contextMeaning: "本句语境含义",
+            nuance: "克制语感",
+            etymology: "词源提示",
+            fromCache: false,
+            redactedCount: 0,
+            route: .remoteByokLlm
+        )
+
+        // Open lookup for token A and mark loading
+        let openedA = ReaderOverlayFsm.reduce(.cleanReading, .tapToken(payloadA))
+        let loadingA = ReaderOverlayFsm.reduce(
+            openedA.state,
+            .updateLookupAi(tokenId: payloadA.tokenId, state: .loading)
+        )
+        XCTAssertEqual(loadingA.state, .wordLookup(payload: payloadA, aiState: .loading))
+
+        // Stale/wrong tokenId MUST be ignored without mutating current lookup state
+        let staleIgnored = ReaderOverlayFsm.reduce(
+            loadingA.state,
+            .updateLookupAi(tokenId: "stale:other", state: .ready(readyExplain))
+        )
+        XCTAssertEqual(staleIgnored.state, loadingA.state)
+        XCTAssertEqual(staleIgnored.effect, .none)
+
+        // Switching to token B resets AI state to `.idle`; late response for token A is ignored
+        let switchedB = ReaderOverlayFsm.reduce(loadingA.state, .tapToken(payloadB))
+        XCTAssertEqual(switchedB.state, .wordLookup(payload: payloadB, aiState: .idle))
+        let lateForA = ReaderOverlayFsm.reduce(
+            switchedB.state,
+            .updateLookupAi(tokenId: payloadA.tokenId, state: .ready(readyExplain))
+        )
+        XCTAssertEqual(lateForA.state, switchedB.state)
+
+        // Dismissing lookup to `.cleanReading`: late response MUST NEVER re-open closed card
+        let dismissed = ReaderOverlayFsm.reduce(switchedB.state, .dismiss)
+        XCTAssertEqual(dismissed.state, .cleanReading)
+        XCTAssertEqual(dismissed.effect, .clearTokenSelection)
+        let lateAfterDismiss = ReaderOverlayFsm.reduce(
+            dismissed.state,
+            .updateLookupAi(tokenId: payloadB.tokenId, state: .ready(readyExplain))
+        )
+        XCTAssertEqual(lateAfterDismiss.state, .cleanReading)
+        XCTAssertEqual(lateAfterDismiss.effect, .none)
+    }
+
+    // MARK: - 9. MixReadAiGateway (AiGatewaySafety.lean)
+
+    func testAiGatewayPiiRedactionBeforeRemoteDispatchForOpenAiAndGemini() async {
+        let rawEmail = "reader.chen@example.com"
+        let rawPhone = "13912345678"
+        let rawCard = "4111-2222-3333-4444"
+        let rawSecret = "sk-liveSecretToken1234567890"
+        let sensitiveSentence = "联系 \(rawEmail) 或 \(rawPhone)，卡号 \(rawCard)，密钥 \(rawSecret) 里的 memory。"
+
+        // 1. OpenAI-compatible remote dispatch MUST redact PII before reaching transport
+        let openAiTransport = SpyAiHttpTransport { request in
+            let body = request.bodyUTF8 ?? ""
+            XCTAssertFalse(body.contains(rawEmail))
+            XCTAssertFalse(body.contains(rawPhone))
+            XCTAssertFalse(body.contains(rawCard))
+            XCTAssertFalse(body.contains(rawSecret))
+            XCTAssertTrue(body.contains("[[MIXREAD_PII_0]]"))
+            let responseJSON = """
+            {"choices":[{"message":{"content":"{\\"contextMeaning\\":\\"与 [[MIXREAD_PII_1]] 相关的记忆\\",\\"nuance\\":\\"怀旧语感\\",\\"etymology\\":\\"源自拉丁语 memoria\\"}"}}]}
+            """
+            return AiHttpResponse(statusCode: 200, bodyString: responseJSON)
+        }
+        let openAiGateway = MixReadAiGateway(transport: openAiTransport)
+        let openAiConfig = MixReadAiConfig(
+            enabled: true,
+            provider: .openAI,
+            apiKey: "test-key-not-in-body"
+        )
+        let openAiResult = await openAiGateway.explainWordInContext(
+            word: "memory",
+            source: "记忆",
+            sentence: sensitiveSentence,
+            config: openAiConfig
+        )
+        if case .ready(let explain) = openAiResult {
+            XCTAssertEqual(explain.route, .remoteByokLlm)
+            XCTAssertFalse(explain.fromCache)
+            XCTAssertGreaterThanOrEqual(explain.redactedCount, 4)
+            XCTAssertTrue(explain.contextMeaning.contains(rawEmail))
+            XCTAssertEqual(explain.nuance, "怀旧语感")
+            XCTAssertEqual(explain.etymology, "源自拉丁语 memoria")
+        } else {
+            XCTFail("Expected .ready from OpenAI mock transport, got \(openAiResult)")
+        }
+
+        // 2. Gemini remote dispatch MUST ALSO redact PII and pass API key via header
+        let geminiTransport = SpyAiHttpTransport { request in
+            XCTAssertTrue(request.url.absoluteString.contains(":generateContent"))
+            XCTAssertEqual(request.headers["x-goog-api-key"], "gem-test-key")
+            let body = request.bodyUTF8 ?? ""
+            XCTAssertFalse(body.contains(rawEmail))
+            XCTAssertFalse(body.contains(rawPhone))
+            let responseJSON = """
+            {"candidates":[{"content":{"parts":[{"text":"```json\\n{\\"contextMeaning\\":\\"深沉的回忆\\",\\"nuance\\":\\"文学色彩\\",\\"etymology\\":\\"memor\\"}\\n```"}]}}]}
+            """
+            return AiHttpResponse(statusCode: 200, bodyString: responseJSON)
+        }
+        let geminiGateway = MixReadAiGateway(transport: geminiTransport)
+        let geminiConfig = MixReadAiConfig(
+            enabled: true,
+            provider: .gemini,
+            apiKey: "gem-test-key"
+        )
+        let geminiResult = await geminiGateway.explainWordInContext(
+            word: "memory",
+            source: "记忆",
+            sentence: sensitiveSentence,
+            config: geminiConfig
+        )
+        if case .ready(let explain) = geminiResult {
+            XCTAssertEqual(explain.route, .remoteByokLlm)
+            XCTAssertEqual(explain.contextMeaning, "深沉的回忆")
+            XCTAssertGreaterThanOrEqual(explain.redactedCount, 4)
+        } else {
+            XCTFail("Expected .ready from Gemini mock transport, got \(geminiResult)")
+        }
+
+        // 3. Formal model `dispatchAi` invariant (`remote_ai_dispatch_always_redacts_pii`)
+        let remotePlan = MixReadAiGateway.dispatchAi(
+            AiDispatchRequest(piiRedacted: false, isLocalEndpoint: false, hasCacheHit: false, aiEnabled: true),
+            networkOk: true
+        )
+        XCTAssertEqual(remotePlan.route, .remoteByokLlm)
+        XCTAssertTrue(remotePlan.effectiveRequest.piiRedacted)
+        XCTAssertTrue(remotePlan.readingUnblocked)
+    }
+
+    func testAiGatewayLoopbackCheckAndOllamaLocalRouting() async {
+        // Valid loopback URLs
+        XCTAssertTrue(MixReadAiGateway.isLoopbackURL("http://127.0.0.1:11434/v1"))
+        XCTAssertTrue(MixReadAiGateway.isLoopbackURL("http://localhost:11434/v1"))
+        XCTAssertTrue(MixReadAiGateway.isLoopbackURL("https://localhost:8443"))
+        XCTAssertTrue(MixReadAiGateway.isLoopbackURL("http://[::1]:11434/v1"))
+
+        // Non-loopback / spoofed / invalid URLs strictly rejected
+        XCTAssertFalse(MixReadAiGateway.isLoopbackURL("https://127.0.0.1.evil.com/v1"))
+        XCTAssertFalse(MixReadAiGateway.isLoopbackURL("http://localhost.evil.com/v1"))
+        XCTAssertFalse(MixReadAiGateway.isLoopbackURL("http://localhost@evil.com/v1"))
+        XCTAssertFalse(MixReadAiGateway.isLoopbackURL("http://192.168.1.5:11434/v1"))
+        XCTAssertFalse(MixReadAiGateway.isLoopbackURL("http://0.0.0.0:11434/v1"))
+        XCTAssertFalse(MixReadAiGateway.isLoopbackURL("file:///etc/passwd"))
+        XCTAssertFalse(MixReadAiGateway.isLoopbackURL(""))
+
+        // Local Ollama loopback dispatches on `.localLoopbackLlm`
+        let localTransport = SpyAiHttpTransport { _ in
+            AiHttpResponse(
+                statusCode: 200,
+                bodyString: #"{"choices":[{"message":{"content":"本地模型简洁释义"}}]}"#
+            )
+        }
+        let gateway = MixReadAiGateway(transport: localTransport)
+        let localConfig = MixReadAiConfig(
+            enabled: true,
+            provider: .ollama,
+            baseURL: "http://127.0.0.1:11434/v1"
+        )
+        let localState = await gateway.explainWordInContext(
+            word: "latency",
+            source: "延迟",
+            sentence: "本地推理延迟极低。",
+            config: localConfig
+        )
+        if case .ready(let explain) = localState {
+            XCTAssertEqual(explain.route, .localLoopbackLlm)
+            XCTAssertEqual(explain.contextMeaning, "本地模型简洁释义")
+            XCTAssertEqual(explain.redactedCount, 0)
+        } else {
+            XCTFail("Expected .ready for local Ollama loopback, got \(localState)")
+        }
+
+        // Non-loopback Ollama URL is rejected cleanly with zero network calls
+        let blockedTransport = SpyAiHttpTransport { _ in
+            XCTFail("Transport must never be called for non-loopback Ollama URL")
+            return AiHttpResponse(statusCode: 200, bodyString: "{}")
+        }
+        let blockedGateway = MixReadAiGateway(transport: blockedTransport)
+        let nonLoopbackOllama = MixReadAiConfig(
+            enabled: true,
+            provider: .ollama,
+            baseURL: "http://192.168.1.5:11434/v1"
+        )
+        let blockedResult = await blockedGateway.explainWordInContext(
+            word: "latency",
+            source: "延迟",
+            sentence: "测试非回环拒绝",
+            config: nonLoopbackOllama
+        )
+        if case .offlineFallback = blockedResult {
+            let calls = await blockedTransport.callCount
+            XCTAssertEqual(calls, 0)
+        } else {
+            XCTFail("Expected .offlineFallback for non-loopback Ollama")
+        }
+    }
+
+    func testAiGatewayBoundedLruCacheAndOfflineFallback() async {
+        // 1. Pure bounded LRU invariant (`bounded_lru_cache_invariant`: count <= maxEntries)
+        var lru = BoundedLruCache<Int, String>(maxEntries: MixReadAiGateway.maxCacheEntries)
+        for i in 0..<200 {
+            lru.insert(i, value: "v\(i)")
+            XCTAssertLessThanOrEqual(lru.count, MixReadAiGateway.maxCacheEntries)
+        }
+        XCTAssertEqual(lru.count, 128)
+        XCTAssertNil(lru.get(0))
+        XCTAssertEqual(lru.get(199), "v199")
+
+        XCTAssertTrue(MixReadAiGateway.lruInsert(maxEntries: 0, cache: ["a", "b"], element: "c").isEmpty)
+
+        // 2. Gateway cache hit avoids second transport call and respects small bound
+        let transport = SpyAiHttpTransport { _ in
+            AiHttpResponse(
+                statusCode: 200,
+                bodyString: #"{"choices":[{"message":{"content":"{\"contextMeaning\":\"释义\",\"nuance\":\"\",\"etymology\":\"\"}"}}]}"#
+            )
+        }
+        let smallGateway = MixReadAiGateway(maxCacheEntries: 3, transport: transport)
+        let config = MixReadAiConfig(enabled: true, provider: .openAI, apiKey: "k")
+
+        let first = await smallGateway.explainWordInContext(word: "w0", source: "词0", sentence: "句0", config: config)
+        let second = await smallGateway.explainWordInContext(word: "w0", source: "词0", sentence: "句0", config: config)
+        let callsAfterHit = await transport.callCount
+        XCTAssertEqual(callsAfterHit, 1)
+        if case .ready(let explain1) = first, case .ready(let explain2) = second {
+            XCTAssertFalse(explain1.fromCache)
+            XCTAssertTrue(explain2.fromCache)
+            XCTAssertEqual(explain2.route, .cacheHit)
+        } else {
+            XCTFail("Expected cache hit on repeat lookup")
+        }
+
+        for idx in 1...6 {
+            _ = await smallGateway.explainWordInContext(
+                word: "w\(idx)",
+                source: "词\(idx)",
+                sentence: "句\(idx)",
+                config: config
+            )
+            let count = await smallGateway.cacheCount()
+            XCTAssertLessThanOrEqual(count, 3)
+        }
+
+        // 3. Total offline fallback: default disabled config, HTTP 500, and thrown transport error
+        let neverCalled = SpyAiHttpTransport { _ in
+            XCTFail("Disabled config must make ZERO network requests")
+            return AiHttpResponse(statusCode: 200, bodyString: "{}")
+        }
+        let offlineGateway = MixReadAiGateway(transport: neverCalled)
+        XCTAssertFalse(MixReadAiConfig.disabled.enabled)
+        XCTAssertFalse(MixReadAiConfig.disabled.isConfigured)
+        let disabledResult = await offlineGateway.explainWordInContext(
+            word: "vivid",
+            source: "鲜明",
+            sentence: "画面鲜明。",
+            config: .disabled
+        )
+        if case .offlineFallback = disabledResult {
+            let calls = await neverCalled.callCount
+            XCTAssertEqual(calls, 0)
+        } else {
+            XCTFail("Expected .offlineFallback when disabled")
+        }
+
+        let http500Gateway = MixReadAiGateway(transport: SpyAiHttpTransport { _ in
+            AiHttpResponse(statusCode: 500, bodyString: "Internal Server Error")
+        })
+        let err500 = await http500Gateway.explainWordInContext(
+            word: "vivid",
+            source: "鲜明",
+            sentence: "测试 500",
+            config: config
+        )
+        if case .offlineFallback = err500 {
+            // Expected non-blocking fallback
+        } else {
+            XCTFail("Expected .offlineFallback on HTTP 500")
+        }
+
+        let throwingGateway = MixReadAiGateway(transport: SpyAiHttpTransport { _ in
+            throw SimulatedNetworkOfflineError()
+        })
+        let errThrown = await throwingGateway.explainWordInContext(
+            word: "vivid",
+            source: "鲜明",
+            sentence: "测试断网",
+            config: config
+        )
+        if case .offlineFallback = errThrown {
+            // Expected non-blocking fallback
+        } else {
+            XCTFail("Expected .offlineFallback when transport throws")
+        }
+
+        // Formal model outage theorem (`ai_failure_never_blocks_reading`)
+        let outagePlan = MixReadAiGateway.dispatchAi(
+            AiDispatchRequest(piiRedacted: false, isLocalEndpoint: false, hasCacheHit: false, aiEnabled: true),
+            networkOk: false
+        )
+        XCTAssertEqual(outagePlan.outcome, .offlineFallback)
+        XCTAssertTrue(outagePlan.readingUnblocked)
+    }
 }
 
-// MARK: - Test Double
+// MARK: - Test Doubles
 
 private actor SpyRemoteTranslationPort: TranslationPort {
     nonisolated let providerId: String = "spy-remote-llm"
@@ -466,5 +928,21 @@ private actor SpyRemoteTranslationPort: TranslationPort {
             providerId: providerId,
             piiRedacted: false
         )
+    }
+}
+
+private struct SimulatedNetworkOfflineError: Error {}
+
+private actor SpyAiHttpTransport: AiHttpTransport {
+    private let handler: @Sendable (AiHttpRequest) async throws -> AiHttpResponse
+    private(set) var callCount: Int = 0
+
+    init(handler: @escaping @Sendable (AiHttpRequest) async throws -> AiHttpResponse) {
+        self.handler = handler
+    }
+
+    func execute(_ request: AiHttpRequest) async throws -> AiHttpResponse {
+        callCount += 1
+        return try await handler(request)
     }
 }

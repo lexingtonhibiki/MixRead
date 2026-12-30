@@ -1,5 +1,8 @@
 package io.mixread.core.review
 
+import io.mixread.core.fsrs.Fsrs5Scheduler
+import io.mixread.core.fsrs.FsrsCardState
+import io.mixread.core.fsrs.FsrsRating
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -124,26 +127,96 @@ class MixReadReviewPolicyTest {
         assertEquals(MixReadReviewPolicy.GENTLE_MISS_NOTE, missed.encouragementNote)
 
         val hit1 = MixReadReviewPolicy.grade(MixReadWordProgress(), known = true, attemptId = "g1", nowMillis = 1_000L)
+        val expectedFsrs1 = Fsrs5Scheduler.review(FsrsCardState(), FsrsRating.GOOD, nowMillis = 1_000L)
         assertEquals(1, hit1.streak)
         assertEquals(1, hit1.correct)
         assertFalse(hit1.familiar)
-        assertEquals(MixReadReviewPolicy.DAY, hit1.intervalMillis)
+        assertFalse(hit1.muted)
+        assertTrue(hit1.intervalMillis >= MixReadReviewPolicy.DAY)
+        assertEquals(
+            (expectedFsrs1.dueMillis - 1_000L).coerceAtLeast(MixReadReviewPolicy.DAY),
+            hit1.intervalMillis,
+        )
+        assertEquals(1_000L + hit1.intervalMillis, hit1.dueMillis)
 
         // Duplicate attemptId is strictly idempotent.
         val dup = MixReadReviewPolicy.grade(hit1, known = false, attemptId = "g1", nowMillis = 2_000L)
         assertEquals(hit1, dup)
 
+        // Immediate (same-day) FSRS-5 short-term recall grows strictly beyond hit1.
         val hit2 = MixReadReviewPolicy.grade(hit1, known = true, attemptId = "g2", nowMillis = 3_000L)
         assertEquals(2, hit2.streak)
         assertTrue(hit2.familiar)
+        assertFalse(hit2.muted)
         assertEquals(3_000L, hit2.masteredAtMillis)
-        assertEquals(2 * MixReadReviewPolicy.DAY, hit2.intervalMillis)
+        assertTrue(
+            "Expected FSRS-5 growth: hit2=${hit2.intervalMillis} > hit1=${hit1.intervalMillis}",
+            hit2.intervalMillis > hit1.intervalMillis,
+        )
+        assertEquals(3_000L + hit2.intervalMillis, hit2.dueMillis)
+
+        // Scheduled on-due recall grows even more than same-day review.
+        val hit2OnDue = MixReadReviewPolicy.grade(hit1, known = true, attemptId = "g2-due", nowMillis = hit1.dueMillis)
+        assertTrue(hit2OnDue.intervalMillis > hit2.intervalMillis)
 
         val miss = MixReadReviewPolicy.grade(hit2, known = false, attemptId = "g3", nowMillis = 4_000L)
         assertEquals(0, miss.streak)
         assertFalse(miss.familiar)
+        assertFalse(miss.muted)
         assertEquals(0L, miss.masteredAtMillis)
+        assertEquals(MixReadReviewConstants.RETRY_DELAY_MILLIS, miss.intervalMillis)
         assertEquals(4_000L + MixReadReviewConstants.RETRY_DELAY_MILLIS, miss.dueMillis)
+    }
+
+    @Test
+    fun gradingWokenDormantWordClearsMutedFlagAndFollowsFsrs5() {
+        val day = MixReadReviewPolicy.DAY
+        val t0 = 1_700_000_000_000L
+        val deferred = Fsrs5Scheduler.deferAsTooEasy(
+            FsrsCardState(stabilityDays = 10.0, reps = 2, lastReviewMillis = t0 - 10L * day),
+            nowMillis = t0,
+        )
+        val dormancyInterval = deferred.dueMillis - t0
+        val wokenDormant = MixReadWordProgress(
+            exposures = 4,
+            correct = 3,
+            familiar = true,
+            dueMillis = deferred.dueMillis,
+            streak = 2,
+            intervalMillis = dormancyInterval,
+            firstSeenMillis = t0 - 20L * day,
+            lastReviewedMillis = t0,
+            masteredAtMillis = t0 - 10L * day,
+            muted = true,
+        )
+
+        val onKnown = MixReadReviewPolicy.grade(
+            current = wokenDormant,
+            known = true,
+            attemptId = "wake-hit",
+            nowMillis = deferred.dueMillis,
+        )
+        assertFalse("Graded woken dormant word must clear muted flag", onKnown.muted)
+        assertEquals(3, onKnown.streak)
+        assertTrue(onKnown.familiar)
+        assertTrue(
+            "Recall after dormancy expiry must grow stability past dormancy interval",
+            onKnown.intervalMillis > dormancyInterval,
+        )
+        assertEquals(deferred.dueMillis + onKnown.intervalMillis, onKnown.dueMillis)
+
+        val onMiss = MixReadReviewPolicy.grade(
+            current = wokenDormant,
+            known = false,
+            attemptId = "wake-miss",
+            nowMillis = deferred.dueMillis,
+        )
+        assertFalse("Missed woken dormant word must clear muted flag for relearning", onMiss.muted)
+        assertEquals(0, onMiss.streak)
+        assertFalse(onMiss.familiar)
+        assertEquals(0L, onMiss.masteredAtMillis)
+        assertEquals(MixReadReviewConstants.RETRY_DELAY_MILLIS, onMiss.intervalMillis)
+        assertEquals(deferred.dueMillis + MixReadReviewConstants.RETRY_DELAY_MILLIS, onMiss.dueMillis)
     }
 
     @Test
@@ -246,6 +319,8 @@ class MixReadReviewPolicyTest {
         )
         assertEquals(1, normalHit.streak)
         assertEquals(3, normalHit.correct)
-        assertEquals(MixReadReviewPolicy.DAY, normalHit.intervalMillis)
+        assertFalse(normalHit.muted)
+        assertTrue(normalHit.intervalMillis >= MixReadReviewPolicy.DAY)
+        assertEquals(13_000L + normalHit.intervalMillis, normalHit.dueMillis)
     }
 }

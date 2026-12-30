@@ -377,4 +377,6 @@ public protocol MemorySchedulerPort: Sendable {
     ) -> FsrsCardState
     func deferAsTooEasy(current: FsrsCardState, nowMillis: Int64) -> FsrsCardState
     func dormancyDaysRemaining(state: FsrsCardState, nowMillis: Int64) -> Int
+    func shouldWakeDormant(state: FsrsCardState, nowMillis: Int64) -> Bool
+    func wakeIfDormancyExpired(state: FsrsCardState, nowMillis: Int64) -> FsrsCardState
 }

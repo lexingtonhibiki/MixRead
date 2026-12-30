@@ -1,5 +1,9 @@
 package io.mixread.core.review
 
+import io.mixread.core.fsrs.Fsrs5Scheduler
+import io.mixread.core.fsrs.FsrsCardState
+import io.mixread.core.fsrs.FsrsRating
+import io.mixread.core.fsrs.WordVisibilityStatus
 import kotlin.math.max
 
 /**
@@ -100,8 +104,9 @@ object MixReadReviewPolicy {
     }
 
     /**
-     * Non-blocking grading update. Idempotent per [attemptId].
-     * Wrong answers reset streak and schedule a soft retry later without any forced retry loop.
+     * Non-blocking FSRS-5 grading update. Idempotent per [attemptId].
+     * Delegates scheduling to [Fsrs5Scheduler.review], restores woken dormant words to active
+     * visibility (`muted = false`), and schedules a soft retry on misses without any forced loop.
      */
     fun grade(
         current: MixReadWordProgress,
@@ -110,12 +115,35 @@ object MixReadReviewPolicy {
         nowMillis: Long,
     ): MixReadWordProgress {
         if (attemptId.isNotBlank() && current.lastReviewAttemptId == attemptId) return current
+        val fsrsState = FsrsCardState(
+            stabilityDays = if (current.intervalMillis > 0L) {
+                current.intervalMillis.toDouble() / Fsrs5Scheduler.DAY_MILLIS.toDouble()
+            } else {
+                0.0
+            },
+            reps = if (current.muted && current.intervalMillis >= DAY) {
+                maxOf(current.streak, 1)
+            } else {
+                current.streak.coerceAtLeast(0)
+            },
+            lapses = (current.exposures - current.correct).coerceAtLeast(0),
+            lastReviewMillis = current.lastReviewedMillis.coerceAtLeast(0L),
+            dueMillis = if (current.dueMillis == Long.MAX_VALUE) 0L else current.dueMillis.coerceAtLeast(0L),
+            status = if (current.muted) WordVisibilityStatus.DORMANT else WordVisibilityStatus.ACTIVE,
+        )
+        val nextFsrs = Fsrs5Scheduler.review(
+            current = fsrsState,
+            rating = if (known) FsrsRating.GOOD else FsrsRating.AGAIN,
+            nowMillis = nowMillis,
+            isReinforcement = false,
+        )
         val streak = if (known) (current.streak + 1).coerceAtMost(1000) else 0
         val interval = if (known) {
-            max(DAY, current.intervalMillis.coerceAtMost(MixReadReviewConstants.MAX_INTERVAL_MILLIS) * 2)
+            (nextFsrs.dueMillis - nowMillis).coerceAtLeast(DAY)
         } else {
             MixReadReviewConstants.RETRY_DELAY_MILLIS
         }
+        val dueMillis = if (nowMillis > Long.MAX_VALUE - interval) Long.MAX_VALUE else nowMillis + interval
         val familiar = known && streak >= MixReadScaffoldingPolicy.STAGE_2_MIN_STREAK
         val masteredAt = when {
             familiar && current.masteredAtMillis > 0L -> current.masteredAtMillis
@@ -127,8 +155,9 @@ object MixReadReviewPolicy {
             correct = if (known && current.correct < Int.MAX_VALUE) current.correct + 1 else current.correct,
             streak = streak,
             intervalMillis = interval,
-            dueMillis = nowMillis + interval,
+            dueMillis = dueMillis,
             familiar = familiar,
+            muted = false,
             lastReviewAttemptId = attemptId,
             lastReviewAttemptCorrect = known,
             firstSeenMillis = safeFirstSeen,

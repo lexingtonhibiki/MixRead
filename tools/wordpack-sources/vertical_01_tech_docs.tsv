@@ -124,3 +124,139 @@ scheduler	调度器	scheduler	2	n.	调度器	/ˈskedʒulər/	word-boundary
 debounce	防抖	debounce	3	v.	防抖	/diˈbaʊns/	word-boundary	
 memoization	记忆化	memoization	4	n.	记忆化	/ˌmemoʊəˈzeɪʃən/	word-boundary	
 bloom-filter	布隆过滤器	bloom filter	4	名词短语	布隆过滤器	/blum ˈfɪltər/	word-boundary	
+eventual-consistency	最终一致性	eventual consistency	3	名词短语	最终一致性	/ɪˈventʃuəl kənˈsɪstənsi/	word-boundary	
+strong-consistency	强一致性	strong consistency	3	名词短语	强一致性	/strɔŋ kənˈsɪstənsi/	word-boundary	
+dead-letter-queue	死信队列	dead-letter queue	3	名词短语	死信队列	/ˈded ˌletər kju/	word-boundary	
+bulkhead	舱壁隔离	bulkhead	4	n.	舱壁隔离模式	/ˈbʌlkˌhed/	word-boundary	
+gossip-protocol	流言协议	gossip protocol	4	名词短语	节点流言协议	/ˈɡɑsəp ˈproʊtəˌkɔl/	word-boundary	
+leader-election	选主	leader election	3	名词短语	主节点选举	/ˈlidər ɪˈlekʃən/	word-boundary	
+replay	重放	replay	2	v.	日志或事件重放	/riˈpleɪ/	word-boundary	
+blue-green	蓝绿部署	blue-green deployment	3	名词短语	蓝绿部署	/blu ɡrin dɪˈplɔɪmənt/	word-boundary	
+configuration-drift	配置漂移	configuration drift	3	名词短语	配置漂移	/kənˌfɪɡjəˈreɪʃən drɪft/	word-boundary	
+speculative	推测执行	speculative	4	adj.	推测性的	/ˈspekjələtɪv/	word-boundary	
+reconciliation	终态对账	reconciliation	3	n.	状态对账调和	/ˌrekənˌsɪliˈeɪʃən/	word-boundary	
+chaos-engineering	混沌工程	chaos engineering	3	名词短语	混沌工程	/ˈkeɪɑs ˌendʒəˈnɪrɪŋ/	word-boundary	
+graceful-shutdown	优雅停机	graceful shutdown	2	名词短语	优雅停机	/ˈɡreɪsfəl ˈʃʌtˌdaʊn/	word-boundary	
+exponential-backoff	指数退避	exponential backoff	3	名词短语	指数退避重试	/ˌekspəˈnenʃəl ˈbækˌɔf/	word-boundary	
+fencing-token	隔离令牌	fencing token	4	名词短语	分布式防脑裂令牌	/ˈfensɪŋ ˈtoʊkən/	word-boundary	
+two-phase-commit	两阶段提交	two-phase commit	3	名词短语	两阶段提交协议	/tu feɪz kəˈmɪt/	word-boundary	
+saga-pattern	长事务编排	saga pattern	4	名词短语	分布式补偿事务	/ˈsɑɡə ˈpætərn/	word-boundary	
+outbox-pattern	发件箱模式	outbox pattern	4	名词短语	本地消息表发件箱	/ˈaʊtˌbɑks ˈpætərn/	word-boundary	
+service-discovery	服务发现	service discovery	2	名词短语	服务注册与发现	/ˈsɜrvɪs dɪˈskʌvəri/	word-boundary	
+health-check	健康检查	health check	1	名词短语	节点健康探针	/helθ tʃek/	word-boundary	
+sticky-session	会话保持	sticky session	3	名词短语	粘性会话	/ˈstɪki ˈseʃən/	word-boundary	
+multitenancy	多租户	multi-tenancy	3	n.	多租户架构	/ˌmʌltiˈtenənsi/	word-boundary	
+blast-radius	故障半径	blast radius	3	名词短语	故障影响范围	/blæst ˈreɪdiəs/	word-boundary	
+cascading-failure	级联故障	cascading failure	3	名词短语	级联雪崩故障	/kæˈskeɪdɪŋ ˈfeɪljər/	word-boundary	
+thundering-herd	惊群效应	thundering herd	4	名词短语	缓存或连接惊群	/ˈθʌndərɪŋ hɜrd/	word-boundary	
+poison-pill	毒丸消息	poison pill	4	名词短语	导致消费崩溃的消息	/ˈpɔɪzən pɪl/	word-boundary	
+read-replica	只读副本	read replica	2	名词短语	数据库只读副本	/rid ˈreplɪkə/	word-boundary	
+geo-redundant	异地多活	geo-redundant	4	adj.	跨地域冗余的	/ˌdʒioʊ rɪˈdʌndənt/	word-boundary	
+event-sourcing	事件溯源	event sourcing	3	名词短语	事件溯源架构	/ɪˈvent ˈsɔrsɪŋ/	word-boundary	
+conflict-free	无冲突复制	conflict-free	4	adj.	无冲突可合并的	/ˈkɑnflɪkt fri/	word-boundary	
+embedding	向量嵌入	vector embedding	3	名词短语	语义向量嵌入	/ˈvektər ɪmˈbedɪŋ/	word-boundary	
+attention-mechanism	注意力机制	attention mechanism	3	名词短语	模型注意力机制	/əˈtenʃən ˈmekəˌnɪzəm/	word-boundary	
+tokenization	分词处理	tokenization	3	n.	词元切分	/ˌtoʊkənəˈzeɪʃən/	word-boundary	
+quantization	模型量化	quantization	4	n.	权重精度量化	/ˌkwɑntəˈzeɪʃən/	word-boundary	
+distillation	模型蒸馏	distillation	4	n.	知识蒸馏压缩	/ˌdɪstəˈleɪʃən/	word-boundary	
+hallucination	模型幻觉	hallucination	3	n.	大模型幻觉	/həˌlusəˈneɪʃən/	word-boundary	
+grounding	事实锚定	grounding	4	n.	检索事实锚定	/ˈɡraʊndɪŋ/	word-boundary	
+retrieval	信息检索	retrieval	2	n.	检索召回	/rɪˈtrivəl/	word-boundary	
+reranking	重排序	reranking	3	n.	候选结果精排	/riˈræŋkɪŋ/	word-boundary	
+fine-tuning	微调	fine-tuning	2	n.	模型微调	/faɪn ˈtunɪŋ/	word-boundary	
+inference-engine	推理引擎	inference engine	3	名词短语	模型推理引擎	/ˈɪnfərəns ˈendʒən/	word-boundary	
+context-window	上下文窗口	context window	2	名词短语	模型上下文窗口	/ˈkɑntekst ˈwɪndoʊ/	word-boundary	
+kv-cache	键值缓存	KV cache	4	名词短语	注意力键值缓存	/ˌkeɪˈvi kæʃ/	word-boundary	
+prompt-injection	提示词注入	prompt injection	3	名词短语	提示词注入攻击	/prɑmpt ɪnˈdʒekʃən/	word-boundary	
+guardrail	安全护栏	guardrail	3	n.	输出安全护栏	/ˈɡɑrdˌreɪl/	word-boundary	
+alignment	模型对齐	alignment	3	n.	价值观与指令对齐	/əˈlaɪnmənt/	word-boundary	
+overfitting	过拟合	overfitting	2	n.	训练过拟合	/ˌoʊvərˈfɪtɪŋ/	word-boundary	
+underfitting	欠拟合	underfitting	2	n.	模型欠拟合	/ˌʌndərˈfɪtɪŋ/	word-boundary	
+gradient	梯度	gradient	2	n.	梯度向量	/ˈɡreɪdiənt/	word-boundary	
+backpropagation	反向传播	backpropagation	3	n.	误差反向传播	/ˌbækˌprɑpəˈɡeɪʃən/	word-boundary	
+hyperparameter	超参数	hyperparameter	3	n.	训练超参数	/ˌhaɪpərpəˈræmətər/	word-boundary	
+epoch	训练轮次	epoch	3	n.	全量训练轮次	/ˈepək/	word-boundary	
+tensor	张量	tensor	3	n.	多维张量	/ˈtensər/	word-boundary	
+pruning	剪枝	pruning	3	n.	参数或搜索剪枝	/ˈprunɪŋ/	word-boundary	
+sparsity	稀疏性	sparsity	4	n.	矩阵稀疏性	/ˈspɑrsəti/	word-boundary	
+batching	批处理	batching	2	n.	合并批处理	/ˈbætʃɪŋ/	word-boundary	
+streaming-response	流式输出	streaming	2	n.	流式增量传输	/ˈstrimɪŋ/	word-boundary	
+semantic-search	语义检索	semantic search	3	名词短语	语义向量搜索	/səˈmæntɪk sɜrtʃ/	word-boundary	
+multimodal	多模态	multimodal	3	adj.	多模态融合的	/ˌmʌltiˈmoʊdəl/	word-boundary	
+agentic	智能体驱动	agentic	4	adj.	具备自主代理能力的	/eɪˈdʒentɪk/	word-boundary	
+indexing	索引构建	indexing	2	n.	索引构建	/ˈɪndeksɪŋ/	word-boundary	
+b-tree	平衡搜索树	B-tree	3	n.	数据库B树索引	/ˈbi tri/	word-boundary	
+lsm-tree	日志结构合并树	LSM-tree	4	n.	写优化合并树	/ˌel es ˈem tri/	word-boundary	
+snapshot-isolation	快照隔离	snapshot isolation	4	名词短语	快照隔离级别	/ˈsnæpˌʃɑt ˌaɪsəˈleɪʃən/	word-boundary	
+dirty-read	脏读	dirty read	3	名词短语	事务脏读	/ˈdɜrti rid/	word-boundary	
+phantom-read	幻读	phantom read	4	名词短语	事务幻读	/ˈfæntəm rid/	word-boundary	
+write-amplification	写放大	write amplification	4	名词短语	存储写放大	/raɪt ˌæmpləfəˈkeɪʃən/	word-boundary	
+columnar	列式存储	columnar	4	adj.	列式存储的	/kəˈlʌmnər/	word-boundary	
+denormalization	反范式化	denormalization	4	n.	数据库反范式设计	/diˌnɔrmələˈzeɪʃən/	word-boundary	
+materialized-view	物化视图	materialized view	4	名词短语	数据库物化视图	/məˈtɪriəˌlaɪzd vju/	word-boundary	
+query-planner	查询优化器	query planner	3	名词短语	SQL查询计划器	/ˈkwɪri ˈplænər/	word-boundary	
+garbage-collection	垃圾回收	garbage collection	2	名词短语	内存垃圾回收	/ˈɡɑrbɪdʒ kəˈlekʃən/	word-boundary	
+memory-leak	内存泄漏	memory leak	2	名词短语	内存泄漏	/ˈmeməri lik/	word-boundary	
+stack-overflow	栈溢出	stack overflow	2	名词短语	调用栈溢出	/stæk ˈoʊvərˌfloʊ/	word-boundary	
+heap-allocation	堆分配	heap allocation	3	名词短语	堆内存分配	/hip ˌæləˈkeɪʃən/	word-boundary	
+context-switch	上下文切换	context switch	3	名词短语	线程上下文切换	/ˈkɑntekst swɪtʃ/	word-boundary	
+syscall	系统调用	system call	3	名词短语	内核系统调用	/ˈsɪstəm kɔl/	word-boundary	
+kernel-space	内核态	kernel space	3	名词短语	操作系统内核态	/ˈkɜrnəl speɪs/	word-boundary	
+user-space	用户态	user space	3	名词短语	操作系统用户态	/ˈjuzər speɪs/	word-boundary	
+memory-mapped	内存映射	memory-mapped	4	adj.	内存映射文件的	/ˈmeməri mæpt/	word-boundary	
+bytecode	字节码	bytecode	2	n.	虚拟机字节码	/ˈbaɪtˌkoʊd/	word-boundary	
+jit-compilation	即时编译	JIT compilation	3	名词短语	运行时即时编译	/dʒɪt ˌkɑmpəˈleɪʃən/	word-boundary	
+abstract-syntax-tree	抽象语法树	abstract syntax tree	3	名词短语	编译器抽象语法树	/ˈæbstrækt ˈsɪntæks tri/	word-boundary	
+lexical-analysis	词法分析	lexical analysis	3	名词短语	源码词法分析	/ˈleksɪkəl əˈnæləsɪs/	word-boundary	
+type-inference	类型推导	type inference	3	名词短语	静态类型推导	/taɪp ˈɪnfərəns/	word-boundary	
+generics	泛型	generics	2	n.	参数化泛型	/dʒəˈnerɪks/	word-boundary	
+closure	闭包	closure	2	n.	词法作用域闭包	/ˈkloʊʒər/	word-boundary	
+tail-recursion	尾递归	tail recursion	3	名词短语	尾递归优化	/teɪl rɪˈkɜrʒən/	word-boundary	
+lazy-evaluation	惰性求值	lazy evaluation	3	名词短语	延迟按需计算	/ˈleɪzi ɪˌvæljuˈeɪʃən/	word-boundary	
+dependency-injection	依赖注入	dependency injection	2	名词短语	依赖注入模式	/dɪˈpendənsi ɪnˈdʒekʃən/	word-boundary	
+inversion-of-control	控制反转	inversion of control	3	名词短语	控制反转原则	/ɪnˈvɜrʒən əv kənˈtroʊl/	word-boundary	
+design-pattern	设计模式	design pattern	1	名词短语	软件设计模式	/dɪˈzaɪn ˈpætərn/	word-boundary	
+anti-pattern	反模式	anti-pattern	3	n.	不良设计反模式	/ˈænti ˈpætərn/	word-boundary	
+technical-debt	技术债	technical debt	2	名词短语	历史技术债务	/ˈteknɪkəl det/	word-boundary	
+hot-reload	热重载	hot reload	2	名词短语	不重启热重载	/hɑt riˈloʊd/	word-boundary	
+hydration	水合	hydration	4	n.	服务端渲染水合	/haɪˈdreɪʃən/	word-boundary	ba=物
+virtual-dom	虚拟文档树	virtual DOM	2	名词短语	虚拟DOM树	/ˈvɜrtʃuəl dɑm/	word-boundary	
+tree-shaking	摇树优化	tree shaking	3	名词短语	死代码剔除	/tri ˈʃeɪkɪŋ/	word-boundary	
+code-splitting	代码分割	code splitting	2	名词短语	按需代码分包	/koʊd ˈsplɪtɪŋ/	word-boundary	
+polyfill	兼容垫片	polyfill	3	n.	浏览器特性垫片	/ˈpɑliˌfɪl/	word-boundary	
+bundle-size	包体积	bundle size	2	名词短语	前端打包体积	/ˈbʌndəl saɪz/	word-boundary	
+event-loop	事件循环	event loop	2	名词短语	单线程事件循环	/ɪˈvent lup/	word-boundary	
+websocket	长连接套接字	WebSocket	2	n.	全双工长连接	/ˈwebˌsɑkɪt/	word-boundary	
+handshake	握手协议	handshake	2	n.	网络连接握手	/ˈhændˌʃeɪk/	word-boundary	
+multiplexing	多路复用	multiplexing	3	n.	连接多路复用	/ˈmʌltəˌpleksɪŋ/	word-boundary	
+congestion-control	拥塞控制	congestion control	3	名词短语	传输层拥塞控制	/kənˈdʒestʃən kənˈtroʊl/	word-boundary	
+packet-loss	丢包	packet loss	2	名词短语	网络数据包丢失	/ˈpækɪt lɔs/	word-boundary	
+keep-alive	长连接保活	keep-alive	2	n.	连接保活机制	/kip əˈlaɪv/	word-boundary	
+idempotency-key	幂等键	idempotency key	4	名词短语	防重放幂等键	/ˌaɪdəmˈpoʊtənsi ki/	word-boundary	
+authentication	身份认证	authentication	2	n.	身份合法性认证	/ɔˌθentəˈkeɪʃən/	word-boundary	
+authorization	权限校验	authorization	2	n.	访问权限授权	/ˌɔθərəˈzeɪʃən/	word-boundary	
+zero-trust	零信任	zero-trust	3	adj.	零信任安全架构	/ˈzɪroʊ trʌst/	word-boundary	
+encryption	数据加密	encryption	2	n.	数据加密	/ɪnˈkrɪpʃən/	word-boundary	
+hashing	哈希散列	hashing	2	n.	单向哈希散列	/ˈhæʃɪŋ/	word-boundary	
+salting	加盐哈希	salting	3	n.	密码加盐防碰撞	/ˈsɔltɪŋ/	word-boundary	
+vulnerability	安全漏洞	vulnerability	2	n.	系统安全漏洞	/ˌvʌlnərəˈbɪləti/	word-boundary	
+mitigation	缓解方案	mitigation	3	n.	风险缓解措施	/ˌmɪtəˈɡeɪʃən/	word-boundary	
+sanitization	输入净化	sanitization	3	n.	防注入输入清理	/ˌsænətəˈzeɪʃən/	word-boundary	
+token-bucket	令牌桶	token bucket	3	名词短语	令牌桶限流算法	/ˈtoʊkən ˈbʌkɪt/	word-boundary	
+leaky-bucket	漏桶算法	leaky bucket	3	名词短语	漏桶平滑限流	/ˈliki ˈbʌkɪt/	word-boundary	
+autoscaling	弹性伸缩	autoscaling	2	n.	自动扩缩容	/ˌɔtoʊˈskeɪlɪŋ/	word-boundary	
+serverless	无服务器	serverless	2	adj.	无服务器架构	/ˈsɜrvərləs/	word-boundary	
+microservice	微服务	microservice	1	n.	微服务架构	/ˈmaɪkroʊˌsɜrvɪs/	word-boundary	
+monolith	单体架构	monolith	3	n.	单体应用架构	/ˈmɑnəlɪθ/	word-boundary	
+continuous-integration	持续集成	continuous integration	2	名词短语	自动化持续集成	/kənˈtɪnjuəs ˌɪntəˈɡreɪʃən/	word-boundary	
+continuous-delivery	持续交付	continuous delivery	2	名词短语	自动化持续交付	/kənˈtɪnjuəs dɪˈlɪvəri/	word-boundary	
+infrastructure-as-code	基础设施即代码	infrastructure as code	3	名词短语	代码化基础设施	/ˈɪnfrəˌstrʌktʃər æz koʊd/	word-boundary	
+container-registry	镜像仓库	container registry	2	名词短语	容器镜像仓库	/kənˈteɪnər ˈredʒəstri/	word-boundary	
+affinity	亲和性调度	affinity	3	n.	节点亲和性调度	/əˈfɪnəti/	word-boundary	
+structured-logging	结构化日志	structured logging	2	名词短语	JSON结构化日志	/ˈstrʌktʃərd ˈlɔɡɪŋ/	word-boundary	
+alert-fatigue	告警疲劳	alert fatigue	3	名词短语	无效告警疲劳	/əˈlɜrt fəˈtiɡ/	word-boundary	
+error-budget	错误预算	error budget	3	名词短语	SLO错误预算	/ˈerər ˈbʌdʒɪt/	word-boundary	
+service-level-objective	服务等级目标	service level objective	3	名词短语	量化可用性目标	/ˈsɜrvɪs ˈlevəl əbˈdʒektɪv/	word-boundary	
+mocking	模拟打桩	mocking	2	n.	测试依赖模拟	/ˈmɑkɪŋ/	word-boundary	
+fuzzing	模糊测试	fuzzing	4	n.	随机变异模糊测试	/ˈfʌzɪŋ/	word-boundary	
+benchmarking	基准压测	benchmarking	2	n.	性能基准压测	/ˈbentʃˌmɑrkɪŋ/	word-boundary	

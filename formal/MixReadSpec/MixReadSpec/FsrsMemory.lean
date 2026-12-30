@@ -131,6 +131,31 @@ def setVisibility (s : CardState) (st : WordStatus) : CardState :=
 def restoreActive (s : CardState) : CardState :=
   { s with status := .active }
 
+/--
+Predicate determining whether a card should wake up from finite dormancy for a low-frequency
+Stage 2 recheck at `nowDay`.
+- `.dormant`: wakes up automatically once `nowDay ≥ s.dueDay` (finite dormancy expiry).
+- `.userSuppressed`: explicit permanent user mute — NEVER auto-wakes for any `nowDay`.
+- `.active` / `.floorExcluded`: not awaiting dormancy wake-up (`false`).
+-/
+def shouldWakeDormant (s : CardState) (nowDay : Nat) : Bool :=
+  match s.status with
+  | .dormant        => decide (s.dueDay ≤ nowDay)
+  | .userSuppressed => false
+  | .active         => false
+  | .floorExcluded  => false
+
+/--
+Apply the dormancy wake-up check at `nowDay`: restores `.dormant` cards whose `dueDay` has
+expired back to `.active` without mutating learned FSRS memory parameters; leaves all other
+cards (including `.userSuppressed`) untouched.
+-/
+def wakeIfDormancyExpired (s : CardState) (nowDay : Nat) : CardState :=
+  if shouldWakeDormant s nowDay then
+    restoreActive s
+  else
+    s
+
 private theorem clampNat_bounds (x lo hi : Nat) (h : lo ≤ hi) :
     lo ≤ clampNat x lo hi ∧ clampNat x lo hi ≤ hi := by
   unfold clampNat
@@ -230,5 +255,38 @@ theorem retrievability_le_1000 (S t : Nat) :
     have hMono := retrievability_monotone_decreasing (Nat.succ k) 0 t hPos (Nat.zero_le t)
     rw [retrievability_at_zero (Nat.succ k) hPos] at hMono
     exact hMono
+
+/--
+Theorem 5: Finite dormancy wake-up vs. permanent user suppression.
+1. Any card in `.dormant` status transitions to wake-up recheck (`shouldWakeDormant s nowDay = true`
+   and `(wakeIfDormancyExpired s nowDay).status = .active`) whenever `nowDay ≥ s.dueDay`.
+2. Any card in `.userSuppressed` status (explicit permanent mute) NEVER auto-wakes
+   (`shouldWakeDormant sup nowDay = false` and `wakeIfDormancyExpired sup nowDay = sup`) for any `nowDay`.
+-/
+theorem dormant_word_wakes_on_expiry (s sup : CardState) (nowDay : Nat) :
+    (s.status = .dormant → s.dueDay ≤ nowDay →
+      shouldWakeDormant s nowDay = true ∧ (wakeIfDormancyExpired s nowDay).status = .active) ∧
+    (sup.status = .userSuppressed →
+      shouldWakeDormant sup nowDay = false ∧ wakeIfDormancyExpired sup nowDay = sup) := by
+  constructor
+  · intro hStatus hDue
+    simp [wakeIfDormancyExpired, restoreActive, shouldWakeDormant, hStatus, hDue]
+  · intro hSup
+    simp [wakeIfDormancyExpired, shouldWakeDormant, hSup]
+
+/--
+Corollary: A card deferred via "Too Easy" (`deferAsTooEasy s startDay`) is guaranteed to
+wake up automatically once `nowDay ≥ startDay + 365`, whereas `setVisibility s .userSuppressed`
+never auto-wakes for any `nowDay`.
+-/
+theorem easy_defer_eventually_wakes (s : CardState) (startDay nowDay : Nat)
+    (hAfter : startDay + 365 ≤ nowDay) :
+    shouldWakeDormant (deferAsTooEasy s startDay) nowDay = true ∧
+    shouldWakeDormant (setVisibility s .userSuppressed) nowDay = false := by
+  have hWin := easy_defer_due_in_window s startDay
+  have hDorm := easy_defer_finite_dormancy s startDay
+  have hWake :=
+    dormant_word_wakes_on_expiry (deferAsTooEasy s startDay) (setVisibility s .userSuppressed) nowDay
+  refine ⟨(hWake.1 hDorm.1 (by omega)).1, (hWake.2 rfl).1⟩
 
 end MixReadSpec.FsrsMemory

@@ -1,5 +1,6 @@
 package io.mixread.core.review
 
+import io.mixread.core.fsrs.Fsrs5Scheduler
 import io.mixread.core.lexicon.MixReadLocaleMapper
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -237,8 +238,16 @@ class StudySwipeQuizEngineTest {
             isReinforcement = true,
         )
         assertTrue(easyMute)
+        assertTrue(easyProg.muted)
         assertTrue(easyProg.familiar)
         assertTrue(easyProg.streak >= MixReadScaffoldingPolicy.STAGE_2_MIN_STREAK)
+        val minDormancy = Fsrs5Scheduler.MIN_EASY_DORMANCY_DAYS * Fsrs5Scheduler.DAY_MILLIS
+        val maxDormancy = Fsrs5Scheduler.MAX_EASY_DORMANCY_DAYS * Fsrs5Scheduler.DAY_MILLIS
+        assertTrue(
+            "SWIPE_RIGHT_TOO_EASY must schedule finite FSRS-5 dormancy in 30..365 days, got ${easyProg.intervalMillis}",
+            easyProg.intervalMillis in minDormancy..maxDormancy,
+        )
+        assertEquals(7_000L + easyProg.intervalMillis, easyProg.dueMillis)
         assertEquals(7_000L, easyProg.masteredAtMillis)
     }
 
@@ -269,7 +278,7 @@ class StudySwipeQuizEngineTest {
                 exposures = 5,
                 familiar = false,
                 muted = true,
-                dueMillis = 50L,
+                dueMillis = Long.MAX_VALUE,
                 lastSeenMillis = 900L,
                 snippet = null,
             ),
@@ -309,8 +318,16 @@ class StudySwipeQuizEngineTest {
             nowMillis = 10_000L,
         )
         assertTrue(easyMute)
+        assertTrue(easyProg.muted)
         assertTrue(easyProg.familiar)
         assertTrue(easyProg.streak >= MixReadScaffoldingPolicy.STAGE_2_MIN_STREAK)
+        val minDormancy = Fsrs5Scheduler.MIN_EASY_DORMANCY_DAYS * Fsrs5Scheduler.DAY_MILLIS
+        val maxDormancy = Fsrs5Scheduler.MAX_EASY_DORMANCY_DAYS * Fsrs5Scheduler.DAY_MILLIS
+        assertTrue(
+            "SWIPE_RIGHT_TOO_EASY must schedule finite FSRS-5 dormancy in 30..365 days, got ${easyProg.intervalMillis}",
+            easyProg.intervalMillis in minDormancy..maxDormancy,
+        )
+        assertEquals(10_000L + easyProg.intervalMillis, easyProg.dueMillis)
 
         val (leftProg, leftMute) = StudySwipeQuizEngine.applyDecision(
             current = base,
@@ -339,6 +356,134 @@ class StudySwipeQuizEngineTest {
         )
         assertFalse(wrongMute)
         assertEquals(0, wrongProg.streak)
+    }
+
+    @Test
+    fun swipeRightTooEasySchedulesFiniteFsrs5DormancyAndScalesWithin30To365Days() {
+        val day = Fsrs5Scheduler.DAY_MILLIS
+        val t0 = 1_700_000_000_000L
+
+        val (first, mute1) = StudySwipeQuizEngine.applyDecision(
+            current = MixReadWordProgress(),
+            action = StudySwipeAction.SWIPE_RIGHT_TOO_EASY,
+            attemptId = "easy-1",
+            nowMillis = t0,
+        )
+        assertTrue(mute1)
+        assertTrue(first.muted)
+        assertTrue(first.familiar)
+        assertEquals(MixReadScaffoldingPolicy.STAGE_2_MIN_STREAK, first.streak)
+        assertEquals(45L * day, first.intervalMillis)
+        assertEquals(t0 + 45L * day, first.dueMillis)
+
+        // Duplicate attemptId is idempotent.
+        val (dup, muteDup) = StudySwipeQuizEngine.applyDecision(
+            current = first,
+            action = StudySwipeAction.SWIPE_RIGHT_TOO_EASY,
+            attemptId = "easy-1",
+            nowMillis = t0 + 1_000L,
+        )
+        assertEquals(first, dup)
+        assertTrue(muteDup)
+
+        // Subsequent right-swipes scale up and clamp at 365 days.
+        var state = first
+        var now = state.dueMillis
+        repeat(5) { idx ->
+            val prevInterval = state.intervalMillis
+            val (next, nextMute) = StudySwipeQuizEngine.applyDecision(
+                current = state,
+                action = StudySwipeAction.SWIPE_RIGHT_TOO_EASY,
+                attemptId = "easy-next-$idx",
+                nowMillis = now,
+            )
+            assertTrue(nextMute)
+            assertTrue(next.muted)
+            assertTrue(next.intervalMillis in (30L * day)..(365L * day))
+            assertTrue(next.intervalMillis >= prevInterval)
+            assertEquals(now + next.intervalMillis, next.dueMillis)
+            state = next
+            now = next.dueMillis
+        }
+        assertEquals(365L * day, state.intervalMillis)
+    }
+
+    @Test
+    fun buildDeckWakesExpiredFiniteDormantWordsWhileExcludingActiveDormantAndPermanentMute() {
+        val day = Fsrs5Scheduler.DAY_MILLIS
+        val now = 1_700_000_000_000L
+        val index = MixReadReviewPolicy.buildDistractorIndex(entries, revision = 10)
+
+        val candidates = listOf(
+            // Permanently suppressed (Long.MAX_VALUE) -> excluded
+            StudyQuizWordCandidate(
+                entry = entries[0],
+                exposures = 5,
+                familiar = true,
+                muted = true,
+                dueMillis = Long.MAX_VALUE,
+                lastSeenMillis = now - 60L * day,
+                snippet = null,
+            ),
+            // Permanently suppressed (0L) -> excluded
+            StudyQuizWordCandidate(
+                entry = entries[1],
+                exposures = 4,
+                familiar = true,
+                muted = true,
+                dueMillis = 0L,
+                lastSeenMillis = now - 60L * day,
+                snippet = null,
+            ),
+            // Active finite dormancy (due in future) -> excluded
+            StudyQuizWordCandidate(
+                entry = entries[2],
+                exposures = 3,
+                familiar = true,
+                muted = true,
+                dueMillis = now + 10L * day,
+                lastSeenMillis = now - 35L * day,
+                snippet = null,
+            ),
+            // Expired finite dormancy with prior exposures -> woken
+            StudyQuizWordCandidate(
+                entry = entries[3],
+                exposures = 3,
+                familiar = true,
+                muted = true,
+                dueMillis = now - day,
+                lastSeenMillis = now - 46L * day,
+                snippet = null,
+            ),
+            // Expired finite dormancy deferred on 0 exposures -> woken ahead of unencountered
+            StudyQuizWordCandidate(
+                entry = entries[4],
+                exposures = 0,
+                familiar = true,
+                muted = true,
+                dueMillis = now,
+                lastSeenMillis = now - 45L * day,
+                snippet = null,
+            ),
+            // Unencountered fresh calibration word -> after woken dormant words
+            StudyQuizWordCandidate(
+                entry = entries[5],
+                exposures = 0,
+                familiar = false,
+                muted = false,
+                dueMillis = Long.MAX_VALUE,
+                lastSeenMillis = 0L,
+                snippet = null,
+            ),
+        )
+
+        val deck = StudySwipeQuizEngine.buildDeck(
+            candidates = candidates,
+            distractorIndex = index,
+            deckSize = 10,
+            nowMillis = now,
+        )
+        assertEquals(listOf("w4", "w5", "w6"), deck.map { it.wordId })
     }
 
     @Test

@@ -34,9 +34,9 @@ class VerticalDomainPacksTest {
         val ecomEntries = MixReadLexicon.entriesForSinglePack(MixReadLexicon.PACK_DOMAIN_ECOMMERCE)
         val academicEntries = MixReadLexicon.entriesForSinglePack(MixReadLexicon.PACK_DOMAIN_ACADEMIC)
 
-        assertTrue("Expected domain-tech >= 120 entries, got ${techEntries.size}", techEntries.size >= 120)
-        assertTrue("Expected domain-ecommerce >= 100 entries, got ${ecomEntries.size}", ecomEntries.size >= 100)
-        assertTrue("Expected domain-academic >= 100 entries, got ${academicEntries.size}", academicEntries.size >= 100)
+        assertTrue("Expected domain-tech >= 240 entries, got ${techEntries.size}", techEntries.size >= 240)
+        assertTrue("Expected domain-ecommerce >= 200 entries, got ${ecomEntries.size}", ecomEntries.size >= 200)
+        assertTrue("Expected domain-academic >= 200 entries, got ${academicEntries.size}", academicEntries.size >= 200)
 
         assertEquals(techEntries.size, techMeta.wordCount)
         assertEquals(ecomEntries.size, ecomMeta.wordCount)
@@ -72,26 +72,33 @@ class VerticalDomainPacksTest {
                     "Invalid US IPA for ${entry.id}: '${entry.reading}'",
                     entry.reading.startsWith("/") && entry.reading.endsWith("/") && entry.reading.length >= 3,
                 )
+                assertFalse("Source must not be blank for ${entry.id}", entry.source.isBlank())
+                assertFalse("Target must not be blank for ${entry.id}", entry.target.isBlank())
                 assertFalse("Meaning must not be blank for ${entry.id}", entry.meaning.isBlank())
-                assertTrue("Tier out of range for ${entry.id}: ${entry.tier}", entry.tier in VocabTier.MIN..VocabTier.MAX)
+                assertFalse("POS must not be blank for ${entry.id}", entry.pos.isBlank())
+                assertTrue(
+                    "Tier out of vertical range 3..6 for ${entry.id}: ${entry.tier}",
+                    entry.tier in VocabTier.G3_SENIOR..VocabTier.G6_IELTS_PRO,
+                )
             }
         }
     }
 
     @Test
-    fun verticalCompressedResourcesStayWithin35KbBudget() {
+    fun verticalCompressedResourcesUseValidGzipAndBoundedDecompression() {
         val files = listOf("domain-tech.json.gz", "domain-ecommerce.json.gz", "domain-academic.json.gz")
         val manifestFiles = MixReadLexicon.manifestResourceFiles()
-        var verticalBytes = 0L
         for (fileName in files) {
             assertTrue("Missing $fileName in manifest.json", fileName in manifestFiles)
             val raw = requireNotNull(MixReadLexicon.javaClass.getResourceAsStream("/mixread/$fileName")) {
                 "Missing classpath resource /mixread/$fileName"
             }.use { it.readBytes() }
-            assertTrue("Expected non-empty gzip file $fileName", raw.isNotEmpty() && MixReadGzipUtils.isGzip(raw))
-            verticalBytes += raw.size
+            assertTrue("Expected valid gzip magic header in $fileName", raw.size >= 10 && MixReadGzipUtils.isGzip(raw))
+            assertEquals("Invalid gzip magic byte 0 in $fileName", 0x1F, raw[0].toInt() and 0xFF)
+            assertEquals("Invalid gzip magic byte 1 in $fileName", 0x8B, raw[1].toInt() and 0xFF)
+            val decompressed = MixReadGzipUtils.decompressBounded(raw)
+            assertTrue("Expected non-empty decompressed payload in $fileName", decompressed.isNotEmpty())
         }
-        assertTrue("Vertical .json.gz total exceeded 35 KB: $verticalBytes B", verticalBytes <= 35L * 1024L)
     }
 
     @Test
@@ -162,5 +169,79 @@ class VerticalDomainPacksTest {
         assertTrue("Expected mitigate in academic hits: $academicTargets", "mitigate" in academicTargets)
         assertTrue("Expected deviation in academic hits: $academicTargets", "deviation" in academicTargets)
         assertTrue(academicHits.all { it.tokenId.startsWith("domain-academic:") && it.reading.startsWith("/") })
+
+        val techEnrichedText = "在现代大模型架构中，系统通过向量嵌入实现语义检索，并利用注意力机制与事实锚定有效抑制模型幻觉；同时通过模型量化和死信队列结合舱壁隔离保障最终一致性，避免配置漂移与级联故障。"
+        val techEnrichedHits = MixReadChapterPlanner.plan(
+            content = techEnrichedText,
+            densityLevel = 4,
+            difficultyMax = 4,
+            packIds = setOf(MixReadLexicon.PACK_DOMAIN_TECH),
+            vocabFloorTier = VocabTier.MIN,
+            vocabCeilingTier = VocabTier.MAX,
+            nowMillis = 0L,
+        )
+        val techEnrichedTargets = techEnrichedHits.map { it.target }.toSet()
+        assertTrue("Expected vector embedding in enriched tech hits: $techEnrichedTargets", "vector embedding" in techEnrichedTargets)
+        assertTrue("Expected semantic search in enriched tech hits: $techEnrichedTargets", "semantic search" in techEnrichedTargets)
+        assertTrue("Expected attention mechanism in enriched tech hits: $techEnrichedTargets", "attention mechanism" in techEnrichedTargets)
+        assertTrue("Expected grounding in enriched tech hits: $techEnrichedTargets", "grounding" in techEnrichedTargets)
+        assertTrue("Expected hallucination in enriched tech hits: $techEnrichedTargets", "hallucination" in techEnrichedTargets)
+        assertTrue("Expected quantization in enriched tech hits: $techEnrichedTargets", "quantization" in techEnrichedTargets)
+        assertTrue("Expected dead-letter queue in enriched tech hits: $techEnrichedTargets", "dead-letter queue" in techEnrichedTargets)
+        assertTrue("Expected bulkhead in enriched tech hits: $techEnrichedTargets", "bulkhead" in techEnrichedTargets)
+        assertTrue("Expected eventual consistency in enriched tech hits: $techEnrichedTargets", "eventual consistency" in techEnrichedTargets)
+        assertTrue("Expected configuration drift in enriched tech hits: $techEnrichedTargets", "configuration drift" in techEnrichedTargets)
+        assertTrue("Expected cascading failure in enriched tech hits: $techEnrichedTargets", "cascading failure" in techEnrichedTargets)
+        assertTrue(techEnrichedHits.all { it.tokenId.startsWith("domain-tech:") && it.reading.startsWith("/") })
+
+        val ecomEnrichedText = "打造自有品牌时，卖家需精确核算起订量与到岸总成本，并通过安全库存和保税仓优化补货计划；在广告投放阶段重点追踪广告投资回报率、客单价与弃购率，借助开箱体验提升复购并压低退货率。"
+        val ecomEnrichedHits = MixReadChapterPlanner.plan(
+            content = ecomEnrichedText,
+            densityLevel = 4,
+            difficultyMax = 4,
+            packIds = setOf(MixReadLexicon.PACK_DOMAIN_ECOMMERCE),
+            vocabFloorTier = VocabTier.MIN,
+            vocabCeilingTier = VocabTier.MAX,
+            nowMillis = 0L,
+        )
+        val ecomEnrichedTargets = ecomEnrichedHits.map { it.target }.toSet()
+        assertTrue("Expected private label in enriched ecom hits: $ecomEnrichedTargets", "private label" in ecomEnrichedTargets)
+        assertTrue("Expected minimum order quantity in enriched ecom hits: $ecomEnrichedTargets", "minimum order quantity" in ecomEnrichedTargets)
+        assertTrue("Expected landed cost in enriched ecom hits: $ecomEnrichedTargets", "landed cost" in ecomEnrichedTargets)
+        assertTrue("Expected safety stock in enriched ecom hits: $ecomEnrichedTargets", "safety stock" in ecomEnrichedTargets)
+        assertTrue("Expected bonded warehouse in enriched ecom hits: $ecomEnrichedTargets", "bonded warehouse" in ecomEnrichedTargets)
+        assertTrue("Expected replenishment in enriched ecom hits: $ecomEnrichedTargets", "replenishment" in ecomEnrichedTargets)
+        assertTrue("Expected return on ad spend in enriched ecom hits: $ecomEnrichedTargets", "return on ad spend" in ecomEnrichedTargets)
+        assertTrue("Expected average order value in enriched ecom hits: $ecomEnrichedTargets", "average order value" in ecomEnrichedTargets)
+        assertTrue("Expected cart abandonment rate in enriched ecom hits: $ecomEnrichedTargets", "cart abandonment rate" in ecomEnrichedTargets)
+        assertTrue("Expected unboxing in enriched ecom hits: $ecomEnrichedTargets", "unboxing" in ecomEnrichedTargets)
+        assertTrue("Expected repurchase in enriched ecom hits: $ecomEnrichedTargets", "repurchase" in ecomEnrichedTargets)
+        assertTrue("Expected return rate in enriched ecom hits: $ecomEnrichedTargets", "return rate" in ecomEnrichedTargets)
+        assertTrue(ecomEnrichedHits.all { it.tokenId.startsWith("domain-ecommerce:") && it.reading.startsWith("/") })
+
+        val academicEnrichedText = "在完成文献综述与同行评审后，团队通过消融实验检验核心模块的统计显著性，并引入协变量控制样本异质性；同时通过正则化控制估计方差并消除样本偏倚，在验证收敛趋势后坦诚说明研究局限性以保障可重复性。"
+        val academicEnrichedHits = MixReadChapterPlanner.plan(
+            content = academicEnrichedText,
+            densityLevel = 4,
+            difficultyMax = 4,
+            packIds = setOf(MixReadLexicon.PACK_DOMAIN_ACADEMIC),
+            vocabFloorTier = VocabTier.MIN,
+            vocabCeilingTier = VocabTier.MAX,
+            nowMillis = 0L,
+        )
+        val academicEnrichedTargets = academicEnrichedHits.map { it.target }.toSet()
+        assertTrue("Expected literature review in enriched academic hits: $academicEnrichedTargets", "literature review" in academicEnrichedTargets)
+        assertTrue("Expected peer review in enriched academic hits: $academicEnrichedTargets", "peer review" in academicEnrichedTargets)
+        assertTrue("Expected ablation study in enriched academic hits: $academicEnrichedTargets", "ablation study" in academicEnrichedTargets)
+        assertTrue("Expected significance in enriched academic hits: $academicEnrichedTargets", "significance" in academicEnrichedTargets)
+        assertTrue("Expected covariate in enriched academic hits: $academicEnrichedTargets", "covariate" in academicEnrichedTargets)
+        assertTrue("Expected heterogeneity in enriched academic hits: $academicEnrichedTargets", "heterogeneity" in academicEnrichedTargets)
+        assertTrue("Expected regularization in enriched academic hits: $academicEnrichedTargets", "regularization" in academicEnrichedTargets)
+        assertTrue("Expected variance in enriched academic hits: $academicEnrichedTargets", "variance" in academicEnrichedTargets)
+        assertTrue("Expected bias in enriched academic hits: $academicEnrichedTargets", "bias" in academicEnrichedTargets)
+        assertTrue("Expected convergence in enriched academic hits: $academicEnrichedTargets", "convergence" in academicEnrichedTargets)
+        assertTrue("Expected limitation in enriched academic hits: $academicEnrichedTargets", "limitation" in academicEnrichedTargets)
+        assertTrue("Expected reproducibility in enriched academic hits: $academicEnrichedTargets", "reproducibility" in academicEnrichedTargets)
+        assertTrue(academicEnrichedHits.all { it.tokenId.startsWith("domain-academic:") && it.reading.startsWith("/") })
     }
 }

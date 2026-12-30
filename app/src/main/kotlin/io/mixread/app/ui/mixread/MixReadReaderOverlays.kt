@@ -19,7 +19,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -43,6 +45,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.mixread.app.data.ai.MixReadAiLookupUi
 import io.mixread.app.ui.icons.MixReadIcons
 import io.mixread.app.ui.theme.MixReadTheme
 import io.mixread.core.model.VocabTier
@@ -59,6 +62,8 @@ fun MixReadWordLookupCard(
     onToggleMute: (wordId: String, muted: Boolean) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    aiState: MixReadAiLookupUi? = null,
+    onRequestAiExplain: (() -> Unit)? = null,
 ) {
     AnimatedVisibility(
         visible = word != null,
@@ -79,7 +84,10 @@ fun MixReadWordLookupCard(
             shadowElevation = 4.dp,
         ) {
             Column(
-                modifier = Modifier.padding(14.dp),
+                modifier = Modifier
+                    .heightIn(max = 520.dp)
+                    .verticalScroll(rememberScrollState())
+                    .padding(14.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Row(
@@ -197,6 +205,45 @@ fun MixReadWordLookupCard(
                     )
                 }
 
+                // Optional calm AI contextual explanation block
+                val activeAiState = aiState
+                if (activeAiState != null && activeAiState !is MixReadAiLookupUi.Idle) {
+                    MixReadLookupAiSection(
+                        aiState = activeAiState,
+                        onRetry = onRequestAiExplain,
+                    )
+                } else if (onRequestAiExplain != null) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Start,
+                    ) {
+                        Surface(
+                            onClick = onRequestAiExplain,
+                            shape = RoundedCornerShape(10.dp),
+                            color = MaterialTheme.colorScheme.surface,
+                            border = BorderStroke(1.dp, MixReadTheme.colors.cardBorder),
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(5.dp),
+                            ) {
+                                Icon(
+                                    imageVector = MixReadIcons.Sparkle,
+                                    contentDescription = null,
+                                    tint = MixReadTheme.colors.accentText,
+                                    modifier = Modifier.size(14.dp),
+                                )
+                                Text(
+                                    text = "AI 语境精讲",
+                                    style = MaterialTheme.typography.labelMedium,
+                                    color = MixReadTheme.colors.accentText,
+                                )
+                            }
+                        }
+                    }
+                }
+
                 HorizontalDivider(color = MixReadTheme.colors.subtleDivider)
 
                 Row(
@@ -226,6 +273,145 @@ fun MixReadWordLookupCard(
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun MixReadLookupAiSection(
+    aiState: MixReadAiLookupUi,
+    onRetry: (() -> Unit)?,
+) {
+    when (aiState) {
+        MixReadAiLookupUi.Idle -> Unit
+        MixReadAiLookupUi.Loading -> {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MixReadTheme.colors.subtleDivider),
+            ) {
+                Text(
+                    text = "正在结合上下文分析…",
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+        is MixReadAiLookupUi.Ready -> {
+            val explain = aiState.explain
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MixReadTheme.colors.subtleDivider),
+            ) {
+                Column(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(4.dp),
+                        ) {
+                            Icon(
+                                imageVector = MixReadIcons.Sparkle,
+                                contentDescription = null,
+                                tint = MixReadTheme.colors.accentText,
+                                modifier = Modifier.size(13.dp),
+                            )
+                            Text(
+                                text = "AI 语境精讲",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MixReadTheme.colors.accentText,
+                                fontWeight = FontWeight.Medium,
+                            )
+                        }
+                        if (explain.fromCache || explain.redactedCount > 0) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                                if (explain.fromCache) {
+                                    QuietAiBadge("缓存")
+                                }
+                                if (explain.redactedCount > 0) {
+                                    QuietAiBadge("已脱敏 ${explain.redactedCount} 处")
+                                }
+                            }
+                        }
+                    }
+                    if (explain.contextMeaning.isNotBlank()) {
+                        Text(
+                            text = explain.contextMeaning,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                    if (explain.nuance.isNotBlank()) {
+                        Text(
+                            text = "语气 / 细微差别：${explain.nuance}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    if (explain.etymology.isNotBlank()) {
+                        Text(
+                            text = "词源 / 记忆：${explain.etymology}",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MixReadTheme.colors.hintText,
+                        )
+                    }
+                }
+            }
+        }
+        is MixReadAiLookupUi.Error -> {
+            Surface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .let { base -> if (onRetry != null) base.clickable(onClick = onRetry) else base },
+                shape = RoundedCornerShape(10.dp),
+                color = MaterialTheme.colorScheme.surface,
+                border = BorderStroke(1.dp, MixReadTheme.colors.subtleDivider),
+            ) {
+                Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = aiState.message,
+                        modifier = Modifier.weight(1f),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                    if (onRetry != null) {
+                        Text(
+                            text = "重试",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun QuietAiBadge(label: String) {
+    Surface(
+        shape = RoundedCornerShape(4.dp),
+        color = MixReadTheme.colors.quietBadgeBg,
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
+            style = MaterialTheme.typography.labelSmall,
+            color = MixReadTheme.colors.quietBadgeText,
+        )
     }
 }
 

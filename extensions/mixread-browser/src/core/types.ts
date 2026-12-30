@@ -74,9 +74,20 @@ export type TranslationProviderId =
   | 'chrome-builtin'
   | 'openai'
   | 'deepseek'
+  | 'openrouter'
   | 'anthropic'
   | 'gemini'
   | 'ollama';
+
+export type ByokLlmProvider = TranslationProviderId;
+
+export type DomainFocus = 'general' | 'tech' | 'ecommerce' | 'academic';
+
+export interface AiCustomPrompts {
+  explainWord: string;
+  analyzeSentence: string;
+  sparseSelect: string;
+}
 
 export interface ByokLlmConfig {
   provider: TranslationProviderId;
@@ -108,16 +119,33 @@ export interface ExtensionSettings {
   languagePair: LanguagePair;
   llm: ByokLlmConfig;
   tts: TtsConfig;
+  /** Viewport-batched AI sparse vocabulary assist (default off; offline-first). */
+  aiSparseAssist: boolean;
+  /** Floating AI selection toolbar for sentence/paragraph analysis. */
+  aiSelectionToolbar: boolean;
+  /** Domain focus tailoring AI explanations and sparse term selection. */
+  aiDomainFocus: DomainFocus;
+  /** User-editable system instructions for AI deep dive, analysis, and sparse assist. */
+  aiCustomPrompts: AiCustomPrompts;
 }
 
 export const STORAGE_KEYS = {
   SETTINGS: 'mixread_v3_settings',
   CARDS: 'mixread_v3_fsrs_cards',
+  ENCOUNTERS: 'mixread_encounters',
+  CUSTOM_TERMS: 'mixread_custom_terms',
+  REVIEW_DECK: 'mixread_review_deck',
 } as const;
 
 export const DEFAULT_LANGUAGE_PAIR: LanguagePair = {
   source: 'zh',
   target: 'en',
+};
+
+export const DEFAULT_AI_CUSTOM_PROMPTS: AiCustomPrompts = {
+  explainWord: 'Explain contextual meaning, nuance, etymology, and a domain tip in concise Chinese.',
+  analyzeSentence: 'Summarize meaning, break down structure, and list 2-4 key terms in concise Chinese.',
+  sparseSelect: 'Select up to 3 high-value domain words from the paragraph; avoid code, URLs, and filler.',
 };
 
 export const DEFAULT_SETTINGS: ExtensionSettings = {
@@ -143,7 +171,93 @@ export const DEFAULT_SETTINGS: ExtensionSettings = {
     byokApiKey: '',
     byokVoice: 'alloy',
   },
+  aiSparseAssist: false,
+  aiSelectionToolbar: true,
+  aiDomainFocus: 'general',
+  aiCustomPrompts: { ...DEFAULT_AI_CUSTOM_PROMPTS },
 };
+
+export interface AiWordDeepDive {
+  contextMeaning: string;
+  nuance: string;
+  etymology: string;
+  domainTip: string;
+  fromCache: boolean;
+  redactedCount: number;
+  providerId: string;
+}
+
+export interface AiSentenceAnalysis {
+  summary: string;
+  structure: string;
+  keyTerms: Array<{ term: string; meaning: string; note?: string }>;
+  fromCache: boolean;
+  redactedCount: number;
+  providerId: string;
+}
+
+export interface AiSparseCandidate {
+  source: string;
+  target: string;
+  meaning: string;
+  pos: string;
+  reading: string;
+  reason: string;
+}
+
+export interface WebEncounterRecord {
+  wordId: string;
+  target: string;
+  source: string;
+  meaning: string;
+  reading?: string;
+  pos?: string;
+  sentence: string;
+  url: string;
+  title: string;
+  seenAtMillis: number;
+  tapped?: boolean;
+  encounterCount?: number;
+}
+
+export interface ReviewDeckItem {
+  attemptId: string;
+  wordId: string;
+  target: string;
+  source: string;
+  meaning: string;
+  reading?: string;
+  snippet: string;
+  highlightStart: number;
+  highlightEnd: number;
+  url: string;
+  title: string;
+  isReinforcement: boolean;
+  familiar: boolean;
+  options: Array<{ id: string; meaning: string; isCorrect: boolean }>;
+}
+
+export interface ReviewDeckState {
+  items: ReviewDeckItem[];
+  currentIndex: number;
+  reinforcedWordIds: string[];
+  answeredCount: number;
+  correctCount: number;
+  skipped: boolean;
+  completed: boolean;
+  createdAtMillis: number;
+}
+
+export interface CustomTermRecord {
+  id: string;
+  source: string;
+  target: string;
+  meaning: string;
+  pos: string;
+  reading: string;
+  domain: DomainFocus;
+  createdAtMillis: number;
+}
 
 export type ProtectedReason =
   | 'url'
@@ -199,12 +313,74 @@ export type RuntimeRequest =
       type: 'SET_VISIBILITY';
       wordId: string;
       status: WordVisibilityStatus;
+    }
+  | {
+      type: 'AI_WORD_DEEP_DIVE';
+      word: string;
+      source?: string;
+      sentence: string;
+      domainFocus?: DomainFocus;
+    }
+  | {
+      type: 'AI_ANALYZE_SENTENCE';
+      selection: string;
+      pageContext?: string;
+      domainFocus?: DomainFocus;
+    }
+  | {
+      type: 'AI_SPARSE_SELECT';
+      paragraph: string;
+      lang: string;
+      maxCount?: number;
+      domainFocus?: DomainFocus;
+      existingTargets?: string[];
+    }
+  | {
+      type: 'RECORD_ENCOUNTER';
+      encounter: Omit<WebEncounterRecord, 'encounterCount'>;
+    }
+  | {
+      type: 'GET_ENCOUNTERS';
+    }
+  | {
+      type: 'GET_REVIEW_DECK';
+      targetSize?: number;
+      forceNew?: boolean;
+    }
+  | {
+      type: 'GRADE_REVIEW_CARD';
+      attemptId: string;
+      wordId: string;
+      known: boolean;
+      isReinforcement: boolean;
+    }
+  | {
+      type: 'SKIP_REVIEW_DECK';
+    }
+  | {
+      type: 'ADD_CUSTOM_TERM';
+      entry: {
+        source: string;
+        target: string;
+        meaning: string;
+        pos?: string;
+        reading?: string;
+        domain?: DomainFocus;
+      };
+    }
+  | {
+      type: 'GET_CUSTOM_TERMS';
+    }
+  | {
+      type: 'REMOVE_CUSTOM_TERM';
+      id: string;
     };
 
 export interface RuntimeResponse<T = unknown> {
   ok: boolean;
   data?: T;
   error?: string;
+  offlineFallback?: boolean;
 }
 
 /**
@@ -276,6 +452,43 @@ export function mergeSettings(raw: unknown): ExtensionSettings {
       ? obj.mode
       : DEFAULT_SETTINGS.mode;
 
+  const validProviders: TranslationProviderId[] = [
+    'google-free',
+    'chrome-builtin',
+    'openai',
+    'deepseek',
+    'openrouter',
+    'anthropic',
+    'gemini',
+    'ollama',
+  ];
+  const llmProvider: TranslationProviderId =
+    obj.llm?.provider && validProviders.includes(obj.llm.provider)
+      ? obj.llm.provider
+      : DEFAULT_SETTINGS.llm.provider;
+
+  const validDomains: DomainFocus[] = ['general', 'tech', 'ecommerce', 'academic'];
+  const aiDomainFocus: DomainFocus =
+    obj.aiDomainFocus && validDomains.includes(obj.aiDomainFocus)
+      ? obj.aiDomainFocus
+      : DEFAULT_SETTINGS.aiDomainFocus;
+
+  const rawPrompts = obj.aiCustomPrompts;
+  const aiCustomPrompts: AiCustomPrompts = {
+    explainWord:
+      typeof rawPrompts?.explainWord === 'string'
+        ? rawPrompts.explainWord
+        : DEFAULT_AI_CUSTOM_PROMPTS.explainWord,
+    analyzeSentence:
+      typeof rawPrompts?.analyzeSentence === 'string'
+        ? rawPrompts.analyzeSentence
+        : DEFAULT_AI_CUSTOM_PROMPTS.analyzeSentence,
+    sparseSelect:
+      typeof rawPrompts?.sparseSelect === 'string'
+        ? rawPrompts.sparseSelect
+        : DEFAULT_AI_CUSTOM_PROMPTS.sparseSelect,
+  };
+
   return {
     enabled: typeof obj.enabled === 'boolean' ? obj.enabled : DEFAULT_SETTINGS.enabled,
     mode,
@@ -295,7 +508,7 @@ export function mergeSettings(raw: unknown): ExtensionSettings {
         ? { source: obj.languagePair.source, target: obj.languagePair.target }
         : { ...DEFAULT_LANGUAGE_PAIR },
     llm: {
-      provider: obj.llm?.provider ?? DEFAULT_SETTINGS.llm.provider,
+      provider: llmProvider,
       apiKey: typeof obj.llm?.apiKey === 'string' ? obj.llm.apiKey : '',
       baseUrl: typeof obj.llm?.baseUrl === 'string' ? obj.llm.baseUrl : '',
       model: typeof obj.llm?.model === 'string' ? obj.llm.model : '',
@@ -310,5 +523,15 @@ export function mergeSettings(raw: unknown): ExtensionSettings {
       byokApiKey: typeof obj.tts?.byokApiKey === 'string' ? obj.tts.byokApiKey : '',
       byokVoice: typeof obj.tts?.byokVoice === 'string' && obj.tts.byokVoice ? obj.tts.byokVoice : 'alloy',
     },
+    aiSparseAssist:
+      typeof obj.aiSparseAssist === 'boolean'
+        ? obj.aiSparseAssist
+        : DEFAULT_SETTINGS.aiSparseAssist,
+    aiSelectionToolbar:
+      typeof obj.aiSelectionToolbar === 'boolean'
+        ? obj.aiSelectionToolbar
+        : DEFAULT_SETTINGS.aiSelectionToolbar,
+    aiDomainFocus,
+    aiCustomPrompts,
   };
 }

@@ -111,11 +111,18 @@ object MixReadScaffoldingPolicy {
         ScaffoldingStage.STAGE_3_RETIRED -> Stage3Decision
     }
 
-    /** Evaluates the current scaffolding stage from a pure [MixReadWordProgress] snapshot. */
+    /**
+     * Evaluates the current scaffolding stage from a pure [MixReadWordProgress] snapshot.
+     *
+     * When `progress.muted` is true, [dueMillis] distinguishes finite FSRS-5 dormancy
+     * (`1L until Long.MAX_VALUE`, which auto-wakes to Stage 2 bare-read once `nowMillis >= dueMillis`)
+     * from explicit permanent suppression (`Long.MAX_VALUE` or `<= 0L`, which never auto-wakes).
+     */
     fun evaluate(
         progress: MixReadWordProgress?,
         nowMillis: Long,
         justTapped: Boolean = false,
+        dueMillis: Long = progress?.dueMillis ?: Long.MAX_VALUE,
     ): ScaffoldingDecision {
         if (progress == null) return Stage0Decision
         return evaluate(
@@ -128,6 +135,7 @@ object MixReadScaffoldingPolicy {
             lastReviewAttemptCorrect = progress.lastReviewAttemptCorrect,
             justTapped = justTapped,
             muted = progress.muted,
+            dueMillis = dueMillis,
         )
     }
 
@@ -142,8 +150,16 @@ object MixReadScaffoldingPolicy {
         lastReviewAttemptCorrect: Boolean? = null,
         justTapped: Boolean = false,
         muted: Boolean = false,
+        dueMillis: Long = Long.MAX_VALUE,
     ): ScaffoldingDecision {
-        if (muted) return MutedDecision
+        if (muted) {
+            val dormancyExpired = dueMillis in 1L until Long.MAX_VALUE && nowMillis >= dueMillis
+            if (!dormancyExpired) return MutedDecision
+            if (justTapped || (streak == 0 && lastReviewAttemptCorrect == false)) {
+                return Stage0Decision
+            }
+            return Stage2Decision
+        }
         if (justTapped || (streak == 0 && lastReviewAttemptCorrect == false)) {
             return Stage0Decision
         }

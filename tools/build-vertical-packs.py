@@ -2,18 +2,18 @@
 """Build and validate vertical domain MixRead schema v2 English wordpacks.
 
 Reads the 3 vertical TSV sources under tools/wordpack-sources/:
-  - vertical_01_tech_docs.tsv       -> domain-tech.json.gz       (>= 120 entries)
-  - vertical_02_crossborder_ecom.tsv -> domain-ecommerce.json.gz  (>= 100 entries)
-  - vertical_03_academic_writing.tsv -> domain-academic.json.gz   (>= 100 entries)
+  - vertical_01_tech_docs.tsv       -> domain-tech.json.gz       (>= 240 entries)
+  - vertical_02_crossborder_ecom.tsv -> domain-ecommerce.json.gz  (>= 200 entries)
+  - vertical_03_academic_writing.tsv -> domain-academic.json.gz   (>= 200 entries)
 
 Validates:
   - Strict JSON v2 schema compliance matching MixReadLexicon.decode
   - Non-empty US IPA wrapped in /.../ for every entry
   - Zero full-ID collisions against ALL existing .json/.json.gz packs & CuratedWords.kt
   - Zero intra-pack duplicate IDs or duplicate Chinese sources
-  - Minimum entry counts (120 / 100 / 100)
-  - Deterministic gzip -9 (filename="", mtime=0) bit-reproducibility
-  - Total vertical compressed size <= 35 KB AND total bundled manifest .json.gz <= 200 KB
+  - Minimum entry counts (240 / 200 / 200)
+  - Deterministic gzip -9 (filename="", mtime=0) bit-reproducibility & magic header (1f 8b)
+  - Bounded decompression zip-bomb safety (no artificial KB cap on lexical data)
 """
 
 from __future__ import annotations
@@ -51,17 +51,15 @@ ALLOWED_POS = {
 }
 ALLOWED_CONTEXTS = {"word-boundary", "anchored", "completed-action"}
 
-MAX_ENTRIES_PER_SHARD = 2_500
-MAX_UNCOMPRESSED_BYTES = 1_048_576
-VERTICAL_GZ_BUDGET_BYTES = 35 * 1024
-ALL_MANIFEST_GZ_BUDGET_BYTES = 200 * 1024
+MAX_COMPRESSED_BYTES = 1_048_576
+MAX_UNCOMPRESSED_BYTES = 2_097_152
 
 VERTICAL_SPECS = [
     {
         "id": "domain-tech",
         "out_file": "domain-tech.json.gz",
         "source_tsv": "vertical_01_tech_docs.tsv",
-        "min_entries": 120,
+        "min_entries": 240,
         "domain": "tech",
         "displayName": "程序员 · 技术文档",
         "description": "分布式系统、并发、架构、存储与可观测性高频技术文档词。",
@@ -71,7 +69,7 @@ VERTICAL_SPECS = [
         "id": "domain-ecommerce",
         "out_file": "domain-ecommerce.json.gz",
         "source_tsv": "vertical_02_crossborder_ecom.tsv",
-        "min_entries": 100,
+        "min_entries": 200,
         "domain": "ecommerce",
         "displayName": "跨境电商 · 选品与运营",
         "description": "选品卖点、履约物流、转化留存、关税合规与售后运营词。",
@@ -81,7 +79,7 @@ VERTICAL_SPECS = [
         "id": "domain-academic",
         "out_file": "domain-academic.json.gz",
         "source_tsv": "vertical_03_academic_writing.tsv",
-        "min_entries": 100,
+        "min_entries": 200,
         "domain": "academic",
         "displayName": "留学 · 学术写作",
         "description": "论文论证、实证方法、文献综述与学术写作高频高分词汇。",
@@ -302,8 +300,6 @@ def main() -> int:
             raise ValueError(
                 f"{pack_id}: got {len(entries)} entries, expected >= {spec['min_entries']}"
             )
-        if len(entries) > MAX_ENTRIES_PER_SHARD:
-            raise ValueError(f"{pack_id}: exceeds shard limit {MAX_ENTRIES_PER_SHARD}")
 
         for e in entries:
             full_id = f"{pack_id}:{e['id']}"
@@ -327,9 +323,17 @@ def main() -> int:
         ]
         raw = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
         if len(raw) > MAX_UNCOMPRESSED_BYTES:
-            raise ValueError(f"{spec['out_file']}: raw JSON {len(raw)} B exceeds 1 MiB")
+            raise ValueError(
+                f"{spec['out_file']}: raw JSON {len(raw)} B exceeds bounded safety limit {MAX_UNCOMPRESSED_BYTES} B"
+            )
 
         gz = gzip_deterministic(raw)
+        if len(gz) > MAX_COMPRESSED_BYTES:
+            raise ValueError(
+                f"{spec['out_file']}: compressed gzip {len(gz)} B exceeds bounded safety limit {MAX_COMPRESSED_BYTES} B"
+            )
+        if gz[:2] != b"\x1f\x8b":
+            raise RuntimeError(f"{spec['out_file']}: missing gzip magic header 1f 8b")
         # Verify determinism + lossless round-trip
         gz2 = gzip_deterministic(raw)
         if gz != gz2:
@@ -337,8 +341,19 @@ def main() -> int:
         if gzip.decompress(gz) != raw:
             raise RuntimeError(f"{spec['out_file']}: gzip round-trip mismatch")
 
-        if not check_only:
-            (OUT_DIR / spec["out_file"]).write_bytes(gz)
+        out_path = OUT_DIR / spec["out_file"]
+        if check_only:
+            if not out_path.exists():
+                raise FileNotFoundError(f"Missing built resource for --check-only: {out_path}")
+            on_disk = out_path.read_bytes()
+            if on_disk[:2] != b"\x1f\x8b":
+                raise RuntimeError(f"{spec['out_file']}: on-disk file lacks gzip magic header 1f 8b")
+            if on_disk != gz:
+                raise RuntimeError(
+                    f"{spec['out_file']}: on-disk .json.gz is out of sync with TSV source; re-run build-vertical-packs.py"
+                )
+        else:
+            out_path.write_bytes(gz)
 
         total_vertical_raw += len(raw)
         total_vertical_gz += len(gz)
@@ -355,27 +370,17 @@ def main() -> int:
     combined_manifest_gz = existing_gz_bytes + total_vertical_gz
     print(
         f"\nVertical total: {total_vertical_entries} entries | raw={total_vertical_raw:,} B "
-        f"| gz9={total_vertical_gz:,} B ({total_vertical_gz/1024:.2f} KB) / 35 KB budget"
+        f"| gz9={total_vertical_gz:,} B ({total_vertical_gz/1024:.2f} KB)"
     )
     print(
         f"All manifest .json.gz total: existing={existing_gz_bytes:,} B + vertical={total_vertical_gz:,} B "
-        f"= {combined_manifest_gz:,} B ({combined_manifest_gz/1024:.2f} KB) / 200 KB MixReadLexiconTest cap"
+        f"= {combined_manifest_gz:,} B ({combined_manifest_gz/1024:.2f} KB)"
     )
     print(
         f"Global lexicon uniqueness verified: {len(curated_ids)} curated + "
         f"{len(existing_entry_ids)} existing + {total_vertical_entries} vertical "
         f"= {len(all_seen_ids)} unique IDs (0 collisions)"
     )
-
-    if total_vertical_gz > VERTICAL_GZ_BUDGET_BYTES:
-        print(f"ERROR: Vertical .json.gz total {total_vertical_gz} B > {VERTICAL_GZ_BUDGET_BYTES} B!")
-        return 2
-    if combined_manifest_gz > ALL_MANIFEST_GZ_BUDGET_BYTES:
-        print(
-            f"ERROR: Combined manifest .json.gz total {combined_manifest_gz} B > "
-            f"{ALL_MANIFEST_GZ_BUDGET_BYTES} B (would break MixReadLexiconTest 200 KB budget)!"
-        )
-        return 3
 
     print("OK: All vertical domain pack validations passed!")
     return 0

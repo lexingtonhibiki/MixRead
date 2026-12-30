@@ -11,7 +11,9 @@ ios/MixReadApp/
 ├── Package.swift                             # Swift 5.9+ 包清单（iOS 16+ / macOS 13+）
 ├── project.yml                               # XcodeGen 工程描述（io.mixread.reader.ios）
 ├── Sources/MixReadCore/                      # 纯 Foundation 内核（零 UIKit/SwiftUI 依赖）
-│   ├── Fsrs5Scheduler.swift                  # FSRS-5 幂律遗忘曲线、30..365d 有限休眠、补练不变性
+│   ├── Fsrs5Scheduler.swift                  # FSRS-5 幂律遗忘曲线、30..365d 有限休眠、到期自动唤醒、补练不变性
+│   ├── ReaderOverlayFsm.swift                # 8 态互斥阅读浮层 FSM（非阻塞小票、hudBack 直退、防并发串词）
+│   ├── MixReadAiGateway.swift                # 可选 BYOK/本地 Ollama 语境精讲网关（默认离线、强制 PII 脱敏、128 项 LRU）
 │   ├── SparseMatcher.swift                   # O(N) Trie 非重叠匹配 + ProtectedSpan + 复合词/表字盾牌
 │   ├── MixReadPorts.swift                    # 六边形端口 + PiiRedactor + SafeRemoteTranslationGateway
 │   ├── UrlArticleExtractor.swift             # 微信公众号(#activity-name/#js_name/#js_content)与通用网页提取
@@ -37,6 +39,9 @@ ios/MixReadApp/
 | `easy_defer_finite_dormancy` | `Fsrs5Scheduler.deferAsTooEasy`（严格 `30...365` 天） | `testFsrsEasyDeferFiniteDormancy30To365Days` |
 | `reinforcement_never_upgrades_mastery` | `Fsrs5Scheduler.review(..., isReinforcement: true)` | `testFsrsReinforcementNeverUpgradesMastery` |
 | `floor_exclusion_reversible` | `Fsrs5Scheduler.setVisibility` + `restoreActive` | `testFsrsFloorExclusionReversible` |
+| `dormant_word_wakes_on_expiry` / `easy_defer_eventually_wakes` | `Fsrs5Scheduler.shouldWakeDormant` + `wakeIfDormancyExpired` | `testFsrsShouldWakeDormantAndUserSuppressedNeverAutoWakes` |
+| `overlay_mutual_exclusion` / `receipt_never_blocks_any_reading_event` / `hud_back_always_exits_to_bookshelf` / `system_back_from_clean_exits` / `invitation_banner_only_in_clean_reading` | `ReaderOverlayFsm.reduce(_:_:)` / `activeCount` / `canShowInvitationBanner` | `testReaderOverlayFsmMutualExclusionNonBlockingReceiptAndHudBack`、`testReaderOverlayFsmStaleTokenIdGuardForAsyncAiUpdate` |
+| `remote_ai_dispatch_always_redacts_pii` / `ai_failure_never_blocks_reading` / `bounded_lru_cache_invariant` | `MixReadAiGateway` / `BoundedLruCache` / `isLoopbackURL` | `testAiGatewayPiiRedactionBeforeRemoteDispatchForOpenAiAndGemini`、`testAiGatewayLoopbackCheckAndOllamaLocalRouting`、`testAiGatewayBoundedLruCacheAndOfflineFallback` |
 | `architecture_is_acyclic` / `core_independent_of_platforms` | `HexagonalModule.allowedDependency` | `testHexagonalArchitectureAcyclicAndCoreIndependent` |
 | `remote_translation_requires_pii_redaction` | `PiiRedactor` + `SafeRemoteTranslationGateway` | `testPiiRedactorRoundtripAndGatewayNeverLeaksRawPii` |
 | `selected_disjoint_and_sorted` / `selected_never_intersects_protected` / `selected_respects_cap` | `SparseMatcher.selectSpans` + `CompoundAndCodeShield` | `testSelectSpansDisjointSortedCapAndProtected`、`testSparseMatcherCompoundCourtesyAndCodeShields` |

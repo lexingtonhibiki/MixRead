@@ -4,11 +4,13 @@ import MixReadSpec.RelayoutAnchor
 import MixReadSpec.FsrsMemory
 import MixReadSpec.ReviewSessionFsm
 import MixReadSpec.DualModeWeb
+import MixReadSpec.ReaderOverlayFsm
+import MixReadSpec.AiGatewaySafety
 
 /-!
 # MixRead v3 Formal Specification Root (`MixReadSpec`)
 
-Imports all six pure Lean 4 specification modules and prints the exact kernel axiom
+Imports all eight pure Lean 4 specification modules and prints the exact kernel axiom
 footprint of every core safety theorem during `lake build`.
 
 Expected result: ZERO `sorryAx`, ZERO custom axioms (only standard Lean 4 kernel axioms
@@ -33,6 +35,7 @@ such as `propext`, `Quot.sound`, or none at all).
 #print axioms MixReadSpec.FsrsMemory.reinforcement_never_upgrades_mastery
 #print axioms MixReadSpec.FsrsMemory.floor_exclusion_reversible
 #print axioms MixReadSpec.FsrsMemory.retrievability_monotone_decreasing
+#print axioms MixReadSpec.FsrsMemory.dormant_word_wakes_on_expiry
 
 -- 5. Review Session FSM & Bounded Reinforcement Queue
 #print axioms MixReadSpec.ReviewSessionFsm.receipt_non_blocking_universal
@@ -44,3 +47,15 @@ such as `propext`, `Quot.sound`, or none at all).
 #print axioms MixReadSpec.DualModeWeb.code_nodes_invariant
 #print axioms MixReadSpec.DualModeWeb.notranslate_wrap_idempotent
 #print axioms MixReadSpec.DualModeWeb.process_list_preserves_length
+
+-- 7. Reader Overlay Exclusive FSM
+#print axioms MixReadSpec.ReaderOverlayFsm.overlay_mutual_exclusion
+#print axioms MixReadSpec.ReaderOverlayFsm.receipt_never_blocks_any_reading_event
+#print axioms MixReadSpec.ReaderOverlayFsm.hud_back_always_exits_to_bookshelf
+#print axioms MixReadSpec.ReaderOverlayFsm.system_back_from_clean_exits
+#print axioms MixReadSpec.ReaderOverlayFsm.invitation_banner_only_in_clean_reading
+
+-- 8. AI Gateway Safety & Bounded LRU Cache
+#print axioms MixReadSpec.AiGatewaySafety.remote_ai_dispatch_always_redacts_pii
+#print axioms MixReadSpec.AiGatewaySafety.ai_failure_never_blocks_reading
+#print axioms MixReadSpec.AiGatewaySafety.bounded_lru_cache_invariant

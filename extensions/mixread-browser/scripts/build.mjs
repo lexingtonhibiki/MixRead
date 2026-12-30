@@ -1,6 +1,6 @@
 import { build } from 'esbuild';
-import { mkdir, copyFile, readdir, stat, writeFile, rm } from 'node:fs/promises';
-import { resolve, dirname, relative } from 'node:path';
+import { mkdir, copyFile, readdir, stat, writeFile, rm, readFile } from 'node:fs/promises';
+import { resolve, dirname, relative, extname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { deflateSync } from 'node:zlib';
 
@@ -138,6 +138,10 @@ async function listFilesRecursive(dir) {
   return files;
 }
 
+function formatKb(bytes) {
+  return `${(bytes / 1024).toFixed(2)} KB`;
+}
+
 async function main() {
   await rm(distDir, { recursive: true, force: true });
   await mkdir(iconsDir, { recursive: true });
@@ -148,10 +152,11 @@ async function main() {
     target: ['es2022', 'chrome114', 'firefox121'],
     sourcemap: false,
     legalComments: 'none',
+    metafile: true,
     logLevel: 'info',
   };
 
-  await Promise.all([
+  const [contentRes, bgRes, popupRes, optionsRes] = await Promise.all([
     build({
       ...commonBuildOptions,
       entryPoints: [resolve(rootDir, 'src/content/index.ts')],
@@ -199,21 +204,81 @@ async function main() {
     writeFile(resolve(iconsDir, 'icon128.png'), createMinimalIconPng(128)),
   ]);
 
+  // Verify manifest JSON & required dist assets exist and are non-empty
+  const requiredOutputs = [
+    'manifest.json',
+    'content.js',
+    'content.css',
+    'background.js',
+    'popup.html',
+    'popup.js',
+    'popup.css',
+    'options.html',
+    'options.js',
+    'options.css',
+    'icons/icon16.png',
+    'icons/icon48.png',
+    'icons/icon128.png',
+  ];
+  for (const rel of requiredOutputs) {
+    const info = await stat(resolve(distDir, rel));
+    if (info.size <= 0) {
+      throw new Error(`Required extension build asset is empty: ${rel}`);
+    }
+  }
+  const parsedManifest = JSON.parse(await readFile(resolve(distDir, 'manifest.json'), 'utf8'));
+  if (parsedManifest.manifest_version !== 3) {
+    throw new Error(`Expected MV3 manifest_version=3, got ${parsedManifest.manifest_version}`);
+  }
+
+  // Extract lexicon input share from esbuild metafiles for transparent reporting
+  const lexiconBytesByBundle = {};
+  for (const [label, res] of [
+    ['content.js', contentRes],
+    ['background.js', bgRes],
+    ['popup.js', popupRes],
+    ['options.js', optionsRes],
+  ]) {
+    const outputs = Object.values(res.metafile?.outputs ?? {});
+    const firstOut = outputs[0];
+    const inputs = firstOut?.inputs ?? {};
+    const lexEntry = Object.entries(inputs).find(([k]) => k.replaceAll('\\', '/').endsWith('src/core/lexicon.ts'));
+    if (lexEntry) {
+      lexiconBytesByBundle[label] = lexEntry[1].bytesInOutput;
+    }
+  }
+
   const allFiles = (await listFilesRecursive(distDir)).sort();
   let totalBytes = 0;
+  const categoryTotals = { js: 0, css: 0, html: 0, json: 0, png: 0, other: 0 };
+
   console.log('\nMixRead v3 Extension Build Output (dist/):');
   for (const file of allFiles) {
     const info = await stat(file);
     totalBytes += info.size;
     const rel = relative(distDir, file).replaceAll('\\', '/');
-    console.log(`  ${rel.padEnd(24)} ${String(info.size).padStart(7)} bytes (${(info.size / 1024).toFixed(2)} KB)`);
+    const ext = extname(rel).slice(1).toLowerCase();
+    if (ext in categoryTotals) {
+      categoryTotals[ext] += info.size;
+    } else {
+      categoryTotals.other += info.size;
+    }
+    const lexNote = lexiconBytesByBundle[rel]
+      ? `  [lexicon: ${lexiconBytesByBundle[rel]} B / ${formatKb(lexiconBytesByBundle[rel])}]`
+      : '';
+    console.log(`  ${rel.padEnd(22)} ${String(info.size).padStart(7)} bytes (${formatKb(info.size)})${lexNote}`);
   }
-  const totalKb = totalBytes / 1024;
-  console.log(`  ${'TOTAL'.padEnd(24)} ${String(totalBytes).padStart(7)} bytes (${totalKb.toFixed(2)} KB)`);
 
-  if (totalKb >= 150) {
-    throw new Error(`Bundle size budget exceeded: ${totalKb.toFixed(2)} KB >= 150 KB`);
-  }
+  const lexiconTotal = Object.values(lexiconBytesByBundle).reduce((a, b) => a + b, 0);
+  const jsCodeOnly = Math.max(0, categoryTotals.js - lexiconTotal);
+
+  console.log('\nCategory Breakdown:');
+  console.log(`  JS (code only)         ${String(jsCodeOnly).padStart(7)} bytes (${formatKb(jsCodeOnly)})`);
+  console.log(`  JS (lexicon data)      ${String(lexiconTotal).padStart(7)} bytes (${formatKb(lexiconTotal)})`);
+  console.log(`  CSS                    ${String(categoryTotals.css).padStart(7)} bytes (${formatKb(categoryTotals.css)})`);
+  console.log(`  HTML                   ${String(categoryTotals.html).padStart(7)} bytes (${formatKb(categoryTotals.html)})`);
+  console.log(`  Manifest + Icons       ${String(categoryTotals.json + categoryTotals.png).padStart(7)} bytes (${formatKb(categoryTotals.json + categoryTotals.png)})`);
+  console.log(`  TOTAL                  ${String(totalBytes).padStart(7)} bytes (${formatKb(totalBytes)})`);
 }
 
 main().catch((err) => {

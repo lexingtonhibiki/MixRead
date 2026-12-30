@@ -3,133 +3,253 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MixRead v3 — 词库管理与隐私设置</title>
+  <title>MixRead v3 — 词库管理、AI 配置与轻复习</title>
   <link rel="stylesheet" href="options.css" />
 </head>
 <body>
   <main class="container">
     <header class="hero">
       <div>
-        <h1>MixRead v3 设置中心</h1>
+        <h1>MixRead v3 设置与轻复习中心</h1>
         <p class="subtitle">纯本地 MV3 架构 · 稀疏内嵌阅读 · FSRS-5 遗忘曲线 · BYOK 隐私隔离</p>
       </div>
       <span class="status-pill" id="save-toast" hidden>已保存到本地</span>
     </header>
 
-    <section class="privacy-card">
-      <h2>隐私与安全承诺（可审计）</h2>
-      <ul>
-        <li><strong>零远端自有服务器</strong>：您的阅读记录、词库状态与所有 BYOK API Key 仅存储在浏览器本地 <code>chrome.storage.local</code>，绝不上传至任何 MixRead 服务器。</li>
-        <li><strong>出站前强制本地 PII 脱敏</strong>：在模式 C 轻译或 BYOK 语境微注发出任何远端网络请求前，<code>SafeRemoteTranslationGateway</code> 强制先在本地将邮箱、手机号、银行卡号及 API 密钥替换为可逆占位符，远端永不接触原始隐私。</li>
-        <li><strong>零 XSS 静态构建</strong>：正文注译与悬停卡片严格禁用 <code>innerHTML</code>，全量采用 <code>createElement</code> 与 <code>textContent</code>。</li>
-      </ul>
-    </section>
+    <nav class="tab-nav" role="tablist" aria-label="功能分区">
+      <button type="button" class="tab-btn active" role="tab" data-tab="settings" aria-selected="true">模型与提示词</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="review" aria-selected="false">网页词卡轻复习</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="custom" aria-selected="false">自定义术语词库</button>
+      <button type="button" class="tab-btn" role="tab" data-tab="lexicon" aria-selected="false">内置词包管理</button>
+    </nav>
 
-    <section class="card">
-      <h2>翻译与 BYOK 模型配置（仅用于模式 C 与可选语境微注）</h2>
-      <div class="form-grid">
-        <label class="field">
-          <span>翻译 / 模型提供方</span>
-          <select id="llm-provider">
-            <option value="google-free">Google Free（免密钥 · 本地 PII 脱敏）</option>
-            <option value="chrome-builtin">Chrome Built-in AI（window.translation 纯本地）</option>
-            <option value="ollama">本地 Ollama（http://127.0.0.1:11434 环回）</option>
-            <option value="openai">BYOK · OpenAI</option>
-            <option value="deepseek">BYOK · DeepSeek</option>
-            <option value="anthropic">BYOK · Anthropic Claude</option>
-            <option value="gemini">BYOK · Google Gemini</option>
-          </select>
-        </label>
+    <!-- TAB 1: Settings, BYOK LLM, Prompts, TTS -->
+    <div id="tab-panel-settings" class="tab-panel">
+      <section class="privacy-card">
+        <h2>隐私与安全承诺（可审计）</h2>
+        <ul>
+          <li><strong>零远端自有服务器</strong>：您的阅读记录、词库状态与所有 BYOK API Key 仅存储在浏览器本地 <code>chrome.storage.local</code>，绝不上传至任何 MixRead 服务器。</li>
+          <li><strong>出站前强制本地 PII 脱敏</strong>：在模式 C 轻译、AI 语境精讲或长难句拆解发出任何非环回网络请求前，<code>SafeRemoteTranslationGateway</code> 强制先在本地将邮箱、手机号、银行卡号及 API 密钥替换为可逆占位符，远端永不接触原始隐私。</li>
+          <li><strong>零 XSS 静态构建</strong>：正文注译、悬停卡片、Shadow DOM 工具条与复习面板严格禁用 <code>innerHTML</code>，全量采用 <code>createElement</code> 与 <code>textContent</code>。</li>
+        </ul>
+      </section>
 
-        <label class="field">
-          <span>API Key（严格保存在本地 storage）</span>
-          <input type="password" id="llm-key" placeholder="sk-... / 可留空（Google Free / Ollama）" autocomplete="off" />
-        </label>
+      <section class="card">
+        <h2>翻译与 BYOK AI 模型配置</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>翻译 / AI 模型提供方</span>
+            <select id="llm-provider">
+              <option value="google-free">Google Free（免密钥 · 仅模式 C 轻译）</option>
+              <option value="chrome-builtin">Chrome Built-in AI（纯本地端侧模型）</option>
+              <option value="ollama">本地 Ollama（http://127.0.0.1:11434 环回）</option>
+              <option value="openai">BYOK · OpenAI</option>
+              <option value="deepseek">BYOK · DeepSeek</option>
+              <option value="openrouter">BYOK · OpenRouter（统一路由多模型）</option>
+              <option value="anthropic">BYOK · Anthropic Claude</option>
+              <option value="gemini">BYOK · Google Gemini</option>
+            </select>
+          </label>
 
-        <label class="field">
-          <span>自定义 Base URL（可选）</span>
-          <input type="url" id="llm-base-url" placeholder="默认按提供方自动路由（如 http://127.0.0.1:11434/v1）" />
-        </label>
+          <label class="field">
+            <span>API Key（严格保存在本地 storage）</span>
+            <input type="password" id="llm-key" placeholder="sk-... / 可留空（Google Free / Ollama / Built-in）" autocomplete="off" />
+          </label>
 
-        <label class="field">
-          <span>模型名称（可选）</span>
-          <input type="text" id="llm-model" placeholder="如 gpt-4o-mini / deepseek-chat / qwen2.5:7b" />
-        </label>
-      </div>
-    </section>
+          <label class="field">
+            <span>自定义 Base URL（可选）</span>
+            <input type="url" id="llm-base-url" placeholder="默认按提供方自动路由（如 https://openrouter.ai/api/v1）" />
+          </label>
 
-    <section class="card">
-      <h2>发音引擎（本地 Web Speech 优先 + 可选 BYOK TTS）</h2>
-      <div class="form-grid">
-        <label class="field">
-          <span>默认英语口音（严格 en-US / en-GB 分离）</span>
-          <select id="tts-accent">
-            <option value="en-US">美式英语 (en-US)</option>
-            <option value="en-GB">英式英语 (en-GB)</option>
-          </select>
-        </label>
+          <label class="field">
+            <span>模型名称（可选）</span>
+            <input type="text" id="llm-model" placeholder="如 gpt-4o-mini / deepseek-chat / openai/gpt-4o-mini / qwen2.5:7b" />
+          </label>
 
-        <label class="field">
-          <span>朗读语速：<strong id="tts-rate-label">0.96x</strong></span>
-          <input type="range" id="tts-rate" min="0.7" max="1.35" step="0.02" value="0.96" />
-        </label>
+          <label class="field">
+            <span>AI 领域专注</span>
+            <select id="ai-domain-focus">
+              <option value="general">通用阅读</option>
+              <option value="tech">程序员 · 技术文档</option>
+              <option value="ecommerce">跨境电商 · 选品运营</option>
+              <option value="academic">留学 · 学术写作</option>
+            </select>
+          </label>
 
-        <label class="field">
-          <span>可选 BYOK TTS Endpoint（留空则纯离线 Web Speech）</span>
-          <input type="url" id="tts-endpoint" placeholder="如 https://api.openai.com/v1/audio/speech" />
-        </label>
-
-        <label class="field">
-          <span>可选 BYOK TTS API Key</span>
-          <input type="password" id="tts-key" placeholder="仅存于本地 storage" autocomplete="off" />
-        </label>
-      </div>
-      <div class="actions-bar">
-        <button type="button" class="btn-primary" id="btn-save-config">保存 BYOK 与朗读配置</button>
-        <button type="button" class="btn-secondary" id="btn-test-tts">试听发音 (idempotent)</button>
-      </div>
-    </section>
-
-    <section class="card">
-      <div class="toolbar">
-        <div>
-          <h2>词库管理（FSRS-5 休眠与分层）</h2>
-          <p class="hint" id="lexicon-summary">加载中…</p>
+          <div class="field field-checks">
+            <span>网页 AI 交互开关</span>
+            <label class="inline-check">
+              <input type="checkbox" id="opt-ai-sparse" />
+              <span>启用 AI 语境辅助替换（视口分批，离线无感兜底）</span>
+            </label>
+            <label class="inline-check">
+              <input type="checkbox" id="opt-ai-toolbar" />
+              <span>启用 Shadow DOM 划词 AI 工具条</span>
+            </label>
+          </div>
         </div>
-        <div class="controls">
-          <select id="filter-pack" aria-label="按词包筛选">
-            <option value="all">全部词包</option>
-            <option value="core-zh-en">核心通用 · Core</option>
-            <option value="domain-tech">程序员 · 技术文档</option>
-            <option value="domain-ecommerce">跨境电商 · 选品运营</option>
-            <option value="domain-academic">留学 · 学术写作</option>
-          </select>
-          <select id="sort-by" aria-label="排序方式">
-            <option value="tier">按分级排序 (Tier 1→6)</option>
-            <option value="length">按词长排序 (短→长)</option>
-            <option value="alpha">按字母排序 (A→Z)</option>
-            <option value="dormant">已暂缓优先 (休眠词)</option>
-          </select>
-          <input type="search" id="search-word" placeholder="搜索英文或中文释义…" />
-        </div>
-      </div>
+      </section>
 
-      <div class="table-wrap">
-        <table class="word-table">
-          <thead>
-            <tr>
-              <th>目标词</th>
-              <th>音标 / 词性</th>
-              <th>中文释义</th>
-              <th>分级 / 词包</th>
-              <th>FSRS-5 状态</th>
-              <th>操作</th>
-            </tr>
-          </thead>
-          <tbody id="word-tbody"></tbody>
-        </table>
-      </div>
-    </section>
+      <section class="card">
+        <div class="toolbar">
+          <div>
+            <h2>AI 自定义提示词编辑器</h2>
+            <p class="hint">自定义系统指令会保存在本地 <code>aiCustomPrompts</code>，用于个性化精讲风格、拆解深度与稀疏选词偏好。</p>
+          </div>
+          <button type="button" class="btn-secondary" id="btn-reset-prompts">恢复默认</button>
+        </div>
+
+        <div class="prompt-grid">
+          <label class="field">
+            <span>语境精讲提示词（<code>explainWord</code>）</span>
+            <textarea id="prompt-explain-word" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>长难句拆解提示词（<code>analyzeSentence</code>）</span>
+            <textarea id="prompt-analyze-sentence" rows="3"></textarea>
+          </label>
+          <label class="field">
+            <span>AI 语境辅助选词提示词（<code>sparseSelect</code>）</span>
+            <textarea id="prompt-sparse-select" rows="3"></textarea>
+          </label>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>发音引擎（本地 Web Speech 优先 + 可选 BYOK TTS）</h2>
+        <div class="form-grid">
+          <label class="field">
+            <span>默认英语口音（严格 en-US / en-GB 分离）</span>
+            <select id="tts-accent">
+              <option value="en-US">美式英语 (en-US)</option>
+              <option value="en-GB">英式英语 (en-GB)</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>朗读语速：<strong id="tts-rate-label">0.96x</strong></span>
+            <input type="range" id="tts-rate" min="0.7" max="1.35" step="0.02" value="0.96" />
+          </label>
+
+          <label class="field">
+            <span>可选 BYOK TTS Endpoint（留空则纯离线 Web Speech）</span>
+            <input type="url" id="tts-endpoint" placeholder="如 https://api.openai.com/v1/audio/speech" />
+          </label>
+
+          <label class="field">
+            <span>可选 BYOK TTS API Key</span>
+            <input type="password" id="tts-key" placeholder="仅存于本地 storage" autocomplete="off" />
+          </label>
+        </div>
+        <div class="actions-bar">
+          <button type="button" class="btn-primary" id="btn-save-config">保存 BYOK、提示词与朗读配置</button>
+          <button type="button" class="btn-secondary" id="btn-test-tts">试听发音 (idempotent)</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 2: FSRS-5 Webpage Review Deck (#review) -->
+    <div id="tab-panel-review" class="tab-panel" hidden>
+      <section class="card review-section" id="review">
+        <div class="toolbar">
+          <div>
+            <h2>FSRS-5 网页词卡轻复习</h2>
+            <p class="hint" id="review-subtitle">基于真实浏览语境生成 3–5 词轻复习队列，遗忘词末尾最多追加 +1 巩固，跳过零惩罚。</p>
+          </div>
+          <div class="controls">
+            <button type="button" class="btn-secondary" id="btn-review-refresh">刷新队列</button>
+            <button type="button" class="btn-secondary" id="btn-review-skip">跳过本组（不扣进度）</button>
+          </div>
+        </div>
+
+        <div id="review-stage" class="review-stage"></div>
+      </section>
+    </div>
+
+    <!-- TAB 3: Custom Terms Manager (#custom) -->
+    <div id="tab-panel-custom" class="tab-panel" hidden>
+      <section class="card">
+        <div class="toolbar">
+          <div>
+            <h2>自定义术语词库管理</h2>
+            <p class="hint" id="custom-terms-summary">通过网页划词工具条保存或手动添加的专属术语，实时生效于离线匹配。</p>
+          </div>
+        </div>
+
+        <form id="custom-term-form" class="custom-form">
+          <input type="text" id="custom-target" placeholder="目标外文词（如 backpressure）" />
+          <input type="text" id="custom-source" placeholder="中文匹配词（如 背压）" />
+          <input type="text" id="custom-meaning" placeholder="简洁中文释义" />
+          <input type="text" id="custom-pos" placeholder="词性（如 n.）" value="n." />
+          <select id="custom-domain" aria-label="术语领域">
+            <option value="general">通用</option>
+            <option value="tech">程序员</option>
+            <option value="ecommerce">跨境电商</option>
+            <option value="academic">学术</option>
+          </select>
+          <button type="submit" class="btn-primary">添加术语</button>
+        </form>
+
+        <div class="table-wrap">
+          <table class="word-table">
+            <thead>
+              <tr>
+                <th>目标词</th>
+                <th>中文匹配</th>
+                <th>中文释义</th>
+                <th>词性 / 领域</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="custom-terms-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- TAB 4: Built-in Lexicon Manager (#lexicon) -->
+    <div id="tab-panel-lexicon" class="tab-panel" hidden>
+      <section class="card">
+        <div class="toolbar">
+          <div>
+            <h2>词库管理（FSRS-5 休眠与分层）</h2>
+            <p class="hint" id="lexicon-summary">加载中…</p>
+          </div>
+          <div class="controls">
+            <select id="filter-pack" aria-label="按词包筛选">
+              <option value="all">全部词包</option>
+              <option value="core-zh-en">核心通用 · Core</option>
+              <option value="domain-tech">程序员 · 技术文档</option>
+              <option value="domain-ecommerce">跨境电商 · 选品运营</option>
+              <option value="domain-academic">留学 · 学术写作</option>
+            </select>
+            <select id="sort-by" aria-label="排序方式">
+              <option value="tier">按分级排序 (Tier 1→6)</option>
+              <option value="length">按词长排序 (短→长)</option>
+              <option value="alpha">按字母排序 (A→Z)</option>
+              <option value="dormant">已暂缓优先 (休眠词)</option>
+            </select>
+            <input type="search" id="search-word" placeholder="搜索英文或中文释义…" />
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="word-table">
+            <thead>
+              <tr>
+                <th>目标词</th>
+                <th>音标 / 词性</th>
+                <th>中文释义</th>
+                <th>分级 / 词包</th>
+                <th>FSRS-5 状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="word-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
   </main>
   <script src="options.js"></script>
 </body>

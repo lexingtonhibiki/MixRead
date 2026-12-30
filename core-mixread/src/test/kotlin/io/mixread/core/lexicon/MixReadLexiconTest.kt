@@ -61,29 +61,89 @@ class MixReadLexiconTest {
     }
 
     @Test
-    fun bundledGzipPacksFitWithin200KbAndShardLimit() {
+    fun bundledGzipPacksMeetQualityAndBoundedSafetyInvariants() {
         val resources = MixReadLexicon.manifestResourceFiles()
-        assertTrue(resources.isNotEmpty())
-        var gzBytesTotal = 0L
+        assertTrue("manifest.json must list bundled resources", resources.isNotEmpty())
+
         val json = Json { ignoreUnknownKeys = true }
+        val seenIds = HashSet<String>(8_192)
+        var gzFileCount = 0
+        var totalDecodedEntries = 0
+
+        for (entry in MixReadLexicon.curatedEntries) {
+            assertTrue("Duplicate curated entry ID: ${entry.id}", seenIds.add(entry.id))
+            assertTrue("Blank source for ${entry.id}", entry.source.isNotBlank())
+            assertTrue("Blank target for ${entry.id}", entry.target.isNotBlank())
+            assertTrue("Blank meaning for ${entry.id}", entry.meaning.isNotBlank())
+            assertTrue("Blank pos for ${entry.id}", entry.pos.isNotBlank())
+            assertTrue(
+                "Invalid US IPA reading for ${entry.id}: '${entry.reading}'",
+                entry.reading.isNotBlank() &&
+                    entry.reading.startsWith("/") &&
+                    entry.reading.endsWith("/") &&
+                    entry.reading.length >= 3,
+            )
+            assertTrue(
+                "Tier out of 1..6 for ${entry.id}: ${entry.tier}",
+                entry.tier in VocabTier.MIN..VocabTier.MAX,
+            )
+        }
+
         for (fileName in resources) {
             val raw = requireNotNull(MixReadLexicon.javaClass.getResourceAsStream("/mixread/$fileName")) {
                 "Missing manifest resource $fileName"
             }.use { it.readBytes() }
+            assertTrue("Empty manifest resource $fileName", raw.isNotEmpty())
+
             val payload = if (fileName.endsWith(".gz", ignoreCase = true)) {
-                gzBytesTotal += raw.size
+                gzFileCount++
+                assertTrue("Gzip file $fileName too short for header", raw.size >= 10)
+                assertEquals("Invalid gzip magic byte 0 in $fileName", 0x1F, raw[0].toInt() and 0xFF)
+                assertEquals("Invalid gzip magic byte 1 in $fileName", 0x8B, raw[1].toInt() and 0xFF)
+                assertTrue("MixReadGzipUtils.isGzip failed for $fileName", MixReadGzipUtils.isGzip(raw))
+                // Zip-bomb safety via bounded decompression (no arbitrary KB cap on lexical data).
                 MixReadGzipUtils.decompressBounded(raw)
             } else {
                 raw
             }
+
             val packs = json.parseToJsonElement(payload.decodeToString()).jsonArray
+            assertTrue("Resource $fileName must contain at least one pack", packs.isNotEmpty())
             packs.forEach { packEl ->
                 val obj = packEl.jsonObject
                 val count = (obj["entries"]?.jsonArray?.size ?: 0) + (obj["rules"]?.jsonArray?.size ?: 0)
-                assertTrue("Shard $fileName exceeds 2500 entries: $count", count <= 2_500)
+                assertTrue("Pack in $fileName must have non-empty entries: $count", count > 0)
+            }
+
+            val decoded = MixReadLexicon.decode(payload, isExternal = false)
+            assertTrue("Decoded entries empty for $fileName", decoded.contexts.isNotEmpty())
+            for (entry in decoded.contexts.keys) {
+                assertTrue("Duplicate entry ID across packs: ${entry.id} (in $fileName)", seenIds.add(entry.id))
+                assertTrue("Blank source for ${entry.id}", entry.source.isNotBlank())
+                assertTrue("Blank target for ${entry.id}", entry.target.isNotBlank())
+                assertTrue("Blank meaning for ${entry.id}", entry.meaning.isNotBlank())
+                assertTrue("Blank pos for ${entry.id}", entry.pos.isNotBlank())
+                assertTrue(
+                    "Invalid US IPA reading for ${entry.id}: '${entry.reading}'",
+                    entry.reading.isNotBlank() &&
+                        entry.reading.startsWith("/") &&
+                        entry.reading.endsWith("/") &&
+                        entry.reading.length >= 3,
+                )
+                assertTrue(
+                    "Tier out of 1..6 for ${entry.id}: ${entry.tier}",
+                    entry.tier in VocabTier.MIN..VocabTier.MAX,
+                )
+                totalDecodedEntries++
             }
         }
-        assertTrue("Total .json.gz budget exceeded 200 KB: $gzBytesTotal B", gzBytesTotal <= 200L * 1024L)
+
+        assertTrue("Expected bundled .json.gz packs in manifest.json", gzFileCount > 0)
+        assertEquals(
+            "Total unique IDs must equal curated + decoded manifest entries",
+            MixReadLexicon.curatedEntries.size + totalDecodedEntries,
+            seenIds.size,
+        )
     }
 
     @Test

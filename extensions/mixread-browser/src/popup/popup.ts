@@ -1,9 +1,13 @@
+import { isCardDueForExposure } from '../core/fsrs5.ts';
 import {
   getWebExtApi,
   mergeSettings,
   STORAGE_KEYS,
+  type DomainFocus,
   type ExtensionSettings,
+  type FsrsCardState,
   type PackId,
+  type WebEncounterRecord,
   type WebMode,
 } from '../core/types.ts';
 
@@ -17,11 +21,49 @@ const DENSITY_LABELS: Record<number, string> = {
 
 let settings: ExtensionSettings = mergeSettings(undefined);
 let activeHost = '';
+let pendingReviewCount = 0;
 
 async function saveSettings(): Promise<void> {
   const ext = getWebExtApi();
   if (!ext?.storage?.local) return;
   await ext.storage.local.set({ [STORAGE_KEYS.SETTINGS]: settings });
+}
+
+function countDueEncounters(
+  encounters: readonly WebEncounterRecord[],
+  cards: Readonly<Record<string, FsrsCardState>>,
+  nowMillis: number,
+): number {
+  const seen = new Set<string>();
+  let count = 0;
+  for (const enc of encounters) {
+    if (!enc?.wordId || seen.has(enc.wordId)) continue;
+    seen.add(enc.wordId);
+    if (isCardDueForExposure(cards[enc.wordId], nowMillis)) {
+      count++;
+    }
+  }
+  return count;
+}
+
+function openOptionsAtHash(hash: string): void {
+  const g = globalThis as unknown as {
+    browser?: {
+      runtime?: { getURL?: (p: string) => string; openOptionsPage?: () => Promise<void> | void };
+      tabs?: { create?: (opts: { url: string }) => Promise<unknown> | void };
+    };
+    chrome?: {
+      runtime?: { getURL?: (p: string) => string; openOptionsPage?: () => Promise<void> | void };
+      tabs?: { create?: (opts: { url: string }) => Promise<unknown> | void };
+    };
+  };
+  const rawExt = g.browser ?? g.chrome;
+  if (rawExt?.runtime?.getURL && rawExt?.tabs?.create) {
+    void rawExt.tabs.create({ url: rawExt.runtime.getURL(`options.html${hash}`) });
+    return;
+  }
+  const ext = getWebExtApi();
+  void ext?.runtime?.openOptionsPage();
 }
 
 function render(): void {
@@ -44,6 +86,11 @@ function render(): void {
     pauseBtn.classList.toggle('is-paused', isPaused);
   }
 
+  const reviewBtn = document.getElementById('btn-light-review') as HTMLButtonElement | null;
+  if (reviewBtn) {
+    reviewBtn.textContent = `轻复习（${pendingReviewCount} 词待巩固）`;
+  }
+
   const modeRadios = document.querySelectorAll<HTMLInputElement>('input[name="mode"]');
   for (const radio of Array.from(modeRadios)) {
     radio.checked = radio.value === settings.mode;
@@ -61,6 +108,13 @@ function render(): void {
     cb.checked = settings.enabledPacks.includes(cb.value as PackId);
   }
 
+  const aiSparseInput = document.getElementById('toggle-ai-sparse') as HTMLInputElement | null;
+  const aiToolbarInput = document.getElementById('toggle-ai-toolbar') as HTMLInputElement | null;
+  const domainSelect = document.getElementById('select-domain-focus') as HTMLSelectElement | null;
+  if (aiSparseInput) aiSparseInput.checked = settings.aiSparseAssist;
+  if (aiToolbarInput) aiToolbarInput.checked = settings.aiSelectionToolbar;
+  if (domainSelect) domainSelect.value = settings.aiDomainFocus;
+
   const italicInput = document.getElementById('toggle-italic') as HTMLInputElement | null;
   const rubyInput = document.getElementById('toggle-ruby') as HTMLInputElement | null;
   if (italicInput) italicInput.checked = settings.subtleItalic;
@@ -75,8 +129,20 @@ function render(): void {
 async function init(): Promise<void> {
   const ext = getWebExtApi();
   if (ext?.storage?.local) {
-    const raw = await ext.storage.local.get(STORAGE_KEYS.SETTINGS);
+    const raw = await ext.storage.local.get([
+      STORAGE_KEYS.SETTINGS,
+      STORAGE_KEYS.ENCOUNTERS,
+      STORAGE_KEYS.CARDS,
+    ]);
     settings = mergeSettings(raw[STORAGE_KEYS.SETTINGS]);
+    const encounters = Array.isArray(raw[STORAGE_KEYS.ENCOUNTERS])
+      ? (raw[STORAGE_KEYS.ENCOUNTERS] as WebEncounterRecord[])
+      : [];
+    const cards =
+      raw[STORAGE_KEYS.CARDS] && typeof raw[STORAGE_KEYS.CARDS] === 'object'
+        ? (raw[STORAGE_KEYS.CARDS] as Record<string, FsrsCardState>)
+        : {};
+    pendingReviewCount = countDueEncounters(encounters, cards, Date.now());
   }
   if (ext?.tabs) {
     try {
@@ -107,6 +173,10 @@ async function init(): Promise<void> {
       : [...settings.pausedHosts, activeHost];
     render();
     void saveSettings();
+  });
+
+  document.getElementById('btn-light-review')?.addEventListener('click', () => {
+    openOptionsAtHash('#review');
   });
 
   const modeRadios = document.querySelectorAll<HTMLInputElement>('input[name="mode"]');
@@ -140,6 +210,22 @@ async function init(): Promise<void> {
     });
   }
 
+  document.getElementById('toggle-ai-sparse')?.addEventListener('change', (ev) => {
+    settings.aiSparseAssist = (ev.target as HTMLInputElement).checked;
+    void saveSettings();
+  });
+
+  document.getElementById('toggle-ai-toolbar')?.addEventListener('change', (ev) => {
+    settings.aiSelectionToolbar = (ev.target as HTMLInputElement).checked;
+    void saveSettings();
+  });
+
+  document.getElementById('select-domain-focus')?.addEventListener('change', (ev) => {
+    const val = (ev.target as HTMLSelectElement).value as DomainFocus;
+    settings.aiDomainFocus = val;
+    void saveSettings();
+  });
+
   document.getElementById('toggle-italic')?.addEventListener('change', (ev) => {
     settings.subtleItalic = (ev.target as HTMLInputElement).checked;
     void saveSettings();
@@ -162,7 +248,7 @@ async function init(): Promise<void> {
   }
 
   document.getElementById('btn-open-options')?.addEventListener('click', () => {
-    void ext?.runtime?.openOptionsPage();
+    openOptionsAtHash('#settings');
   });
 }
 

@@ -169,10 +169,15 @@ public final class MixReadAppStore: ObservableObject {
     @Published public var preferredAccent: String = SpeechLocaleIsolation.defaultLocaleTag
     @Published public var quizAutoSpeak: Bool = false
 
+    // Optional BYOK / local-Ollama AI contextual explanation (disabled & empty by default)
+    @Published public var aiConfig: MixReadAiConfig
+
     public let tts = AVSpeechTtsService()
+    public let aiGateway = MixReadAiGateway()
     private let defaults = UserDefaults.standard
     private let wordStatesKey = "mixread.v3.wordStates"
     private let booksKey = "mixread.v3.books"
+    private let aiConfigKey = "mixread.v3.aiConfig"
 
     public init() {
         if let data = defaults.data(forKey: wordStatesKey),
@@ -189,6 +194,13 @@ public final class MixReadAppStore: ObservableObject {
         } else {
             self.books = StarterLexicon.starterBooks
         }
+
+        if let data = defaults.data(forKey: aiConfigKey),
+           let decoded = try? JSONDecoder().decode(MixReadAiConfig.self, from: data) {
+            self.aiConfig = decoded
+        } else {
+            self.aiConfig = .disabled
+        }
     }
 
     public var isNightQuietActive: Bool {
@@ -204,7 +216,8 @@ public final class MixReadAppStore: ObservableObject {
     }
 
     /// Computes active excluded word IDs for `SparseMatcher`:
-    /// dormant words stay hidden until `dueMillis`, then re-enter automatically for gentle bare-read re-check.
+    /// dormant words stay hidden until `Fsrs5Scheduler.shouldWakeDormant` flips true on expiry,
+    /// whereas explicit `.userSuppressed` words never auto-wake (`dormant_word_wakes_on_expiry`).
     public func excludedWordIds(nowMillis: Int64? = nil) -> Set<String> {
         let now = nowMillis ?? currentMillis()
         var excluded: Set<String> = []
@@ -213,7 +226,7 @@ public final class MixReadAppStore: ObservableObject {
             case .active:
                 continue
             case .dormant:
-                if state.dueMillis > now {
+                if !Fsrs5Scheduler.shouldWakeDormant(state: state, nowMillis: now) {
                     excluded.insert(wordId)
                 }
             case .floorExcluded, .userSuppressed:
@@ -223,12 +236,33 @@ public final class MixReadAppStore: ObservableObject {
         return excluded
     }
 
+    /// Wakes any `.dormant` words whose finite dormancy window has expired back to `.active`,
+    /// preserving FSRS history and leaving `.userSuppressed` words strictly untouched.
+    @discardableResult
+    public func wakeExpiredDormantWords(nowMillis: Int64? = nil) -> Int {
+        let now = nowMillis ?? currentMillis()
+        var wokenCount = 0
+        var updated = wordStates
+        for (wordId, state) in wordStates {
+            let next = Fsrs5Scheduler.wakeIfDormancyExpired(state: state, nowMillis: now)
+            if next != state {
+                updated[wordId] = next
+                wokenCount += 1
+            }
+        }
+        if wokenCount > 0 {
+            wordStates = updated
+            persistWordStates()
+        }
+        return wokenCount
+    }
+
     /// Familiarity stage (`0 = 初见`, `1 = 眼熟`, `2 = 裸读`) derived from FSRS-5 card state.
     public func familiarityStage(for wordId: String, nowMillis: Int64? = nil) -> Int {
         guard let state = wordStates[wordId] else { return 0 }
         let now = nowMillis ?? currentMillis()
         // Dormant words returning after expiry enter Stage 2 bare-read re-check.
-        if state.status == .dormant && state.dueMillis <= now {
+        if Fsrs5Scheduler.shouldWakeDormant(state: state, nowMillis: now) {
             return 2
         }
         if state.stabilityDays >= 14.0 || state.reps >= 4 {
@@ -307,6 +341,13 @@ public final class MixReadAppStore: ObservableObject {
 
     public func dismissReceipt(id: String) {
         archivedReceipts.removeAll { $0.id == id }
+    }
+
+    /// Persists optional BYOK / local-Ollama AI config locally on-device (never logs API key).
+    public func saveAiConfig() {
+        if let data = try? JSONEncoder().encode(aiConfig) {
+            defaults.set(data, forKey: aiConfigKey)
+        }
     }
 
     private func persistWordStates() {

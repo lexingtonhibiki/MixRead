@@ -104,3 +104,119 @@ invoice	发票	invoice	1	n.	发票	/ˈɪnvɔɪs/	word-boundary
 dispute	纠纷	dispute	2	n.	售后纠纷	/dɪˈspjut/	word-boundary	
 counterfeit	仿品	counterfeit	4	n.	假冒仿品	/ˈkaʊntərˌfɪt/	word-boundary	
 infringement	侵权	infringement	3	n.	侵权	/ɪnˈfrɪndʒmənt/	word-boundary	
+private-label	自有品牌	private label	2	名词短语	贴牌自有品牌	/ˈpraɪvət ˈleɪbəl/	word-boundary	
+cross-sell	交叉销售	cross-sell	3	v.	关联搭配销售	/ˈkrɔs ˌsel/	word-boundary	
+cart-abandonment	弃购率	cart abandonment rate	3	名词短语	购物车放弃率	/kɑrt əˈbændənmənt reɪt/	word-boundary	
+average-order-value	客单价	average order value	2	名词短语	平均订单金额	/ˈævrɪdʒ ˈɔrdər ˈvælju/	word-boundary	
+customer-lifetime-value	客户生命周期价值	customer lifetime value	3	名词短语	客户长期总贡献	/ˈkʌstəmər ˈlaɪfˌtaɪm ˈvælju/	word-boundary	
+acquisition-cost	获客成本	acquisition cost	2	名词短语	单客获取成本	/ˌækwəˈzɪʃən kɔst/	word-boundary	
+click-through-rate	点击率	click-through rate	2	名词短语	广告或商品点击率	/klɪk θru reɪt/	word-boundary	
+ad-spend	广告花费	ad spend	2	名词短语	推广广告支出	/æd spend/	word-boundary	
+return-on-ad-spend	广告投资回报率	return on ad spend	3	名词短语	广告投产比ROAS	/rɪˈtɜrn ɑn æd spend/	word-boundary	
+organic-traffic	自然流量	organic traffic	2	名词短语	非付费搜索流量	/ɔrˈɡænɪk ˈtræfɪk/	word-boundary	
+paid-search	付费搜索	paid search	2	名词短语	竞价搜索广告	/peɪd sɜrtʃ/	word-boundary	
+keyword-bidding	关键词竞价	keyword bidding	2	名词短语	广告词出价竞拍	/ˈkiˌwɜrd ˈbɪdɪŋ/	word-boundary	
+buy-box	黄金购物车	Buy Box	3	名词短语	平台默认购买框	/baɪ bɑks/	word-boundary	
+repurchase	复购	repurchase	2	n.	客户二次复购	/riˈpɜrtʃəs/	word-boundary	
+loyalty-program	会员积分计划	loyalty program	2	名词短语	忠诚度会员体系	/ˈlɔɪəlti ˈproʊɡræm/	word-boundary	
+landing-page	落地页	landing page	1	名词短语	推广承接页面	/ˈlændɪŋ peɪdʒ/	word-boundary	
+social-proof	社会认同	social proof	3	名词短语	评论口碑背书	/ˈsoʊʃəl pruf/	word-boundary	
+user-generated-content	用户原创内容	user-generated content	3	名词短语	买家实拍与评价	/ˈjuzər ˈdʒenəˌreɪtɪd ˈkɑntent/	word-boundary	
+unboxing	开箱体验	unboxing	2	n.	拆箱包装体验	/ʌnˈbɑksɪŋ/	word-boundary	
+flash-sale	限时秒杀	flash sale	2	名词短语	限时闪购促销	/flæʃ seɪl/	word-boundary	
+seasonal-demand	季节性需求	seasonal demand	2	名词短语	旺淡季波动需求	/ˈsizənəl dɪˈmænd/	word-boundary	
+price-elasticity	价格弹性	price elasticity	4	名词短语	价格变动敏感度	/praɪs ˌilæˈstɪsəti/	word-boundary	
+omnichannel	全渠道	omnichannel	3	adj.	线上线下全渠道的	/ˌɑmniˈtʃænəl/	word-boundary	
+direct-to-consumer	品牌直面消费者	direct-to-consumer	3	adj.	去中间商DTC模式	/dəˈrekt tə kənˈsumər/	word-boundary	
+subscription-model	订阅制	subscription model	2	名词短语	周期性订阅模式	/səbˈskrɪpʃən ˈmɑdəl/	word-boundary	
+funnel	转化漏斗	funnel	2	n.	营销转化漏斗	/ˈfʌnəl/	word-boundary	
+segmentation	用户分层	segmentation	3	n.	客群精细分群	/ˌseɡmənˈteɪʃən/	word-boundary	
+lookalike-audience	相似受众	lookalike audience	3	名词短语	广告扩量相似人群	/ˈlʊkəˌlaɪk ˈɔdiəns/	word-boundary	
+split-testing	分流测试	split testing	2	名词短语	AB页面对照测试	/splɪt ˈtestɪŋ/	word-boundary	
+brand-registry	品牌备案	brand registry	3	名词短语	平台品牌保护备案	/brænd ˈredʒəstri/	word-boundary	
+hijacker	跟卖者	hijacker	3	n.	恶意跟卖抢单者	/ˈhaɪˌdʒækər/	word-boundary	
+negative-review	差评	negative review	1	名词短语	买家负面评价	/ˈneɡətɪv rɪˈvju/	word-boundary	
+product-launch	新品冷启	product launch	2	名词短语	新品推广上线	/ˈprɑdʌkt lɔntʃ/	word-boundary	
+livestream-commerce	直播带货	livestream commerce	2	名词短语	直播电商销售	/ˈlaɪvˌstrim ˈkɑmərs/	word-boundary	
+wishlist	心愿单	wishlist	1	n.	收藏夹心愿单	/ˈwɪʃˌlɪst/	word-boundary	
+minimum-order	起订量	minimum order quantity	2	名词短语	工厂最小起订量	/ˈmɪnəməm ˈɔrdər ˈkwɑntəti/	word-boundary	
+landed-cost	到岸总成本	landed cost	3	名词短语	含税含运费到岸价	/ˈlændɪd kɔst/	word-boundary	
+safety-stock	安全库存	safety stock	2	名词短语	防断货安全库存	/ˈseɪfti stɑk/	word-boundary	
+replenishment	补货计划	replenishment	3	n.	周期性库存补充	/rɪˈplenɪʃmənt/	word-boundary	
+freight-forwarder	货代	freight forwarder	3	名词短语	国际货运代理	/freɪt ˈfɔrwərdər/	word-boundary	
+bonded-warehouse	保税仓	bonded warehouse	3	名词短语	海关监管保税仓	/ˈbɑndɪd ˈwerˌhaʊs/	word-boundary	
+bill-of-lading	海运提单	bill of lading	4	名词短语	国际海运物权提单	/bɪl əv ˈleɪdɪŋ/	word-boundary	
+incoterms	贸易术语	Incoterms	4	n.	国际贸易责任条款	/ˈɪŋkoʊˌtɜrmz/	word-boundary	
+container-load	整柜	full container load	3	名词短语	整集装箱海运	/fʊl kənˈteɪnər loʊd/	word-boundary	
+less-than-container	拼箱	less-than-container load	4	名词短语	拼柜散货海运	/les ðæn kənˈteɪnər loʊd/	word-boundary	
+air-freight	空运头程	air freight	2	名词短语	航空货运头程	/er freɪt/	word-boundary	
+ocean-freight	海运头程	ocean freight	2	名词短语	远洋集装箱海运	/ˈoʊʃən freɪt/	word-boundary	
+demurrage	滞期费	demurrage	4	n.	港口超期滞箱费	/dɪˈmɜrɪdʒ/	word-boundary	
+detention-fee	滞箱费	detention fee	4	名词短语	提柜超期归还费	/dɪˈtenʃən fi/	word-boundary	
+customs-duty	进口税费	customs duty	3	名词短语	跨境进口关税	/ˈkʌstəmz ˈduti/	word-boundary	
+harmonized-code	海关编码	harmonized code	4	名词短语	国际商品HS编码	/ˈhɑrməˌnaɪzd koʊd/	word-boundary	
+certificate-of-origin	原产地证	certificate of origin	3	名词短语	商品原产地证明	/sərˈtɪfəkət əv ˈɔrədʒən/	word-boundary	
+inventory-turnover	库存周转率	inventory turnover	3	名词短语	存货周转效率	/ˈɪnvənˌtɔri ˈtɜrnˌoʊvər/	word-boundary	
+dead-stock	滞销库存	dead stock	3	名词短语	长期积压死库存	/ded stɑk/	word-boundary	
+overstock	库存积压	overstock	2	n.	超量囤货积压	/ˌoʊvərˈstɑk/	word-boundary	
+shrinkage	货损盘亏	shrinkage	4	n.	仓储丢失损耗	/ˈʃrɪŋkɪdʒ/	word-boundary	
+barcode	条形码	barcode	1	n.	商品识别条码	/ˈbɑrˌkoʊd/	word-boundary	
+sku	库存单位	SKU	2	n.	最小库存计量单元	/ˌes keɪ ˈju/	word-boundary	
+pick-and-pack	拣货打包	pick and pack	3	短语	仓库按单拣货封装	/pɪk ænd pæk/	word-boundary	
+cross-docking	越库直转	cross-docking	4	n.	零入库中转分拨	/ˈkrɔs ˌdɑkɪŋ/	word-boundary	
+third-party-logistics	第三方物流	third-party logistics	2	名词短语	外包仓配3PL服务	/θɜrd ˈpɑrti ləˈdʒɪstɪks/	word-boundary	
+reverse-logistics	逆向物流	reverse logistics	3	名词短语	退货回收返修物流	/rɪˈvɜrs ləˈdʒɪstɪks/	word-boundary	
+return-rate	退货率	return rate	2	名词短语	订单售后退货比例	/rɪˈtɜrn reɪt/	word-boundary	
+return-authorization	退货授权	return authorization	3	名词短语	售后RMA退货单	/rɪˈtɜrn ˌɔθərəˈzeɪʃən/	word-boundary	
+quality-assurance	质量保证	quality assurance	2	名词短语	全流程品控保障	/ˈkwɑləti əˈʃʊrəns/	word-boundary	
+sampling	抽检打样	sampling	2	n.	产前打样或抽检	/ˈsæmplɪŋ/	word-boundary	
+tooling	开模	tooling	3	n.	工业模具开发	/ˈtulɪŋ/	word-boundary	
+mass-production	大货量产	mass production	2	名词短语	工厂批量生产	/mæs prəˈdʌkʃən/	word-boundary	
+factory-audit	验厂	factory audit	3	名词短语	供应商资质审厂	/ˈfæktəri ˈɔdɪt/	word-boundary	
+packaging-insert	售后卡	packaging insert	3	名词短语	包装内品牌插页卡	/ˈpækɪdʒɪŋ ˈɪnsɜrt/	word-boundary	
+dimensional-weight	体积重	dimensional weight	3	名词短语	抛货计费体积重量	/dəˈmenʃənəl weɪt/	word-boundary	
+tracking-number	物流单号	tracking number	1	名词短语	包裹轨迹追踪号	/ˈtrækɪŋ ˈnʌmbər/	word-boundary	
+delivery-confirmation	签收确认	delivery confirmation	2	名词短语	妥投签收凭证	/dɪˈlɪvəri ˌkɑnfərˈmeɪʃən/	word-boundary	
+gross-margin	毛利率	gross margin	2	名词短语	商品销售毛利率	/ɡroʊs ˈmɑrdʒən/	word-boundary	
+net-profit	净利润	net profit	2	名词短语	扣费后最终净利	/net ˈprɑfɪt/	word-boundary	
+cash-flow	现金流	cash flow	2	名词短语	经营资金周转流	/kæʃ floʊ/	word-boundary	
+working-capital	营运资金	working capital	3	名词短语	日常备货流动资金	/ˈwɜrkɪŋ ˈkæpətəl/	word-boundary	
+value-added-tax	增值税	value-added tax	3	名词短语	欧洲跨境VAT税	/ˈvælju ˈædɪd tæks/	word-boundary	
+payment-gateway	支付网关	payment gateway	2	名词短语	在线收单支付通道	/ˈpeɪmənt ˈɡeɪtˌweɪ/	word-boundary	
+currency-conversion	汇率换算	currency conversion	2	名词短语	多币种结汇换算	/ˈkɜrənsi kənˈvɜrʒən/	word-boundary	
+payout	回款打款	payout	2	n.	平台周期结算打款	/ˈpeɪˌaʊt/	word-boundary	
+reserve-fund	预留保证金	reserve fund	3	名词短语	平台风控冻结金	/rɪˈzɜrv fʌnd/	word-boundary	
+fraud-detection	反欺诈风控	fraud detection	3	名词短语	拒付盗刷风险识别	/frɔd dɪˈtekʃən/	word-boundary	
+intellectual-property	知识产权	intellectual property	2	名词短语	商标专利版权资产	/ˌɪntəˈlektʃuəl ˈprɑpərti/	word-boundary	
+trademark	注册商标	trademark	2	n.	品牌注册商标	/ˈtreɪdˌmɑrk/	word-boundary	
+patent	外观专利	patent	2	n.	发明或外观专利	/ˈpætənt/	word-boundary	
+product-recall	产品召回	product recall	3	名词短语	缺陷商品强制召回	/ˈprɑdʌkt ˈrikɔl/	word-boundary	
+safety-certification	安全认证	safety certification	2	名词短语	欧美准入安规认证	/ˈseɪfti ˌsɜrtəfəˈkeɪʃən/	word-boundary	
+labeling	合规贴标	labeling	2	n.	警示与条码贴标	/ˈleɪbəlɪŋ/	word-boundary	
+account-suspension	账号封停	account suspension	3	名词短语	店铺审核受限停用	/əˈkaʊnt səˈspenʃən/	word-boundary	
+appeal	申诉	appeal	2	n.	账号或下架申诉	/əˈpil/	word-boundary	
+escalation	升级处理	escalation	3	n.	疑难客诉升级工单	/ˌeskəˈleɪʃən/	word-boundary	
+replacement	补发换货	replacement	2	n.	售后免费换新补发	/rɪˈpleɪsmənt/	word-boundary	
+anti-corrosion	防腐蚀	anti-corrosion	3	adj.	抗锈蚀氧化的	/ˌænti kəˈroʊʒən/	word-boundary	
+flame-retardant	阻燃	flame-retardant	4	adj.	防火阻燃材质的	/fleɪm rɪˈtɑrdənt/	word-boundary	
+food-grade	食品级	food-grade	2	adj.	接触食品级安全的	/fud ɡreɪd/	word-boundary	
+bpa-free	不含双酚A	BPA-free	3	adj.	母婴级安全无双酚	/ˌbi pi ˈeɪ fri/	word-boundary	
+impact-resistant	抗冲击	impact-resistant	3	adj.	耐摔抗撞击的	/ˈɪmpækt rɪˈzɪstənt/	word-boundary	
+heat-resistant	耐高温	heat-resistant	2	adj.	耐热防烫材质的	/hit rɪˈzɪstənt/	word-boundary	
+uv-protection	防紫外线	UV protection	2	名词短语	户外防晒抗UV	/ˌjuˈvi prəˈtekʃən/	word-boundary	
+noise-canceling	主动降噪	noise-canceling	2	adj.	隔音降噪功能的	/nɔɪz ˈkænsəlɪŋ/	word-boundary	
+energy-efficient	节能省电	energy-efficient	2	adj.	低功耗节能的	/ˈenərdʒi ɪˈfɪʃənt/	word-boundary	
+modular	模块化设计	modular	3	adj.	可自由拼接组合的	/ˈmɑdʒələr/	word-boundary	
+seamless	无缝一体	seamless	2	adj.	无缝贴合工艺的	/ˈsimləs/	word-boundary	
+precision-crafted	精密工艺	precision-crafted	3	adj.	精工细作的	/prɪˈsɪʒən ˈkræftɪd/	word-boundary	
+glossy	亮面	glossy	2	adj.	光泽亮面质感的	/ˈɡlɔsi/	word-boundary	
+textured	磨砂纹理	textured	3	adj.	防滑肌理质感的	/ˈtekstʃərd/	word-boundary	
+sleek	线条流畅	sleek	3	adj.	利落时尚外观的	/slik/	word-boundary	
+translucent	半透明	translucent	3	adj.	磨砂透光质感的	/trænsˈlusənt/	word-boundary	
+refillable	可替换芯	refillable	2	adj.	可补充装重复用的	/riˈfɪləbəl/	word-boundary	
+compostable	可堆肥	compostable	4	adj.	自然堆肥降解的	/kəmˈpoʊstəbəl/	word-boundary	
+recyclable	可回收	recyclable	2	adj.	环保可循环再生的	/riˈsaɪkləbəl/	word-boundary	
+childproof	防儿童误开	childproof	3	adj.	儿童安全锁设计的	/ˈtʃaɪldˌpruf/	word-boundary	
+tamper-evident	防拆封条	tamper-evident	4	adj.	拆封留痕防伪的	/ˈtæmpər ˈevədənt/	word-boundary	
+gift-ready	礼盒装	gift-ready	2	adj.	适合送礼精致包装	/ɡɪft ˈredi/	word-boundary	
+bulk-discount	阶梯批发价	bulk discount	2	名词短语	满量批量折扣	/bʌlk ˈdɪskaʊnt/	word-boundary	

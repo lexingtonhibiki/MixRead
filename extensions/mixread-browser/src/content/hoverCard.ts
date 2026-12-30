@@ -4,7 +4,13 @@ import {
   retrievability,
 } from '../core/fsrs5.ts';
 import type { TtsPort } from '../core/ports.ts';
-import type { ExtensionSettings, FsrsCardState, WordEntry } from '../core/types.ts';
+import type {
+  AiWordDeepDive,
+  ExtensionSettings,
+  FsrsCardState,
+  RuntimeResponse,
+  WordEntry,
+} from '../core/types.ts';
 
 export interface HoverCardCallbacks {
   getEntry(wordId: string): WordEntry | undefined;
@@ -13,18 +19,29 @@ export interface HoverCardCallbacks {
   tts: TtsPort;
   onDeferEasy(entry: WordEntry): Promise<FsrsCardState>;
   onExplainContext?(entry: WordEntry, sentence: string): Promise<string>;
+  onDeepDive?(entry: WordEntry, sentence: string): Promise<RuntimeResponse<AiWordDeepDive>>;
+  onOpenOptions?(): void;
+  onRecordEncounter?(entry: WordEntry, sentence: string, tapped: boolean): void;
 }
 
-function extractContextSentence(tokenEl: Element): string {
+const ENCOUNTER_THROTTLE_MS = 10_000;
+
+export function extractContextSentence(tokenEl: Element): string {
   const block = tokenEl.closest('p, li, blockquote, td, dd, div') ?? tokenEl.parentElement;
   const raw = (block?.textContent ?? tokenEl.textContent ?? '').replace(/\s+/g, ' ').trim();
   return raw.slice(0, 220);
 }
 
+function clearElement(el: Element): void {
+  while (el.firstChild) {
+    el.removeChild(el.firstChild);
+  }
+}
+
 /**
  * Eye-first floating hover detail card.
  *
- * - Completely dormant during normal reading (zero visual clutter until hover/focus).
+ * - Completely dormant during normal reading (zero visual clutter until hover/focus/click).
  * - Strictly ZERO `innerHTML` usage (100% `createElement` + `textContent` -> XSS-proof).
  */
 export class HoverCardController {
@@ -34,10 +51,12 @@ export class HoverCardController {
   private showTimer: ReturnType<typeof setTimeout> | null = null;
   private hideTimer: ReturnType<typeof setTimeout> | null = null;
   private attached = false;
+  private readonly lastEncounterAt = new Map<string, number>();
 
   private readonly boundMouseOver: (e: Event) => void;
   private readonly boundMouseOut: (e: Event) => void;
   private readonly boundFocusIn: (e: Event) => void;
+  private readonly boundClick: (e: Event) => void;
   private readonly boundKeyDown: (e: Event) => void;
 
   constructor(
@@ -59,6 +78,7 @@ export class HoverCardController {
     this.boundMouseOver = (e) => this.handlePointerEnter(e);
     this.boundMouseOut = (e) => this.handlePointerLeave(e);
     this.boundFocusIn = (e) => this.handleFocusIn(e);
+    this.boundClick = (e) => this.handleTokenClick(e);
     this.boundKeyDown = (e) => {
       if ((e as KeyboardEvent).key === 'Escape') {
         this.hide();
@@ -75,6 +95,7 @@ export class HoverCardController {
     this.doc.addEventListener('mouseover', this.boundMouseOver, true);
     this.doc.addEventListener('mouseout', this.boundMouseOut, true);
     this.doc.addEventListener('focusin', this.boundFocusIn, true);
+    this.doc.addEventListener('click', this.boundClick, true);
     this.doc.addEventListener('keydown', this.boundKeyDown, true);
   }
 
@@ -85,6 +106,7 @@ export class HoverCardController {
     this.doc.removeEventListener('mouseover', this.boundMouseOver, true);
     this.doc.removeEventListener('mouseout', this.boundMouseOut, true);
     this.doc.removeEventListener('focusin', this.boundFocusIn, true);
+    this.doc.removeEventListener('click', this.boundClick, true);
     this.doc.removeEventListener('keydown', this.boundKeyDown, true);
     this.card.remove();
   }
@@ -100,16 +122,16 @@ export class HoverCardController {
       this.doc.body.appendChild(this.card);
     }
 
+    this.recordTappedEncounter(anchorEl, entry);
+
     // Clear previous card content strictly via DOM removal (never innerHTML)
-    while (this.card.firstChild) {
-      this.card.removeChild(this.card.firstChild);
-    }
+    clearElement(this.card);
 
     const settings = this.callbacks.getSettings();
     const cardState = this.callbacks.getCardState(entry.id);
     const now = Date.now();
 
-    // Header row: word + POS + speaker button
+    // Header row: word + POS + Tier + speaker button
     const header = this.doc.createElement('div');
     header.className = 'mixread-card-header';
 
@@ -147,10 +169,12 @@ export class HoverCardController {
     this.card.appendChild(header);
 
     // IPA row
-    const ipaRow = this.doc.createElement('div');
-    ipaRow.className = 'mixread-card-ipa';
-    ipaRow.textContent = entry.ipa;
-    this.card.appendChild(ipaRow);
+    if (entry.ipa) {
+      const ipaRow = this.doc.createElement('div');
+      ipaRow.className = 'mixread-card-ipa';
+      ipaRow.textContent = entry.ipa;
+      this.card.appendChild(ipaRow);
+    }
 
     // Chinese meaning row
     const meaningRow = this.doc.createElement('div');
@@ -177,11 +201,11 @@ export class HoverCardController {
     }
     this.card.appendChild(fsrsRow);
 
-    // Optional BYOK context note area
-    const noteArea = this.doc.createElement('div');
-    noteArea.className = 'mixread-card-note';
-    noteArea.hidden = true;
-    this.card.appendChild(noteArea);
+    // Structured AI deep dive / context note area (strictly DOM-built, zero innerHTML)
+    const deepDiveArea = this.doc.createElement('div');
+    deepDiveArea.className = 'mixread-card-note';
+    deepDiveArea.hidden = true;
+    this.card.appendChild(deepDiveArea);
 
     // Action row
     const actions = this.doc.createElement('div');
@@ -206,33 +230,50 @@ export class HoverCardController {
     });
     actions.appendChild(easyBtn);
 
-    const hasByokLlm =
-      settings.llm.provider !== 'google-free' &&
-      settings.llm.provider !== 'chrome-builtin' &&
-      (settings.llm.provider === 'ollama' || settings.llm.apiKey.trim().length > 0);
+    const deepDiveBtn = this.doc.createElement('button');
+    deepDiveBtn.type = 'button';
+    deepDiveBtn.className = 'mixread-card-btn mixread-card-btn-ai';
+    deepDiveBtn.textContent = 'AI 语境精讲';
+    deepDiveBtn.addEventListener('click', async (ev) => {
+      ev.stopPropagation();
+      deepDiveBtn.disabled = true;
+      deepDiveArea.hidden = false;
+      clearElement(deepDiveArea);
+      const loadingEl = this.doc.createElement('div');
+      loadingEl.className = 'mixread-card-ai-loading';
+      loadingEl.textContent = '正在本地脱敏并请求 AI 语境精讲…';
+      deepDiveArea.appendChild(loadingEl);
 
-    if (hasByokLlm && this.callbacks.onExplainContext) {
-      const noteBtn = this.doc.createElement('button');
-      noteBtn.type = 'button';
-      noteBtn.className = 'mixread-card-btn';
-      noteBtn.textContent = '语境微注';
-      noteBtn.addEventListener('click', async (ev) => {
-        ev.stopPropagation();
-        noteBtn.disabled = true;
-        noteArea.hidden = false;
-        noteArea.textContent = '正在脱敏请求语境微注…';
-        try {
-          const sentence = extractContextSentence(anchorEl);
-          const note = await this.callbacks.onExplainContext!(entry, sentence);
-          noteArea.textContent = note || '暂无补充说明';
-        } catch {
-          noteArea.textContent = 'BYOK 语境微注请求失败，请检查设置。';
-        } finally {
-          noteBtn.disabled = false;
+      const sentence = extractContextSentence(anchorEl);
+
+      try {
+        if (this.callbacks.onDeepDive) {
+          const res = await this.callbacks.onDeepDive(entry, sentence);
+          if (res.ok && res.data) {
+            this.renderDeepDiveResult(deepDiveArea, res.data);
+          } else {
+            this.renderAiFallback(deepDiveArea, res.error, Boolean(res.offlineFallback));
+          }
+        } else if (this.callbacks.onExplainContext) {
+          const note = await this.callbacks.onExplainContext(entry, sentence);
+          clearElement(deepDiveArea);
+          const p = this.doc.createElement('div');
+          p.textContent = note || '暂无补充说明';
+          deepDiveArea.appendChild(p);
+        } else {
+          this.renderAiFallback(deepDiveArea, undefined, true);
         }
-      });
-      actions.appendChild(noteBtn);
-    }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : undefined;
+        this.renderAiFallback(deepDiveArea, msg, true);
+      } finally {
+        deepDiveBtn.disabled = false;
+        if (this.activeToken && !this.card.hidden) {
+          this.positionCard(this.activeToken);
+        }
+      }
+    });
+    actions.appendChild(deepDiveBtn);
 
     this.card.appendChild(actions);
     this.card.hidden = false;
@@ -248,6 +289,99 @@ export class HoverCardController {
 
   getCardElement(): HTMLDivElement {
     return this.card;
+  }
+
+  private renderDeepDiveResult(container: HTMLElement, data: AiWordDeepDive): void {
+    clearElement(container);
+
+    if (data.fromCache || data.redactedCount > 0) {
+      const badgeRow = this.doc.createElement('div');
+      badgeRow.className = 'mixread-card-badges';
+      if (data.fromCache) {
+        const cacheBadge = this.doc.createElement('span');
+        cacheBadge.className = 'mixread-card-badge';
+        cacheBadge.textContent = '缓存';
+        badgeRow.appendChild(cacheBadge);
+      }
+      if (data.redactedCount > 0) {
+        const piiBadge = this.doc.createElement('span');
+        piiBadge.className = 'mixread-card-badge';
+        piiBadge.textContent = `已脱敏 ${data.redactedCount} 处`;
+        badgeRow.appendChild(piiBadge);
+      }
+      container.appendChild(badgeRow);
+    }
+
+    const sections: ReadonlyArray<readonly [label: string, value: string]> = [
+      ['语境释义', data.contextMeaning],
+      ['细微辨析', data.nuance],
+      ['词源拆解', data.etymology],
+      ['领域贴士', data.domainTip],
+    ];
+
+    let rendered = 0;
+    for (const [label, value] of sections) {
+      const clean = value?.trim();
+      if (!clean) continue;
+      rendered++;
+      const row = this.doc.createElement('div');
+      row.className = 'mixread-card-ai-row';
+
+      const labelEl = this.doc.createElement('span');
+      labelEl.className = 'mixread-card-ai-label';
+      labelEl.textContent = `${label}：`;
+
+      const textEl = this.doc.createElement('span');
+      textEl.className = 'mixread-card-ai-value';
+      textEl.textContent = clean;
+
+      row.appendChild(labelEl);
+      row.appendChild(textEl);
+      container.appendChild(row);
+    }
+
+    if (rendered === 0) {
+      const empty = this.doc.createElement('div');
+      empty.textContent = '暂无更多语境说明。';
+      container.appendChild(empty);
+    }
+  }
+
+  private renderAiFallback(container: HTMLElement, error?: string, offlineFallback = true): void {
+    clearElement(container);
+
+    const promptEl = this.doc.createElement('div');
+    promptEl.className = 'mixread-card-ai-fallback';
+    const isUnconfigured =
+      offlineFallback ||
+      !error ||
+      /not configured|unconfigured|unavailable/i.test(error);
+
+    promptEl.textContent = isUnconfigured
+      ? '前往选项配置 AI 密钥或本地 Ollama'
+      : `AI 暂不可用（${error}），可前往选项配置 AI 密钥或本地 Ollama`;
+    container.appendChild(promptEl);
+
+    if (this.callbacks.onOpenOptions) {
+      const optBtn = this.doc.createElement('button');
+      optBtn.type = 'button';
+      optBtn.className = 'mixread-card-link-btn';
+      optBtn.textContent = '打开选项配置 →';
+      optBtn.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        this.callbacks.onOpenOptions?.();
+      });
+      container.appendChild(optBtn);
+    }
+  }
+
+  private recordTappedEncounter(anchorEl: HTMLElement, entry: WordEntry): void {
+    if (!this.callbacks.onRecordEncounter) return;
+    const now = Date.now();
+    const prev = this.lastEncounterAt.get(entry.id) ?? 0;
+    if (now - prev < ENCOUNTER_THROTTLE_MS) return;
+    this.lastEncounterAt.set(entry.id, now);
+    this.callbacks.onRecordEncounter(entry, extractContextSentence(anchorEl), true);
   }
 
   private handlePointerEnter(e: Event): void {
@@ -292,6 +426,18 @@ export class HoverCardController {
     this.showForToken(token, entry);
   }
 
+  private handleTokenClick(e: Event): void {
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    const token = target.closest('.mixread-token') as HTMLElement | null;
+    if (!token) return;
+    const wordId = token.getAttribute('data-mixread-id');
+    if (!wordId) return;
+    const entry = this.callbacks.getEntry(wordId);
+    if (!entry) return;
+    this.showForToken(token, entry);
+  }
+
   private positionCard(anchorEl: HTMLElement): void {
     const rect = anchorEl.getBoundingClientRect();
     const scrollX = this.doc.defaultView?.scrollX ?? 0;
@@ -299,8 +445,8 @@ export class HoverCardController {
     const viewW = this.doc.defaultView?.innerWidth ?? 1024;
     const viewH = this.doc.defaultView?.innerHeight ?? 768;
 
-    const cardWidth = 280;
-    const cardHeight = this.card.offsetHeight || 168;
+    const cardWidth = 304;
+    const cardHeight = this.card.offsetHeight || 196;
     let left = rect.left + scrollX;
     if (rect.left + cardWidth > viewW - 12) {
       left = Math.max(12 + scrollX, viewW - cardWidth - 12 + scrollX);
@@ -319,7 +465,7 @@ export class HoverCardController {
     this.cancelHide();
     this.hideTimer = setTimeout(() => {
       this.hide();
-    }, 220);
+    }, 240);
   }
 
   private cancelShow(): void {

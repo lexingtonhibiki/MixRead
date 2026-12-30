@@ -2,12 +2,14 @@ import MixReadCore
 import SwiftUI
 
 /// Production MixRead v3 Reader View aligned 1:1 with the Lean 4 formal contracts:
+/// - Single mutually exclusive `ReaderOverlayState` driven purely via `ReaderOverlayFsm.reduce`
+///   (`ReaderOverlayFsm.lean`: mutual exclusion, non-blocking receipt, direct `hudBack`, race-safe AI updates)
 /// - Subtle editorial italic (`-6°` shear) + understated small ruby annotation (ZERO loud blue pills)
 /// - Pure color-temperature eye-care overlay (`6500K -> 2700K`, multiplicative OLED true-black safe)
 /// - Strict `AVSpeechSynthesizer` `en-US` / `en-GB` isolation
-/// - Non-blocking reading receipt (`ReviewSessionFsm.isNavOrReadingEvent`) & direct `hudBack` exit
+/// - Optional offline-first `MixReadAiGateway` contextual explanation with local PII redaction
 /// - `RelayoutAnchorPreservation` via `anchorCharOffset` (NEVER jumps back to page 0 on relayout)
-/// - In-reader「太简单 · 暂缓复现」finite dormancy (`30...365` days)
+/// - In-reader「太简单 · 暂缓复现」finite dormancy (`30...365` days) with automatic expiry wake-up
 public struct ReaderView: View {
     @EnvironmentObject private var store: MixReadAppStore
 
@@ -19,18 +21,47 @@ public struct ReaderView: View {
     @State private var anchorCharOffset: Int = 0
     @State private var viewportSize: CGSize = CGSize(width: 390, height: 700)
 
-    @State private var showHud: Bool = false
-    @State private var showStyleSheet: Bool = false
-    @State private var selectedMatch: SparseMatch?
+    /// Single mutually exclusive overlay state machine replacing all separate overlay booleans.
+    @State private var overlayState: ReaderOverlayState = .cleanReading
+    @State private var statusBarHidden: Bool = true
+    @State private var lookupSequence: Int = 0
     @State private var toastMessage: String?
 
     @State private var sessionTracker = ReadingSessionTracker()
-    @State private var activeReceipt: ReadingReceipt?
     @State private var pageEnteredAt: Date = Date()
 
     public init(bookId: String, onExitToBookshelf: @escaping () -> Void) {
         self.bookId = bookId
         self.onExitToBookshelf = onExitToBookshelf
+    }
+
+    private enum ActiveReaderSheet: String, Identifiable {
+        case styleSheet
+        case tocSheet
+        case mixReadSheet
+        case lightReview
+
+        var id: String { rawValue }
+    }
+
+    private var activeSheetBinding: Binding<ActiveReaderSheet?> {
+        Binding(
+            get: {
+                switch overlayState {
+                case .styleSheet: return .styleSheet
+                case .tocSheet: return .tocSheet
+                case .mixReadSheet: return .mixReadSheet
+                case .lightReview: return .lightReview
+                case .cleanReading, .hudVisible, .wordLookup, .readingReceipt:
+                    return nil
+                }
+            },
+            set: { newValue in
+                if newValue == nil {
+                    dispatchOverlay(.dismiss)
+                }
+            }
+        )
     }
 
     private var book: StarterBookItem? {
@@ -62,7 +93,7 @@ public struct ReaderView: View {
 
     private var relayoutSignature: String {
         let excludedHash = store.excludedWordIds().sorted().joined(separator: ",")
-        return "\(store.fontSize)-\(store.subtleItalicEnabled)-\(store.rubyHintsEnabled)-\(store.vocabFloorTier.rawValue)-\(Int(viewportSize.width))x\(Int(viewportSize.height))-\(excludedHash)"
+        return "\(store.fontSize)-\(store.subtleItalicEnabled)-\(store.rubyHintsEnabled)-\(store.vocabFloorTier.rawValue)-\(store.densityCapPerPage)-\(store.minGapChars)-\(Int(viewportSize.width))x\(Int(viewportSize.height))-\(excludedHash)"
     }
 
     public var body: some View {
@@ -97,14 +128,7 @@ public struct ReaderView: View {
                         rubyHintsEnabled: store.rubyHintsEnabled,
                         stageLookup: { wordId in store.familiarityStage(for: wordId) },
                         onTokenTap: { match in
-                            handleReadingEvent(.tokenTap)
-                            selectedMatch = match
-                            store.tts.speak(
-                                text: match.rule.target,
-                                locale: store.preferredAccent,
-                                quietMode: store.isNightQuietActive,
-                                userInitiated: false
-                            )
+                            handleTokenTap(match)
                         }
                     )
                     .padding(.horizontal, 22)
@@ -116,7 +140,8 @@ public struct ReaderView: View {
                     .gesture(
                         DragGesture(minimumDistance: 28, coordinateSpace: .local)
                             .onEnded { value in
-                                handleReadingEvent(.swipe)
+                                _ = sessionTracker.send(.swipe)
+                                dispatchOverlay(.swipeAction)
                                 if value.translation.width < -28 {
                                     turnPage(delta: 1)
                                 } else if value.translation.width > 28 {
@@ -127,6 +152,7 @@ public struct ReaderView: View {
                 }
                 .onAppear {
                     viewportSize = proxy.size
+                    store.wakeExpiredDormantWords()
                     initializeBookAnchor()
                     recomputePaginationPreservingAnchor()
                     pageEnteredAt = Date()
@@ -137,17 +163,129 @@ public struct ReaderView: View {
                 }
             }
 
-            // Non-blocking reading receipt ribbon (allows reading gestures to pass through / dismiss cleanly)
-            if sessionTracker.state == .receipt, let receipt = activeReceipt {
+            // Quiet review invitation banner — strictly permitted ONLY in `.cleanReading`
+            // (`ReaderOverlayFsm.lean`: `invitation_banner_only_in_clean_reading`)
+            if sessionTracker.state == .invited && ReaderOverlayFsm.canShowInvitationBanner(overlayState) {
+                VStack {
+                    Spacer()
+                    QuietReviewInvitationBanner(
+                        theme: store.paperTheme,
+                        onAccept: {
+                            _ = sessionTracker.send(.acceptInvite)
+                            dispatchOverlay(.openReview)
+                        },
+                        onSkip: {
+                            if let book {
+                                commitCurrentPageDwell()
+                                let receipt = sessionTracker.makeReceipt(
+                                    bookTitle: book.title,
+                                    chapterTitle: "第 \(currentPageIndex + 1) 页",
+                                    nowMillis: store.currentMillis()
+                                )
+                                _ = sessionTracker.send(.skip)
+                                dispatchOverlay(.showReceipt(receipt))
+                            }
+                        }
+                    )
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 20)
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+
+            // Mutually exclusive inline overlays driven strictly by `overlayState`
+            switch overlayState {
+            case .readingReceipt(let receipt):
                 VStack {
                     Spacer()
                     NonBlockingReceiptRibbon(receipt: receipt, theme: store.paperTheme) {
-                        handleReadingEvent(.skip)
+                        dispatchOverlay(.dismiss)
                     }
                     .padding(.horizontal, 16)
-                    .padding(.bottom, showHud ? 88 : 20)
+                    .padding(.bottom, 20)
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
+
+            case .hudVisible:
+                ReaderHudChrome(
+                    title: book?.title ?? "",
+                    pageIndex: currentPageIndex,
+                    pageCount: max(1, pages.count),
+                    theme: store.paperTheme,
+                    onBack: { dispatchOverlay(.hudBack) },
+                    onOpenToc: { dispatchOverlay(.openToc) },
+                    onOpenMixRead: { dispatchOverlay(.openMixRead) },
+                    onOpenStyle: { dispatchOverlay(.openStyle) },
+                    onShowReceiptPreview: {
+                        if let book {
+                            commitCurrentPageDwell()
+                            let receipt = sessionTracker.makeReceipt(
+                                bookTitle: book.title,
+                                chapterTitle: "第 \(currentPageIndex + 1) 页",
+                                nowMillis: store.currentMillis()
+                            )
+                            sessionTracker.presentReceipt()
+                            dispatchOverlay(.showReceipt(receipt))
+                        }
+                    },
+                    onSeekPage: { targetIdx in
+                        let clamped = min(max(0, targetIdx), max(0, pages.count - 1))
+                        currentPageIndex = clamped
+                        if clamped < pages.count {
+                            anchorCharOffset = pages[clamped].start
+                            store.updateBookAnchor(bookId: bookId, anchorCharOffset: anchorCharOffset)
+                        }
+                    }
+                )
+
+            case .wordLookup(let payload, let aiState):
+                VStack {
+                    Spacer()
+                    InlineLookupCard(
+                        payload: payload,
+                        aiState: aiState,
+                        isAiConfigured: store.aiConfig.isConfigured,
+                        cardState: store.wordStates[payload.match.rule.id] ?? FsrsCardState(),
+                        ipaText: store.displayIPA(for: payload.match.rule),
+                        accentLabel: store.preferredAccent,
+                        theme: store.paperTheme,
+                        ttsWarning: store.tts.lastWarning,
+                        onSpeak: {
+                            store.tts.speak(
+                                text: payload.match.rule.target,
+                                locale: store.preferredAccent,
+                                quietMode: store.isNightQuietActive,
+                                userInitiated: true
+                            )
+                        },
+                        onRequestAiExplain: {
+                            requestAiExplain(for: payload)
+                        },
+                        onOpenAiSettings: {
+                            dispatchOverlay(.openMixRead)
+                        },
+                        onDeferAsTooEasy: {
+                            let days = store.deferWordAsTooEasy(wordId: payload.match.rule.id)
+                            dispatchOverlay(.dismiss)
+                            recomputePaginationPreservingAnchor()
+                            showTransientToast("已暂缓 \(days) 天，遗忘前再轻检")
+                        },
+                        onRestoreActive: {
+                            store.restoreWordActive(wordId: payload.match.rule.id)
+                            dispatchOverlay(.dismiss)
+                            recomputePaginationPreservingAnchor()
+                            showTransientToast("已恢复出现，记忆进度已保留")
+                        },
+                        onDismiss: {
+                            dispatchOverlay(.dismiss)
+                        }
+                    )
+                    .padding(14)
+                }
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+
+            case .cleanReading, .lightReview, .styleSheet, .tocSheet, .mixReadSheet:
+                EmptyView()
             }
 
             // Subtle non-blocking toast for「已暂缓 X 天，遗忘前再轻检」
@@ -167,78 +305,6 @@ public struct ReaderView: View {
                 .transition(.opacity)
             }
 
-            // Reader HUD overlay (top back bar + bottom typography/eye-care bar)
-            if showHud {
-                ReaderHudChrome(
-                    title: book?.title ?? "",
-                    pageIndex: currentPageIndex,
-                    pageCount: max(1, pages.count),
-                    theme: store.paperTheme,
-                    onBack: { exitDirectlyToBookshelf() },
-                    onOpenStyle: { showStyleSheet = true },
-                    onShowReceiptPreview: {
-                        if let book {
-                            commitCurrentPageDwell()
-                            activeReceipt = sessionTracker.makeReceipt(
-                                bookTitle: book.title,
-                                chapterTitle: "第 \(currentPageIndex + 1) 页",
-                                nowMillis: store.currentMillis()
-                            )
-                            sessionTracker.presentReceipt()
-                            showHud = false
-                        }
-                    },
-                    onSeekPage: { targetIdx in
-                        let clamped = min(max(0, targetIdx), max(0, pages.count - 1))
-                        currentPageIndex = clamped
-                        if clamped < pages.count {
-                            anchorCharOffset = pages[clamped].start
-                            store.updateBookAnchor(bookId: bookId, anchorCharOffset: anchorCharOffset)
-                        }
-                    }
-                )
-            }
-
-            // Lookup detail card with「太简单 · 暂缓复现」& strict accent TTS
-            if let match = selectedMatch {
-                VStack {
-                    Spacer()
-                    InlineLookupCard(
-                        match: match,
-                        cardState: store.wordStates[match.rule.id] ?? FsrsCardState(),
-                        ipaText: store.displayIPA(for: match.rule),
-                        accentLabel: store.preferredAccent,
-                        theme: store.paperTheme,
-                        ttsWarning: store.tts.lastWarning,
-                        onSpeak: {
-                            store.tts.speak(
-                                text: match.rule.target,
-                                locale: store.preferredAccent,
-                                quietMode: store.isNightQuietActive,
-                                userInitiated: true
-                            )
-                        },
-                        onDeferAsTooEasy: {
-                            let days = store.deferWordAsTooEasy(wordId: match.rule.id)
-                            selectedMatch = nil
-                            recomputePaginationPreservingAnchor()
-                            showTransientToast("已暂缓 \(days) 天，遗忘前再轻检")
-                        },
-                        onRestoreActive: {
-                            store.restoreWordActive(wordId: match.rule.id)
-                            selectedMatch = nil
-                            recomputePaginationPreservingAnchor()
-                            showTransientToast("已恢复出现，记忆进度已保留")
-                        },
-                        onDismiss: {
-                            selectedMatch = nil
-                        }
-                    )
-                    .padding(14)
-                }
-                .transition(.move(edge: .bottom).combined(with: .opacity))
-            }
-
             // Pure blackbody color-temperature eye-care overlay (6500K -> 2700K)
             // Multiplicative blending preserves OLED #000000 bit-identically and never intercepts touches.
             if store.eyeCareEnabled && !EyeCareColorTemp.isIdentityKelvin(store.eyeCareKelvin) {
@@ -249,16 +315,130 @@ public struct ReaderView: View {
                     .allowsHitTesting(false)
             }
         }
+        .readerStatusBarHidden(statusBarHidden)
         .onChange(of: relayoutSignature) { _ in
             recomputePaginationPreservingAnchor()
         }
-        .sheet(isPresented: $showStyleSheet) {
-            ReaderStyleAndEyeCareSheet()
+        .sheet(item: activeSheetBinding) { sheet in
+            switch sheet {
+            case .styleSheet:
+                ReaderStyleAndEyeCareSheet()
+                    .environmentObject(store)
+            case .tocSheet:
+                ReaderTocSheet(
+                    bookTitle: book?.title ?? "",
+                    pages: pages,
+                    currentPageIndex: currentPageIndex,
+                    onSelectPage: { targetIdx in
+                        let clamped = min(max(0, targetIdx), max(0, pages.count - 1))
+                        currentPageIndex = clamped
+                        if clamped < pages.count {
+                            anchorCharOffset = pages[clamped].start
+                            store.updateBookAnchor(bookId: bookId, anchorCharOffset: anchorCharOffset)
+                        }
+                        dispatchOverlay(.dismiss)
+                    }
+                )
+            case .mixReadSheet:
+                ReaderMixReadControlSheet()
+                    .environmentObject(store)
+            case .lightReview:
+                ReaderLightReviewSheet(onClose: {
+                    dispatchOverlay(.dismiss)
+                })
                 .environmentObject(store)
+            }
         }
     }
 
-    // MARK: - Relayout Anchor Preservation & FSM Helpers
+    // MARK: - Single Overlay FSM Dispatch & AI Context Hook
+
+    private func dispatchOverlay(_ event: ReaderOverlayEvent) {
+        let transition = ReaderOverlayFsm.reduce(overlayState, event)
+        withAnimation(.easeInOut(duration: 0.18)) {
+            overlayState = transition.state
+        }
+        applyOverlayEffect(transition.effect)
+    }
+
+    private func applyOverlayEffect(_ effect: OverlayEffect) {
+        switch effect {
+        case .none:
+            break
+        case .exitToBookshelf:
+            exitDirectlyToBookshelf()
+        case .dismissReceiptTracker:
+            if sessionTracker.state == .receipt {
+                _ = sessionTracker.send(.skip)
+            }
+        case .clearTokenSelection:
+            break
+        case .showSystemBars:
+            statusBarHidden = false
+        case .hideSystemBars:
+            statusBarHidden = true
+        }
+    }
+
+    private func handleTokenTap(_ match: SparseMatch) {
+        lookupSequence += 1
+        let sentence = extractContextSentence(in: currentPageText, around: match.span)
+        let payload = WordLookupPayload(
+            tokenId: "\(anchorCharOffset):\(match.id):\(lookupSequence)",
+            match: match,
+            sentence: sentence
+        )
+        _ = sessionTracker.send(.tokenTap)
+        dispatchOverlay(.tapToken(payload))
+        store.tts.speak(
+            text: match.rule.target,
+            locale: store.preferredAccent,
+            quietMode: store.isNightQuietActive,
+            userInitiated: false
+        )
+    }
+
+    private func requestAiExplain(for payload: WordLookupPayload) {
+        let tokenId = payload.tokenId
+        let config = store.aiConfig
+        let contextSentence = payload.sentence.isEmpty ? payload.match.rule.sampleSentence : payload.sentence
+
+        dispatchOverlay(.updateLookupAi(tokenId: tokenId, state: .loading))
+
+        Task { @MainActor in
+            let nextAiState = await store.aiGateway.explainWordInContext(
+                word: payload.match.rule.target,
+                source: payload.match.rule.source,
+                sentence: contextSentence,
+                config: config
+            )
+            // Race-safe: `ReaderOverlayFsm.reduce` drops stale responses if the card was closed or replaced.
+            dispatchOverlay(.updateLookupAi(tokenId: tokenId, state: nextAiState))
+        }
+    }
+
+    private func extractContextSentence(in pageText: String, around span: TextSpan) -> String {
+        let chars = Array(pageText)
+        guard !chars.isEmpty else { return "" }
+        let safeStart = min(max(0, span.start), chars.count - 1)
+        let safeStop = min(max(safeStart + 1, span.stop), chars.count)
+        let boundaries: Set<Character> = ["\n", "。", "！", "？", "!", "?", ";", "；"]
+
+        var left = safeStart
+        while left > 0 && !boundaries.contains(chars[left - 1]) && (safeStart - left) < 90 {
+            left -= 1
+        }
+        var right = safeStop
+        while right < chars.count && !boundaries.contains(chars[right]) && (right - safeStop) < 90 {
+            right += 1
+        }
+        if right < chars.count && boundaries.contains(chars[right]) && chars[right] != "\n" {
+            right += 1
+        }
+        return String(chars[left..<right]).trimmingCharacters(in: .whitespacesAndNewlines)
+    }
+
+    // MARK: - Relayout Anchor Preservation & Page Turn Helpers
 
     private func initializeBookAnchor() {
         if let book {
@@ -284,30 +464,23 @@ public struct ReaderView: View {
     }
 
     private func handleSurfaceTap(at point: CGPoint, width: CGFloat) {
-        if selectedMatch != nil {
-            selectedMatch = nil
+        if case .wordLookup = overlayState {
+            dispatchOverlay(.tapCenter)
             return
         }
         let leftZone = width * 0.28
         let rightZone = width * 0.72
         if point.x < leftZone {
-            handleReadingEvent(.pageTurn)
+            _ = sessionTracker.send(.pageTurn)
+            dispatchOverlay(.pageTurn)
             turnPage(delta: -1)
         } else if point.x > rightZone {
-            handleReadingEvent(.pageTurn)
+            _ = sessionTracker.send(.pageTurn)
+            dispatchOverlay(.pageTurn)
             turnPage(delta: 1)
         } else {
-            handleReadingEvent(.blankTap)
-            withAnimation(.easeInOut(duration: 0.18)) {
-                showHud.toggle()
-            }
-        }
-    }
-
-    private func handleReadingEvent(_ event: SessionEvent) {
-        let next = sessionTracker.send(event)
-        if next != .receipt {
-            activeReceipt = nil
+            _ = sessionTracker.send(.blankTap)
+            dispatchOverlay(.tapCenter)
         }
     }
 
@@ -331,7 +504,7 @@ public struct ReaderView: View {
         )
     }
 
-    /// Formal invariant (`hud_back_exits_to_bookshelf`): HUD back ALWAYS exits straight to bookshelf.
+    /// Formal invariant (`hud_back_always_exits_to_bookshelf`): HUD back ALWAYS exits straight to bookshelf.
     private func exitDirectlyToBookshelf() {
         commitCurrentPageDwell()
         if let book, sessionTracker.hanziCount > 0 {
@@ -359,6 +532,17 @@ public struct ReaderView: View {
                 }
             }
         }
+    }
+}
+
+private extension View {
+    @ViewBuilder
+    func readerStatusBarHidden(_ hidden: Bool) -> some View {
+        #if os(iOS)
+        self.statusBarHidden(hidden)
+        #else
+        self
+        #endif
     }
 }
 
@@ -619,7 +803,7 @@ private struct EditorialRubyTokenView: View {
     }
 }
 
-// MARK: - HUD Chrome, Non-Blocking Receipt & Lookup Card
+// MARK: - HUD Chrome, Quiet Invitation, Non-Blocking Receipt & Lookup Card
 
 private struct ReaderHudChrome: View {
     let title: String
@@ -627,6 +811,8 @@ private struct ReaderHudChrome: View {
     let pageCount: Int
     let theme: PaperTheme
     let onBack: () -> Void
+    let onOpenToc: () -> Void
+    let onOpenMixRead: () -> Void
     let onOpenStyle: () -> Void
     let onShowReceiptPreview: () -> Void
     let onSeekPage: (Int) -> Void
@@ -658,16 +844,22 @@ private struct ReaderHudChrome: View {
 
             // Bottom bar
             VStack(spacing: 10) {
-                HStack {
+                HStack(spacing: 16) {
                     Text("第 \(pageIndex + 1) / \(pageCount) 页")
                         .font(.caption.monospacedDigit())
                         .foregroundStyle(theme.textColor.opacity(0.75))
                     Spacer()
-                    Button {
-                        onOpenStyle()
-                    } label: {
-                        Label("排印与护眼", systemImage: "textformat.size")
-                            .font(.subheadline.weight(.medium))
+                    Button(action: onOpenToc) {
+                        Label("目录", systemImage: "list.bullet")
+                            .font(.caption.weight(.medium))
+                    }
+                    Button(action: onOpenMixRead) {
+                        Label("词频与 AI", systemImage: "slider.horizontal.3")
+                            .font(.caption.weight(.medium))
+                    }
+                    Button(action: onOpenStyle) {
+                        Label("排印护眼", systemImage: "textformat.size")
+                            .font(.caption.weight(.medium))
                     }
                 }
 
@@ -688,6 +880,40 @@ private struct ReaderHudChrome: View {
             .padding(.vertical, 14)
             .background(theme.cardColor.opacity(0.96))
         }
+    }
+}
+
+private struct QuietReviewInvitationBanner: View {
+    let theme: PaperTheme
+    let onAccept: () -> Void
+    let onSkip: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("本段阅读已积累数个新邂逅词")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(theme.textColor)
+                Text("可做 1 分钟轻复盘，或继续无打扰阅读")
+                    .font(.caption2)
+                    .foregroundStyle(theme.textColor.opacity(0.65))
+            }
+            Spacer()
+            Button("跳过", action: onSkip)
+                .font(.caption)
+                .foregroundStyle(theme.textColor.opacity(0.65))
+            Button("轻复盘", action: onAccept)
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(theme.accentColor)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
+        .background(theme.cardColor.opacity(0.96))
+        .overlay(
+            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                .stroke(theme.borderColor, lineWidth: 1)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
     }
 }
 
@@ -723,16 +949,22 @@ private struct NonBlockingReceiptRibbon: View {
 }
 
 private struct InlineLookupCard: View {
-    let match: SparseMatch
+    let payload: WordLookupPayload
+    let aiState: AiLookupState
+    let isAiConfigured: Bool
     let cardState: FsrsCardState
     let ipaText: String
     let accentLabel: String
     let theme: PaperTheme
     let ttsWarning: String?
     let onSpeak: () -> Void
+    let onRequestAiExplain: () -> Void
+    let onOpenAiSettings: () -> Void
     let onDeferAsTooEasy: () -> Void
     let onRestoreActive: () -> Void
     let onDismiss: () -> Void
+
+    private var match: SparseMatch { payload.match }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
@@ -772,6 +1004,9 @@ private struct InlineLookupCard: View {
                     .foregroundStyle(.orange)
             }
 
+            // Optional offline-first AI contextual explanation section (BYOK / local Ollama)
+            aiContextualSection
+
             HStack {
                 Text(
                     cardState.stabilityDays > 0
@@ -807,9 +1042,101 @@ private struct InlineLookupCard: View {
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .shadow(color: Color.black.opacity(0.12), radius: 10, y: 4)
     }
+
+    @ViewBuilder
+    private var aiContextualSection: some View {
+        switch aiState {
+        case .idle:
+            HStack(spacing: 8) {
+                Button(action: onRequestAiExplain) {
+                    Label("AI 语境精讲", systemImage: "sparkles")
+                        .font(.caption.weight(.medium))
+                        .foregroundStyle(theme.accentColor)
+                }
+                .buttonStyle(.plain)
+
+                if !isAiConfigured {
+                    Text("默认离线 · 可选 BYOK")
+                        .font(.caption2)
+                        .foregroundStyle(theme.textColor.opacity(0.45))
+                }
+            }
+
+        case .loading:
+            HStack(spacing: 8) {
+                ProgressView()
+                    .scaleEffect(0.75)
+                Text("正在结合上下文分析…")
+                    .font(.caption)
+                    .foregroundStyle(theme.textColor.opacity(0.68))
+            }
+            .padding(.vertical, 2)
+
+        case .ready(let explain):
+            VStack(alignment: .leading, spacing: 5) {
+                HStack(spacing: 6) {
+                    Text("语境精讲")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(theme.accentColor)
+                    if explain.fromCache {
+                        Text("缓存")
+                            .font(.caption2)
+                            .foregroundStyle(theme.textColor.opacity(0.55))
+                    }
+                    if explain.redactedCount > 0 {
+                        Text("已脱敏 \(explain.redactedCount) 处")
+                            .font(.caption2)
+                            .foregroundStyle(theme.textColor.opacity(0.55))
+                    } else if explain.route == .localLoopbackLlm {
+                        Text("本机回环")
+                            .font(.caption2)
+                            .foregroundStyle(theme.textColor.opacity(0.55))
+                    }
+                }
+
+                Text(explain.contextMeaning)
+                    .font(.footnote)
+                    .foregroundStyle(theme.textColor.opacity(0.92))
+
+                if !explain.nuance.isEmpty {
+                    Text("语感：\(explain.nuance)")
+                        .font(.caption)
+                        .foregroundStyle(theme.textColor.opacity(0.75))
+                }
+                if !explain.etymology.isEmpty {
+                    Text("词源：\(explain.etymology)")
+                        .font(.caption)
+                        .foregroundStyle(theme.textColor.opacity(0.70))
+                }
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(theme.canvasColor.opacity(0.75))
+            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+
+        case .offlineFallback(let message):
+            HStack(spacing: 8) {
+                Text(message)
+                    .font(.caption2)
+                    .foregroundStyle(theme.textColor.opacity(0.68))
+                    .lineLimit(2)
+                Spacer()
+                if isAiConfigured {
+                    Button("重试", action: onRequestAiExplain)
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(theme.accentColor)
+                } else {
+                    Button("配置 AI", action: onOpenAiSettings)
+                        .font(.caption2.weight(.medium))
+                        .foregroundStyle(theme.accentColor)
+                }
+            }
+            .padding(.vertical, 2)
+        }
+    }
 }
 
-// MARK: - Style & Pure Color-Temperature Eye-Care Sheet
+// MARK: - Modal Reader Sheets (Style, TOC, MixRead + Optional AI, Light Review)
 
 private struct ReaderStyleAndEyeCareSheet: View {
     @EnvironmentObject private var store: MixReadAppStore
@@ -910,5 +1237,148 @@ private struct ReaderStyleAndEyeCareSheet: View {
             }
         }
         .presentationDetents([.medium, .large])
+    }
+}
+
+private struct ReaderTocSheet: View {
+    let bookTitle: String
+    let pages: [PageSpan]
+    let currentPageIndex: Int
+    let onSelectPage: (Int) -> Void
+
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            List {
+                ForEach(Array(pages.enumerated()), id: \.offset) { idx, span in
+                    Button {
+                        onSelectPage(idx)
+                    } label: {
+                        HStack {
+                            Text("第 \(idx + 1) 页")
+                                .font(.subheadline.weight(idx == currentPageIndex ? .semibold : .regular))
+                            Spacer()
+                            Text("字符 \(span.start)–\(span.stop)")
+                                .font(.caption2.monospacedDigit())
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+            }
+            .navigationTitle(bookTitle.isEmpty ? "目录与页码" : bookTitle)
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("完成") { dismiss() }
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+}
+
+private struct ReaderMixReadControlSheet: View {
+    @EnvironmentObject private var store: MixReadAppStore
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("稀疏沉浸控制") {
+                    Stepper(value: $store.densityCapPerPage, in: 4...24, step: 1) {
+                        Text("单页上限：\(store.densityCapPerPage) 词")
+                    }
+                    Stepper(value: $store.minGapChars, in: 4...20, step: 1) {
+                        Text("最小间距：\(store.minGapChars) 字")
+                    }
+                    Picker("起点分级（可逆过滤）", selection: $store.vocabFloorTier) {
+                        ForEach(LexicalTier.allCases, id: \.self) { tier in
+                            Text(tier.displayName).tag(tier)
+                        }
+                    }
+                }
+
+                Section {
+                    Toggle("启用 AI 语境精讲（可选 BYOK）", isOn: $store.aiConfig.enabled)
+
+                    if store.aiConfig.enabled {
+                        Picker("服务商", selection: $store.aiConfig.provider) {
+                            ForEach(AiProviderKind.allCases) { provider in
+                                Text(provider.displayName).tag(provider)
+                            }
+                        }
+
+                        TextField(
+                            store.aiConfig.provider.defaultBaseURL,
+                            text: $store.aiConfig.baseURL
+                        )
+                        .autocorrectionDisabled(true)
+                        #if os(iOS)
+                        .textInputAutocapitalization(.never)
+                        .keyboardType(.URL)
+                        #endif
+
+                        if store.aiConfig.provider.requiresApiKey {
+                            SecureField("API Key（仅存本机）", text: $store.aiConfig.apiKey)
+                                .autocorrectionDisabled(true)
+                                #if os(iOS)
+                                .textInputAutocapitalization(.never)
+                                #endif
+                        }
+
+                        TextField(
+                            store.aiConfig.provider.defaultModel,
+                            text: $store.aiConfig.model
+                        )
+                        .autocorrectionDisabled(true)
+                        #if os(iOS)
+                        .textInputAutocapitalization(.never)
+                        #endif
+                    }
+                } header: {
+                    Text("AI 语境助手")
+                } footer: {
+                    Text("默认完全离线，零网络请求；远程 BYOK 请求自动先经本地 PII 脱敏，本地 Ollama 严格校验回环地址。")
+                }
+            }
+            .navigationTitle("MixRead 控制")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("完成") {
+                        store.saveAiConfig()
+                        dismiss()
+                    }
+                }
+            }
+            .onDisappear {
+                store.saveAiConfig()
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+}
+
+private struct ReaderLightReviewSheet: View {
+    let onClose: () -> Void
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                Text("本段轻复盘")
+                    .font(.headline)
+                Spacer()
+                Button("返回阅读", action: onClose)
+                    .font(.subheadline.weight(.medium))
+            }
+            .padding(.horizontal, 16)
+            .padding(.vertical, 12)
+
+            Divider()
+
+            StudyQuizView()
+        }
+        .presentationDetents([.large])
     }
 }

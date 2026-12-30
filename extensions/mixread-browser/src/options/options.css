@@ -6,6 +6,8 @@
   --line: rgba(30, 35, 42, 0.11);
   --accent: #314357;
   --privacy-bg: #f1f4f0;
+  --ok-bg: #eef4ef;
+  --warn-bg: #f7f2ea;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,6 +19,8 @@
     --line: rgba(233, 236, 242, 0.12);
     --accent: #9fb7cf;
     --privacy-bg: #1b2320;
+    --ok-bg: #1c2620;
+    --warn-bg: #27221b;
   }
 }
 
@@ -43,7 +47,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
 
 .hero h1 {
@@ -63,6 +67,36 @@ body {
   border-radius: 999px;
   border: 1px solid var(--accent);
   font-size: 12px;
+}
+
+.tab-nav {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.tab-btn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+  font-weight: 600;
+}
+
+.tab-panel[hidden] {
+  display: none !important;
 }
 
 .card,
@@ -95,7 +129,9 @@ body {
   font-size: 13px;
 }
 
-.privacy-card code {
+.privacy-card code,
+.hint code,
+.field code {
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 12px;
 }
@@ -104,6 +140,12 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 14px;
+}
+
+.prompt-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
 }
 
 .field {
@@ -119,14 +161,36 @@ body {
 
 .field input,
 .field select,
+.field textarea,
 .controls input,
-.controls select {
+.controls select,
+.custom-form input,
+.custom-form select {
   padding: 7px 10px;
   border: 1px solid var(--line);
   border-radius: 7px;
   background: var(--bg);
   color: var(--ink);
+  font-family: inherit;
   font-size: 13px;
+}
+
+.field textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.field-checks {
+  gap: 7px;
+}
+
+.inline-check {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: var(--ink);
+  cursor: pointer;
 }
 
 .actions-bar {
@@ -159,6 +223,11 @@ body {
   color: var(--ink);
 }
 
+.btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
 .btn-mini {
   padding: 3px 8px;
   font-size: 11.5px;
@@ -183,6 +252,182 @@ body {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
+}
+
+/* FSRS-5 Review Panel */
+.review-stage {
+  margin-top: 12px;
+}
+
+.review-card {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.review-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.review-progress {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.review-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.review-badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.review-badge.is-reinf {
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.review-word-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.review-target {
+  font-size: 22px;
+  font-weight: 600;
+  font-style: italic;
+  margin-right: 10px;
+}
+
+.review-ipa {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.review-snippet {
+  margin: 0 0 8px;
+  padding: 12px 14px;
+  border-left: 3px solid var(--accent);
+  background: var(--card);
+  border-radius: 0 8px 8px 0;
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.review-highlight {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+}
+
+.review-source {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.review-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+.review-option-btn {
+  text-align: left;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 13.5px;
+  cursor: pointer;
+  transition: border-color 120ms ease;
+}
+
+.review-option-btn:hover {
+  border-color: var(--accent);
+}
+
+.review-reveal-trigger {
+  margin-top: 12px;
+}
+
+.review-reveal-box {
+  margin-top: 8px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: var(--card);
+  border: 1px solid var(--line);
+}
+
+.review-reveal-meaning {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.review-feedback {
+  padding: 16px 18px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--ok-bg);
+}
+
+.review-feedback.is-missed {
+  background: var(--warn-bg);
+}
+
+.review-feedback-title {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.review-feedback-meaning {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.review-empty,
+.review-summary {
+  padding: 20px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.review-empty-title,
+.review-summary h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.review-stats {
+  margin: 4px 0 14px;
+  font-size: 13.5px;
+}
+
+/* Custom Terms Form */
+.custom-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .table-wrap {
