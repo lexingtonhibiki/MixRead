@@ -5,6 +5,23 @@ on:
   pull_request:
   workflow_dispatch:
 jobs:
+  mixread-core-swift-linux:
+    runs-on: ubuntu-latest
+    container: swift:5.10-jammy
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ios/MixReadApp
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show Swift toolchain
+        run: swift --version
+      - name: Build MixReadCore (debug)
+        run: swift build
+      - name: Run MixReadCore tests
+        run: swift test --verbose
+      - name: Build MixReadCore (release)
+        run: swift build -c release
   mixread-core-swift-tests:
     runs-on: macos-15
     timeout-minutes: 10
