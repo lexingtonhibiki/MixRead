@@ -275,7 +275,24 @@ public struct URLSessionAiHttpTransport: AiHttpTransport {
         }
         urlRequest.httpBody = request.body
 
-        let (data, response) = try await session.data(for: urlRequest)
+        let data: Data
+        let response: URLResponse
+        #if canImport(FoundationNetworking)
+        (data, response) = try await withCheckedThrowingContinuation { continuation in
+            let task = session.dataTask(with: urlRequest) { taskData, taskResponse, taskError in
+                if let taskError {
+                    continuation.resume(throwing: taskError)
+                } else if let taskData, let taskResponse {
+                    continuation.resume(returning: (taskData, taskResponse))
+                } else {
+                    continuation.resume(throwing: URLError(.badServerResponse))
+                }
+            }
+            task.resume()
+        }
+        #else
+        (data, response) = try await session.data(for: urlRequest)
+        #endif
         let statusCode = (response as? HTTPURLResponse)?.statusCode ?? 0
         return AiHttpResponse(statusCode: statusCode, body: data)
     }

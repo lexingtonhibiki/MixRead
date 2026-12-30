@@ -148,7 +148,22 @@ public struct UrlArticleExtractor: ContentExtractorPort, Sendable {
         let data: Data
         let response: URLResponse
         do {
+            #if canImport(FoundationNetworking)
+            (data, response) = try await withCheckedThrowingContinuation { continuation in
+                let task = session.dataTask(with: request) { taskData, taskResponse, taskError in
+                    if let taskError {
+                        continuation.resume(throwing: taskError)
+                    } else if let taskData, let taskResponse {
+                        continuation.resume(returning: (taskData, taskResponse))
+                    } else {
+                        continuation.resume(throwing: URLError(.badServerResponse))
+                    }
+                }
+                task.resume()
+            }
+            #else
             (data, response) = try await session.data(for: request)
+            #endif
         } catch {
             throw UrlExtractionError.networkFailed(error.localizedDescription)
         }
@@ -584,7 +599,7 @@ public struct UrlArticleExtractor: ContentExtractorPort, Sendable {
         if let utf8 = String(data: data, encoding: .utf8) {
             return utf8
         }
-        #if canImport(CoreFoundation)
+        #if canImport(CoreFoundation) && !os(Linux)
         let gb18030 = String.Encoding(
             rawValue: CFStringConvertEncodingToNSStringEncoding(
                 CFStringEncoding(CFStringEncodings.GB_18030_2000.rawValue)
