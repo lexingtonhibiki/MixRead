@@ -2,7 +2,7 @@
 # MixRead v3 Formal Specification: Reader Overlay Exclusive FSM
 
 Machine-checked invariants for the Android/multi-platform reader overlay controller:
-1. Mutual exclusion across all 8 overlay states (`activeCount s ≤ 1`, zero iff `.cleanReading`).
+1. Mutual exclusion across all 9 overlay states (`activeCount s ≤ 1`, zero iff `.cleanReading`).
 2. Non-blocking reading micro-receipt: every reading, navigation, dismissal, or sheet-open
    event transitions immediately out of `.readingReceipt` and emits `.dismissReceiptTracker`.
 3. Direct bookshelf exit on HUD Back from `.hudVisible`.
@@ -15,7 +15,7 @@ Pure Lean 4 (Init / core only, zero Mathlib, zero `sorry`, zero custom axioms).
 
 namespace MixReadSpec.ReaderOverlayFsm
 
-/-- Eight mutually exclusive top-level UI states of the MixRead reader screen. -/
+/-- Nine mutually exclusive top-level UI states of the MixRead reader screen. -/
 inductive OverlayState where
   | cleanReading
   | hudVisible
@@ -25,6 +25,7 @@ inductive OverlayState where
   | styleSheet
   | tocSheet
   | mixReadSheet
+  | eyeRestInterstitial
   deriving DecidableEq, Repr, BEq
 
 /-- Exhaustive user, navigation, and lifecycle events handled by the reader overlay FSM. -/
@@ -39,6 +40,7 @@ inductive OverlayEvent where
   | openStyle
   | openToc
   | openMixRead
+  | openEyeRest
   | hudBack
   | systemBack
   | dismiss
@@ -103,6 +105,7 @@ def reduce (s : OverlayState) (e : OverlayEvent) : OverlayState × OverlayEffect
   | .cleanReading, .openStyle   => (.styleSheet, .none)
   | .cleanReading, .openToc     => (.tocSheet, .none)
   | .cleanReading, .openMixRead => (.mixReadSheet, .none)
+  | .cleanReading, .openEyeRest => (.eyeRestInterstitial, .none)
   | .cleanReading, .hudBack     => (.cleanReading, .exitToBookshelf)
   | .cleanReading, .systemBack  => (.cleanReading, .exitToBookshelf)
   | .cleanReading, .dismiss     => (.cleanReading, .none)
@@ -118,6 +121,7 @@ def reduce (s : OverlayState) (e : OverlayEvent) : OverlayState × OverlayEffect
   | .hudVisible, .openStyle   => (.styleSheet, .hideSystemBars)
   | .hudVisible, .openToc     => (.tocSheet, .hideSystemBars)
   | .hudVisible, .openMixRead => (.mixReadSheet, .hideSystemBars)
+  | .hudVisible, .openEyeRest => (.eyeRestInterstitial, .hideSystemBars)
   | .hudVisible, .hudBack     => (.cleanReading, .exitToBookshelf)
   | .hudVisible, .systemBack  => (.cleanReading, .hideSystemBars)
   | .hudVisible, .dismiss     => (.cleanReading, .hideSystemBars)
@@ -133,6 +137,7 @@ def reduce (s : OverlayState) (e : OverlayEvent) : OverlayState × OverlayEffect
   | .wordLookup, .openStyle   => (.styleSheet, .clearTokenSelection)
   | .wordLookup, .openToc     => (.tocSheet, .clearTokenSelection)
   | .wordLookup, .openMixRead => (.mixReadSheet, .clearTokenSelection)
+  | .wordLookup, .openEyeRest => (.eyeRestInterstitial, .clearTokenSelection)
   | .wordLookup, .hudBack     => (.cleanReading, .clearTokenSelection)
   | .wordLookup, .systemBack  => (.cleanReading, .clearTokenSelection)
   | .wordLookup, .dismiss     => (.cleanReading, .clearTokenSelection)
@@ -148,6 +153,7 @@ def reduce (s : OverlayState) (e : OverlayEvent) : OverlayState × OverlayEffect
   | .readingReceipt, .openStyle   => (.styleSheet, .dismissReceiptTracker)
   | .readingReceipt, .openToc     => (.tocSheet, .dismissReceiptTracker)
   | .readingReceipt, .openMixRead => (.mixReadSheet, .dismissReceiptTracker)
+  | .readingReceipt, .openEyeRest => (.eyeRestInterstitial, .dismissReceiptTracker)
   | .readingReceipt, .hudBack     => (.cleanReading, .exitToBookshelf)
   | .readingReceipt, .systemBack  => (.cleanReading, .dismissReceiptTracker)
   | .readingReceipt, .dismiss     => (.cleanReading, .dismissReceiptTracker)
@@ -175,8 +181,15 @@ def reduce (s : OverlayState) (e : OverlayEvent) : OverlayState × OverlayEffect
   | .mixReadSheet, .dismiss    => (.cleanReading, .none)
   | .mixReadSheet, _           => (.mixReadSheet, .none)
 
+  -- Eye-rest interstitial (break timer / rest-complete encouragement)
+  | .eyeRestInterstitial, .showReceipt => (.readingReceipt, .none)
+  | .eyeRestInterstitial, .hudBack     => (.cleanReading, .none)
+  | .eyeRestInterstitial, .systemBack  => (.cleanReading, .none)
+  | .eyeRestInterstitial, .dismiss     => (.cleanReading, .none)
+  | .eyeRestInterstitial, _            => (.eyeRestInterstitial, .none)
+
 /--
-Theorem 1: Strict mutual exclusion across all 8 reader overlay variants.
+Theorem 1: Strict mutual exclusion across all 9 reader overlay variants.
 At most one overlay can ever be active (`activeCount s ≤ 1`), and zero overlays are active
 if and only if the reader is in `.cleanReading`.
 -/

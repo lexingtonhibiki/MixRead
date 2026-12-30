@@ -93,6 +93,22 @@ object UrlArticleExtractor {
     private val ZERO_WIDTH_REGEX = Regex("""[\u200B\u200C\u200D\uFEFF]""")
     private val MULTI_SPACE_REGEX = Regex("""[ \t\r\n\u00A0]+""")
     private val LINE_SPACE_REGEX = Regex("""[ \t\u00A0\u3000]+""")
+    private val CLOUDFLARE_EMAIL_REGEX = Regex("""(?i)\[email[\s\u00A0\u3000]+protected\]""")
+    private val CLOUDFLARE_WRAPPED_PARENS_REGEX = Regex(
+        """(?i)[(（][\s\u00A0\u3000]*\[email[\s\u00A0\u3000]+protected\](?:[\s\u00A0\u3000]*\[email[\s\u00A0\u3000]+protected\])*[\s\u00A0\u3000]*[)）]""",
+    )
+    private val CLOUDFLARE_SPACE_BEFORE_PUNCT_REGEX = Regex(
+        """(?i)[ \t\u00A0\u3000]+\[email[\s\u00A0\u3000]+protected\](?=[.,!?;:，。！？；：、)）\]】])""",
+    )
+    private val CLOUDFLARE_AFTER_OPEN_PAREN_SPACE_REGEX = Regex(
+        """(?i)(?<=[(（])\[email[\s\u00A0\u3000]+protected\][ \t\u00A0\u3000]+""",
+    )
+    private val AUTHOR_PREFIX_REGEX = Regex(
+        """(?i)^(?:(?:(?:作者|author)[\s\u00A0\u3000]*[:：]|文[\s\u00A0\u3000]*[/／|｜])[\s\u00A0\u3000]*)+""",
+    )
+    private val DECORATIVE_SEPARATOR_CHARS = setOf(
+        '=', '-', '_', '*', '—', '─', '━', '·', '~', '#',
+    )
     private val PUNCTUATION_CHARS = setOf(
         '，', '。', '！', '？', '；', '：', '、', '“', '”', '「', '」', '《', '》',
         ',', '.', '!', '?', ';', ':',
@@ -164,6 +180,42 @@ object UrlArticleExtractor {
             .replace(ZERO_WIDTH_REGEX, "")
             .replace(MULTI_SPACE_REGEX, " ")
             .trim()
+    }
+
+    internal fun stripCloudflareEmailPlaceholder(raw: String): String {
+        if (!raw.contains("protected", ignoreCase = true) || !CLOUDFLARE_EMAIL_REGEX.containsMatchIn(raw)) {
+            return raw
+        }
+        var current = raw
+        while (CLOUDFLARE_WRAPPED_PARENS_REGEX.containsMatchIn(current)) {
+            current = current.replace(CLOUDFLARE_WRAPPED_PARENS_REGEX, "[email protected]")
+        }
+        return current
+            .replace(CLOUDFLARE_SPACE_BEFORE_PUNCT_REGEX, "")
+            .replace(CLOUDFLARE_AFTER_OPEN_PAREN_SPACE_REGEX, "")
+            .replace(CLOUDFLARE_EMAIL_REGEX, "")
+            .replace(LINE_SPACE_REGEX, " ")
+            .trim()
+    }
+
+    internal fun isDecorativeSeparatorLine(line: String): Boolean {
+        val trimmed = line.trim()
+        if (trimmed.length < 5) return false
+        var hasSeparator = false
+        for (ch in trimmed) {
+            when {
+                ch in DECORATIVE_SEPARATOR_CHARS -> hasSeparator = true
+                ch.isWhitespace() || ch == '\u00A0' -> Unit
+                else -> return false
+            }
+        }
+        return hasSeparator
+    }
+
+    internal fun cleanAuthor(raw: String?): String {
+        val normalized = stripCloudflareEmailPlaceholder(cleanInlineText(raw))
+        if (normalized.isEmpty()) return ""
+        return normalized.replace(AUTHOR_PREFIX_REGEX, "").trim()
     }
 
     internal fun scoreProseBlock(el: Element, depthOverride: Int? = null): Double {
@@ -239,7 +291,7 @@ object UrlArticleExtractor {
             doc.title(),
         ).ifBlank { parsedUrl?.host ?: "微信公众号文章" }
 
-        val author = firstNonBlank(
+        val author = firstCleanAuthor(
             doc.selectFirst("#js_name")?.text(),
             doc.selectFirst(".rich_media_meta_nickname")?.text(),
             doc.selectFirst("#meta_content .rich_media_meta_text")?.text(),
@@ -291,7 +343,7 @@ object UrlArticleExtractor {
             doc.title(),
         ).ifBlank { siteName.ifBlank { "网页文章" } }
 
-        val author = firstNonBlank(
+        val author = firstCleanAuthor(
             doc.selectFirst("meta[name=author]")?.attr("content"),
             doc.selectFirst("meta[property=article:author]")?.attr("content"),
             doc.selectFirst("[rel=author]")?.text(),
@@ -430,9 +482,9 @@ object UrlArticleExtractor {
         val lines = sb.toString()
             .split('\n')
             .map { line ->
-                line.replace(LINE_SPACE_REGEX, " ").trim()
+                cleanParagraphLine(line)
             }
-            .filter { it.isNotEmpty() }
+            .filter { it.isNotEmpty() && !isDecorativeSeparatorLine(it) }
 
         val finalLines = if (stripWeChatPromos) {
             val filtered = lines.filterNot { isWeChatPromoLine(it) }
@@ -442,6 +494,12 @@ object UrlArticleExtractor {
         }
 
         return finalLines.joinToString("\n\n")
+    }
+
+    private fun cleanParagraphLine(line: String): String {
+        val normalized = line.replace(LINE_SPACE_REGEX, " ").trim()
+        if (normalized.isEmpty()) return ""
+        return stripCloudflareEmailPlaceholder(normalized)
     }
 
     private fun isHiddenDescendant(element: Element): Boolean {
@@ -459,6 +517,14 @@ object UrlArticleExtractor {
     private fun firstNonBlank(vararg values: String?): String {
         for (value in values) {
             val cleaned = cleanInlineText(value)
+            if (cleaned.isNotEmpty()) return cleaned
+        }
+        return ""
+    }
+
+    private fun firstCleanAuthor(vararg values: String?): String {
+        for (value in values) {
+            val cleaned = cleanAuthor(value)
             if (cleaned.isNotEmpty()) return cleaned
         }
         return ""

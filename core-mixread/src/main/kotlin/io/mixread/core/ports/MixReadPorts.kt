@@ -1,9 +1,11 @@
 package io.mixread.core.ports
 
+import io.mixread.core.engine.PlannedReplacement
 import io.mixread.core.fsrs.Fsrs5Scheduler
 import io.mixread.core.fsrs.FsrsCardState
 import io.mixread.core.fsrs.FsrsRating
 import java.util.Locale
+import kotlinx.coroutines.CancellationException
 
 /**
  * Universal directed language pair (`source` -> `target`, BCP-47 tags such as `zh`, `en`, `ja`).
@@ -358,4 +360,172 @@ object Fsrs5MemorySchedulerAdapter : MemorySchedulerPort {
 
     override fun dormancyDaysRemaining(state: FsrsCardState, nowMillis: Long): Int =
         Fsrs5Scheduler.dormancyDaysRemaining(state, nowMillis)
+}
+
+/** Available speech synthesis providers behind the latency-budget [TtsRouter]. */
+enum class TtsProviderKind {
+    SYSTEM_OS,
+    LOCAL_NEURAL_PLUGIN,
+    BYOK_CLOUD,
+}
+
+/**
+ * Optional on-device neural TTS plugin (e.g., Sherpa-ONNX Piper / Kokoro adapter)
+ * gated by [TtsRouter]'s cold-start latency ceiling.
+ */
+interface LocalTtsPlugin {
+    val pluginId: String
+    val isReady: Boolean
+    val estimatedColdStartMs: Long
+    fun speak(
+        text: String,
+        locale: String,
+        onComplete: () -> Unit = {},
+        onError: () -> Unit = {},
+    ): Boolean
+    fun stop()
+    fun release()
+}
+
+/** Deterministic provider selection outcome returned by [TtsRouter.decide]. */
+data class TtsRouteDecision(
+    val provider: TtsProviderKind,
+    val fellBackToSystem: Boolean,
+    val reason: String,
+)
+
+/**
+ * Latency-budget TTS provider router mirroring `MixReadSpec.PortContracts.routeTts`.
+ *
+ * Selects [TtsProviderKind.LOCAL_NEURAL_PLUGIN] strictly when:
+ * `preferred == TtsProviderKind.LOCAL_NEURAL_PLUGIN && plugin != null && plugin.isReady && plugin.estimatedColdStartMs <= maxColdStartMs`.
+ * In all other cases it routes immediately to [TtsProviderKind.SYSTEM_OS] so pronunciation
+ * never stalls behind slow neural cold starts.
+ */
+object TtsRouter {
+    const val MAX_LOCAL_NEURAL_COLD_START_MS: Long = 50L
+
+    fun decide(
+        preferred: TtsProviderKind,
+        plugin: LocalTtsPlugin?,
+        maxColdStartMs: Long = MAX_LOCAL_NEURAL_COLD_START_MS,
+    ): TtsRouteDecision {
+        if (preferred == TtsProviderKind.SYSTEM_OS) {
+            return TtsRouteDecision(
+                provider = TtsProviderKind.SYSTEM_OS,
+                fellBackToSystem = false,
+                reason = "system_os_preferred",
+            )
+        }
+        if (preferred != TtsProviderKind.LOCAL_NEURAL_PLUGIN) {
+            return TtsRouteDecision(
+                provider = TtsProviderKind.SYSTEM_OS,
+                fellBackToSystem = true,
+                reason = "provider_${preferred.name.lowercase(Locale.ROOT)}_fallback_to_system",
+            )
+        }
+        if (plugin == null) {
+            return TtsRouteDecision(
+                provider = TtsProviderKind.SYSTEM_OS,
+                fellBackToSystem = true,
+                reason = "local_neural_plugin_missing",
+            )
+        }
+        if (!plugin.isReady) {
+            return TtsRouteDecision(
+                provider = TtsProviderKind.SYSTEM_OS,
+                fellBackToSystem = true,
+                reason = "local_neural_plugin_not_ready:${plugin.pluginId}",
+            )
+        }
+        if (plugin.estimatedColdStartMs > maxColdStartMs) {
+            return TtsRouteDecision(
+                provider = TtsProviderKind.SYSTEM_OS,
+                fellBackToSystem = true,
+                reason = "local_neural_cold_start_exceeds_budget:${plugin.pluginId}:${plugin.estimatedColdStartMs}ms>${maxColdStartMs}ms",
+            )
+        }
+        return TtsRouteDecision(
+            provider = TtsProviderKind.LOCAL_NEURAL_PLUGIN,
+            fellBackToSystem = false,
+            reason = "local_neural_within_budget:${plugin.pluginId}:${plugin.estimatedColdStartMs}ms<=${maxColdStartMs}ms",
+        )
+    }
+}
+
+/** Per-candidate verdict returned by a whole-paragraph [ContextualReplacementVetter]. */
+sealed interface CandidateVerdict {
+    data object Keep : CandidateVerdict
+    data object Drop : CandidateVerdict
+    data class RefineGloss(val contextualMeaning: String) : CandidateVerdict
+}
+
+/**
+ * Hexagonal port for whole-paragraph contextual disambiguation of planned replacements.
+ *
+ * Always receives the complete paragraph together with ALL candidate [PlannedReplacement]s,
+ * eliminating pre-detect ambiguity causality inversion.
+ */
+interface ContextualReplacementVetter {
+    val vetterId: String
+    val isAvailable: Boolean
+    suspend fun vetParagraph(
+        paragraph: String,
+        candidates: List<PlannedReplacement>,
+    ): Map<String, CandidateVerdict>
+}
+
+/**
+ * Safe vetting gateway mirroring `MixReadSpec.PortContracts.vetWithFallback`.
+ *
+ * Verdict map key convention:
+ * - Primary key: `"${rep.originalStart}:${rep.originalEnd}:${rep.tokenId}"` (see [candidateKey]),
+ *   uniquely identifying each span occurrence even when the same `tokenId` repeats in a paragraph.
+ * - Fallback key: `rep.tokenId` when the composite key is absent from the returned map.
+ * - Missing verdict: defaults to [CandidateVerdict.Keep].
+ *
+ * Invariants guaranteed regardless of vetter output or failure:
+ * 1. Offline/unavailable/null/error fallback returns `candidates` verbatim (rethrowing [CancellationException]).
+ * 2. Output size never exceeds `candidates.size` (`result.size <= candidates.size`).
+ * 3. Never invents new spans and never mutates `originalStart`, `originalEnd`, `tokenId`, or `target`;
+ *    only `meaning` may be refined when [CandidateVerdict.RefineGloss.contextualMeaning] is non-blank.
+ */
+object ContextualVettingGateway {
+    fun candidateKey(replacement: PlannedReplacement): String =
+        "${replacement.originalStart}:${replacement.originalEnd}:${replacement.tokenId}"
+
+    suspend fun vetWithFallback(
+        paragraph: String,
+        candidates: List<PlannedReplacement>,
+        vetter: ContextualReplacementVetter?,
+    ): List<PlannedReplacement> {
+        if (candidates.isEmpty() || vetter == null || !vetter.isAvailable) {
+            return candidates
+        }
+
+        val verdicts = runCatching {
+            vetter.vetParagraph(paragraph, candidates)
+        }.getOrElse { error ->
+            if (error is CancellationException) throw error
+            return candidates
+        }
+
+        val vetted = ArrayList<PlannedReplacement>(candidates.size)
+        for (rep in candidates) {
+            val verdict = verdicts[candidateKey(rep)] ?: verdicts[rep.tokenId] ?: CandidateVerdict.Keep
+            when (verdict) {
+                CandidateVerdict.Keep -> vetted.add(rep)
+                CandidateVerdict.Drop -> Unit
+                is CandidateVerdict.RefineGloss -> {
+                    val refined = verdict.contextualMeaning.trim()
+                    if (refined.isNotBlank()) {
+                        vetted.add(rep.copy(meaning = refined))
+                    } else {
+                        vetted.add(rep)
+                    }
+                }
+            }
+        }
+        return vetted
+    }
 }

@@ -67,6 +67,26 @@ class ReaderOverlayFsmTest {
         encounterCount = 18,
     )
 
+    private val eyeRest1 = EyeRestOverlayUi(
+        tipTitle = "20-20-20 远眺放松",
+        tipGuidance = "抬头看 6 米（20 英尺）外的远景 20 秒，让睫状肌彻底松弛。",
+        isRestingCountdown = false,
+        remainingSec = 20,
+        totalSec = 20,
+        showEncouragement = false,
+        skipsToday = 0,
+        todayReadMinutes = 25,
+        appSessionMinutes = 25,
+        streakDays = 3,
+        todayEncounteredWords = 14,
+    )
+
+    private val eyeRest2 = eyeRest1.copy(
+        isRestingCountdown = false,
+        remainingSec = 0,
+        showEncouragement = true,
+    )
+
     private val sampleExplain = AiWordExplain(
         contextMeaning = "此处描绘冬日原野的萧瑟荒凉",
         nuance = "偏向冷清、缺乏生机的语感",
@@ -75,7 +95,7 @@ class ReaderOverlayFsmTest {
         redactedCount = 0,
     )
 
-    private val allEightStates: List<ReaderOverlayState> = listOf(
+    private val allNineStates: List<ReaderOverlayState> = listOf(
         ReaderOverlayState.CleanReading,
         ReaderOverlayState.HudVisible,
         ReaderOverlayState.WordLookup(lookupWordA),
@@ -84,6 +104,7 @@ class ReaderOverlayFsmTest {
         ReaderOverlayState.StyleSheet,
         ReaderOverlayState.TocSheet,
         ReaderOverlayState.MixReadSheet,
+        ReaderOverlayState.EyeRestInterstitial(eyeRest1),
     )
 
     private val allEvents: List<ReaderOverlayEvent> = listOf(
@@ -100,15 +121,17 @@ class ReaderOverlayFsmTest {
         ReaderOverlayEvent.OpenStyle,
         ReaderOverlayEvent.OpenToc,
         ReaderOverlayEvent.OpenMixRead,
+        ReaderOverlayEvent.OpenEyeRest(eyeRest2),
+        ReaderOverlayEvent.UpdateEyeRest(eyeRest2),
         ReaderOverlayEvent.HudBack,
         ReaderOverlayEvent.SystemBack,
         ReaderOverlayEvent.Dismiss,
     )
 
     @Test
-    fun mutualExclusionHoldsForAllEightStatesAndEveryTransition() {
-        assertEquals(8, allEightStates.size)
-        for (state in allEightStates) {
+    fun mutualExclusionHoldsForAllNineStatesAndEveryTransition() {
+        assertEquals(9, allNineStates.size)
+        for (state in allNineStates) {
             val count = ReaderOverlayFsm.activeCount(state)
             assertTrue("activeCount($state) must be <= 1", count <= 1)
             assertEquals(
@@ -118,7 +141,7 @@ class ReaderOverlayFsmTest {
             )
         }
 
-        for (state in allEightStates) {
+        for (state in allNineStates) {
             for (event in allEvents) {
                 val next = ReaderOverlayFsm.reduce(state, event).state
                 val count = ReaderOverlayFsm.activeCount(next)
@@ -141,6 +164,7 @@ class ReaderOverlayFsmTest {
             ReaderOverlayEvent.OpenStyle to ReaderOverlayState.StyleSheet,
             ReaderOverlayEvent.OpenToc to ReaderOverlayState.TocSheet,
             ReaderOverlayEvent.OpenMixRead to ReaderOverlayState.MixReadSheet,
+            ReaderOverlayEvent.OpenEyeRest(eyeRest1) to ReaderOverlayState.EyeRestInterstitial(eyeRest1),
             ReaderOverlayEvent.SystemBack to ReaderOverlayState.CleanReading,
             ReaderOverlayEvent.Dismiss to ReaderOverlayState.CleanReading,
         )
@@ -180,10 +204,14 @@ class ReaderOverlayFsmTest {
             OverlayTransition(ReaderOverlayState.CleanReading, setOf(OverlayEffect.ExitToBookshelf)),
             ReaderOverlayFsm.reduce(ReaderOverlayState.CleanReading, ReaderOverlayEvent.HudBack),
         )
+        assertEquals(
+            OverlayTransition(ReaderOverlayState.CleanReading, emptySet()),
+            ReaderOverlayFsm.reduce(ReaderOverlayState.EyeRestInterstitial(eyeRest1), ReaderOverlayEvent.HudBack),
+        )
     }
 
     @Test
-    fun systemBackExitsFromCleanReadingAndCollapsesAllOtherSevenStatesToCleanReading() {
+    fun systemBackExitsFromCleanReadingAndCollapsesAllOtherEightStatesToCleanReading() {
         assertEquals(
             OverlayTransition(ReaderOverlayState.CleanReading, setOf(OverlayEffect.ExitToBookshelf)),
             ReaderOverlayFsm.reduce(ReaderOverlayState.CleanReading, ReaderOverlayEvent.SystemBack),
@@ -197,9 +225,10 @@ class ReaderOverlayFsmTest {
             ReaderOverlayState.StyleSheet to emptySet(),
             ReaderOverlayState.TocSheet to emptySet(),
             ReaderOverlayState.MixReadSheet to emptySet(),
+            ReaderOverlayState.EyeRestInterstitial(eyeRest1) to emptySet(),
         )
 
-        assertEquals(7, expectedNonCleanEffects.size)
+        assertEquals(8, expectedNonCleanEffects.size)
         for ((state, expectedEffects) in expectedNonCleanEffects) {
             val transition = ReaderOverlayFsm.reduce(state, ReaderOverlayEvent.SystemBack)
             assertEquals("SystemBack from $state must collapse to CleanReading", ReaderOverlayState.CleanReading, transition.state)
@@ -209,7 +238,7 @@ class ReaderOverlayFsmTest {
 
     @Test
     fun invitationBannerIsAllowedStrictlyInCleanReading() {
-        for (state in allEightStates) {
+        for (state in allNineStates) {
             assertEquals(
                 "canShowInvitationBanner($state) must be true iff CleanReading",
                 state is ReaderOverlayState.CleanReading,
@@ -273,8 +302,8 @@ class ReaderOverlayFsmTest {
         assertEquals(OverlayTransition(switched.state, emptySet()), lateOldTokenResponse)
 
         // Closed/other states NEVER re-open WordLookup on late AI responses
-        val nonLookupStates = allEightStates.filter { it !is ReaderOverlayState.WordLookup }
-        assertEquals(7, nonLookupStates.size)
+        val nonLookupStates = allNineStates.filter { it !is ReaderOverlayState.WordLookup }
+        assertEquals(8, nonLookupStates.size)
         for (state in nonLookupStates) {
             for (aiState in listOf(
                 MixReadAiLookupUi.Loading,
@@ -299,8 +328,8 @@ class ReaderOverlayFsmTest {
             ReaderOverlayFsm.reduce(activeReview, ReaderOverlayEvent.UpdateReview(reviewCard2)),
         )
 
-        val nonReviewStates = allEightStates.filter { it !is ReaderOverlayState.LightReview }
-        assertEquals(7, nonReviewStates.size)
+        val nonReviewStates = allNineStates.filter { it !is ReaderOverlayState.LightReview }
+        assertEquals(8, nonReviewStates.size)
         for (state in nonReviewStates) {
             assertEquals(
                 OverlayTransition(state, emptySet()),
@@ -310,7 +339,27 @@ class ReaderOverlayFsmTest {
     }
 
     @Test
-    fun cleanHudLookupReviewAndModalSheetTransitionTablesMatchFormalSpec() {
+    fun updateEyeRestOnlyUpdatesActiveEyeRestInterstitial() {
+        val activeEyeRest = ReaderOverlayState.EyeRestInterstitial(eyeRest1)
+        assertEquals(
+            OverlayTransition(ReaderOverlayState.EyeRestInterstitial(eyeRest2), emptySet()),
+            ReaderOverlayFsm.reduce(activeEyeRest, ReaderOverlayEvent.UpdateEyeRest(eyeRest2)),
+        )
+
+        val nonEyeRestStates = allNineStates.filter { it !is ReaderOverlayState.EyeRestInterstitial }
+        assertEquals(8, nonEyeRestStates.size)
+        for (state in nonEyeRestStates) {
+            val res = ReaderOverlayFsm.reduce(state, ReaderOverlayEvent.UpdateEyeRest(eyeRest2))
+            assertEquals(OverlayTransition(state, emptySet()), res)
+            assertFalse(
+                "Stale UpdateEyeRest must never re-open EyeRestInterstitial from $state",
+                res.state is ReaderOverlayState.EyeRestInterstitial,
+            )
+        }
+    }
+
+    @Test
+    fun cleanHudLookupReviewEyeRestAndModalSheetTransitionTablesMatchFormalSpec() {
         // CleanReading
         assertEquals(
             OverlayTransition(ReaderOverlayState.HudVisible, setOf(OverlayEffect.ShowSystemBars)),
@@ -351,6 +400,10 @@ class ReaderOverlayFsmTest {
             OverlayTransition(ReaderOverlayState.MixReadSheet, emptySet()),
             ReaderOverlayFsm.reduce(ReaderOverlayState.CleanReading, ReaderOverlayEvent.OpenMixRead),
         )
+        assertEquals(
+            OverlayTransition(ReaderOverlayState.EyeRestInterstitial(eyeRest1), emptySet()),
+            ReaderOverlayFsm.reduce(ReaderOverlayState.CleanReading, ReaderOverlayEvent.OpenEyeRest(eyeRest1)),
+        )
 
         // HudVisible always hides system bars on transitions other than HudBack
         for ((event, target) in listOf(
@@ -365,6 +418,7 @@ class ReaderOverlayFsmTest {
             ReaderOverlayEvent.OpenStyle to ReaderOverlayState.StyleSheet,
             ReaderOverlayEvent.OpenToc to ReaderOverlayState.TocSheet,
             ReaderOverlayEvent.OpenMixRead to ReaderOverlayState.MixReadSheet,
+            ReaderOverlayEvent.OpenEyeRest(eyeRest1) to ReaderOverlayState.EyeRestInterstitial(eyeRest1),
         )) {
             assertEquals(
                 OverlayTransition(target, setOf(OverlayEffect.HideSystemBars)),
@@ -387,6 +441,7 @@ class ReaderOverlayFsmTest {
             ReaderOverlayEvent.OpenStyle to ReaderOverlayState.StyleSheet,
             ReaderOverlayEvent.OpenToc to ReaderOverlayState.TocSheet,
             ReaderOverlayEvent.OpenMixRead to ReaderOverlayState.MixReadSheet,
+            ReaderOverlayEvent.OpenEyeRest(eyeRest1) to ReaderOverlayState.EyeRestInterstitial(eyeRest1),
         )) {
             assertEquals(
                 OverlayTransition(target, setOf(OverlayEffect.ClearTokenSelection)),
@@ -419,10 +474,48 @@ class ReaderOverlayFsmTest {
             ReaderOverlayEvent.OpenStyle,
             ReaderOverlayEvent.OpenToc,
             ReaderOverlayEvent.OpenMixRead,
+            ReaderOverlayEvent.OpenEyeRest(eyeRest1),
         )) {
             assertEquals(
                 OverlayTransition(reviewState, emptySet()),
                 ReaderOverlayFsm.reduce(reviewState, absorbedEvent),
+            )
+        }
+
+        // EyeRestInterstitial transitions to ReadingReceipt on ShowReceipt, collapses on HudBack/SystemBack/Dismiss, absorbs reading/sheet events
+        val eyeRestState = ReaderOverlayState.EyeRestInterstitial(eyeRest1)
+        assertEquals(
+            OverlayTransition(ReaderOverlayState.ReadingReceipt(receipt1), emptySet()),
+            ReaderOverlayFsm.reduce(eyeRestState, ReaderOverlayEvent.ShowReceipt(receipt1)),
+        )
+        assertEquals(
+            OverlayTransition(ReaderOverlayState.EyeRestInterstitial(eyeRest2), emptySet()),
+            ReaderOverlayFsm.reduce(eyeRestState, ReaderOverlayEvent.OpenEyeRest(eyeRest2)),
+        )
+        for (closeEvent in listOf(
+            ReaderOverlayEvent.HudBack,
+            ReaderOverlayEvent.SystemBack,
+            ReaderOverlayEvent.Dismiss,
+        )) {
+            assertEquals(
+                OverlayTransition(ReaderOverlayState.CleanReading, emptySet()),
+                ReaderOverlayFsm.reduce(eyeRestState, closeEvent),
+            )
+        }
+        for (absorbedEvent in listOf(
+            ReaderOverlayEvent.TapCenter,
+            ReaderOverlayEvent.PageTurn,
+            ReaderOverlayEvent.SwipeAction,
+            ReaderOverlayEvent.VolumeKey,
+            ReaderOverlayEvent.TapToken(lookupWordB),
+            ReaderOverlayEvent.OpenReview(reviewCard1),
+            ReaderOverlayEvent.OpenStyle,
+            ReaderOverlayEvent.OpenToc,
+            ReaderOverlayEvent.OpenMixRead,
+        )) {
+            assertEquals(
+                OverlayTransition(eyeRestState, emptySet()),
+                ReaderOverlayFsm.reduce(eyeRestState, absorbedEvent),
             )
         }
 
@@ -453,6 +546,7 @@ class ReaderOverlayFsmTest {
                 ReaderOverlayEvent.OpenStyle,
                 ReaderOverlayEvent.OpenToc,
                 ReaderOverlayEvent.OpenMixRead,
+                ReaderOverlayEvent.OpenEyeRest(eyeRest1),
             )) {
                 assertEquals(
                     OverlayTransition(sheet, emptySet()),

@@ -3,6 +3,8 @@ package io.mixread.app.ui.learn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -46,6 +48,9 @@ import io.mixread.app.ui.theme.MixReadTheme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.roundToInt
+
+private const val DAY_MILLIS: Long = 86_400_000L
 
 @Immutable
 data class FootprintWordUi(
@@ -60,6 +65,7 @@ data class FootprintWordUi(
     val firstBookTitle: String,
     val firstChapterTitle: String,
     val firstSnippet: String,
+    val dueMillis: Long = Long.MAX_VALUE,
 )
 
 private enum class LearnSectionTab(val label: String) {
@@ -71,14 +77,14 @@ private enum class WordFilter(val label: String) {
     ALL("全部"),
     LEARNING("眼熟中"),
     FAMILIAR("已掌握"),
-    MUTED("已静音"),
+    MUTED("已暂缓"),
 }
 
 /**
  * Unified MixRead v2 Learning Hub tab:
  * - Aggregate reading time, hanzi read, words encountered, and words consolidated
  * - Micro-receipt timeline (no stressful streak pressure or punishment)
- * - Vocabulary footprint wordbook with search, stage filter, speak, and "太简单" toggle
+ * - Vocabulary footprint wordbook with search, stage filter, speak, and FSRS-5 dormancy toggle
  * - Entry point to custom multilingual wordpack import
  */
 @Composable
@@ -346,6 +352,11 @@ fun LearningHubScreen(
                             )
                         }
                     }
+                    Text(
+                        text = "「暂缓」按 FSRS-5 休眠 30–365 天，遗忘前再裸读轻检；批量屏蔽基础词请用上方「词汇量测试」。",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
                 }
                 Spacer(Modifier.height(6.dp))
                 if (filteredWords.isEmpty()) {
@@ -356,6 +367,9 @@ fun LearningHubScreen(
                         onAction = onOpenManagePacks,
                     )
                 } else {
+                    val nowMillis = remember(wordStates, activeSection, wordFilter) {
+                        System.currentTimeMillis()
+                    }
                     LazyColumn(
                         modifier = Modifier.fillMaxSize(),
                         contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
@@ -364,6 +378,7 @@ fun LearningHubScreen(
                         items(filteredWords, key = { it.wordId }) { item ->
                             FootprintWordRow(
                                 word = item,
+                                nowMillis = nowMillis,
                                 onSpeak = { onSpeakWord(item.wordId, item.target) },
                                 onToggleMute = { onToggleMute(item.wordId, !item.muted) },
                             )
@@ -463,12 +478,17 @@ private fun DailyStatFallbackCard(stat: DailyStatEntity) {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FootprintWordRow(
     word: FootprintWordUi,
+    nowMillis: Long,
     onSpeak: () -> Unit,
     onToggleMute: () -> Unit,
 ) {
+    val dormancyBadge = remember(word.muted, word.dueMillis, nowMillis) {
+        formatDormancyBadgeLabel(word.muted, word.dueMillis, nowMillis)
+    }
     Surface(
         modifier = Modifier.fillMaxWidth(),
         shape = RoundedCornerShape(14.dp),
@@ -484,9 +504,10 @@ private fun FootprintWordRow(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        itemVerticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
                             text = word.target,
@@ -499,6 +520,21 @@ private fun FootprintWordRow(
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
+                        }
+                        if (dormancyBadge != null) {
+                            Surface(
+                                shape = RoundedCornerShape(6.dp),
+                                color = MixReadTheme.colors.quietBadgeBg,
+                            ) {
+                                Text(
+                                    text = dormancyBadge,
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MixReadTheme.colors.quietBadgeText,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
+                            }
                         }
                     }
                     Text(
@@ -513,7 +549,7 @@ private fun FootprintWordRow(
                     Icon(MixReadIcons.VolumeUp, contentDescription = "朗读", tint = MaterialTheme.colorScheme.primary)
                 }
                 TextButton(onClick = onToggleMute) {
-                    Text(if (word.muted) "恢复" else "太简单")
+                    Text(if (word.muted) "恢复" else "暂缓")
                 }
             }
             if (word.firstBookTitle.isNotBlank()) {
@@ -528,6 +564,20 @@ private fun FootprintWordRow(
             }
         }
     }
+}
+
+internal fun formatDormancyBadgeLabel(
+    muted: Boolean,
+    dueMillis: Long,
+    nowMillis: Long,
+): String? {
+    if (!muted) return null
+    if (dueMillis in 1L until Long.MAX_VALUE && dueMillis > nowMillis) {
+        val diffMillis = dueMillis - nowMillis
+        val days = (diffMillis.toDouble() / DAY_MILLIS.toDouble()).roundToInt().coerceAtLeast(1)
+        return "暂缓 $days 天"
+    }
+    return "已暂缓"
 }
 
 @Composable

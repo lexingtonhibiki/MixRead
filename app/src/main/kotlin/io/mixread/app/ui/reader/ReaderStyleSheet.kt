@@ -58,6 +58,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import io.mixread.app.data.prefs.MixReadPrefs
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
@@ -89,6 +90,13 @@ fun ReaderStyleSheet(
     onSwipeUpActionChange: (ReaderSwipeAction) -> Unit = {},
     onSwipeDownActionChange: (ReaderSwipeAction) -> Unit = {},
     eyeCareSheetModifier: Modifier = Modifier,
+    eyeRestEnabled: Boolean = true,
+    eyeRestIntervalMinutes: Int = MixReadPrefs.DEFAULT_EYE_REST_INTERVAL_MINUTES,
+    eyeRestVibrate: Boolean = true,
+    todaySkips: Int = 0,
+    onEyeRestEnabledChange: (Boolean) -> Unit = {},
+    onEyeRestIntervalChange: (Int) -> Unit = {},
+    onEyeRestVibrateChange: (Boolean) -> Unit = {},
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var draggingKelvin by remember { mutableStateOf(false) }
@@ -393,6 +401,83 @@ fun ReaderStyleSheet(
                         )
                     }
                 }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+
+            // Boundary-deferred eye-rest reminder controls
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "护眼小憩提醒（翻页间歇）",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                        )
+                        Text(
+                            text = "翻页或滚动边界温和插入护眼页，绝不中途弹窗",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = eyeRestEnabled,
+                        onCheckedChange = onEyeRestEnabledChange,
+                    )
+                }
+
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    MixReadPrefs.EYE_REST_INTERVAL_CHOICES.forEach { minutes ->
+                        FilterChip(
+                            selected = eyeRestIntervalMinutes == minutes,
+                            enabled = eyeRestEnabled,
+                            onClick = { onEyeRestIntervalChange(minutes) },
+                            label = {
+                                Text(
+                                    text = "$minutes 分",
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
+                            },
+                        )
+                    }
+                }
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = "到期轻振动提示",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (eyeRestEnabled) {
+                            MaterialTheme.colorScheme.onSurface
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
+                        modifier = Modifier.weight(1f),
+                    )
+                    Switch(
+                        checked = eyeRestVibrate,
+                        enabled = eyeRestEnabled,
+                        onCheckedChange = onEyeRestVibrateChange,
+                    )
+                }
+
+                Text(
+                    text = "今日已跳过 ${todaySkips.coerceAtLeast(0)} 次",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))

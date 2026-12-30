@@ -7,11 +7,13 @@ import MixReadSpec.DualModeWeb
 import MixReadSpec.ReaderOverlayFsm
 import MixReadSpec.AiGatewaySafety
 import MixReadSpec.VocabAssessment
+import MixReadSpec.PortContracts
+import MixReadSpec.EyeRestFsm
 
 /-!
-# MixRead v3 Formal Specification Root (`MixReadSpec`)
+# MixRead v3.2 Formal Specification Root (`MixReadSpec`)
 
-Imports all nine pure Lean 4 specification modules and prints the exact kernel axiom
+Imports all eleven pure Lean 4 specification modules and prints the exact kernel axiom
 footprint of every core safety theorem during `lake build`.
 
 Expected result: ZERO `sorryAx`, ZERO custom axioms (only standard Lean 4 kernel axioms
@@ -66,3 +68,18 @@ such as `propext`, `Quot.sound`, or none at all).
 #print axioms MixReadSpec.VocabAssessment.high_false_alarm_invalidates
 #print axioms MixReadSpec.VocabAssessment.estimate_bounded_by_corpus
 #print axioms MixReadSpec.VocabAssessment.recommended_window_valid
+
+-- 10. Port Contracts (Local TTS 50ms Budget Router & Contextual Vetter)
+#print axioms MixReadSpec.PortContracts.tts_never_blocks_on_slow_plugin
+#print axioms MixReadSpec.PortContracts.tts_routing_is_total
+#print axioms MixReadSpec.PortContracts.tts_fast_plugin_selected_within_budget
+#print axioms MixReadSpec.PortContracts.vetter_preserves_cap
+#print axioms MixReadSpec.PortContracts.vetter_preserves_protected_invariance
+#print axioms MixReadSpec.PortContracts.vetter_offline_fallback_exact
+
+-- 11. Eye-Rest Boundary-Deferred FSM
+#print axioms MixReadSpec.EyeRestFsm.timer_expiry_never_interrupts_mid_page
+#print axioms MixReadSpec.EyeRestFsm.encouragement_only_after_countdown_zero
+#print axioms MixReadSpec.EyeRestFsm.rest_tick_completes_iff_final
+#print axioms MixReadSpec.EyeRestFsm.skip_increments_counter_and_resets_non_blocking
+#print axioms MixReadSpec.EyeRestFsm.page_boundary_triggers_rest_only_when_pending

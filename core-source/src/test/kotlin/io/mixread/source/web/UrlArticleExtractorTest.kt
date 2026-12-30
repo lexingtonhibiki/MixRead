@@ -251,4 +251,165 @@ class UrlArticleExtractorTest {
             }
         }
     }
+
+    @Test
+    fun extractFromHtmlStripsCloudflareEmailPlaceholdersAndEmptyParentheses() {
+        val url = "https://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html"
+        val html = """
+            <!doctype html>
+            <html>
+              <head><title>科技爱好者周刊（第 324 期）</title></head>
+              <body>
+                <article class="post-content">
+                  <p>本期周刊继续分享值得关注的技术动态与开源工具，欢迎读者投稿交流。</p>
+                  <p>合作请邮件联系（<a href="/cdn-cgi/l/email-protection" class="__cf_email__">[email&#160;protected]</a>）。</p>
+                  <p>For feedback, contact us (<a href="/cdn-cgi/l/email-protection">[EMAIL PROTECTED]</a>) anytime.</p>
+                  <p>Reach support ([email protected]).</p>
+                  <p>调用 init() 后如有疑问请联系（ [email protected] ）。</p>
+                  <p>（[email protected]）</p>
+                  <p>[email protected]</p>
+                </article>
+              </body>
+            </html>
+        """.trimIndent()
+
+        val article = UrlArticleExtractor.extractFromHtml(url, html)
+        val paragraphs = article.content.split("\n\n")
+
+        assertEquals(5, paragraphs.size)
+        assertEquals("本期周刊继续分享值得关注的技术动态与开源工具，欢迎读者投稿交流。", paragraphs[0])
+        assertEquals("合作请邮件联系。", paragraphs[1])
+        assertEquals("For feedback, contact us anytime.", paragraphs[2])
+        assertEquals("Reach support.", paragraphs[3])
+        assertEquals("调用 init() 后如有疑问请联系。", paragraphs[4])
+
+        assertFalse(article.content.contains("protected", ignoreCase = true))
+        assertFalse(article.content.contains("（）"))
+    }
+
+    @Test
+    fun extractFromHtmlDropsDecorativeSeparatorLinesWhilePreservingProseAndDialogue() {
+        val url = "https://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html"
+        val html = """
+            <!doctype html>
+            <html>
+              <head><title>排版与对话测试</title></head>
+              <body>
+                <article class="entry-content">
+                  <p>第一段：科技周刊记录每周值得分享的科技内容，周五发布，保持简洁清晰的排版。</p>
+                  <p>==================</p>
+                  <p>------</p>
+                  <p>______</p>
+                  <p>******</p>
+                  <p>—————</p>
+                  <p>────────</p>
+                  <p>━━━━━━━━</p>
+                  <p>······</p>
+                  <p>~~~~~~</p>
+                  <p>######</p>
+                  <p>* * *</p>
+                  <p>……</p>
+                  <p>“……你真的打算重写整个解析器吗？”</p>
+                  <p>——是的，而且还要保持现有测试全部通过。</p>
+                  <p>----</p>
+                  <p># 科技动态</p>
+                </article>
+              </body>
+            </html>
+        """.trimIndent()
+
+        val article = UrlArticleExtractor.extractFromHtml(url, html)
+        val paragraphs = article.content.split("\n\n")
+
+        assertEquals(
+            listOf(
+                "第一段：科技周刊记录每周值得分享的科技内容，周五发布，保持简洁清晰的排版。",
+                "……",
+                "“……你真的打算重写整个解析器吗？”",
+                "——是的，而且还要保持现有测试全部通过。",
+                "----",
+                "# 科技动态",
+            ),
+            paragraphs,
+        )
+    }
+
+    @Test
+    fun extractFromHtmlCleansAuthorMetadataPrefixesAcrossGenericAndWeChat() {
+        val ruanyifengHtml = """
+            <!doctype html>
+            <html>
+              <head><title>科技爱好者周刊（第 324 期）</title></head>
+              <body>
+                <div class="asset-meta">
+                  <span class="byline">作者： <a href="https://www.ruanyifeng.com/">阮一峰</a></span>
+                </div>
+                <article>
+                  <p>这里记录每周值得分享的科技内容，涵盖软件工程、开源工具与前沿观察，周五发布。</p>
+                </article>
+              </body>
+            </html>
+        """.trimIndent()
+
+        val ruanyifengArticle = UrlArticleExtractor.extractFromHtml(
+            "https://www.ruanyifeng.com/blog/2024/11/weekly-issue-324.html",
+            ruanyifengHtml,
+        )
+        assertEquals("阮一峰", ruanyifengArticle.author)
+
+        val wechatHtml = """
+            <!doctype html>
+            <html>
+              <head><title>公众号排版测试</title></head>
+              <body>
+                <h1 id="activity-name">深度阅读方法论</h1>
+                <div id="meta_content">
+                  <span class="rich_media_meta rich_media_meta_text">文｜张三</span>
+                </div>
+                <div id="js_content">
+                  <p>长文阅读重在建立稳定的思考节奏，避免被碎片信息反复打断。</p>
+                </div>
+              </body>
+            </html>
+        """.trimIndent()
+
+        val wechatArticle = UrlArticleExtractor.extractFromHtml(
+            "https://mp.weixin.qq.com/s/AuthorPrefixDemo",
+            wechatHtml,
+        )
+        assertEquals("张三", wechatArticle.author)
+
+        val fallbackHtml = """
+            <!doctype html>
+            <html>
+              <head>
+                <meta name="author" content="作者：" />
+                <title>Author Fallback</title>
+              </head>
+              <body>
+                <a rel="author">Author: Alice Chen</a>
+                <article>
+                  <p>Structured content extraction ensures clean typography and crisp author credits on bookshelf covers.</p>
+                </article>
+              </body>
+            </html>
+        """.trimIndent()
+
+        val fallbackArticle = UrlArticleExtractor.extractFromHtml(
+            "https://blog.example.test/posts/author-fallback",
+            fallbackHtml,
+        )
+        assertEquals("Alice Chen", fallbackArticle.author)
+
+        assertEquals("阮一峰", UrlArticleExtractor.cleanAuthor("作者： 阮一峰"))
+        assertEquals("阮一峰", UrlArticleExtractor.cleanAuthor("作者:阮一峰"))
+        assertEquals("Alice Chen", UrlArticleExtractor.cleanAuthor("Author: Alice Chen"))
+        assertEquals("Alice Chen", UrlArticleExtractor.cleanAuthor("author:  Alice Chen"))
+        assertEquals("李四", UrlArticleExtractor.cleanAuthor("文/李四"))
+        assertEquals("李四", UrlArticleExtractor.cleanAuthor("文 / 李四"))
+        assertEquals("王五", UrlArticleExtractor.cleanAuthor("文｜王五"))
+        assertEquals("王五", UrlArticleExtractor.cleanAuthor("文 | 王五"))
+        assertEquals("文森特", UrlArticleExtractor.cleanAuthor("文森特"))
+        assertEquals("阮一峰", UrlArticleExtractor.cleanAuthor("作者： 阮一峰（[email protected]）"))
+    }
 }

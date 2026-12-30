@@ -63,6 +63,9 @@ import io.mixread.app.ui.sources.PurifyRuleManageScreen
 import io.mixread.app.ui.sources.SourceManageScreen
 import io.mixread.app.ui.theme.MixReadTheme
 import io.mixread.core.assessment.VocabAssessmentResult
+import io.mixread.core.fsrs.Fsrs5Scheduler
+import io.mixread.core.fsrs.FsrsCardState
+import io.mixread.core.fsrs.WordVisibilityStatus
 import io.mixread.core.lexicon.CustomImportPreview
 import io.mixread.core.lexicon.MixReadCustomPackParser
 import io.mixread.core.lexicon.MixReadLexicon
@@ -1170,9 +1173,57 @@ private fun MixReadRoot(
                                 userInitiated = true,
                             )
                         },
-                        onToggleMute = { wordId, muted ->
-                            scope.launch(Dispatchers.IO) {
-                                container.learningRepository.setWordMuted(wordId, muted)
+                        onToggleMute = { wordId, defer ->
+                            if (wordId.isNotBlank()) {
+                                val nowMs = System.currentTimeMillis()
+                                scope.launch {
+                                    val toastText = withContext(Dispatchers.IO) {
+                                        val existing = container.learningRepository.findWordState(wordId)
+                                            ?: wordStateEntities.firstOrNull { it.wordId == wordId }
+                                        val base = existing ?: WordStateEntity(wordId = wordId)
+                                        if (defer) {
+                                            val fsrsState = FsrsCardState(
+                                                stabilityDays = (base.intervalMillis.toDouble() / Fsrs5Scheduler.DAY_MILLIS.toDouble())
+                                                    .coerceAtLeast(0.0),
+                                                reps = base.streak.coerceAtLeast(0),
+                                                lapses = (base.exposures - base.correct).coerceAtLeast(0),
+                                                lastReviewMillis = base.lastReviewedMillis.coerceAtLeast(0L),
+                                                dueMillis = if (base.dueMillis == Long.MAX_VALUE) 0L else base.dueMillis.coerceAtLeast(0L),
+                                                status = if (base.muted) WordVisibilityStatus.DORMANT else WordVisibilityStatus.ACTIVE,
+                                            )
+                                            val deferred = Fsrs5Scheduler.deferAsTooEasy(fsrsState, nowMs)
+                                            val daysRemaining = Fsrs5Scheduler.dormancyDaysRemaining(deferred, nowMs)
+                                                .coerceAtLeast(1)
+                                            val nextIntervalMillis = (deferred.dueMillis - nowMs)
+                                                .coerceAtLeast(Fsrs5Scheduler.MIN_EASY_DORMANCY_DAYS * Fsrs5Scheduler.DAY_MILLIS)
+                                            val updated = base.copy(
+                                                dueMillis = deferred.dueMillis,
+                                                intervalMillis = nextIntervalMillis,
+                                                familiar = true,
+                                                muted = true,
+                                                lastReviewedMillis = nowMs,
+                                                masteredAtMillis = if (base.masteredAtMillis == 0L) nowMs else base.masteredAtMillis,
+                                                stage = 3,
+                                            )
+                                            container.learningRepository.upsertWordState(updated)
+                                            "已暂缓 $daysRemaining 天，遗忘前再轻检"
+                                        } else {
+                                            val restoredStage = when {
+                                                base.familiar && base.streak >= 3 -> 2
+                                                base.familiar || base.exposures >= 2 -> 1
+                                                else -> 0
+                                            }
+                                            val updated = base.copy(
+                                                muted = false,
+                                                dueMillis = nowMs,
+                                                stage = restoredStage,
+                                            )
+                                            container.learningRepository.upsertWordState(updated)
+                                            "已恢复出现"
+                                        }
+                                    }
+                                    Toast.makeText(activity, toastText, Toast.LENGTH_SHORT).show()
+                                }
                             }
                         },
                     )
@@ -1257,6 +1308,7 @@ private fun WordStateEntity.toFootprintUi(): FootprintWordUi {
         exposures = exposures,
         familiar = familiar,
         muted = muted,
+        dueMillis = dueMillis,
         firstBookTitle = firstBookTitle,
         firstChapterTitle = firstChapterTitle,
         firstSnippet = firstSnippet,

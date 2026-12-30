@@ -138,6 +138,11 @@ data class MixReadPrefsState(
     val lastVocabEstimate: Int = 0,
     val lastVocabCefr: String = "",
     val lastVocabTestedAtMillis: Long = 0L,
+    val eyeRestEnabled: Boolean = true,
+    val eyeRestIntervalMinutes: Int = MixReadPrefs.DEFAULT_EYE_REST_INTERVAL_MINUTES,
+    val eyeRestVibrate: Boolean = true,
+    val eyeRestSkipsToday: Int = 0,
+    val eyeRestSkipDateIso: String = "",
 ) {
     override fun toString(): String =
         "MixReadPrefsState(" +
@@ -158,7 +163,10 @@ data class MixReadPrefsState(
             "aiProvider=$aiProvider, aiBaseUrl=$aiBaseUrl, " +
             "aiApiKey=${if (aiApiKey.isEmpty()) "" else "***"}, aiModel=$aiModel, " +
             "lastVocabEstimate=$lastVocabEstimate, lastVocabCefr=$lastVocabCefr, " +
-            "lastVocabTestedAtMillis=$lastVocabTestedAtMillis)"
+            "lastVocabTestedAtMillis=$lastVocabTestedAtMillis, " +
+            "eyeRestEnabled=$eyeRestEnabled, eyeRestIntervalMinutes=$eyeRestIntervalMinutes, " +
+            "eyeRestVibrate=$eyeRestVibrate, eyeRestSkipsToday=$eyeRestSkipsToday, " +
+            "eyeRestSkipDateIso=$eyeRestSkipDateIso)"
 }
 
 /**
@@ -325,6 +333,26 @@ class MixReadPrefs(
         get() = current.lastVocabTestedAtMillis
         set(value) = update { it.copy(lastVocabTestedAtMillis = value.coerceAtLeast(0L)) }
 
+    var eyeRestEnabled: Boolean
+        get() = current.eyeRestEnabled
+        set(value) = update { it.copy(eyeRestEnabled = value) }
+
+    var eyeRestIntervalMinutes: Int
+        get() = current.eyeRestIntervalMinutes
+        set(value) = update { it.copy(eyeRestIntervalMinutes = normalizeEyeRestIntervalMinutes(value)) }
+
+    var eyeRestVibrate: Boolean
+        get() = current.eyeRestVibrate
+        set(value) = update { it.copy(eyeRestVibrate = value) }
+
+    var eyeRestSkipsToday: Int
+        get() = current.eyeRestSkipsToday
+        set(value) = update { it.copy(eyeRestSkipsToday = value.coerceAtLeast(0)) }
+
+    var eyeRestSkipDateIso: String
+        get() = current.eyeRestSkipDateIso
+        set(value) = update { it.copy(eyeRestSkipDateIso = value.trim()) }
+
     @Synchronized
     fun update(transform: (MixReadPrefsState) -> MixReadPrefsState) {
         val next = normalize(transform(_state.value))
@@ -383,6 +411,14 @@ class MixReadPrefs(
             lastVocabEstimate = store.getInt(KEY_LAST_VOCAB_ESTIMATE, 0),
             lastVocabCefr = store.getString(KEY_LAST_VOCAB_CEFR, ""),
             lastVocabTestedAtMillis = store.getLong(KEY_LAST_VOCAB_TESTED_AT_MILLIS, 0L),
+            eyeRestEnabled = store.getBoolean(KEY_EYE_REST_ENABLED, true),
+            eyeRestIntervalMinutes = store.getInt(
+                KEY_EYE_REST_INTERVAL_MINUTES,
+                DEFAULT_EYE_REST_INTERVAL_MINUTES,
+            ),
+            eyeRestVibrate = store.getBoolean(KEY_EYE_REST_VIBRATE, true),
+            eyeRestSkipsToday = store.getInt(KEY_EYE_REST_SKIPS_TODAY, 0),
+            eyeRestSkipDateIso = store.getString(KEY_EYE_REST_SKIP_DATE_ISO, ""),
         ),
     )
 
@@ -424,6 +460,11 @@ class MixReadPrefs(
             putInt(KEY_LAST_VOCAB_ESTIMATE, s.lastVocabEstimate)
             putString(KEY_LAST_VOCAB_CEFR, s.lastVocabCefr)
             putLong(KEY_LAST_VOCAB_TESTED_AT_MILLIS, s.lastVocabTestedAtMillis)
+            putBoolean(KEY_EYE_REST_ENABLED, s.eyeRestEnabled)
+            putInt(KEY_EYE_REST_INTERVAL_MINUTES, s.eyeRestIntervalMinutes)
+            putBoolean(KEY_EYE_REST_VIBRATE, s.eyeRestVibrate)
+            putInt(KEY_EYE_REST_SKIPS_TODAY, s.eyeRestSkipsToday)
+            putString(KEY_EYE_REST_SKIP_DATE_ISO, s.eyeRestSkipDateIso)
         }
     }
 
@@ -466,6 +507,14 @@ class MixReadPrefs(
         const val KEY_LAST_VOCAB_ESTIMATE = "last_vocab_estimate"
         const val KEY_LAST_VOCAB_CEFR = "last_vocab_cefr"
         const val KEY_LAST_VOCAB_TESTED_AT_MILLIS = "last_vocab_tested_at_millis"
+        const val KEY_EYE_REST_ENABLED = "eye_rest_enabled"
+        const val KEY_EYE_REST_INTERVAL_MINUTES = "eye_rest_interval_minutes"
+        const val KEY_EYE_REST_VIBRATE = "eye_rest_vibrate"
+        const val KEY_EYE_REST_SKIPS_TODAY = "eye_rest_skips_today"
+        const val KEY_EYE_REST_SKIP_DATE_ISO = "eye_rest_skip_date_iso"
+
+        const val DEFAULT_EYE_REST_INTERVAL_MINUTES = 25
+        val EYE_REST_INTERVAL_CHOICES: List<Int> = listOf(15, 20, 25, 30, 45)
 
         const val DEFAULT_DENSITY_LEVEL = 2
         const val DEFAULT_VOCAB_FLOOR_TIER = 1
@@ -570,8 +619,22 @@ class MixReadPrefs(
                 lastVocabEstimate = raw.lastVocabEstimate.coerceAtLeast(0),
                 lastVocabCefr = normalizeVocabCefr(raw.lastVocabCefr),
                 lastVocabTestedAtMillis = raw.lastVocabTestedAtMillis.coerceAtLeast(0L),
+                eyeRestIntervalMinutes = normalizeEyeRestIntervalMinutes(raw.eyeRestIntervalMinutes),
+                eyeRestSkipsToday = raw.eyeRestSkipsToday.coerceAtLeast(0),
+                eyeRestSkipDateIso = raw.eyeRestSkipDateIso.trim(),
             )
         }
+
+        fun normalizeEyeRestIntervalMinutes(value: Int): Int {
+            if (value in EYE_REST_INTERVAL_CHOICES) return value
+            return EYE_REST_INTERVAL_CHOICES.minBy { kotlin.math.abs(it - value) }
+        }
+
+        fun effectiveEyeRestSkipsToday(
+            skipsToday: Int,
+            skipDateIso: String,
+            todayIso: String,
+        ): Int = if (skipDateIso.trim() == todayIso.trim()) skipsToday.coerceAtLeast(0) else 0
 
         fun normalizeEnglishAccent(value: String?): String = when (
             value?.trim()?.lowercase()?.replace('_', '-')

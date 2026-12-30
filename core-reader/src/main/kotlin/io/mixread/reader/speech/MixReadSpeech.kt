@@ -11,6 +11,10 @@ import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.speech.tts.Voice
 import android.util.Log
+import io.mixread.core.ports.LocalTtsPlugin
+import io.mixread.core.ports.TtsProviderKind
+import io.mixread.core.ports.TtsRouteDecision
+import io.mixread.core.ports.TtsRouter
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -24,6 +28,8 @@ import java.util.UUID
  *   `en-GB` TTS and then to the highest-quality offline generic `en` voice.
  * - Other locales (`ja-JP`, `ko-KR`, etc.) skip bundled assets and use offline BCP-47 TTS with voices
  *   cached independently by full normalized `localeKey`.
+ * - An optional [LocalTtsPlugin] can be registered and is only invoked when [TtsRouter] approves it
+ *   within the 50 ms cold-start budget; otherwise playback routes directly to bundled/system TTS.
  * - In night eye-care [quietMode], automatic calls (`userInitiated = false`) are muted while explicit
  *   speaker taps (`userInitiated = true`) still play.
  */
@@ -34,8 +40,15 @@ class MixReadSpeech(context: Context) : AutoCloseable {
     private val mutableAvailability = MutableStateFlow(MixReadSpeechAvailability.Initializing)
     private val failureCallbacks = mutableMapOf<String, (MixReadSpeechFailure) -> Unit>()
     private val voiceCache = OfflineVoiceCache<Voice>()
+    private val pluginLock = Any()
 
     val availability: StateFlow<MixReadSpeechAvailability> = mutableAvailability.asStateFlow()
+
+    @Volatile
+    private var localTtsPlugin: LocalTtsPlugin? = null
+
+    @Volatile
+    private var preferredTtsProvider: TtsProviderKind = TtsProviderKind.SYSTEM_OS
 
     private var bundledPlayer: MediaPlayer? = null
     private var bundledFailureCallback: ((MixReadSpeechFailure) -> Unit)? = null
@@ -45,6 +58,9 @@ class MixReadSpeech(context: Context) : AutoCloseable {
     private var selectedVoice: Voice? = null
     private var activeLocaleKey: String = ""
     private var pendingSpeech: PendingSpeech? = null
+    private var playbackGeneration = 0L
+
+    @Volatile
     private var closed = false
 
     private fun runOnMain(block: () -> Unit) {
@@ -66,6 +82,45 @@ class MixReadSpeech(context: Context) : AutoCloseable {
             setUnavailable(MixReadSpeechAvailability.EngineUnavailable)
         }
     }
+
+    /**
+     * Registers or clears an optional on-device neural TTS plugin.
+     *
+     * Replacing an existing plugin with a different instance (or `null`) stops and releases the
+     * previous plugin safely.
+     */
+    fun registerLocalTtsPlugin(
+        plugin: LocalTtsPlugin?,
+        preferred: TtsProviderKind = if (plugin != null) {
+            TtsProviderKind.LOCAL_NEURAL_PLUGIN
+        } else {
+            TtsProviderKind.SYSTEM_OS
+        },
+    ) {
+        var previous: LocalTtsPlugin? = null
+        var releaseIncoming = false
+        synchronized(pluginLock) {
+            if (closed) {
+                releaseIncoming = plugin != null && plugin !== localTtsPlugin
+            } else {
+                previous = localTtsPlugin.takeIf { it !== plugin }
+                localTtsPlugin = plugin
+                preferredTtsProvider = preferred
+            }
+        }
+        previous?.let { oldPlugin ->
+            runCatching { oldPlugin.stop() }
+            runCatching { oldPlugin.release() }
+        }
+        if (releaseIncoming) {
+            runCatching { plugin?.release() }
+        }
+    }
+
+    internal fun resolveSpeakRoute(
+        preferred: TtsProviderKind = preferredTtsProvider,
+        plugin: LocalTtsPlugin? = localTtsPlugin,
+    ): TtsRouteDecision = Companion.resolveSpeakRoute(preferred, plugin)
 
     /**
      * Speaks [word] using [targetLocale] (BCP-47).
@@ -98,15 +153,47 @@ class MixReadSpeech(context: Context) : AutoCloseable {
             }
 
             cancelActivePlayback(MixReadSpeechFailure.PendingReplaced)
-            val playedBundled = playBundled(
-                word = normalized,
-                targetLocale = normalizedLocale,
-                onFailure = onFailure,
-                onFallbackToTts = { speakWithSystemVoice(normalized, normalizedLocale, onFailure) },
-            )
-            if (!playedBundled) {
-                speakWithSystemVoice(normalized, normalizedLocale, onFailure)
+            val plugin = localTtsPlugin
+            if (plugin == null) {
+                speakWithBundledOrSystem(normalized, normalizedLocale, onFailure)
+                return@runOnMain
             }
+
+            val generation = playbackGeneration
+            dispatchSpeak(
+                word = normalized,
+                locale = normalizedLocale,
+                preferred = preferredTtsProvider,
+                plugin = plugin,
+                onPluginErrorFallback = { triggerFallback ->
+                    runOnMain {
+                        if (!closed && playbackGeneration == generation) {
+                            triggerFallback()
+                        }
+                    }
+                },
+                fallbackSpeak = { speakWithBundledOrSystem(normalized, normalizedLocale, onFailure) },
+            )
+        }
+    }
+
+    private fun speakWithBundledOrSystem(
+        word: String,
+        targetLocale: String,
+        onFailure: (MixReadSpeechFailure) -> Unit,
+    ) {
+        if (closed) {
+            onFailure(MixReadSpeechFailure.Closed)
+            return
+        }
+        val playedBundled = playBundled(
+            word = word,
+            targetLocale = targetLocale,
+            onFailure = onFailure,
+            onFallbackToTts = { speakWithSystemVoice(word, targetLocale, onFailure) },
+        )
+        if (!playedBundled) {
+            speakWithSystemVoice(word, targetLocale, onFailure)
         }
     }
 
@@ -217,12 +304,14 @@ class MixReadSpeech(context: Context) : AutoCloseable {
     }
 
     private fun cancelActivePlayback(reason: MixReadSpeechFailure) {
+        playbackGeneration++
         releaseBundledPlayer(notifyFailure = reason)
         pendingSpeech?.onFailure?.invoke(reason)
         pendingSpeech = null
         val pendingCallbacks = failureCallbacks.values.toList()
         failureCallbacks.clear()
         pendingCallbacks.forEach { it(reason) }
+        runCatching { localTtsPlugin?.stop() }
         runCatching { engine?.stop() }
     }
 
@@ -234,12 +323,26 @@ class MixReadSpeech(context: Context) : AutoCloseable {
         }
     }
 
-    /** Releases all `MediaPlayer`, `TextToSpeech`, listener, and cache resources permanently. */
+    /** Releases all `MediaPlayer`, `TextToSpeech`, plugin, listener, and cache resources permanently. */
     override fun close() {
         runOnMain {
-            if (closed) return@runOnMain
-            closed = true
+            var shouldClose = false
+            var pluginToRelease: LocalTtsPlugin? = null
+            synchronized(pluginLock) {
+                if (!closed) {
+                    closed = true
+                    shouldClose = true
+                    pluginToRelease = localTtsPlugin
+                    localTtsPlugin = null
+                    preferredTtsProvider = TtsProviderKind.SYSTEM_OS
+                }
+            }
+            if (!shouldClose) return@runOnMain
             cancelActivePlayback(MixReadSpeechFailure.Closed)
+            pluginToRelease?.let { plugin ->
+                runCatching { plugin.stop() }
+                runCatching { plugin.release() }
+            }
             val tts = engine
             engine = null
             if (tts != null) {
@@ -415,6 +518,51 @@ class MixReadSpeech(context: Context) : AutoCloseable {
     companion object {
         const val DEFAULT_LOCALE_TAG = DEFAULT_SPEECH_LOCALE_TAG
         private const val TAG = "MixReadSpeech"
+
+        internal fun resolveSpeakRoute(
+            preferred: TtsProviderKind,
+            plugin: LocalTtsPlugin?,
+        ): TtsRouteDecision = TtsRouter.decide(
+            preferred,
+            plugin,
+            TtsRouter.MAX_LOCAL_NEURAL_COLD_START_MS,
+        )
+
+        internal fun dispatchSpeak(
+            word: String,
+            locale: String,
+            preferred: TtsProviderKind,
+            plugin: LocalTtsPlugin?,
+            onPluginErrorFallback: (() -> Unit) -> Unit = { it() },
+            fallbackSpeak: () -> Unit,
+        ): TtsRouteDecision {
+            val decision = resolveSpeakRoute(preferred = preferred, plugin = plugin)
+            if (decision.provider != TtsProviderKind.LOCAL_NEURAL_PLUGIN || plugin == null) {
+                fallbackSpeak()
+                return decision
+            }
+            var fallbackTriggered = false
+            val handled = runCatching {
+                plugin.speak(
+                    word,
+                    locale,
+                    onComplete = {},
+                    onError = {
+                        onPluginErrorFallback {
+                            if (!fallbackTriggered) {
+                                fallbackTriggered = true
+                                fallbackSpeak()
+                            }
+                        }
+                    },
+                )
+            }.getOrDefault(false)
+            if (!handled && !fallbackTriggered) {
+                fallbackTriggered = true
+                fallbackSpeak()
+            }
+            return decision
+        }
     }
 }
 

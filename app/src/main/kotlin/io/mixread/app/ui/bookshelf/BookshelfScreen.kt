@@ -1048,6 +1048,10 @@ fun MinimalBookCover(
     modifier: Modifier = Modifier,
 ) {
     val palette = remember(title) { CoverPalette.forTitle(title) }
+    val displayTitle = remember(title, compact) { formatCoverTitle(title, compact) }
+    val displayAuthor = remember(author, compact) {
+        if (compact) "" else formatCoverAuthor(author)
+    }
     Box(
         modifier = modifier
             .clip(RoundedCornerShape(10.dp))
@@ -1095,7 +1099,7 @@ fun MinimalBookCover(
 
             Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
-                    text = if (compact) title.take(2) else title.take(8),
+                    text = displayTitle,
                     style = if (compact) {
                         MaterialTheme.typography.labelMedium
                     } else {
@@ -1106,9 +1110,9 @@ fun MinimalBookCover(
                     maxLines = if (compact) 2 else 3,
                     overflow = TextOverflow.Ellipsis,
                 )
-                if (author.isNotBlank() && !compact) {
+                if (displayAuthor.isNotBlank() && !compact) {
                     Text(
-                        text = author.take(6),
+                        text = displayAuthor,
                         style = MaterialTheme.typography.labelSmall.copy(fontSize = 10.sp),
                         color = palette.ink.copy(alpha = 0.78f),
                         maxLines = 1,
@@ -1118,6 +1122,34 @@ fun MinimalBookCover(
             }
         }
     }
+}
+
+private val COVER_WHITESPACE_REGEX = Regex("""\s+""")
+private val COVER_AUTHOR_PREFIX_REGEX = Regex("""^(?:作者|author)\s*[:：]\s*""", RegexOption.IGNORE_CASE)
+private val COVER_TRAILING_PUNCT = setOf(
+    '（', '(', '【', '[', '「', '『', '《',
+    '：', ':', '｜', '|', '—', '–', '-', '、', '，', ',', '；', ';', '·',
+)
+
+internal fun formatCoverTitle(rawTitle: String, compact: Boolean): String {
+    val normalized = rawTitle.trim().replace(COVER_WHITESPACE_REGEX, " ")
+    if (normalized.isEmpty()) return ""
+    val maxChars = if (compact) 2 else 8
+    val capped = normalized.take(maxChars)
+    val cleaned = capped.trimEnd { it.isWhitespace() || it in COVER_TRAILING_PUNCT }
+    return cleaned.ifBlank { capped }
+}
+
+internal fun formatCoverAuthor(rawAuthor: String): String {
+    val stripped = rawAuthor
+        .trim()
+        .replace(COVER_WHITESPACE_REGEX, " ")
+        .replace(COVER_AUTHOR_PREFIX_REGEX, "")
+        .trim()
+    if (stripped.isEmpty()) return ""
+    val capped = stripped.take(8)
+    val cleaned = capped.trimEnd { it.isWhitespace() || it in COVER_TRAILING_PUNCT }
+    return cleaned.ifBlank { capped }
 }
 
 private data class CoverPalette(

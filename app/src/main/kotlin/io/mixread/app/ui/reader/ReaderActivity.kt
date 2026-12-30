@@ -8,6 +8,7 @@ import android.content.IntentFilter
 import android.os.BatteryManager
 import android.os.Bundle
 import android.os.SystemClock
+import android.view.HapticFeedbackConstants
 import android.view.KeyEvent
 import android.view.View
 import android.view.ViewGroup
@@ -39,6 +40,7 @@ import io.mixread.app.data.ai.MixReadAiLookupUi
 import io.mixread.app.data.db.BookmarkEntity
 import io.mixread.app.data.db.ChapterEntity
 import io.mixread.app.data.db.WordStateEntity
+import io.mixread.app.data.prefs.MixReadPrefs
 import io.mixread.app.data.prefs.MixReadPrefsState
 import io.mixread.app.di.MixReadAppContainer
 import io.mixread.app.ui.main.MainActivity
@@ -58,6 +60,9 @@ import io.mixread.core.fsrs.FsrsCardState
 import io.mixread.core.fsrs.WordVisibilityStatus
 import io.mixread.core.lexicon.MixReadLexicon
 import io.mixread.core.review.EncounterInput
+import io.mixread.core.review.EyeRestPhase
+import io.mixread.core.review.EyeRestReminderFsm
+import io.mixread.core.review.EyeRestState
 import io.mixread.core.review.InvitationState
 import io.mixread.core.review.MixReadReadingReceipt
 import io.mixread.core.review.MixReadReviewCard
@@ -79,6 +84,7 @@ import io.mixread.reader.pipeline.ReaderStartupFramePhase
 import io.mixread.reader.speech.MixReadSpeech
 import io.mixread.reader.view.MixReadPageView
 import io.mixread.reader.view.TurnDirection
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -88,6 +94,8 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalDate
+import java.time.ZoneId
 import java.util.concurrent.atomic.AtomicBoolean
 import kotlin.math.roundToInt
 
@@ -160,6 +168,16 @@ class ReaderActivity : ComponentActivity() {
     private var saveProgressJob: Job? = null
     private var lookupAiJob: Job? = null
 
+    // Boundary-deferred eye-rest reminder controller (never interrupts mid-page)
+    private var eyeRestState: EyeRestState = EyeRestState()
+    private var activitySessionStartMillis: Long = System.currentTimeMillis()
+    private var isActivityResumed: Boolean = false
+    private var eyeRestCountdownActive: Boolean = false
+    private var eyeRestReadTickerJob: Job? = null
+    private var eyeRestCountdownJob: Job? = null
+    private var eyeRestStatsJob: Job? = null
+    private var cachedEyeRestStats: EyeRestStatsSnapshot = EyeRestStatsSnapshot()
+
     // Compose overlay UI states (single exclusive overlay state machine)
     private var overlayState by mutableStateOf<ReaderOverlayState>(ReaderOverlayState.CleanReading)
     private var hudState by mutableStateOf(ReaderHudUiState())
@@ -211,6 +229,8 @@ class ReaderActivity : ComponentActivity() {
 
         currentPrefs = container.prefs.current
         prefsStateForCompose = currentPrefs
+        activitySessionStartMillis = System.currentTimeMillis()
+        initEyeRestStateFromPrefs(currentPrefs)
         EyeCareViewEffect.updatePersistedKelvin(currentPrefs.eyeCareEnabled, currentPrefs.eyeCareKelvin)
         syncSessionConfig(currentPrefs)
 
@@ -327,6 +347,7 @@ class ReaderActivity : ComponentActivity() {
         registerStatusReceivers()
         observeStateStreams()
         startForegroundDwellTicker()
+        startEyeRestReadTicker()
         loadInitialData()
     }
 
@@ -456,6 +477,7 @@ class ReaderActivity : ComponentActivity() {
                         prefsStateForCompose = prefs
                         readerBridge.updatePrefs(prefs)
                         syncSessionConfig(prefs)
+                        syncEyeRestStateWithPrefs(prefs)
                         EyeCareViewEffect.updatePersistedKelvin(prefs.eyeCareEnabled, prefs.eyeCareKelvin)
                         applyEyeCareKelvinNow()
                         pageView.setPageTurnMode(toPageTurnMode(toReaderTurnMode(prefs.pageTurnMode)))
@@ -711,11 +733,359 @@ class ReaderActivity : ComponentActivity() {
             }
         }
         updateChapterBoundaryFlags()
+        if (currentPrefs.eyeRestEnabled &&
+            eyeRestState.phase is EyeRestPhase.PendingBoundary &&
+            overlayState is ReaderOverlayState.CleanReading
+        ) {
+            triggerEyeRestAtPageBoundary()
+        }
+    }
+
+    private fun initEyeRestStateFromPrefs(prefs: MixReadPrefsState) {
+        val todayIso = LocalDate.now().toString()
+        val effectiveSkips = MixReadPrefs.effectiveEyeRestSkipsToday(
+            skipsToday = prefs.eyeRestSkipsToday,
+            skipDateIso = prefs.eyeRestSkipDateIso,
+            todayIso = todayIso,
+        )
+        eyeRestState = EyeRestState(
+            intervalSec = prefs.eyeRestIntervalMinutes * 60,
+            restDurationSec = EyeRestState.DEFAULT_REST_SEC,
+            skipsToday = effectiveSkips,
+        )
+    }
+
+    private fun syncEyeRestStateWithPrefs(prefs: MixReadPrefsState) {
+        val todayIso = LocalDate.now().toString()
+        val effectiveSkips = MixReadPrefs.effectiveEyeRestSkipsToday(
+            skipsToday = prefs.eyeRestSkipsToday,
+            skipDateIso = prefs.eyeRestSkipDateIso,
+            todayIso = todayIso,
+        )
+        val disarmPending = !prefs.eyeRestEnabled && eyeRestState.phase is EyeRestPhase.PendingBoundary
+        eyeRestState = eyeRestState.copy(
+            intervalSec = prefs.eyeRestIntervalMinutes * 60,
+            skipsToday = effectiveSkips,
+            phase = if (disarmPending) EyeRestPhase.Reading else eyeRestState.phase,
+            elapsedReadSec = if (disarmPending) 0 else eyeRestState.elapsedReadSec,
+        )
+    }
+
+    private fun startEyeRestReadTicker() {
+        eyeRestReadTickerJob?.cancel()
+        eyeRestReadTickerJob = lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) {
+                while (isActive) {
+                    delay(1_000L)
+                    if (isActivityResumed &&
+                        currentPrefs.eyeRestEnabled &&
+                        overlayState is ReaderOverlayState.CleanReading
+                    ) {
+                        eyeRestState = EyeRestReminderFsm.onReadTick(
+                            state = eyeRestState,
+                            deltaSec = 1,
+                            enabled = currentPrefs.eyeRestEnabled,
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    private fun triggerEyeRestAtPageBoundary() {
+        val todayIso = LocalDate.now().toString()
+        val effectiveSkips = MixReadPrefs.effectiveEyeRestSkipsToday(
+            skipsToday = currentPrefs.eyeRestSkipsToday,
+            skipDateIso = currentPrefs.eyeRestSkipDateIso,
+            todayIso = todayIso,
+        )
+        val armed = eyeRestState.copy(
+            intervalSec = currentPrefs.eyeRestIntervalMinutes * 60,
+            skipsToday = effectiveSkips,
+        )
+        val nextState = EyeRestReminderFsm.onPageBoundary(armed)
+        if (nextState.phase !is EyeRestPhase.Resting) return
+
+        eyeRestState = nextState
+        eyeRestCountdownJob?.cancel()
+        eyeRestCountdownJob = null
+        eyeRestCountdownActive = false
+
+        triggerEyeRestHapticIfEnabled()
+
+        val immediateStats = computeFallbackEyeRestStats()
+        cachedEyeRestStats = immediateStats
+        dispatchOverlay(
+            ReaderOverlayEvent.OpenEyeRest(
+                buildEyeRestOverlayUi(
+                    state = eyeRestState,
+                    isCountdownActive = false,
+                    stats = immediateStats,
+                ),
+            ),
+        )
+        refreshEyeRestStatsAsync()
+    }
+
+    private fun handleStartEyeRestCountdown() {
+        if (overlayState !is ReaderOverlayState.EyeRestInterstitial) return
+        if (eyeRestCountdownActive) return
+
+        if (eyeRestState.phase is EyeRestPhase.PendingBoundary) {
+            eyeRestState = EyeRestReminderFsm.onStartRest(eyeRestState)
+        }
+        if (eyeRestState.phase !is EyeRestPhase.Resting) return
+
+        eyeRestCountdownActive = true
+        dispatchOverlay(
+            ReaderOverlayEvent.UpdateEyeRest(
+                buildEyeRestOverlayUi(
+                    state = eyeRestState,
+                    isCountdownActive = true,
+                    stats = cachedEyeRestStats,
+                ),
+            ),
+        )
+
+        eyeRestCountdownJob?.cancel()
+        eyeRestCountdownJob = lifecycleScope.launch {
+            while (isActive && eyeRestCountdownActive && overlayState is ReaderOverlayState.EyeRestInterstitial) {
+                delay(1_000L)
+                if (!isActivityResumed) continue
+                val ticked = EyeRestReminderFsm.onRestTick(eyeRestState)
+                eyeRestState = ticked
+                if (EyeRestReminderFsm.canShowEncouragement(ticked)) {
+                    eyeRestCountdownActive = false
+                    triggerEyeRestHapticIfEnabled()
+                    val liveEffectiveSec = sessionTracker.currentEffectiveSeconds
+                    val liveEncounterCount = sessionTracker.sessionEncounters().size
+                    val freshStats = withContext(Dispatchers.IO) {
+                        loadTodayEyeRestStats(liveEffectiveSec, liveEncounterCount)
+                    }
+                    cachedEyeRestStats = freshStats
+                    dispatchOverlay(
+                        ReaderOverlayEvent.UpdateEyeRest(
+                            buildEyeRestOverlayUi(
+                                state = eyeRestState,
+                                isCountdownActive = false,
+                                stats = freshStats,
+                            ),
+                        ),
+                    )
+                    break
+                } else {
+                    dispatchOverlay(
+                        ReaderOverlayEvent.UpdateEyeRest(
+                            buildEyeRestOverlayUi(
+                                state = eyeRestState,
+                                isCountdownActive = true,
+                                stats = cachedEyeRestStats,
+                            ),
+                        ),
+                    )
+                }
+            }
+        }
+    }
+
+    private fun handleSkipEyeRest(event: ReaderOverlayEvent = ReaderOverlayEvent.Dismiss) {
+        eyeRestCountdownJob?.cancel()
+        eyeRestCountdownJob = null
+        eyeRestStatsJob?.cancel()
+        eyeRestStatsJob = null
+        eyeRestCountdownActive = false
+
+        val todayIso = LocalDate.now().toString()
+        val effectiveSkips = MixReadPrefs.effectiveEyeRestSkipsToday(
+            skipsToday = currentPrefs.eyeRestSkipsToday,
+            skipDateIso = currentPrefs.eyeRestSkipDateIso,
+            todayIso = todayIso,
+        )
+        eyeRestState = EyeRestReminderFsm.onSkip(
+            eyeRestState.copy(
+                intervalSec = currentPrefs.eyeRestIntervalMinutes * 60,
+                skipsToday = effectiveSkips,
+            ),
+        )
+        container.prefs.update { cur ->
+            val baseSkips = MixReadPrefs.effectiveEyeRestSkipsToday(
+                skipsToday = cur.eyeRestSkipsToday,
+                skipDateIso = cur.eyeRestSkipDateIso,
+                todayIso = todayIso,
+            )
+            cur.copy(
+                eyeRestSkipsToday = baseSkips + 1,
+                eyeRestSkipDateIso = todayIso,
+            )
+        }
+        dispatchOverlay(event)
+    }
+
+    private fun handleResumeAfterEyeRest(event: ReaderOverlayEvent = ReaderOverlayEvent.Dismiss) {
+        eyeRestCountdownJob?.cancel()
+        eyeRestCountdownJob = null
+        eyeRestStatsJob?.cancel()
+        eyeRestStatsJob = null
+        eyeRestCountdownActive = false
+
+        eyeRestState = EyeRestReminderFsm.onResumeAfterEncouragement(
+            eyeRestState.copy(intervalSec = currentPrefs.eyeRestIntervalMinutes * 60),
+        )
+        dispatchOverlay(event)
+    }
+
+    private fun triggerEyeRestHapticIfEnabled() {
+        if (!currentPrefs.eyeRestVibrate) return
+        runCatching {
+            window.decorView.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK)
+        }
+    }
+
+    private fun refreshEyeRestStatsAsync() {
+        eyeRestStatsJob?.cancel()
+        val liveEffectiveSec = sessionTracker.currentEffectiveSeconds
+        val liveEncounterCount = sessionTracker.sessionEncounters().size
+        eyeRestStatsJob = lifecycleScope.launch {
+            val freshStats = withContext(Dispatchers.IO) {
+                loadTodayEyeRestStats(liveEffectiveSec, liveEncounterCount)
+            }
+            cachedEyeRestStats = freshStats
+            if (overlayState is ReaderOverlayState.EyeRestInterstitial) {
+                dispatchOverlay(
+                    ReaderOverlayEvent.UpdateEyeRest(
+                        buildEyeRestOverlayUi(
+                            state = eyeRestState,
+                            isCountdownActive = eyeRestCountdownActive,
+                            stats = freshStats,
+                        ),
+                    ),
+                )
+            }
+        }
+    }
+
+    private fun computeFallbackEyeRestStats(): EyeRestStatsSnapshot {
+        val appSessionMin = (((System.currentTimeMillis() - activitySessionStartMillis).coerceAtLeast(0L)) / 60_000L)
+            .toInt()
+            .coerceAtLeast(1)
+        val liveSessionMin = (sessionTracker.currentEffectiveSeconds / 60.0).toInt().coerceAtLeast(0)
+        return EyeRestStatsSnapshot(
+            todayReadMinutes = maxOf(appSessionMin, liveSessionMin),
+            appSessionMinutes = appSessionMin,
+            streakDays = 1,
+            todayEncounteredWords = sessionTracker.sessionEncounters().size,
+        )
+    }
+
+    private suspend fun loadTodayEyeRestStats(
+        liveEffectiveSec: Double,
+        liveEncounterCount: Int,
+    ): EyeRestStatsSnapshot {
+        val today = LocalDate.now()
+        val todayIso = today.toString()
+        val startOfTodayMillis = today
+            .atStartOfDay(ZoneId.systemDefault())
+            .toInstant()
+            .toEpochMilli()
+        val appSessionMin = (((System.currentTimeMillis() - activitySessionStartMillis).coerceAtLeast(0L)) / 60_000L)
+            .toInt()
+            .coerceAtLeast(1)
+
+        val dailyStats = try {
+            container.learningRepository.getAllDailyStats()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Throwable) {
+            emptyList()
+        }
+        val wordStates = try {
+            container.learningRepository.getAllWordStates()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Throwable) {
+            emptyList()
+        }
+
+        val todayStat = dailyStats.firstOrNull { it.dateIso == todayIso }
+        val persistedTodaySec = todayStat?.readingSeconds?.coerceAtLeast(0L) ?: 0L
+        val safeLiveSec = liveEffectiveSec.roundToInt().coerceAtLeast(0).toLong()
+        val todayReadMin = maxOf(appSessionMin, ((persistedTodaySec + safeLiveSec) / 60L).toInt())
+
+        val activeDates = buildSet {
+            add(today)
+            for (stat in dailyStats) {
+                if (stat.readingSeconds > 0L || stat.sessionsCompleted > 0 || stat.exposures > 0) {
+                    runCatching { LocalDate.parse(stat.dateIso) }.getOrNull()?.let(::add)
+                }
+            }
+        }
+        var streak = 0
+        var cursor = today
+        while (cursor in activeDates) {
+            streak++
+            cursor = cursor.minusDays(1)
+        }
+
+        val todayFirstSeenCount = wordStates.count { it.firstSeenMillis >= startOfTodayMillis }
+        val todayEncountered = maxOf(
+            todayFirstSeenCount,
+            (todayStat?.exposures?.coerceAtLeast(0) ?: 0) + liveEncounterCount.coerceAtLeast(0),
+        )
+
+        return EyeRestStatsSnapshot(
+            todayReadMinutes = todayReadMin,
+            appSessionMinutes = appSessionMin,
+            streakDays = streak.coerceAtLeast(1),
+            todayEncounteredWords = todayEncountered,
+        )
+    }
+
+    private fun buildEyeRestOverlayUi(
+        state: EyeRestState,
+        isCountdownActive: Boolean,
+        stats: EyeRestStatsSnapshot,
+    ): EyeRestOverlayUi {
+        val tip = EyeRestReminderFsm.currentTip(state)
+        val showEncouragement = EyeRestReminderFsm.canShowEncouragement(state)
+        val (remainingSec, totalSec) = when (val phase = state.phase) {
+            is EyeRestPhase.Resting -> phase.remainingSec to phase.totalSec
+            EyeRestPhase.RestCompleteEncouragement -> 0 to state.restDurationSec
+            else -> state.restDurationSec to state.restDurationSec
+        }
+        return EyeRestOverlayUi(
+            tipTitle = tip.title,
+            tipGuidance = tip.guidance,
+            isRestingCountdown = isCountdownActive && state.phase is EyeRestPhase.Resting,
+            remainingSec = remainingSec,
+            totalSec = totalSec,
+            showEncouragement = showEncouragement,
+            skipsToday = state.skipsToday.coerceAtLeast(0),
+            todayReadMinutes = stats.todayReadMinutes,
+            appSessionMinutes = stats.appSessionMinutes,
+            streakDays = stats.streakDays,
+            todayEncounteredWords = stats.todayEncounteredWords,
+        )
     }
 
     private fun dispatchOverlay(event: ReaderOverlayEvent): OverlayTransition {
+        val prevOverlay = overlayState
         val transition = ReaderOverlayFsm.reduce(overlayState, event)
         overlayState = transition.state
+        if (prevOverlay is ReaderOverlayState.EyeRestInterstitial &&
+            transition.state !is ReaderOverlayState.EyeRestInterstitial
+        ) {
+            eyeRestCountdownJob?.cancel()
+            eyeRestCountdownJob = null
+            eyeRestStatsJob?.cancel()
+            eyeRestStatsJob = null
+            eyeRestCountdownActive = false
+            if (eyeRestState.phase !is EyeRestPhase.Reading) {
+                eyeRestState = eyeRestState.copy(
+                    phase = EyeRestPhase.Reading,
+                    elapsedReadSec = 0,
+                )
+            }
+        }
         val nextHudVisible = transition.state is ReaderOverlayState.HudVisible
         if (hudState.visible != nextHudVisible) {
             hudState = hudState.copy(visible = nextHudVisible)
@@ -1172,6 +1542,13 @@ class ReaderActivity : ComponentActivity() {
     private fun handleBackAction() {
         when (overlayState) {
             is ReaderOverlayState.LightReview -> skipReviewAndReturn(ReaderOverlayEvent.SystemBack)
+            is ReaderOverlayState.EyeRestInterstitial -> {
+                if (EyeRestReminderFsm.canShowEncouragement(eyeRestState)) {
+                    handleResumeAfterEyeRest(ReaderOverlayEvent.SystemBack)
+                } else {
+                    handleSkipEyeRest(ReaderOverlayEvent.SystemBack)
+                }
+            }
             is ReaderOverlayState.StyleSheet -> {
                 EyeProtectionPreviewState.clear()
                 dispatchOverlay(ReaderOverlayEvent.SystemBack)
@@ -1562,12 +1939,15 @@ class ReaderActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        isActivityResumed = true
+        syncEyeRestStateWithPrefs(currentPrefs)
         sessionTracker.onForeground()
         clockText = formatClockText()
         pushHeaderFooter()
     }
 
     override fun onPause() {
+        isActivityResumed = false
         sessionTracker.onBackground()
         flushActivePageDwellAndProgress()
         super.onPause()
@@ -1583,6 +1963,13 @@ class ReaderActivity : ComponentActivity() {
         }
         saveProgressJob?.cancel()
         lookupAiJob?.cancel()
+        eyeRestReadTickerJob?.cancel()
+        eyeRestReadTickerJob = null
+        eyeRestCountdownJob?.cancel()
+        eyeRestCountdownJob = null
+        eyeRestStatsJob?.cancel()
+        eyeRestStatsJob = null
+        eyeRestCountdownActive = false
         if (::pipeline.isInitialized) pipeline.cancelAll()
         if (::speech.isInitialized) speech.close()
         if (::pageView.isInitialized) pageView.release()
@@ -1615,6 +2002,12 @@ class ReaderActivity : ComponentActivity() {
         val lookupState = currentOverlay as? ReaderOverlayState.WordLookup
         val reviewState = currentOverlay as? ReaderOverlayState.LightReview
         val receiptState = currentOverlay as? ReaderOverlayState.ReadingReceipt
+        val eyeRestOverlayState = currentOverlay as? ReaderOverlayState.EyeRestInterstitial
+        val todayEyeRestSkips = MixReadPrefs.effectiveEyeRestSkipsToday(
+            skipsToday = prefs.eyeRestSkipsToday,
+            skipDateIso = prefs.eyeRestSkipDateIso,
+            todayIso = LocalDate.now().toString(),
+        )
         val presetId = prefsToPresetId(prefs.themeId, prefs.bgAsset)
         val composeThemeId = if (presetId == "sage_green") "paper_sage" else "warm_white"
         val eyeCareModifier = Modifier.eyeCareSheetFilter(effectiveKelvinState)
@@ -1720,6 +2113,14 @@ class ReaderActivity : ComponentActivity() {
                         .then(eyeCareModifier),
                 )
 
+                EyeRestOverlayCard(
+                    ui = eyeRestOverlayState?.ui,
+                    onStartRest = { handleStartEyeRestCountdown() },
+                    onSkip = { handleSkipEyeRest() },
+                    onResume = { handleResumeAfterEyeRest() },
+                    modifier = eyeCareModifier,
+                )
+
                 if (currentOverlay is ReaderOverlayState.StyleSheet) {
                     ReaderStyleSheet(
                         state = styleState,
@@ -1767,6 +2168,19 @@ class ReaderActivity : ComponentActivity() {
                             container.prefs.update { it.copy(swipeDownAction = action.id) }
                         },
                         eyeCareSheetModifier = eyeCareModifier,
+                        eyeRestEnabled = prefs.eyeRestEnabled,
+                        eyeRestIntervalMinutes = prefs.eyeRestIntervalMinutes,
+                        eyeRestVibrate = prefs.eyeRestVibrate,
+                        todaySkips = todayEyeRestSkips,
+                        onEyeRestEnabledChange = { enabled ->
+                            container.prefs.update { it.copy(eyeRestEnabled = enabled) }
+                        },
+                        onEyeRestIntervalChange = { minutes ->
+                            container.prefs.update { it.copy(eyeRestIntervalMinutes = minutes) }
+                        },
+                        onEyeRestVibrateChange = { vibrate ->
+                            container.prefs.update { it.copy(eyeRestVibrate = vibrate) }
+                        },
                     )
                 }
 
@@ -1827,6 +2241,13 @@ class ReaderActivity : ComponentActivity() {
         val chapterIndex: Int,
         val charOffset: Int,
         val generation: Long,
+    )
+
+    private data class EyeRestStatsSnapshot(
+        val todayReadMinutes: Int = 0,
+        val appSessionMinutes: Int = 0,
+        val streakDays: Int = 1,
+        val todayEncounteredWords: Int = 0,
     )
 
     private data class Quad<A, B, C, D>(val first: A, val second: B, val third: C, val fourth: D)
