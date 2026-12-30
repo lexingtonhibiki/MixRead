@@ -92,6 +92,9 @@ fun LearningHubScreen(
     onStartSwipeQuiz: (() -> Unit)? = null,
     onSpeakWord: (wordId: String, target: String) -> Unit = { _, _ -> },
     onToggleMute: (wordId: String, muted: Boolean) -> Unit = { _, _ -> },
+    lastVocabEstimate: Int = 0,
+    lastVocabCefr: String = "",
+    onStartVocabTest: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     var activeSection by remember { mutableStateOf(LearnSectionTab.TIMELINE) }
@@ -174,6 +177,78 @@ fun LearningHubScreen(
                     SummaryStat("阅读字数", formatCompactCount(totalHanzi))
                     SummaryStat("累计偶遇", "$encounteredCount 词")
                     SummaryStat("已眼熟", "$consolidatedCount 词")
+                }
+                if (onStartVocabTest != null) {
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(14.dp),
+                        color = MixReadTheme.colors.paperCanvas,
+                        border = BorderStroke(0.9.dp, MixReadTheme.colors.cardBorder),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        ) {
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(2.dp),
+                            ) {
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(5.dp),
+                                ) {
+                                    Icon(
+                                        imageVector = MixReadIcons.Sparkle,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.primary,
+                                        modifier = Modifier.size(15.dp),
+                                    )
+                                    Text(
+                                        text = "词汇量测试",
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = MaterialTheme.colorScheme.onSurface,
+                                    )
+                                }
+                                Text(
+                                    text = if (lastVocabEstimate > 0) {
+                                        buildString {
+                                            append("上次评估：约 ")
+                                            append(String.format(Locale.US, "%,d", lastVocabEstimate))
+                                            append(" 词")
+                                            if (lastVocabCefr.isNotBlank()) {
+                                                append(" · CEFR ")
+                                                append(lastVocabCefr)
+                                            }
+                                        }
+                                    } else {
+                                        "约 1–2.5 分钟 · 校准你的阅读起点"
+                                    },
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                            OutlinedButton(
+                                onClick = onStartVocabTest,
+                                shape = RoundedCornerShape(11.dp),
+                                border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)),
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                            ) {
+                                Text(
+                                    text = "开始测词汇量",
+                                    style = MaterialTheme.typography.labelLarge,
+                                    fontWeight = FontWeight.Medium,
+                                    maxLines = 1,
+                                    softWrap = false,
+                                )
+                            }
+                        }
+                    }
                 }
                 if (onStartSwipeQuiz != null) {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {

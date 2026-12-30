@@ -2,7 +2,7 @@
 """
 Reproducible live-device ADB E2E test suite for MixRead Android on RMX3700 (and any Android 12+ phone).
 
-Verifies 9 end-to-end journeys with hard assertions + PNG screenshots:
+Verifies 10 end-to-end journeys with hard assertions + PNG screenshots:
   E2E-01  Cold start MainActivity + bookshelf renders below status bar
   E2E-02  Search bar inset regression lock (Back button & EditText top >= status bar height)
   E2E-03  Reader chrome layout (header clock/battery, footer page/percent) + vertical swipe-down
@@ -13,6 +13,7 @@ Verifies 9 end-to-end journeys with hard assertions + PNG screenshots:
   E2E-07  16 page turns 120Hz gfxinfo + meminfo PSS + 0 AndroidRuntime:E crashes + cleanup
   E2E-08  Reader HUD '<' Back & system Back directly return to Bookshelf (MainActivity)
   E2E-09  Quiz '← 没想起' reveals answer + original snippet + queues capped +1 reinforcement
+  E2E-10  Built-in Read-Frog-style vocabulary size assessment (entry -> intro insets -> 36-item quick test -> result -> safe exit)
 """
 
 from __future__ import annotations
@@ -147,6 +148,32 @@ def find_node(root: ET.Element, text: str = "", text_contains: str = "", desc: s
             continue
         return node
     return None
+
+
+def find_node_prefer_exact(root: ET.Element, label: str) -> Optional[ET.Element]:
+    node = find_node(root, text=label)
+    return node if node is not None else find_node(root, text_contains=label)
+
+
+def find_vocab_know_button(root: ET.Element, dont_know_node: ET.Element) -> Optional[ET.Element]:
+    """Locate the '认识' action button without ever matching '不认识' or upper helper copy."""
+    exact = find_node(root, text="认识")
+    if exact is not None and exact.attrib.get("bounds") != dont_know_node.attrib.get("bounds"):
+        return exact
+    dk_bounds = parse_bounds(dont_know_node.attrib.get("bounds", ""))
+    fallback_bottom: Optional[ET.Element] = None
+    for node in root.iter("node"):
+        nt = node.attrib.get("text", "")
+        if "认识" not in nt or "不认识" in nt:
+            continue
+        b = parse_bounds(node.attrib.get("bounds", ""))
+        if b is None:
+            continue
+        if dk_bounds is not None and b[1] <= dk_bounds[3] and b[3] >= dk_bounds[1]:
+            return node
+        if b[1] >= 1000 and fallback_bottom is None:
+            fallback_bottom = node
+    return fallback_bottom
 
 
 def main() -> int:
@@ -329,17 +356,26 @@ def main() -> int:
         assert find_node(hud_8b, desc_contains="返回") is not None, (
             "Reader HUD did not appear on blank center tap (540, 1200) before system Back"
         )
+        dev.back(wait_s=0.65)
+        focus_after_sys1 = dev.current_focus()
+        assert "ReaderActivity" in focus_after_sys1, (
+            f"Expected 1st System Back from HudVisible to collapse HUD to CleanReading (Lean 4 ReaderOverlayFsm.lean), got: {focus_after_sys1}"
+        )
+        _, clean_after_sys1 = dev.dump_ui()
+        assert find_node(clean_after_sys1, desc_contains="返回") is None, (
+            "REGRESSION: HUD '<' back button still visible after 1st System Back"
+        )
         dev.back(wait_s=0.85)
         focus_back_sys = dev.current_focus()
         assert "MainActivity" in focus_back_sys and "ReaderActivity" not in focus_back_sys, (
-            f"REGRESSION: System Back from Reader HUD did not return to MainActivity: {focus_back_sys}"
+            f"REGRESSION: 2nd System Back from CleanReading did not return to MainActivity: {focus_back_sys}"
         )
         _, shelf_after_sys = dev.dump_ui()
         assert find_node(shelf_after_sys, text="书架") is not None, (
-            "REGRESSION: '书架' not visible after pressing system Back with Reader HUD open"
+            "REGRESSION: '书架' not visible after pressing 2nd system Back from CleanReading"
         )
         dev.screencap("e2e_08_hud_back_bookshelf.png")
-        record("E2E-08", f"HUD '<' ({focus_back_hud}) & system Back ({focus_back_sys}) both returned directly to Bookshelf")
+        record("E2E-08", f"HUD '<' ({focus_back_hud}), 1st Back collapses HUD, 2nd Back exits ({focus_back_sys})")
 
         # E2E-04: English accent visibility gated to zh->en
         _, main_root = dev.dump_ui()
@@ -543,6 +579,178 @@ def main() -> int:
         assert find_node(me_root, text="检查应用更新") is not None
         dev.screencap("e2e_06_settings.png")
         record("E2E-06", "Settings cleanly omits ZIP backup/restore; source & update rows intact")
+
+        # E2E-10: Built-in Read-Frog-Style Vocabulary Size Assessment
+        _, main_root10 = dev.dump_ui()
+        learn_tab10 = find_node(main_root10, text="学习")
+        assert learn_tab10 is not None, "Learn ('学习') tab not found before E2E-10"
+        dev.tap(*center_of(learn_tab10), wait_s=0.7)
+        _, learn_root10 = dev.dump_ui()
+        vocab_entry_title = find_node_prefer_exact(learn_root10, "词汇量测试")
+        vocab_start_btn = find_node_prefer_exact(learn_root10, "开始测词汇量")
+        assert vocab_entry_title is not None, "'词汇量测试' card missing in Learn tab"
+        assert vocab_start_btn is not None, "'开始测词汇量' button missing in Learn tab"
+        dev.screencap("e2e_10_learn_vocab_entry.png")
+
+        # Open VocabSizeTestScreen intro and verify status bar insets
+        dev.tap(*center_of(vocab_start_btn), wait_s=0.8)
+        _, vocab_intro_root = dev.dump_ui()
+        quick_mode_node = find_node_prefer_exact(vocab_intro_root, "快速定级")
+        std_mode_node = find_node_prefer_exact(vocab_intro_root, "精准测算")
+        assert quick_mode_node is not None, "'快速定级' mode option missing in VocabSizeTestScreen intro"
+        assert std_mode_node is not None, "'精准测算' mode option missing in VocabSizeTestScreen intro"
+        quick_bounds = parse_bounds(quick_mode_node.attrib.get("bounds", ""))
+        std_bounds = parse_bounds(std_mode_node.attrib.get("bounds", ""))
+        assert quick_bounds is not None and quick_bounds[1] >= sb_h, (
+            f"REGRESSION: '快速定级' overlaps status bar: {quick_bounds} vs sb={sb_h}"
+        )
+        assert std_bounds is not None and std_bounds[1] >= sb_h, (
+            f"REGRESSION: '精准测算' overlaps status bar: {std_bounds} vs sb={sb_h}"
+        )
+        intro_title_node = find_node_prefer_exact(vocab_intro_root, "词汇量测试")
+        if intro_title_node is not None:
+            intro_title_bounds = parse_bounds(intro_title_node.attrib.get("bounds", ""))
+            assert intro_title_bounds is not None and intro_title_bounds[1] >= sb_h, (
+                f"REGRESSION: VocabSizeTestScreen intro title overlaps status bar: {intro_title_bounds} vs sb={sb_h}"
+            )
+        intro_back_node = find_node(vocab_intro_root, desc_contains="返回")
+        if intro_back_node is not None:
+            intro_back_bounds = parse_bounds(intro_back_node.attrib.get("bounds", ""))
+            assert intro_back_bounds is not None and intro_back_bounds[1] >= sb_h, (
+                f"REGRESSION: VocabSizeTestScreen intro back button overlaps status bar: {intro_back_bounds} vs sb={sb_h}"
+            )
+        dev.screencap("e2e_10_vocab_intro.png")
+
+        # Enter 36-item Quick mode ('快速定级') and verify item 1 + action buttons
+        dev.tap(*center_of(quick_mode_node), wait_s=0.7)
+        _, vocab_quiz_root = dev.dump_ui()
+        quiz_progress_1 = find_node_prefer_exact(vocab_quiz_root, "第 1 / 36 题")
+        assert quiz_progress_1 is not None, "Expected '第 1 / 36 题' after tapping '快速定级'"
+        quiz_progress_bounds = parse_bounds(quiz_progress_1.attrib.get("bounds", ""))
+        assert quiz_progress_bounds is not None and quiz_progress_bounds[1] >= sb_h, (
+            f"REGRESSION: Quiz header '第 1 / 36 题' overlaps status bar: {quiz_progress_bounds} vs sb={sb_h}"
+        )
+        dont_know_btn = find_node_prefer_exact(vocab_quiz_root, "不认识")
+        assert dont_know_btn is not None, "'不认识' button missing in VocabSizeTestScreen quiz view"
+        know_btn = find_vocab_know_button(vocab_quiz_root, dont_know_btn)
+        assert know_btn is not None, "'认识' button missing in VocabSizeTestScreen quiz view"
+        dk_bounds = parse_bounds(dont_know_btn.attrib.get("bounds", ""))
+        k_bounds = parse_bounds(know_btn.attrib.get("bounds", ""))
+        assert dk_bounds is not None and dk_bounds[2] > dk_bounds[0] and dk_bounds[3] > dk_bounds[1], (
+            f"'不认识' button has invalid bounds: {dk_bounds}"
+        )
+        assert k_bounds is not None and k_bounds[2] > k_bounds[0] and k_bounds[3] > k_bounds[1], (
+            f"'认识' button has invalid bounds: {k_bounds}"
+        )
+        dk_x, dk_y = center_of(dont_know_btn)
+        k_x, k_y = center_of(know_btn)
+        assert abs(k_x - dk_x) >= 100 or abs(k_y - dk_y) >= 80, (
+            f"'不认识' ({dk_x},{dk_y}) and '认识' ({k_x},{k_y}) resolved to overlapping coordinates"
+        )
+        dev.screencap("e2e_10_vocab_quiz.png")
+
+        # Complete all 36 items rapidly using cached coordinates: 16 '认识' + 20 '不认识'
+        burst_t0 = time.monotonic()
+        dev.tap(k_x, k_y, wait_s=0.35)
+        _, vocab_quiz_root2 = dev.dump_ui()
+        assert find_node_prefer_exact(vocab_quiz_root2, "第 2 / 36 题") is not None, (
+            "Expected quiz to advance from '第 1 / 36 题' to '第 2 / 36 题' after tapping '认识'"
+        )
+        # Refresh steady-state button coordinates once '撤回上一题' appears at item 2
+        dont_know_btn2 = find_node_prefer_exact(vocab_quiz_root2, "不认识")
+        if dont_know_btn2 is not None:
+            dk_x, dk_y = center_of(dont_know_btn2)
+            know_btn2 = find_vocab_know_button(vocab_quiz_root2, dont_know_btn2)
+            if know_btn2 is not None:
+                k_x, k_y = center_of(know_btn2)
+        for item_idx in range(1, 36):
+            if item_idx % 12 == 0:
+                dev.ensure_focus_is_mixread()
+            tx, ty = (k_x, k_y) if item_idx < 16 else (dk_x, dk_y)
+            dev.shell(f"input tap {tx} {ty}")
+            time.sleep(0.18)
+        time.sleep(0.8)
+        dev.ensure_focus_is_mixread()
+        burst_elapsed = time.monotonic() - burst_t0
+
+        # Verify Result screen renders cleanly (with bounded catch-up if 1-3 taps dropped transiently)
+        xml_res, vocab_res_root = dev.dump_ui()
+        catchup_taps = 0
+        while catchup_taps < 4 and re.search(r"第\s*\d+\s*/\s*36\s*题", xml_res) and "重新测试" not in xml_res:
+            dk_live = find_node_prefer_exact(vocab_res_root, "不认识")
+            if dk_live is not None:
+                dk_x, dk_y = center_of(dk_live)
+            dev.tap(dk_x, dk_y, wait_s=0.35)
+            catchup_taps += 1
+            time.sleep(0.35)
+            xml_res, vocab_res_root = dev.dump_ui()
+
+        def check_vocab_result_markers(xml_blob: str) -> Tuple[bool, bool]:
+            has_retest = "重新测试" in xml_blob
+            has_summary = (
+                ("一键应用到阅读设置" in xml_blob)
+                or ("可能偏高" in xml_blob)
+                or ("CEFR" in xml_blob)
+            )
+            return has_retest, has_summary
+
+        combined_res_xml = xml_res
+        has_retest, has_summary = check_vocab_result_markers(combined_res_xml)
+        for _ in range(2):
+            if has_retest and has_summary:
+                break
+            dev.swipe(540, 1750, 540, 950, ms=280, wait_s=0.45)
+            xml_res, vocab_res_root = dev.dump_ui()
+            combined_res_xml += "\n" + xml_res
+            has_retest, has_summary = check_vocab_result_markers(combined_res_xml)
+        assert has_retest, "Result view missing '重新测试' button after completing 36-item vocab assessment"
+        assert has_summary, (
+            "Result view missing expected marker ('一键应用到阅读设置' / '可能偏高' / 'CEFR') after 36-item vocab assessment"
+        )
+        dev.screencap("e2e_10_vocab_result.png")
+
+        matched_markers = [
+            label for label in ("重新测试", "一键应用到阅读设置", "可能偏高", "CEFR") if label in combined_res_xml
+        ]
+        m_est = re.search(r"约\s*[\d,]+\s*词", combined_res_xml)
+        est_summary = m_est.group(0) if m_est else "unreliable-warning"
+
+        # Exit cleanly back to Learn tab WITHOUT tapping '一键应用到阅读设置' (preserves user prefs!)
+        returned_to_learn = False
+        for _ in range(3):
+            if (
+                find_node_prefer_exact(vocab_res_root, "开始测词汇量") is not None
+                and find_node_prefer_exact(vocab_res_root, "刷词卡片测试") is not None
+            ):
+                returned_to_learn = True
+                break
+            exit_node = find_node(vocab_res_root, desc_contains="返回")
+            if exit_node is None:
+                exit_node = find_node(vocab_res_root, text="返回")
+            if exit_node is None:
+                exit_node = find_node(vocab_res_root, desc_contains="关闭")
+            if exit_node is None:
+                exit_node = find_node(vocab_res_root, text="退出")
+            if exit_node is not None:
+                dev.tap(*center_of(exit_node), wait_s=0.65)
+            else:
+                dev.back(wait_s=0.65)
+            _, vocab_res_root = dev.dump_ui()
+            if (
+                find_node_prefer_exact(vocab_res_root, "开始测词汇量") is not None
+                and find_node_prefer_exact(vocab_res_root, "刷词卡片测试") is not None
+            ):
+                returned_to_learn = True
+                break
+        assert returned_to_learn, "Failed to exit VocabSizeTestScreen cleanly back to Learn ('学习') tab"
+        focus_after_10 = dev.current_focus()
+        assert "MainActivity" in focus_after_10, f"Expected MainActivity after exiting vocab test, got: {focus_after_10}"
+        record(
+            "E2E-10",
+            f"Vocab test intro insets OK (quickTop={quick_bounds[1]}px, stdTop={std_bounds[1]}px >= sb={sb_h}px), "
+            f"36 items completed in {burst_elapsed:.1f}s (catchup={catchup_taps}), result={est_summary}, "
+            f"markers={matched_markers}, safely exited to Learn tab without overwriting user prefs",
+        )
 
         # Final crash assertion
         crashes = dev.shell("logcat -d -s AndroidRuntime:E").strip()

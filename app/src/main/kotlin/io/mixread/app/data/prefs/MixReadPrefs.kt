@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import java.net.URI
+import java.util.Locale
 
 /**
  * Minimal key-value abstraction so [MixReadPrefs] is 100% unit-testable on pure JVM
@@ -14,6 +15,8 @@ import java.net.URI
 interface MixReadKeyValueStore {
     fun getBoolean(key: String, defaultValue: Boolean): Boolean
     fun getInt(key: String, defaultValue: Int): Int
+    fun getLong(key: String, defaultValue: Long): Long =
+        getString(key, "").toLongOrNull() ?: defaultValue
     fun getFloat(key: String, defaultValue: Float): Float
     fun getString(key: String, defaultValue: String): String
     fun getStringSet(key: String, defaultValue: Set<String>): Set<String>
@@ -23,6 +26,9 @@ interface MixReadKeyValueStore {
 interface MixReadKeyValueEditor {
     fun putBoolean(key: String, value: Boolean)
     fun putInt(key: String, value: Int)
+    fun putLong(key: String, value: Long) {
+        putString(key, value.toString())
+    }
     fun putFloat(key: String, value: Float)
     fun putString(key: String, value: String)
     fun putStringSet(key: String, value: Set<String>)
@@ -38,6 +44,9 @@ class SharedPreferencesKeyValueStore(
 
     override fun getInt(key: String, defaultValue: Int): Int =
         prefs.getInt(key, defaultValue)
+
+    override fun getLong(key: String, defaultValue: Long): Long =
+        prefs.getLong(key, defaultValue)
 
     override fun getFloat(key: String, defaultValue: Float): Float =
         prefs.getFloat(key, defaultValue)
@@ -57,6 +66,10 @@ class SharedPreferencesKeyValueStore(
 
             override fun putInt(key: String, value: Int) {
                 editor.putInt(key, value)
+            }
+
+            override fun putLong(key: String, value: Long) {
+                editor.putLong(key, value)
             }
 
             override fun putFloat(key: String, value: Float) {
@@ -122,6 +135,9 @@ data class MixReadPrefsState(
     val aiBaseUrl: String = "",
     val aiApiKey: String = "",
     val aiModel: String = "",
+    val lastVocabEstimate: Int = 0,
+    val lastVocabCefr: String = "",
+    val lastVocabTestedAtMillis: Long = 0L,
 ) {
     override fun toString(): String =
         "MixReadPrefsState(" +
@@ -140,7 +156,9 @@ data class MixReadPrefsState(
             "leftHandMode=$leftHandMode, swipeUpAction=$swipeUpAction, " +
             "swipeDownAction=$swipeDownAction, aiEnabled=$aiEnabled, " +
             "aiProvider=$aiProvider, aiBaseUrl=$aiBaseUrl, " +
-            "aiApiKey=${if (aiApiKey.isEmpty()) "" else "***"}, aiModel=$aiModel)"
+            "aiApiKey=${if (aiApiKey.isEmpty()) "" else "***"}, aiModel=$aiModel, " +
+            "lastVocabEstimate=$lastVocabEstimate, lastVocabCefr=$lastVocabCefr, " +
+            "lastVocabTestedAtMillis=$lastVocabTestedAtMillis)"
 }
 
 /**
@@ -295,6 +313,18 @@ class MixReadPrefs(
         get() = current.aiModel
         set(value) = update { it.copy(aiModel = value.trim()) }
 
+    var lastVocabEstimate: Int
+        get() = current.lastVocabEstimate
+        set(value) = update { it.copy(lastVocabEstimate = value.coerceAtLeast(0)) }
+
+    var lastVocabCefr: String
+        get() = current.lastVocabCefr
+        set(value) = update { it.copy(lastVocabCefr = normalizeVocabCefr(value)) }
+
+    var lastVocabTestedAtMillis: Long
+        get() = current.lastVocabTestedAtMillis
+        set(value) = update { it.copy(lastVocabTestedAtMillis = value.coerceAtLeast(0L)) }
+
     @Synchronized
     fun update(transform: (MixReadPrefsState) -> MixReadPrefsState) {
         val next = normalize(transform(_state.value))
@@ -350,6 +380,9 @@ class MixReadPrefs(
             aiBaseUrl = store.getString(KEY_AI_BASE_URL, ""),
             aiApiKey = store.getString(KEY_AI_API_KEY, ""),
             aiModel = store.getString(KEY_AI_MODEL, ""),
+            lastVocabEstimate = store.getInt(KEY_LAST_VOCAB_ESTIMATE, 0),
+            lastVocabCefr = store.getString(KEY_LAST_VOCAB_CEFR, ""),
+            lastVocabTestedAtMillis = store.getLong(KEY_LAST_VOCAB_TESTED_AT_MILLIS, 0L),
         ),
     )
 
@@ -388,6 +421,9 @@ class MixReadPrefs(
             putString(KEY_AI_BASE_URL, s.aiBaseUrl)
             putString(KEY_AI_API_KEY, s.aiApiKey)
             putString(KEY_AI_MODEL, s.aiModel)
+            putInt(KEY_LAST_VOCAB_ESTIMATE, s.lastVocabEstimate)
+            putString(KEY_LAST_VOCAB_CEFR, s.lastVocabCefr)
+            putLong(KEY_LAST_VOCAB_TESTED_AT_MILLIS, s.lastVocabTestedAtMillis)
         }
     }
 
@@ -427,6 +463,9 @@ class MixReadPrefs(
         const val KEY_AI_BASE_URL = "ai_base_url"
         const val KEY_AI_API_KEY = "ai_api_key"
         const val KEY_AI_MODEL = "ai_model"
+        const val KEY_LAST_VOCAB_ESTIMATE = "last_vocab_estimate"
+        const val KEY_LAST_VOCAB_CEFR = "last_vocab_cefr"
+        const val KEY_LAST_VOCAB_TESTED_AT_MILLIS = "last_vocab_tested_at_millis"
 
         const val DEFAULT_DENSITY_LEVEL = 2
         const val DEFAULT_VOCAB_FLOOR_TIER = 1
@@ -495,6 +534,7 @@ class MixReadPrefs(
             AI_PROVIDER_GEMINI,
             AI_PROVIDER_OLLAMA,
         )
+        private val ALLOWED_CEFR_GRADES = setOf("A1", "A2", "B1", "B2", "C1", "C2")
 
         fun fromContext(context: Context): MixReadPrefs {
             val sp = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -527,6 +567,9 @@ class MixReadPrefs(
                 aiBaseUrl = normalizeAiBaseUrl(raw.aiBaseUrl),
                 aiApiKey = raw.aiApiKey.trim(),
                 aiModel = raw.aiModel.trim(),
+                lastVocabEstimate = raw.lastVocabEstimate.coerceAtLeast(0),
+                lastVocabCefr = normalizeVocabCefr(raw.lastVocabCefr),
+                lastVocabTestedAtMillis = raw.lastVocabTestedAtMillis.coerceAtLeast(0L),
             )
         }
 
@@ -576,6 +619,11 @@ class MixReadPrefs(
 
         fun normalizeAiBaseUrl(value: String?): String =
             value?.trim().orEmpty().trimEnd('/')
+
+        fun normalizeVocabCefr(value: String?): String {
+            val cleaned = value?.trim()?.uppercase(Locale.ROOT).orEmpty()
+            return if (cleaned in ALLOWED_CEFR_GRADES) cleaned else ""
+        }
 
         private fun normalizeStringSet(values: Set<String>): Set<String> =
             values.map(String::trim).filter(String::isNotEmpty).toSet()

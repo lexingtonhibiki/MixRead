@@ -1,0 +1,605 @@
+# MixRead Expanded Daily Pack 01: Modern Urban Life, Workplace, Emotions & Dialogue (packId: novel-daily)
+# Format: id	source	target	level	tier	pos	meaning	phonetic	context	args
+# --- Section 1: Modern Home, Appliances, Renting & City Commute ---
+air-purifier	空气净化器	air purifier	2	3	名词短语	空气净化器	/er ˈpjʊrəˌfaɪər/	word-boundary	
+robot-vacuum	扫地机器人	robot vacuum	2	3	名词短语	扫地机器人	/ˈroʊbɑt ˈvækjum/	word-boundary	
+dishwasher	洗碗机	dishwasher	1	2	n.	洗碗机	/ˈdɪʃˌwɑʃər/	word-boundary	
+humidifier	加湿器	humidifier	2	3	n.	加湿器	/hjuˈmɪdəˌfaɪər/	word-boundary	
+dehumidifier	除湿机	dehumidifier	3	4	n.	除湿机	/ˌdihjuˈmɪdəˌfaɪər/	word-boundary	
+drying-rack	晾衣架	drying rack	2	3	名词短语	晾衣架	/ˈdraɪɪŋ ræk/	word-boundary	
+storage-box	收纳盒	storage bin	2	3	名词短语	收纳箱；收纳盒	/ˈstɔrɪdʒ bɪn/	word-boundary	
+plastic-wrap	保鲜膜	plastic wrap	2	3	名词短语	保鲜膜	/ˈplæstɪk ræp/	word-boundary	
+range-hood	抽油烟机	range hood	3	4	名词短语	抽油烟机	/reɪndʒ hʊd/	word-boundary	
+gas-stove	煤气灶	gas stove	2	3	名词短语	燃气灶；煤气灶	/ɡæs stoʊv/	word-boundary	
+smart-lock	指纹锁	smart lock	2	3	名词短语	智能指纹锁	/smɑrt lɑk/	word-boundary	
+peephole	猫眼	peephole	3	4	n.	门镜；猫眼	/ˈpipˌhoʊl/	word-boundary	
+security-door	防盗门	security door	2	3	名词短语	防盗门	/sɪˈkjʊrəti dɔr/	word-boundary	
+bay-window	飘窗	bay window	2	3	名词短语	飘窗；凸窗	/beɪ ˈwɪndoʊ/	word-boundary	
+floor-window	落地窗	floor-to-ceiling window	2	3	名词短语	落地窗	/flɔr tə ˈsilɪŋ ˈwɪndoʊ/	word-boundary	
+soundproofing	隔音效果	soundproofing	3	4	n.	隔音；隔音效果	/ˈsaʊndˌprufɪŋ/	word-boundary	
+radiator-heat	暖气片	radiator	2	3	n.	暖气片；散热器	/ˈreɪdiˌeɪtər/	word-boundary	
+floor-heating	地暖	underfloor heating	3	4	名词短语	地暖	/ˌʌndərˈflɔr ˈhitɪŋ/	word-boundary	
+power-strip	接线板	power strip	2	3	名词短语	插线板；接线板	/ˈpaʊər strɪp/	word-boundary	
+charging-cable	数据线	charging cable	1	2	名词短语	充电线；数据线	/ˈtʃɑrdʒɪŋ ˈkeɪbəl/	word-boundary	
+wireless-earbuds	无线耳机	wireless earbuds	2	3	名词短语	无线耳机	/ˈwaɪərləs ˈɪrˌbʌdz/	word-boundary	
+bluetooth-speaker	蓝牙音箱	Bluetooth speaker	2	3	名词短语	蓝牙音箱	/ˈbluˌtuθ ˈspikər/	word-boundary	
+laundry-detergent	洗衣液	laundry detergent	2	3	名词短语	洗衣液	/ˈlɔndri dɪˈtɜrdʒənt/	word-boundary	
+fabric-softener	柔顺剂	fabric softener	3	4	名词短语	织物柔顺剂	/ˈfæbrɪk ˈsɔfənər/	word-boundary	
+dish-soap	洗洁精	dish soap	1	2	名词短语	洗洁精	/dɪʃ soʊp/	word-boundary	
+trash-sorting	垃圾分类	waste sorting	2	3	名词短语	垃圾分类	/weɪst ˈsɔrtɪŋ/	word-boundary	
+spring-cleaning	大扫除	deep cleaning	2	3	名词短语	大扫除	/dip ˈklinɪŋ/	word-boundary	
+declutter	断舍离	declutter	3	4	v.	清理杂物；断舍离	/diˈklʌtər/	word-boundary	
+property-fee	物业费	property fee	2	3	名词短语	物业管理费	/ˈprɑpərti fi/	word-boundary	
+utility-bills	水电费	utility bills	2	3	名词短语	水电煤气费	/juˈtɪləti bɪlz/	word-boundary	
+lease-contract	租房合同	rental lease	2	3	名词短语	租房合同	/ˈrentəl lis/	word-boundary	
+roommate-share	合租室友	flatmate	2	3	n.	合租室友	/ˈflætˌmeɪt/	word-boundary	
+agency-fee	中介费	brokerage fee	3	4	名词短语	房产中介费	/ˈbroʊkərɪdʒ fi/	word-boundary	
+house-hunting	看房	house hunting	2	3	名词短语	看房；找房	/haʊs ˈhʌntɪŋ/	word-boundary	
+move-in-ready	拎包入住	move-in ready	3	4	adj.	拎包入住的	/muv ɪn ˈredi/	word-boundary	
+furnished-apt	精装修	fully furnished	2	3	adj.	精装修的；家具齐全	/ˈfʊli ˈfɜrnɪʃt/	word-boundary	
+bare-shell	毛坯房	bare-shell unit	3	4	名词短语	毛坯房	/ber ʃel ˈjunɪt/	word-boundary	
+access-control	门禁卡	key fob	2	3	名词短语	门禁卡	/ki fɑb/	word-boundary	
+parcel-locker	快递柜	parcel locker	2	3	名词短语	智能快递柜	/ˈpɑrsəl ˈlɑkər/	word-boundary	
+delivery-rider	外卖小哥	delivery courier	2	3	名词短语	外卖骑手	/dɪˈlɪvəri ˈkʊriər/	word-boundary	
+errand-runner	跑腿服务	errand service	2	3	名词短语	跑腿代办服务	/ˈerənd ˈsɜrvɪs/	word-boundary	
+carpool-ride	拼车	carpool	2	3	v.	拼车；顺风车	/ˈkɑrˌpul/	word-boundary	
+ride-hailing	网约车	ride-hailing	2	3	n.	网约车	/raɪd ˈheɪlɪŋ/	word-boundary	
+shared-bike	共享单车	shared bike	1	2	名词短语	共享单车	/ʃerd baɪk/	word-boundary	
+transfer-station	换乘站	transfer hub	2	3	名词短语	地铁换乘站	/ˈtrænsfɜr hʌb/	word-boundary	
+morning-rush	早高峰	morning rush hour	1	2	名词短语	早高峰	/ˈmɔrnɪŋ rʌʃ ˈaʊər/	word-boundary	
+parking-ticket	违章停车	parking ticket	2	3	名词短语	违停罚单	/ˈpɑrkɪŋ ˈtɪkɪt/	word-boundary	
+charging-pile	充电桩	charging station	2	3	名词短语	新能源充电桩	/ˈtʃɑrdʒɪŋ ˈsteɪʃən/	word-boundary	
+toll-booth	收费站	toll booth	2	3	名词短语	高速收费站	/toʊl buθ/	word-boundary	
+rest-stop	服务区	service area	2	3	名词短语	高速服务区	/ˈsɜrvɪs ˈeriə/	word-boundary	
+car-wash	洗车	car wash	1	2	名词短语	洗车店；洗车	/kɑr wɑʃ/	word-boundary	
+commuter-train	城际列车	commuter rail	2	3	名词短语	城际通勤列车	/kəˈmjutər reɪl/	word-boundary	
+night-bus	夜班车	night bus	1	2	名词短语	夜班公交	/naɪt bʌs/	word-boundary	
+underpass-walk	地下通道	underpass	2	3	n.	地下通道	/ˈʌndərˌpæs/	word-boundary	
+# --- Section 2: Dining, Coffee, Cooking & Culinary Pleasures ---
+iced-latte	冰拿铁	iced latte	1	2	名词短语	冰拿铁咖啡	/aɪst ˈlɑteɪ/	word-boundary	
+americano	美式咖啡	Americano	1	2	n.	美式咖啡	/əˌmerəˈkɑnoʊ/	word-boundary	
+pour-over	手冲咖啡	pour-over coffee	3	4	名词短语	手冲咖啡	/pɔr ˈoʊvər ˈkɔfi/	word-boundary	
+brunch-meal	早午餐	brunch	1	2	n.	早午餐	/brʌntʃ/	word-boundary	
+afternoon-tea	下午茶	afternoon tea	1	2	名词短语	下午茶	/ˌæftərˈnun ti/	word-boundary	
+buffet-feast	自助餐	buffet	2	3	n.	自助餐	/bəˈfeɪ/	word-boundary	
+hotpot-base	火锅底料	hotpot broth	2	3	名词短语	火锅底料	/ˈhɑtˌpɑt brɔθ/	word-boundary	
+bbq-stall	烧烤摊	barbecue stall	2	3	名词短语	夜宵烧烤摊	/ˈbɑrbəˌkju stɔl/	word-boundary	
+street-stall	路边摊	street vendor	2	3	名词短语	路边小吃摊	/strit ˈvendər/	word-boundary	
+home-cooking	家常菜	home cooking	1	2	名词短语	家常菜	/hoʊm ˈkʊkɪŋ/	word-boundary	
+signature-dish	招牌菜	signature dish	2	3	名词短语	招牌菜	/ˈsɪɡnətʃər dɪʃ/	word-boundary	
+appetizer-dish	开胃菜	appetizer	2	3	n.	开胃前菜	/ˈæpəˌtaɪzər/	word-boundary	
+main-course	主菜	main course	1	2	名词短语	主菜	/meɪn kɔrs/	word-boundary	
+side-dish	配菜	side dish	1	2	名词短语	配菜；小菜	/saɪd dɪʃ/	word-boundary	
+seasoning-spice	调味料	seasoning	2	3	n.	调味料；佐料	/ˈsizənɪŋ/	word-boundary	
+chili-oil	辣椒油	chili oil	2	3	名词短语	红油；辣椒油	/ˈtʃɪli ɔɪl/	word-boundary	
+sesame-paste	芝麻酱	sesame paste	2	3	名词短语	芝麻酱	/ˈsesəmi peɪst/	word-boundary	
+soy-sauce	生抽	light soy sauce	2	3	名词短语	生抽酱油	/laɪt sɔɪ sɔs/	word-boundary	
+cooking-wine	料酒	cooking wine	2	3	名词短语	料酒	/ˈkʊkɪŋ waɪn/	word-boundary	
+star-anise	八角	star anise	3	4	名词短语	八角大料	/stɑr ˈænɪs/	word-boundary	
+minced-garlic	蒜末	minced garlic	2	3	名词短语	蒜末	/mɪnst ˈɡɑrlɪk/	word-boundary	
+marinate-meat	腌制	marinate	3	4	v.	腌制入味	/ˈmerəˌneɪt/	word-boundary	
+simmer-slow	慢炖	simmer	3	4	v.	文火慢炖	/ˈsɪmər/	word-boundary	
+braise-dish	红烧	braise	3	4	v.	红烧；焖炖	/breɪz/	word-boundary	
+pan-sear	干煎	pan-sear	3	4	v.	平底锅煎	/pæn sɪr/	word-boundary	
+blanch-veg	焯水	blanch	4	5	v.	焯水；烫漂	/blæntʃ/	word-boundary	
+reduce-sauce	收汁	reduce the sauce	3	4	短语	收浓汤汁	/rɪˈdus ðə sɔs/	word-boundary	
+crispy-crunch	酥脆	crispy	1	2	adj.	酥脆的	/ˈkrɪspi/	word-boundary	
+tender-juicy	鲜嫩	tender and juicy	2	3	短语	鲜嫩多汁	/ˈtendər ænd ˈdʒusi/	word-boundary	
+aftertaste-sweet	回甘	sweet aftertaste	3	4	名词短语	回甘；余味甘甜	/swit ˈæftərˌteɪst/	word-boundary	
+cut-grease	解腻	palate cleanser	4	5	名词短语	解腻清爽	/ˈpælət ˈklenzər/	word-boundary	
+dietary-restrict	忌口	dietary restriction	3	4	名词短语	饮食忌口	/ˈdaɪəˌteri rɪˈstrɪkʃən/	word-boundary	
+allergen-food	过敏原	allergen	3	4	n.	过敏原	/ˈælərdʒən/	word-boundary	
+doggy-bag	打包带走	take leftovers home	2	3	短语	打包剩余饭菜	/teɪk ˈleftˌoʊvərz hoʊm/	word-boundary	
+split-bill	AA制	split the bill	2	3	短语	AA制均摊账单	/splɪt ðə bɪl/	word-boundary	
+pick-up-tab	买单	foot the bill	2	3	短语	买单结账	/fʊt ðə bɪl/	word-boundary	
+my-treat	我请客	on the house	2	3	短语	我请客；免单	/ɑn ðə haʊs/	word-boundary	
+group-coupon	团购券	group deal	2	3	名词短语	团购优惠券	/ɡrup dil/	word-boundary	
+free-sample	试吃	free tasting	2	3	名词短语	免费试吃	/fri ˈteɪstɪŋ/	word-boundary	
+food-crawl	探店	restaurant hopping	3	4	名词短语	探店打卡	/ˈrestərɑnt ˈhɑpɪŋ/	word-boundary	
+viral-spot	网红店	trendy hotspot	2	3	名词短语	网红打卡店	/ˈtrendi ˈhɑtˌspɑt/	word-boundary	
+take-a-number	排队取号	join the waitlist	2	3	短语	取号排队	/dʒɔɪn ðə ˈweɪtˌlɪst/	word-boundary	
+# --- Section 3: Travel, Lodging, Fitness, Health & Lifestyle ---
+boarding-pass	登机牌	boarding pass	1	2	名词短语	登机牌	/ˈbɔrdɪŋ pæs/	word-boundary	
+checked-baggage	行李托运	checked luggage	2	3	名词短语	托运行李	/tʃekt ˈlʌɡɪdʒ/	word-boundary	
+carry-on-bag	随身行李	carry-on bag	2	3	名词短语	随身登机行李	/ˈkeri ɑn bæɡ/	word-boundary	
+security-check	安检口	security checkpoint	2	3	名词短语	机场安检口	/sɪˈkjʊrəti ˈtʃekˌpɔɪnt/	word-boundary	
+departure-lounge	候机厅	departure lounge	2	3	名词短语	候机室	/dɪˈpɑrtʃər laʊndʒ/	word-boundary	
+checkin-counter	值机柜台	check-in counter	2	3	名词短语	值机柜台	/tʃek ɪn ˈkaʊntər/	word-boundary	
+layover-flight	转机	layover	3	4	n.	中转停留；转机	/ˈleɪˌoʊvər/	word-boundary	
+red-eye-flight	红眼航班	red-eye flight	3	4	名词短语	红眼夜航	/red aɪ flaɪt/	word-boundary	
+jet-lag	倒时差	jet lag	2	3	名词短语	时差反应	/dʒet læɡ/	word-boundary	
+visa-on-arrival	落地签	visa on arrival	3	4	名词短语	落地签证	/ˈvizə ɑn əˈraɪvəl/	word-boundary	
+solo-travel	自由行	independent travel	2	3	名词短语	自由行	/ˌɪndəˈpendənt ˈtrævəl/	word-boundary	
+guided-tour	跟团游	package tour	2	3	名词短语	跟团旅游	/ˈpækɪdʒ tʊr/	word-boundary	
+travel-guide	旅游攻略	travel itinerary	2	3	名词短语	出行攻略	/ˈtrævəl aɪˈtɪnəˌreri/	word-boundary	
+homestay-inn	民宿	boutique homestay	2	3	名词短语	特色民宿	/buˈtik ˈhoʊmˌsteɪ/	word-boundary	
+youth-hostel	青旅	youth hostel	2	3	名词短语	青年旅舍	/juθ ˈhɑstəl/	word-boundary	
+hotel-suite	套房	hotel suite	2	3	名词短语	酒店套房	/hoʊˈtel swit/	word-boundary	
+late-checkout	延迟退房	late checkout	2	3	名词短语	延迟退房	/leɪt ˈtʃekˌaʊt/	word-boundary	
+duty-free-shop	免税店	duty-free shop	2	3	名词短语	免税店	/ˈduti fri ʃɑp/	word-boundary	
+tax-refund	退税	tax refund	2	3	名词短语	购物退税	/tæks ˈriˌfʌnd/	word-boundary	
+cardio-workout	有氧运动	cardio workout	2	3	名词短语	有氧锻炼	/ˈkɑrdioʊ ˈwɜrkˌaʊt/	word-boundary	
+strength-train	力量训练	strength training	2	3	名词短语	力量训练	/streŋθ ˈtreɪnɪŋ/	word-boundary	
+stretch-relax	拉伸放松	cool-down stretch	2	3	名词短语	拉伸放松	/kul daʊn stretʃ/	word-boundary	
+core-strength	核心力量	core stability	3	4	名词短语	核心肌群力量	/kɔr stəˈbɪləti/	word-boundary	
+plank-hold	平板支撑	plank exercise	2	3	名词短语	平板支撑	/plæŋk ˈeksərˌsaɪz/	word-boundary	
+squat-rep	深蹲	squat	2	3	n.	深蹲训练	/skwɑt/	word-boundary	
+treadmill-run	跑步机	treadmill	2	3	n.	跑步机	/ˈtredˌmɪl/	word-boundary	
+yoga-mat	瑜伽垫	yoga mat	1	2	名词短语	瑜伽垫	/ˈjoʊɡə mæt/	word-boundary	
+personal-trainer	私教课	personal training	2	3	名词短语	私教健身课	/ˈpɜrsənəl ˈtreɪnɪŋ/	word-boundary	
+fat-loss	减脂	fat loss	2	3	名词短语	减脂塑形	/fæt lɔs/	word-boundary	
+muscle-gain	增肌	muscle gain	2	3	名词短语	增肌训练	/ˈmʌsəl ɡeɪn/	word-boundary	
+calorie-count	卡路里	calorie	1	2	n.	卡路里热量	/ˈkæləri/	word-boundary	
+body-fat-pct	体脂率	body fat percentage	3	4	名词短语	体脂率	/ˈbɑdi fæt pərˈsentɪdʒ/	word-boundary	
+checkup-report	体检报告	medical checkup	2	3	名词短语	体检报告	/ˈmedɪkəl ˈtʃekˌʌp/	word-boundary	
+medical-card	医保卡	health insurance card	2	3	名词短语	医保卡	/helθ ɪnˈʃʊrəns kɑrd/	word-boundary	
+book-clinic	挂号	register for clinic	2	3	短语	医院挂号	/ˈredʒəstər fɔr ˈklɪnɪk/	word-boundary	
+prescription-rx	处方药	prescription drug	2	3	名词短语	处方药	/prɪˈskrɪpʃən drʌɡ/	word-boundary	
+otc-med	非处方药	over-the-counter medicine	3	4	名词短语	非处方药	/ˈoʊvər ðə ˈkaʊntər ˈmedəsən/	word-boundary	
+painkiller-pill	止痛片	painkiller	2	3	n.	止痛药	/ˈpeɪnˌkɪlər/	word-boundary	
+thermometer-med	体温计	thermometer	2	3	n.	体温计	/θərˈmɑmətər/	word-boundary	
+band-aid	创可贴	adhesive bandage	2	3	名词短语	创可贴	/ædˈhisɪv ˈbændɪdʒ/	word-boundary	
+pull-all-nighter	通宵	pull an all-nighter	3	4	短语	通宵达旦	/pʊl æn ɔl ˈnaɪtər/	word-boundary	
+power-nap	午休	power nap	2	3	名词短语	午间小睡	/ˈpaʊər næp/	word-boundary	
+sleep-in	赖床	sleep in	1	2	短语	睡懒觉；赖床	/slip ɪn/	word-boundary	
+body-clock	生物钟	circadian rhythm	3	4	名词短语	生物钟；昼夜节律	/sərˈkeɪdiən ˈrɪðəm/	word-boundary	
+wellness-care	养生	holistic wellness	3	4	名词短语	养生保健	/hoʊˈlɪstɪk ˈwelnəs/	word-boundary	
+foot-soak	泡脚	warm foot soak	2	3	名词短语	热水泡脚	/wɔrm fʊt soʊk/	word-boundary	
+skincare-routine	护肤品	skincare routine	2	3	名词短语	护肤品；护肤流程	/ˈskɪnˌker ruˈtin/	word-boundary	
+sunscreen-spf	防晒霜	sunscreen	1	2	n.	防晒霜	/ˈsʌnˌskrin/	word-boundary	
+sheet-mask	面膜	facial mask	1	2	名词短语	面膜	/ˈfeɪʃəl mæsk/	word-boundary	
+makeup-remover	卸妆	remove makeup	2	3	短语	卸妆	/rɪˈmuv ˈmeɪkˌʌp/	word-boundary	
+# --- Section 4: Modern Workplace, Career & Urban Culture ---
+interviewer-hr	面试官	interviewer	1	2	n.	面试官	/ˈɪntərˌvjuər/	word-boundary	
+job-application	投简历	submit a resume	1	2	短语	投递简历	/səbˈmɪt ə ˈrezəˌmeɪ/	word-boundary	
+pass-probation	转正	become permanent	2	3	短语	通过试用期转正	/bɪˈkʌm ˈpɜrmənənt/	word-boundary	
+career-ladder	晋升通道	career ladder	2	3	名词短语	职业晋升通道	/kəˈrɪr ˈlædər/	word-boundary	
+year-end-bonus	年终奖	year-end bonus	1	2	名词短语	年终奖金	/jɪr end ˈboʊnəs/	word-boundary	
+social-benefits	五险一金	benefits package	3	4	名词短语	社保福利五险一金	/ˈbenəfɪts ˈpækɪdʒ/	word-boundary	
+paid-time-off	带薪休假	paid time off	2	3	名词短语	带薪休假	/peɪd taɪm ɔf/	word-boundary	
+team-building	团建	team building	2	3	名词短语	团队建设活动	/tim ˈbɪldɪŋ/	word-boundary	
+perf-review	述职报告	performance review	3	4	名词短语	述职评审	/pərˈfɔrməns rɪˈvju/	word-boundary	
+weekly-report	周报	weekly status report	2	3	名词短语	工作周报	/ˈwikli ˈstætəs rɪˈpɔrt/	word-boundary	
+brainstorm-sess	头脑风暴	brainstorming	2	3	n.	头脑风暴	/ˈbreɪnˌstɔrmɪŋ/	word-boundary	
+cross-team	跨部门协作	cross-functional collaboration	4	5	名词短语	跨部门协同	/krɔs ˈfʌŋkʃənəl kəˌlæbəˈreɪʃən/	word-boundary	
+point-of-contact	对接人	point of contact	3	4	名词短语	项目对接人	/pɔɪnt ʌv ˈkɑntækt/	word-boundary	
+vendor-side	乙方	agency side	2	3	名词短语	服务乙方	/ˈeɪdʒənsi saɪd/	word-boundary	
+rookie-work	职场新人	office rookie	2	3	名词短语	职场新人	/ˈɔfɪs ˈrʊki/	word-boundary	
+office-veteran	老油条	seasoned insider	3	4	名词短语	职场老手	/ˈsizənd ɪnˈsaɪdər/	word-boundary	
+take-the-fall	背锅	take the blame	2	3	短语	替人背黑锅	/teɪk ðə bleɪm/	word-boundary	
+pass-the-buck	甩锅	pass the buck	3	4	短语	推卸责任甩锅	/pæs ðə bʌk/	word-boundary	
+slack-off	摸鱼	slack off	2	3	短语	上班偷懒摸鱼	/slæk ɔf/	word-boundary	
+rat-race	内卷	rat race	3	4	名词短语	恶性竞争；内卷	/ræt reɪs/	word-boundary	
+quiet-quitting	躺平	quiet quitting	3	4	名词短语	低欲望摆烂；躺平	/ˈkwaɪət ˈkwɪtɪŋ/	word-boundary	
+side-hustle	副业	side hustle	3	4	名词短语	副业兼职	/saɪd ˈhʌsəl/	word-boundary	
+freelance-work	自由职业	freelancing	2	3	n.	自由职业	/ˈfriˌlænsɪŋ/	word-boundary	
+remote-work	远程办公	remote work	2	3	名词短语	远程办公	/rɪˈmoʊt wɜrk/	word-boundary	
+work-from-home	居家办公	work from home	1	2	短语	居家办公	/wɜrk frʌm hoʊm/	word-boundary	
+quit-cold	裸辞	quit without a backup	3	4	短语	裸辞离职	/kwɪt wɪˈðaʊt ə ˈbækˌʌp/	word-boundary	
+job-hopping	跳槽	job-hop	2	3	v.	跳槽换工作	/ˈdʒɑbˌhɑp/	word-boundary	
+layoff-wave	裁员	layoff	2	3	n.	裁员减员	/ˈleɪˌɔf/	word-boundary	
+headhunter-rec	猎头	headhunter	3	4	n.	猎头顾问	/ˈhedˌhʌntər/	word-boundary	
+network-circle	人脉圈	professional network	2	3	名词短语	职场人脉圈	/prəˈfeʃənəl ˈnetˌwɜrk/	word-boundary	
+office-politics	办公室政治	office politics	3	4	名词短语	职场政治	/ˈɔfɪs ˈpɑlətɪks/	word-boundary	
+glass-ceiling	职场天花板	glass ceiling	3	4	名词短语	晋升瓶颈天花板	/ɡlæs ˈsilɪŋ/	word-boundary	
+handover-work	工作交接	handover	2	3	n.	工作交接	/ˈhændˌoʊvər/	word-boundary	
+tight-deadline	截止日期	tight deadline	2	3	名词短语	紧张的截止期	/taɪt ˈdedˌlaɪn/	word-boundary	
+multitasking	多线并行	multitasking	2	3	n.	多线程并行处理	/ˌmʌltiˈtæskɪŋ/	word-boundary	
+micromanage	事必躬亲	micromanage	4	5	v.	微观过度干预	/ˌmaɪkroʊˈmænɪdʒ/	word-boundary	
+pitch-deck	路演方案	pitch deck	3	4	名词短语	融资路演PPT	/pɪtʃ dek/	word-boundary	
+elevator-pitch	电梯演讲	elevator pitch	3	4	名词短语	简短精炼推介	/ˈeləˌveɪtər pɪtʃ/	word-boundary	
+break-even	收支平衡	break even	3	4	短语	达到盈亏平衡	/breɪk ˈivən/	word-boundary	
+startup-boom	创业公司	startup	2	3	n.	初创公司	/ˈstɑrtˌʌp/	word-boundary	
+# --- Section 5: Social Interaction, Relationships & Modern Emotions ---
+strike-up-chat	搭讪	strike up a chat	2	3	短语	主动搭讪攀谈	/straɪk ʌp ə tʃæt/	word-boundary	
+smooth-over	圆场	smooth things over	3	4	短语	打圆场缓和气氛	/smuð θɪŋz ˈoʊvər/	word-boundary	
+cheer-on	捧场	show up in support	2	3	短语	捧场助威	/ʃoʊ ʌp ɪn səˈpɔrt/	word-boundary	
+undercut-pal	拆台	pull the rug out	3	4	短语	暗中拆台	/pʊl ðə rʌɡ aʊt/	word-boundary	
+half-hearted	敷衍了事	half-hearted	3	4	adj.	敷衍塞责的	/hæf ˈhɑrtɪd/	word-boundary	
+heart-to-heart	推心置腹	heart-to-heart	2	3	adj.	坦诚交心的	/hɑrt tə hɑrt/	word-boundary	
+open-up-soul	敞开心扉	open up	1	2	短语	敞开心扉倾诉	/ˈoʊpən ʌp/	word-boundary	
+casual-acquaint	泛泛之交	casual acquaintance	3	4	名词短语	点头之交	/ˈkæʒuəl əˈkweɪntəns/	word-boundary	
+bestie-girl	闺蜜	bestie	2	3	n.	闺蜜；挚友	/ˈbesti/	word-boundary	
+childhood-pal	发小	childhood friend	1	2	名词短语	从小一起长大的发小	/ˈtʃaɪldˌhʊd frend/	word-boundary	
+ex-partner	前任	ex-partner	2	3	n.	前任伴侣	/eks ˈpɑrtnər/	word-boundary	
+secret-crush	暗恋对象	secret crush	2	3	名词短语	暗恋的人	/ˈsikrət krʌʃ/	word-boundary	
+blind-date	相亲	blind date	2	3	名词短语	相亲约会	/blaɪnd deɪt/	word-boundary	
+cold-shoulder	冷战	silent treatment	2	3	名词短语	冷战不理睬	/ˈsaɪlənt ˈtritmənt/	word-boundary	
+make-up-again	和好如初	patch things up	2	3	短语	重归于好	/pætʃ θɪŋz ʌp/	word-boundary	
+act-spoiled	撒娇	act coquettish	4	5	短语	娇嗔撒娇	/ækt koʊˈketɪʃ/	word-boundary	
+green-eyed	吃醋	feel jealous	1	2	短语	吃醋嫉妒	/fil ˈdʒeləs/	word-boundary	
+emotional-val	情绪价值	emotional value	3	4	名词短语	情绪价值	/ɪˈmoʊʃənəl ˈvælju/	word-boundary	
+mental-drain	精神内耗	mental friction	4	5	名词短语	精神内耗	/ˈmentəl ˈfrɪkʃən/	word-boundary	
+social-anxiety	社恐	social anxiety	2	3	名词短语	社交恐惧	/ˈsoʊʃəl æŋˈzaɪəti/	word-boundary	
+social-butterfly	社牛	social butterfly	3	4	名词短语	社交达人	/ˈsoʊʃəl ˈbʌtərˌflaɪ/	word-boundary	
+icebreaker-chat	破冰	icebreaker	3	4	n.	破冰寒暄	/ˈaɪsˌbreɪkər/	word-boundary	
+instant-buddy	自来熟	instant rapport	3	4	名词短语	自来熟；一见如故	/ˈɪnstənt ræˈpɔr/	word-boundary	
+fake-friendship	塑料友情	fair-weather friend	3	4	名词短语	表面塑料友情	/fer ˈweðər frend/	word-boundary	
+emotional-calm	情绪稳定	emotional composure	3	4	名词短语	情绪稳定	/ɪˈmoʊʃənəl kəmˈpoʊʒər/	word-boundary	
+thin-skinned	玻璃心	thin-skinned	3	4	adj.	敏感脆弱玻璃心的	/θɪn skɪnd/	word-boundary	
+tough-exterior	嘴硬心软	soft-hearted beneath	3	4	短语	嘴硬心软	/sɔft ˈhɑrtɪd bɪˈniθ/	word-boundary	
+sharp-tongued	刀子嘴	sharp-tongued	3	4	adj.	说话尖锐刀子嘴的	/ʃɑrp tʌŋd/	word-boundary	
+competitive-edge	好胜心	competitive streak	3	4	名词短语	好胜心	/kəmˈpetətɪv strik/	word-boundary	
+vanity-pride	虚荣心	vanity	3	4	n.	虚荣心	/ˈvænəti/	word-boundary	
+keeping-up	攀比心	status envy	3	4	名词短语	攀比心	/ˈstætəs ˈenvi/	word-boundary	
+thick-skinned	钝感力	thick-skinned resilience	4	5	名词短语	钝感力；抗压钝感	/θɪk skɪnd rɪˈzɪljəns/	word-boundary	
+homesickness	想家思乡	homesickness	2	3	n.	思乡之情	/ˈhoʊmˌsɪknəs/	word-boundary	
+peer-pressure	同辈压力	peer pressure	2	3	名词短语	同龄人压力	/pɪr ˈpreʃər/	word-boundary	
+people-pleaser	讨好型人格	people pleaser	3	4	名词短语	讨好型人格	/ˈpipəl ˈplizər/	word-boundary	
+gaslight-manip	精神操控	gaslight	4	5	v.	煤气灯效应精神操控	/ˈɡæsˌlaɪt/	word-boundary	
+ghost-someone	已读不回	ghost someone	3	4	短语	人间蒸发不回消息	/ɡoʊst ˈsʌmwʌn/	word-boundary	
+overshare-talk	过度倾诉	overshare	3	4	v.	过度分享私事	/ˌoʊvərˈʃer/	word-boundary	
+vent-feelings	发泄吐槽	vent frustrations	3	4	短语	倾吐发泄	/vent frʌˈstreɪʃənz/	word-boundary	
+comfort-zone	舒适圈	comfort zone	2	3	名词短语	心理舒适区	/ˈkʌmfərt zoʊn/	word-boundary	
+silver-lining	一线希望	silver lining	3	4	名词短语	困境中的一丝希望	/ˈsɪlvər ˈlaɪnɪŋ/	word-boundary	
+second-thoughts	打退堂鼓	second thoughts	2	3	名词短语	重新犹豫；打退堂鼓	/ˈsekənd θɔts/	word-boundary	
+gut-feeling	第六感	gut feeling	2	3	名词短语	直觉预感	/ɡʌt ˈfilɪŋ/	word-boundary	
+pet-peeve	最烦的事	pet peeve	3	4	名词短语	特别反感的琐事	/pet piv/	word-boundary	
+guilty-pleasure	隐秘快乐	guilty pleasure	3	4	名词短语	带点罪恶感的小确幸	/ˈɡɪlti ˈpleʒər/	word-boundary	
+mood-booster	开心果	mood booster	2	3	名词短语	提振心情的人或事	/mud ˈbustər/	word-boundary	
+killjoy-vibe	扫兴的人	killjoy	4	5	n.	扫兴者	/ˈkɪlˌdʒɔɪ/	word-boundary	
+third-wheel	电灯泡	third wheel	3	4	名词短语	多余的电灯泡	/θɜrd wil/	word-boundary	
+inside-joke	内部梗	inside joke	2	3	名词短语	圈内人才懂的梗	/ˈɪnˌsaɪd dʒoʊk/	word-boundary	
+double-standard	双重标准	double standard	2	3	名词短语	双重标准	/ˈdʌbəl ˈstændərd/	word-boundary	
+white-lie	善意谎言	white lie	2	3	名词短语	善意的谎言	/waɪt laɪ/	word-boundary	
+red-flag	危险信号	red flag	2	3	名词短语	警戒红旗信号	/red flæɡ/	word-boundary	
+deal-breaker	底线红线	deal-breaker	3	4	n.	不可妥协的底线	/ˈdilˌbreɪkər/	word-boundary	
+game-changer	颠覆转折	game-changer	3	4	n.	彻底改变局面的因素	/ˈɡeɪmˌtʃeɪndʒər/	word-boundary	
+wake-up-call	当头棒喝	wake-up call	3	4	名词短语	警钟；当头棒喝	/ˈweɪkˌʌp kɔl/	word-boundary	
+blessing-disguise	塞翁失马	blessing in disguise	3	4	短语	因祸得福	/ˈblesɪŋ ɪn dɪsˈɡaɪz/	word-boundary	
+last-straw	最后一根稻草	final straw	3	4	名词短语	压垮骆驼的最后一根稻草	/ˈfaɪnəl strɔ/	word-boundary	
+tip-of-iceberg	冰山一角	tip of the iceberg	3	4	名词短语	冰山一角	/tɪp ʌv ði ˈaɪsˌbɜrɡ/	word-boundary	
+elephant-in-room	显而回避的问题	elephant in the room	4	5	名词短语	众人回避的显眼难题	/ˈeləfənt ɪn ðə rum/	word-boundary	
+wild-goose-chase	徒劳奔波	wild goose chase	4	5	名词短语	白费工夫的追寻	/waɪld ɡus tʃeɪs/	word-boundary	
+storm-in-teacup	大题小做	tempest in a teapot	4	5	名词短语	小题大做	/ˈtempəst ɪn ə ˈtiˌpɑt/	word-boundary	
+piece-of-cake	小菜一碟	piece of cake	2	3	名词短语	轻而易举之事	/pis ʌv keɪk/	word-boundary	
+burn-bridges	过河拆桥	burn one's bridges	3	4	短语	自断后路；过河拆桥	/bɜrn wʌnz ˈbrɪdʒɪz/	word-boundary	
+cut-corners	偷工减料	cut corners	3	4	短语	图省事偷工减料	/kʌt ˈkɔrnərz/	word-boundary	
+bite-the-bullet	咬牙硬扛	bite the bullet	3	4	短语	咬紧牙关忍痛面对	/baɪt ðə ˈbʊlət/	word-boundary	
+spill-the-beans	走漏风声	spill the beans	3	4	短语	泄密；说漏嘴	/spɪl ðə binz/	word-boundary	
+read-between-lines	听出弦外之音	read between the lines	3	4	短语	领会言外之意	/rid bɪˈtwin ðə laɪnz/	word-boundary	
+hit-the-nail	一语中的	hit the nail on the head	3	4	短语	一针见血切中要害	/hɪt ðə neɪl ɑn ðə hed/	word-boundary	
+beat-around-bush	拐弯抹角	beat around the bush	3	4	短语	绕弯子不直说	/bit əˈraʊnd ðə bʊʃ/	word-boundary	
+break-the-ice	打破僵局	break the ice	2	3	短语	打破僵局冷场	/breɪk ði aɪs/	word-boundary	
+call-it-a-day	收工打烊	call it a day	2	3	短语	今天到此为止收工	/kɔl ɪt ə deɪ/	word-boundary	
+get-cold-feet	临阵退缩	get cold feet	3	4	短语	临阵胆怯退缩	/ɡet koʊld fit/	word-boundary	
+on-the-same-page	达成共识	on the same page	2	3	短语	想法一致达成共识	/ɑn ðə seɪm peɪdʒ/	word-boundary	
+out-of-the-blue	冷不防	out of the blue	3	4	短语	出乎意料突然间	/aʊt ʌv ðə blu/	word-boundary	
+once-in-blue-moon	千载难逢	once in a blue moon	3	4	短语	极其罕见；千载难逢	/wʌns ɪn ə blu mun/	word-boundary	
+under-the-weather	身体欠佳	under the weather	3	4	短语	略感不适；身体欠佳	/ˈʌndər ðə ˈweðər/	word-boundary	
+miss-the-boat	错失良机	miss the boat	2	3	短语	错失好机会	/mɪs ðə boʊt/	word-boundary	
+back-to-square-one	回到原点	back to square one	3	4	短语	重头再来回到原点	/bæk tə skwer wʌn/	word-boundary	
+go-extra-mile	多走一步	go the extra mile	3	4	短语	多走一步格外用心	/ɡoʊ ði ˈekstrə maɪl/	word-boundary	
+play-it-by-ear	随机应变	play it by ear	3	4	短语	见机行事随机应变	/pleɪ ɪt baɪ ɪr/	word-boundary	
+sit-on-the-fence	骑墙观望	sit on the fence	3	4	短语	保持中立观望不决	/sɪt ɑn ðə fens/	word-boundary	
+take-with-salt	姑且听之	take with a grain of salt	4	5	短语	持保留态度听取	/teɪk wɪð ə ɡreɪn ʌv sɔlt/	word-boundary	
+burn-midnight-oil	挑灯夜战	burn the midnight oil	3	4	短语	熬夜苦读加班	/bɜrn ðə ˈmɪdˌnaɪt ɔɪl/	word-boundary	
+cost-arm-and-leg	贵得离谱	cost an arm and a leg	3	4	短语	价格昂贵得离谱	/kɔst æn ɑrm ænd ə leɡ/	word-boundary	
+cross-that-bridge	到时候再说	cross that bridge later	3	4	短语	船到桥头自然直	/krɔs ðæt brɪdʒ ˈleɪtər/	word-boundary	
+devil-advocate	故意唱反调	devil's advocate	4	5	名词短语	故意挑刺唱反调的人	/ˈdevəlz ˈædvəkət/	word-boundary	
+jump-the-gun	抢跑冒进	jump the gun	3	4	短语	操之过急提前行动	/dʒʌmp ðə ɡʌn/	word-boundary	
+let-off-steam	消消气	let off steam	3	4	短语	释放压力发泄情绪	/let ɔf stim/	word-boundary	
+pull-someone-leg	拿人开涮	pull someone's leg	3	4	短语	开玩笑逗人	/pʊl ˈsʌmwʌnz leɡ/	word-boundary	
+speak-of-devil	说曹操曹操到	speak of the devil	2	3	短语	说曹操曹操就到	/spik ʌv ðə ˈdevəl/	word-boundary	
+throw-in-towel	认输放弃	throw in the towel	3	4	短语	认输投降	/θroʊ ɪn ðə ˈtaʊəl/	word-boundary	
+walk-on-eggshells	如履薄冰	walk on eggshells	4	5	短语	小心翼翼如履薄冰	/wɔk ɑn ˈeɡˌʃelz/	word-boundary	
+weather-the-storm	共渡难关	weather the storm	3	4	短语	熬过风暴渡过难关	/ˈweðər ðə stɔrm/	word-boundary	
+wrap-head-around	想明白	wrap one's head around	3	4	短语	理解领会复杂之事	/ræp wʌnz hed əˈraʊnd/	word-boundary	
+give-benefit-doubt	姑且相信	give the benefit of the doubt	4	5	短语	在无确证时姑且信任	/ɡɪv ðə ˈbenəfɪt ʌv ðə daʊt/	word-boundary	
+hit-the-road	启程出发	hit the road	2	3	短语	动身出发上路	/hɪt ðə roʊd/	word-boundary	
+in-a-nutshell	简而言之	in a nutshell	3	4	短语	简而言之概括来说	/ɪn ə ˈnʌtˌʃel/	word-boundary	
+leave-no-stone	竭尽全力	leave no stone unturned	4	5	短语	千方百计不遗余力	/liv noʊ stoʊn ʌnˈtɜrnd/	word-boundary	
+make-ends-meet	勉强糊口	make ends meet	3	4	短语	收支相抵勉强度日	/meɪk endz mit/	word-boundary	
+no-brainer	不假思索	no-brainer	3	4	n.	显而易见的决定	/noʊ ˈbreɪnər/	word-boundary	
+off-the-hook	脱身免责	off the hook	3	4	短语	摆脱困境免于受罚	/ɔf ðə hʊk/	word-boundary	
+on-thin-ice	如临深渊	on thin ice	3	4	短语	身处险境如履薄冰	/ɑn θɪn aɪs/	word-boundary	
+out-of-hand	失去控制	out of hand	2	3	短语	失控无法收拾	/aʊt ʌv hænd/	word-boundary	
+pull-strings	托关系走后门	pull strings	3	4	短语	暗中拉关系走门路	/pʊl strɪŋz/	word-boundary	
+put-foot-down	坚决制止	put one's foot down	3	4	短语	态度坚决加以制止	/pʊt wʌnz fʊt daʊn/	word-boundary	
+rule-of-thumb	经验法则	rule of thumb	3	4	名词短语	实用经验法则	/rul ʌv θʌm/	word-boundary	
+see-eye-to-eye	英雄所见略同	see eye to eye	3	4	短语	看法完全一致	/si aɪ tə aɪ/	word-boundary	
+sleep-on-it	考虑一晚	sleep on it	2	3	短语	睡一觉明天再决定	/slip ɑn ɪt/	word-boundary	
+steal-thunder	抢尽风头	steal one's thunder	3	4	短语	抢了别人的风头	/stil wʌnz ˈθʌndər/	word-boundary	
+time-flies	光阴似箭	time flies	1	2	短语	时光飞逝	/taɪm flaɪz/	word-boundary	
+up-in-the-air	悬而未决	up in the air	3	4	短语	悬而未决尚未敲定	/ʌp ɪn ði er/	word-boundary	
+water-under-bridge	既往不咎	water under the bridge	3	4	短语	往事如烟不必追究	/ˈwɔtər ˈʌndər ðə brɪdʒ/	word-boundary	
+whole-nine-yards	全套到底	the whole nine yards	4	5	名词短语	彻头彻尾全套东西	/ðə hoʊl naɪn jɑrdz/	word-boundary	
+worth-every-penny	物超所值	worth every penny	2	3	短语	每一分钱都花得值	/wɜrθ ˈevri ˈpeni/	word-boundary	
+zero-in-on	精准锁定	zero in on	3	4	短语	集中注意力锁定目标	/ˈzɪroʊ ɪn ɑn/	word-boundary	
+# --- Section 6: Spoken Dialogue, Everyday Discourse & Reactions ---
+plainly-put	说白了	to put it plainly	2	3	短语	说白了；直白地说	/tu pʊt ɪt ˈpleɪnli/	word-boundary	
+in-the-end-talk	说到底	at the end of the day	2	3	短语	归根结底；说到底	/æt ði end ʌv ðə deɪ/	word-boundary	
+that-being-said	话又说回来	that being said	3	4	短语	话虽如此；不过话说回来	/ðæt ˈbiɪŋ sed/	word-boundary	
+in-other-words	换句话说	in other words	1	2	短语	换言之	/ɪn ˈʌðər wɜrdz/	word-boundary	
+long-story-short	长话短说	long story short	2	3	短语	长话短说	/lɔŋ ˈstɔri ʃɔrt/	word-boundary	
+hard-to-explain	一言难尽	it's a long story	2	3	短语	说来话长一言难尽	/ɪts ə lɔŋ ˈstɔri/	word-boundary	
+it-is-a-deal	一言为定	it's a deal	1	2	短语	一言为定成交	/ɪts ə dil/	word-boundary	
+be-there-or-else	不见不散	don't be late	1	2	短语	不见不散	/doʊnt bi leɪt/	word-boundary	
+cut-to-the-chase	开门见山	cut to the chase	3	4	短语	直奔主题开门见山	/kʌt tə ðə tʃeɪs/	word-boundary	
+go-in-circles	兜圈子	go around in circles	2	3	短语	原地兜圈子	/ɡoʊ əˈraʊnd ɪn ˈsɜrkəlz/	word-boundary	
+throw-cold-water	泼冷水	throw cold water on	3	4	短语	泼冷水扫兴	/θroʊ koʊld ˈwɔtər ɑn/	word-boundary	
+kiss-up-to	拍马屁	butter someone up	3	4	短语	阿谀拍马屁	/ˈbʌtər ˈsʌmwʌn ʌp/	word-boundary	
+split-hairs	钻牛角尖	split hairs	3	4	短语	钻牛角尖过分计较	/splɪt herz/	word-boundary	
+make-a-fuss	大惊小怪	make a fuss	2	3	短语	小题大做大惊小怪	/meɪk ə fʌs/	word-boundary	
+all-for-nothing	前功尽弃	all for nothing	2	3	短语	前功尽弃白费功夫	/ɔl fɔr ˈnʌθɪŋ/	word-boundary	
+kill-two-birds	一举两得	kill two birds with one stone	2	3	短语	一箭双雕一举两得	/kɪl tu bɜrdz wɪð wʌn stoʊn/	word-boundary	
+best-of-both	两全其美	best of both worlds	3	4	名词短语	两全其美	/best ʌv boʊθ wɜrldz/	word-boundary	
+icing-on-cake	锦上添花	icing on the cake	3	4	名词短语	锦上添花	/ˈaɪsɪŋ ɑn ðə keɪk/	word-boundary	
+kick-while-down	落井下石	kick someone when they're down	3	4	短语	落井下石	/kɪk ˈsʌmwʌn wen ðer daʊn/	word-boundary	
+add-fuel-fire	火上浇油	add fuel to the fire	2	3	短语	火上浇油	/æd ˈfjuəl tə ðə faɪər/	word-boundary	
+ask-for-trouble	自讨苦吃	ask for trouble	2	3	短语	自找麻烦自讨苦吃	/æsk fɔr ˈtrʌbəl/	word-boundary	
+reap-what-sow	自作自受	reap what you sow	3	4	短语	种瓜得瓜自作自受	/rip wʌt ju soʊ/	word-boundary	
+caught-between	进退两难	between a rock and a hard place	4	5	短语	进退维谷左右为难	/bɪˈtwin ə rɑk ænd ə hɑrd pleɪs/	word-boundary	
+scrambling-panic	手忙脚乱	scrambling in panic	3	4	短语	手忙脚乱	/ˈskræmblɪŋ ɪn ˈpænɪk/	word-boundary	
+single-minded	专心致志	single-minded	3	4	adj.	全神贯注的	/ˈsɪŋɡəl ˈmaɪndɪd/	word-boundary	
+around-the-clock	夜以继日	around the clock	2	3	短语	日以继夜全天候	/əˈraʊnd ðə klɑk/	word-boundary	
+so-so-effort	马马虎虎	halfway decent	2	3	短语	马马虎虎凑合	/ˈhæfˌweɪ ˈdisənt/	word-boundary	
+breath-fresh-air	耳目一新	a breath of fresh air	3	4	名词短语	令人耳目一新	/ə breθ ʌv freʃ er/	word-boundary	
+eye-opener	大开眼界	eye-opener	2	3	n.	令人大开眼界之事	/ˈaɪˌoʊpənər/	word-boundary	
+new-respect	刮目相看	see in a new light	3	4	短语	刮目相看重新认识	/si ɪn ə nu laɪt/	word-boundary	
+laugh-or-cry	哭笑不得	not know whether to laugh or cry	2	3	短语	啼笑皆非哭笑不得	/nɑt noʊ ˈweðər tə læf ɔr kraɪ/	word-boundary	
+over-the-moon	心花怒放	over the moon	2	3	短语	欣喜若狂心花怒放	/ˈoʊvər ðə mun/	word-boundary	
+pleasant-surprise	喜出望外	pleasant surprise	2	3	名词短语	意外惊喜	/ˈplezənt sərˈpraɪz/	word-boundary	
+down-in-dumps	垂头丧气	down in the dumps	3	4	短语	垂头丧气情绪低落	/daʊn ɪn ðə dʌmps/	word-boundary	
+fly-off-handle	暴跳如雷	fly off the handle	3	4	短语	勃然大怒暴跳如雷	/flaɪ ɔf ðə ˈhændəl/	word-boundary	
+calm-collected	心平气和	calm and collected	3	4	短语	心平气和沉着冷静	/kɑm ænd kəˈlektɪd/	word-boundary	
+poker-face	不动声色	keep a straight face	2	3	短语	不动声色忍住表情	/kip ə streɪt feɪs/	word-boundary	
+as-if-nothing	若无其事	as if nothing happened	2	3	短语	装作若无其事	/æz ɪf ˈnʌθɪŋ ˈhæpənd/	word-boundary	
+put-on-airs	装模作样	put on airs	3	4	短语	摆架子装腔作势	/pʊt ɑn erz/	word-boundary	
+backfire-plan	弄巧成拙	backfire	3	4	v.	适得其反弄巧成拙	/ˈbækˌfaɪər/	word-boundary	
+go-against-wish	事与愿违	go awry	4	5	短语	事与愿违偏离预期	/ɡoʊ əˈraɪ/	word-boundary	
+go-with-flow	顺其自然	go with the flow	2	3	短语	顺其自然随遇而安	/ɡoʊ wɪð ðə floʊ/	word-boundary	
+step-by-step	走一步看一步	take it one step at a time	2	3	短语	一步步来	/teɪk ɪt wʌn step æt ə taɪm/	word-boundary	
+come-to-light	水落石出	come to light	2	3	短语	真相大白水落石出	/kʌm tə laɪt/	word-boundary	
+rude-awakening	如梦初醒	rude awakening	3	4	名词短语	猛然醒悟如梦初醒	/rud əˈweɪkənɪŋ/	word-boundary	
+slow-on-uptake	后知后觉	slow on the uptake	4	5	短语	反应慢半拍后知后觉	/sloʊ ɑn ði ˈʌpˌteɪk/	word-boundary	
+great-minds	不谋而合	great minds think alike	3	4	短语	英雄所见不谋而合	/ɡreɪt maɪndz θɪŋk əˈlaɪk/	word-boundary	
+kindred-spirit	志同道合	kindred spirit	4	5	名词短语	志同道合的知音	/ˈkɪndrəd ˈspɪrɪt/	word-boundary	
+neck-and-neck	势均力敌	neck and neck	3	4	短语	势均力敌难分高下	/nek ænd nek/	word-boundary	
+cut-above	略胜一筹	a cut above	3	4	短语	技高一筹略胜一筹	/ə kʌt əˈbʌv/	word-boundary	
+out-of-league	望尘莫及	out of one's league	3	4	短语	望尘莫及难以企及	/aʊt ʌv wʌnz liɡ/	word-boundary	
+pale-comparison	自愧不如	pale in comparison	4	5	短语	相形见绌自愧不如	/peɪl ɪn kəmˈperəsən/	word-boundary	
+hands-down	心服口服	hands down	2	3	短语	毫无悬念心服口服	/hændz daʊn/	word-boundary	
+fair-enough	说得有理	fair enough	1	2	短语	说得有理；行吧	/fer ɪˈnʌf/	word-boundary	
+good-point	言之有理	good point	1	2	短语	说得很有道理	/ɡʊd pɔɪnt/	word-boundary	
+touch-wood	呸呸呸祈福	knock on wood	2	3	短语	敲木头讨吉利	/nɑk ɑn wʊd/	word-boundary	
+fingers-crossed	祈祷顺利	fingers crossed	2	3	短语	祈祷一切顺利	/ˈfɪŋɡərz krɔst/	word-boundary	
+hang-in-there	再坚持一下	hang in there	2	3	短语	撑住再坚持一下	/hæŋ ɪn ðer/	word-boundary	
+suit-yourself	随你便	suit yourself	2	3	短语	随你高兴便好	/sut jʊrˈself/	word-boundary	
+count-me-in	算我一个	count me in	1	2	短语	算我一份	/kaʊnt mi ɪn/	word-boundary	
+my-bad	我的锅	my bad	1	2	短语	是我的错抱歉	/maɪ bæd/	word-boundary	
+no-hard-feelings	别往心里去	no hard feelings	2	3	短语	别介意别伤和气	/noʊ hɑrd ˈfilɪŋz/	word-boundary	
+speak-for-self	不言而喻	speak for itself	2	3	短语	不言自明	/spik fɔr ɪtˈself/	word-boundary	
+easier-said	说起来容易	easier said than done	2	3	短语	说起来容易做起来难	/ˈiziər sed ðæn dʌn/	word-boundary	
+better-late	亡羊补牢	better late than never	2	3	短语	迟做总比不做好	/ˈbetər leɪt ðæn ˈnevər/	word-boundary	
+silver-spoon	含着金汤匙	born with a silver spoon	3	4	短语	含着金钥匙出生	/bɔrn wɪð ə ˈsɪlvər spun/	word-boundary	
+dark-horse	黑马	dark horse	2	3	名词短语	爆冷黑马	/dɑrk hɔrs/	word-boundary	
+white-elephant	华而不实的累赘	white elephant	4	5	名词短语	昂贵无用的摆设	/waɪt ˈeləfənt/	word-boundary	
+# --- Section 7: Digital Life, Social Media, Finance & Everyday Shopping ---
+short-video	短视频	short-form video	1	2	名词短语	短视频	/ʃɔrt fɔrm ˈvɪdioʊ/	word-boundary	
+livestream-show	直播间	livestream	2	3	n.	网络直播	/ˈlaɪvˌstrim/	word-boundary	
+bullet-comment	弹幕	danmaku overlay	3	4	名词短语	视频弹幕	/dɑnˈmɑku ˈoʊvərˌleɪ/	word-boundary	
+trending-topic	热搜榜	trending topic	2	3	名词短语	热搜话题	/ˈtrendɪŋ ˈtɑpɪk/	word-boundary	
+audiobook-app	有声书	audiobook	2	3	n.	有声读物	/ˈɔdioʊˌbʊk/	word-boundary	
+binge-watch	刷剧	binge-watch	3	4	v.	一口气连刷剧集	/ˈbɪndʒˌwɑtʃ/	word-boundary	
+spoiler-alert	剧透	spoiler	2	3	n.	剧情剧透	/ˈspɔɪlər/	word-boundary	
+cliffhanger-end	悬念结尾	cliffhanger	3	4	n.	扣人心弦的悬念结局	/ˈklɪfˌhæŋər/	word-boundary	
+meme-pic	表情包	reaction meme	2	3	名词短语	搞笑表情包	/riˈækʃən mim/	word-boundary	
+screenshot-img	截图	screenshot	1	2	n.	手机电脑截图	/ˈskrinˌʃɑt/	word-boundary	
+qr-code	二维码	QR code	1	2	名词短语	二维码	/kju ɑr koʊd/	word-boundary	
+mobile-payment	移动支付	mobile payment	1	2	名词短语	扫码移动支付	/ˈmoʊbəl ˈpeɪmənt/	word-boundary	
+facial-unlock	刷脸支付	facial recognition	2	3	名词短语	人脸识别解锁	/ˈfeɪʃəl ˌrekəɡˈnɪʃən/	word-boundary	
+cloud-drive	云盘	cloud storage	2	3	名词短语	网络云盘	/klaʊd ˈstɔrɪdʒ/	word-boundary	
+spam-call	骚扰电话	spam call	2	3	名词短语	垃圾骚扰电话	/spæm kɔl/	word-boundary	
+phishing-scam	电信诈骗	phishing scam	3	4	名词短语	钓鱼电信诈骗	/ˈfɪʃɪŋ skæm/	word-boundary	
+cyberbully	网暴	cyberbullying	3	4	n.	网络暴力	/ˈsaɪbərˌbʊliɪŋ/	word-boundary	
+echo-chamber	信息茧房	echo chamber	4	5	名词短语	回音室信息茧房	/ˈekoʊ ˈtʃeɪmbər/	word-boundary	
+doomscroll	停不下刷手机	doomscroll	4	5	v.	焦虑地不停刷负面新闻	/ˈdumˌskroʊl/	word-boundary	
+digital-detox	戒断手机	digital detox	3	4	名词短语	数字排毒远离电子屏	/ˈdɪdʒətəl ˈdiˌtɑks/	word-boundary	
+screen-time	屏幕时长	screen time	2	3	名词短语	屏幕使用时间	/skrin taɪm/	word-boundary	
+notification-dot	小红点通知	push notification	2	3	名词短语	推送通知	/pʊʃ ˌnoʊtəfəˈkeɪʃən/	word-boundary	
+muted-chat	消息免打扰	do not disturb	2	3	名词短语	勿扰模式	/du nɑt dɪˈstɜrb/	word-boundary	
+group-chat	群聊	group chat	1	2	名词短语	微信群聊	/ɡrup tʃæt/	word-boundary	
+voice-note	语音条	voice message	1	2	名词短语	语音消息	/vɔɪs ˈmesɪdʒ/	word-boundary	
+auto-renew	自动续费	auto-renewal	2	3	n.	自动续费订阅	/ˌɔtoʊ rɪˈnuəl/	word-boundary	
+free-trial	免费试用	free trial	1	2	名词短语	免费试用期	/fri ˈtraɪəl/	word-boundary	
+impulse-buy	冲动消费	impulse buy	2	3	名词短语	一时冲动购物	/ˈɪmpʌls baɪ/	word-boundary	
+buyer-remorse	买后后悔	buyer's remorse	3	4	名词短语	购物后的悔恨	/ˈbaɪərz rɪˈmɔrs/	word-boundary	
+price-match	价保	price match	3	4	名词短语	差价保护补差	/praɪs mætʃ/	word-boundary	
+knockoff-item	山寨货	knockoff	3	4	n.	仿冒山寨品	/ˈnɑkˌɔf/	word-boundary	
+secondhand-shop	二手市场	secondhand market	2	3	名词短语	二手闲置交易	/ˈsekəndˌhænd ˈmɑrkət/	word-boundary	
+flea-market	跳蚤市场	flea market	2	3	名词短语	跳蚤市集	/fli ˈmɑrkət/	word-boundary	
+thrift-store	中古店	thrift store	3	4	名词短语	二手古着店	/θrɪft stɔr/	word-boundary	
+window-shopping	逛街瞎看	window shopping	2	3	名词短语	只逛不买看橱窗	/ˈwɪndoʊ ˈʃɑpɪŋ/	word-boundary	
+loyalty-points	会员积分	loyalty points	2	3	名词短语	会员消费积分	/ˈlɔɪəlti pɔɪnts/	word-boundary	
+cashback-perk	返现	cashback	2	3	n.	消费返现	/ˈkæʃˌbæk/	word-boundary	
+credit-score	信用分	credit score	2	3	名词短语	个人信用评分	/ˈkredɪt skɔr/	word-boundary	
+savings	应急存款	rainy-day fund	3	4	名词短语	应急备用储蓄	/ˈreɪni deɪ fʌnd/	word-boundary	
+paycheck-to-pay	月光族	living paycheck to paycheck	3	4	短语	月光勉强糊口	/ˈlɪvɪŋ ˈpeɪˌtʃek tə ˈpeɪˌtʃek/	word-boundary	
+compound-int	复利	compound interest	3	4	名词短语	滚雪球复利	/ˈkɑmpaʊnd ˈɪntrəst/	word-boundary	
+index	指数基金	index fund	3	4	名词短语	指数基金	/ˈɪndeks fʌnd/	word-boundary	
+blue-chip	蓝筹股	blue-chip stock	4	5	名词短语	稳健蓝筹股	/blu tʃɪp stɑk/	word-boundary	
+bull-market	牛市	bull market	3	4	名词短语	上涨牛市	/bʊl ˈmɑrkɪt/	word-boundary	
+bear-market	熊市	bear market	3	4	名词短语	下跌熊市	/ber ˈmɑrkɪt/	word-boundary	
+# --- Section 8: Pets, Hobbies, Parenting, Seasons & City Life ---
+adopt-pet	领养宠物	adopt a pet	1	2	短语	领养代替购买	/əˈdɑpt ə pet/	word-boundary	
+cat-litter	猫砂	cat litter	2	3	名词短语	猫砂	/kæt ˈlɪtər/	word-boundary	
+dog-leash	牵引绳	dog leash	2	3	名词短语	遛狗牵引绳	/dɔɡ liʃ/	word-boundary	
+vet-clinic	宠物医院	vet clinic	2	3	名词短语	兽医宠物诊所	/vet ˈklɪnɪk/	word-boundary	
+stray-cat	流浪猫	stray cat	1	2	名词短语	流浪猫	/streɪ kæt/	word-boundary	
+houseplant	绿植盆栽	houseplant	2	3	n.	室内盆栽绿植	/ˈhaʊsˌplænt/	word-boundary	
+succulent-pot	多肉植物	succulent	3	4	n.	多肉植物	/ˈsʌkjələnt/	word-boundary	
+balcony-garden	阳台花园	balcony garden	2	3	名词短语	阳台小花园	/ˈbælkəni ˈɡɑrdən/	word-boundary	
+board-game	桌游	board game	1	2	名词短语	桌面游戏	/bɔrd ɡeɪm/	word-boundary	
+escape-room	密室逃脱	escape room	2	3	名词短语	密室逃脱游戏	/ɪˈskeɪp rum/	word-boundary	
+murder-mystery	剧本杀	murder mystery game	3	4	名词短语	剧本杀推理游戏	/ˈmɜrdər ˈmɪstəri ɡeɪm/	word-boundary	
+standup-comedy	脱口秀	stand-up comedy	2	3	名词短语	单口喜剧脱口秀	/ˈstændˌʌp ˈkɑmədi/	word-boundary	
+livehouse-gig	音乐现场	live gig	2	3	名词短语	小型现场演出	/laɪv ɡɪɡ/	word-boundary	
+music-festival	音乐节	music festival	1	2	名词短语	户外音乐节	/ˈmjuzɪk ˈfestəvəl/	word-boundary	
+art-exhibition	艺术展	art exhibition	2	3	名词短语	艺术画展	/ɑrt ˌeksəˈbɪʃən/	word-boundary	
+indie-bookstore	独立书店	indie bookstore	3	4	名词短语	独立特色书店	/ˈɪndi ˈbʊkˌstɔr/	word-boundary	
+film-camera	胶片相机	film camera	2	3	名词短语	胶片相机	/fɪlm ˈkæmərə/	word-boundary	
+camping-tent	露营帐篷	camping tent	1	2	名词短语	户外露营帐篷	/ˈkæmpɪŋ tent/	word-boundary	
+glamping-trip	精致露营	glamping	3	4	n.	轻奢露营	/ˈɡlæmpɪŋ/	word-boundary	
+city-walk	城市漫步	city walk	1	2	名词短语	城市街头漫步	/ˈsɪti wɔk/	word-boundary	
+hiking-trail	徒步路线	hiking trail	2	3	名词短语	登山徒步步道	/ˈhaɪkɪŋ treɪl/	word-boundary	
+cycling-lane	骑行道	bike lane	1	2	名词短语	自行车骑行道	/baɪk leɪn/	word-boundary	
+badminton-ct	羽毛球馆	badminton court	1	2	名词短语	羽毛球场	/ˈbædmɪntən kɔrt/	word-boundary	
+rock-climbing	攀岩	rock climbing	2	3	名词短语	室内外攀岩	/rɑk ˈklaɪmɪŋ/	word-boundary	
+frisbee-toss	飞盘	frisbee	2	3	n.	飞盘运动	/ˈfrɪzbi/	word-boundary	
+skateboard-ride	滑板	skateboard	1	2	n.	滑板	/ˈskeɪtˌbɔrd/	word-boundary	
+ski-resort	滑雪场	ski resort	2	3	名词短语	滑雪度假村	/ski rɪˈzɔrt/	word-boundary	
+hot-spring	温泉	hot spring	1	2	名词短语	天然温泉	/hɑt sprɪŋ/	word-boundary	
+sauna-steam	桑拿房	sauna	2	3	n.	桑拿浴	/ˈsɔnə/	word-boundary	
+book-club	读书会	book club	1	2	名词短语	读书分享会	/bʊk klʌb/	word-boundary	
+study-room	自习室	study lounge	2	3	名词短语	付费自习室	/ˈstʌdi laʊndʒ/	word-boundary	
+cram-school	补习班	cram school	2	3	名词短语	辅导补习班	/kræm skul/	word-boundary	
+gap-year	间隔年	gap year	2	3	名词短语	休学旅行间隔年	/ɡæp jɪr/	word-boundary	
+exchange-student	交换生	exchange student	1	2	名词短语	海外交换生	/ɪksˈtʃeɪndʒ ˈstudənt/	word-boundary	
+alumni-group	校友会	alumni network	3	4	名词短语	校友联络网	/əˈlʌmnaɪ ˈnetˌwɜrk/	word-boundary	
+commencement	毕业典礼	graduation ceremony	2	3	名词短语	毕业典礼	/ˌɡrædʒuˈeɪʃən ˈserəˌmoʊni/	word-boundary	
+housewarming	乔迁派对	housewarming	3	4	n.	乔迁新居暖房	/ˈhaʊsˌwɔrmɪŋ/	word-boundary	
+family-reunion	阖家团圆	family reunion	2	3	名词短语	家庭团聚	/ˈfæməli riˈjunjən/	word-boundary	
+generation-gap	代沟	generation gap	2	3	名词短语	两代人代沟	/ˌdʒenəˈreɪʃən ɡæp/	word-boundary	
+empty-nester	空巢老人	empty nester	3	4	名词短语	子女离家的空巢父母	/ˈempti ˈnestər/	word-boundary	
+helicopter-parent	鸡娃家长	helicopter parent	4	5	名词短语	过度焦虑干预型家长	/ˈheləˌkɑptər ˈperənt/	word-boundary	
+babysitter	保姆月嫂	babysitter	2	3	n.	育儿保姆	/ˈbeɪbiˌsɪtər/	word-boundary	
+daycare-center	托儿所	daycare	2	3	n.	日托所	/ˈdeɪˌker/	word-boundary	
+school-district	学区房	school district	2	3	名词短语	优质学区	/skul ˈdɪstrɪkt/	word-boundary	
+spring-breeze	春风拂面	spring breeze	1	2	名词短语	和煦春风	/sprɪŋ briz/	word-boundary	
+plum-rain	梅雨季	monsoon drizzle	3	4	名词短语	阴绵梅雨季	/mɑnˈsun ˈdrɪzəl/	word-boundary	
+heatwave-sum	酷暑热浪	heatwave	2	3	n.	持续高温热浪	/ˈhitˌweɪv/	word-boundary	
+cold-snap	倒春寒	cold snap	3	4	名词短语	突然寒潮降温	/koʊld snæp/	word-boundary	
+smog-haze	雾霾天	smog	2	3	n.	烟雾雾霾	/smɑɡ/	word-boundary	
+typhoon-alert	台风预警	typhoon warning	2	3	名词短语	台风警报	/taɪˈfun ˈwɔrnɪŋ/	word-boundary	
+golden-hour	日落黄金时刻	golden hour	2	3	名词短语	摄影黄金日落时刻	/ˈɡoʊldən ˈaʊər/	word-boundary	
+night-market	夜市小吃	night market	1	2	名词短语	热闹夜市	/naɪt ˈmɑrkət/	word-boundary	
+old-alley	老胡同	historic alleyway	2	3	名词短语	古老巷弄	/hɪˈstɔrɪk ˈæliˌweɪ/	word-boundary	
+skyline-view	城市天际线	city skyline	2	3	名词短语	摩天楼天际线	/ˈsɪti ˈskaɪˌlaɪn/	word-boundary	
+morning-market	早市菜场	morning market	1	2	名词短语	热闹早市	/ˈmɔrnɪŋ ˈmɑrkət/	word-boundary	
+dry-cleaner	干洗店	dry cleaner	2	3	名词短语	干洗店	/draɪ ˈklinər/	word-boundary	
+tailor-alter	裁缝铺	tailor shop	2	3	名词短语	改衣裁缝店	/ˈteɪlər ʃɑp/	word-boundary	
+hardware-store	五金店	hardware store	2	3	名词短语	五金杂货店	/ˈhɑrdˌwer stɔr/	word-boundary	
+florist-shop	花店	florist	2	3	n.	花艺店；花商	/ˈflɔrɪst/	word-boundary	
+bakery-aroma	面包房	artisan bakery	2	3	名词短语	手工烘焙面包坊	/ˈɑrtəzən ˈbeɪkəri/	word-boundary	
+deli-counter	熟食店	delicatessen	4	5	n.	精致熟食店	/ˌdeləkəˈtesən/	word-boundary	
+farmers-market	农贸集市	farmers market	2	3	名词短语	农夫市集	/ˈfɑrmərz ˈmɑrkət/	word-boundary	
+rooftop-bar	天台酒吧	rooftop lounge	2	3	名词短语	高空露台酒廊	/ˈrufˌtɑp laʊndʒ/	word-boundary	
+cozy-cafe	街角咖啡馆	cozy cafe	1	2	名词短语	温馨咖啡馆	/ˈkoʊzi kæˈfeɪ/	word-boundary	
+# --- Section 9: Practical Everyday Verbs & Expressions in Modern Fiction ---
+unwind-relax	卸下疲惫	unwind	2	3	v.	放松减压	/ʌnˈwaɪnd/	word-boundary	
+recharge-energy	充充电	recharge one's batteries	2	3	短语	休整恢复精力	/riˈtʃɑrdʒ wʌnz ˈbætəriz/	word-boundary	
+hang-out	聚会闲逛	hang out	1	2	短语	一起消磨时光	/hæŋ aʊt/	word-boundary	
+drop-by	顺路串门	drop by	1	2	短语	顺道拜访	/drɑp baɪ/	word-boundary	
+check-in-on	问候近况	check in on	2	3	短语	关心问候状况	/tʃek ɪn ɑn/	word-boundary	
+follow-up-act	跟进落实	follow up	2	3	短语	后续跟进	/ˈfɑloʊ ʌp/	word-boundary	
+brush-off	随口敷衍	brush off	3	4	短语	冷淡打发敷衍	/brʌʃ ɔf/	word-boundary	
+shrug-off	不以为意	shrug off	3	4	短语	耸肩置之不理	/ʃrʌɡ ɔf/	word-boundary	
+bottle-up	闷在心里	bottle up	3	4	短语	压抑隐忍情绪	/ˈbɑtəl ʌp/	word-boundary	
+lash-out	发飙迁怒	lash out	3	4	短语	突然发火抨击	/læʃ aʊt/	word-boundary	
+freak-out	抓狂崩溃	freak out	2	3	短语	吓坏抓狂崩溃	/frik aʊt/	word-boundary	
+chill-out	冷静放松	chill out	1	2	短语	放轻松别激动	/tʃɪl aʊt/	word-boundary	
+burn-out	累垮耗尽	burn out	2	3	短语	精力耗竭累垮	/bɜrn aʊt/	word-boundary	
+space-out	神游放空	space out	3	4	短语	走神发呆	/speɪs aʊt/	word-boundary	
+drift-off	迷糊入睡	drift off	2	3	短语	迷迷糊糊睡着	/drɪft ɔf/	word-boundary	
+doze-off	打盹瞌睡	doze off	2	3	短语	不知不觉打瞌睡	/doʊz ɔf/	word-boundary	
+oversleep	睡过头	oversleep	1	2	v.	睡过头误点	/ˌoʊvərˈslip/	word-boundary	
+freshen-up	洗漱整理	freshen up	2	3	短语	梳洗振作精神	/ˈfreʃən ʌp/	word-boundary	
+dress-up-nice	盛装打扮	dress up	1	2	短语	精心装扮	/dres ʌp/	word-boundary	
+try-on-cloth	试穿	try on	1	2	短语	试穿衣物	/traɪ ɑn/	word-boundary	
+stock-up	囤货	stock up	2	3	短语	大量囤积采购	/stɑk ʌp/	word-boundary	
+sell-out-item	售罄断货	sell out	1	2	短语	销售一空	/sel aʊt/	word-boundary	
+mark-down	降价打折	mark down	2	3	短语	降价促销	/mɑrk daʊn/	word-boundary	
+splurge-buy	狠心剁手	splurge	4	5	v.	奢侈挥霍买买买	/splɜrdʒ/	word-boundary	
+haggle-price	讨价还价	haggle	3	4	v.	砍价还价	/ˈhæɡəl/	word-boundary	
+chip-in	凑份子	chip in	3	4	短语	大家一起凑钱	/tʃɪp ɪn/	word-boundary	
+fork-out	掏腰包	fork out	3	4	短语	勉强掏钱付账	/fɔrk aʊt/	word-boundary	
+scrape-by	省吃俭用	scrape by	3	4	短语	拮据勉强度日	/skreɪp baɪ/	word-boundary	
+hold-grudge	记仇耿耿于怀	hold a grudge	3	4	短语	怀恨记仇	/hoʊld ə ɡrʌdʒ/	word-boundary	
+make-amends	赔礼道歉	make amends	3	4	短语	弥补过失赔罪	/meɪk əˈmendz/	word-boundary	
+own-up-err	痛快认错	own up	3	4	短语	坦白承认错误	/oʊn ʌp/	word-boundary	
+stand-ground	寸步不让	stand one's ground	3	4	短语	坚持立场毫不退让	/stænd wʌnz ɡraʊnd/	word-boundary	
+butt-in-chat	强行插话	butt in	3	4	短语	冒昧插嘴干涉	/bʌt ɪn/	word-boundary	
+tag-along	顺道蹭伴	tag along	3	4	短语	跟着一块儿去	/tæɡ əˈlɔŋ/	word-boundary	
+bail-out-plan	临时放鸽子	bail out	3	4	短语	临时爽约退出	/beɪl aʊt/	word-boundary	
+stand-someone-up	放鸽子	stand someone up	3	4	短语	爽约放人鸽子	/stænd ˈsʌmwʌn ʌp/	word-boundary	
+rain-check	改天再约	take a rain check	3	4	短语	改日再约	/teɪk ə reɪn tʃek/	word-boundary	
+wrap-up-work	收尾完结	wrap up	2	3	短语	圆满收尾结束	/ræp ʌp/	word-boundary	
+iron-out	磨合解决	iron out	3	4	短语	妥善消除分歧问题	/ˈaɪərn aʊt/	word-boundary	
+figure-out	摸透搞定	figure out	1	2	短语	想明白弄清楚	/ˈfɪɡjər aʊt/	word-boundary	
+sort-out	理顺妥善	sort out	2	3	短语	理清整理解决	/sɔrt aʊt/	word-boundary	
+muddle-through	蒙混过关	muddle through	4	5	短语	糊里糊涂勉强应付	/ˈmʌdəl θru/	word-boundary	
+pull-through	挺过难关	pull through	3	4	短语	渡过危机康复	/pʊl θru/	word-boundary	
+pull-it-off	成功搞定	pull it off	2	3	短语	出色完成难事	/pʊl ɪt ɔf/	word-boundary	
+mess-up-bad	搞砸弄糟	mess up	1	2	短语	弄砸出纰漏	/mes ʌp/	word-boundary	
+live-up-to	不负众望	live up to	2	3	短语	不辜负期望	/lɪv ʌp tu/	word-boundary	
+fall-short	差强人意	fall short	3	4	短语	未达预期标准	/fɔl ʃɔrt/	word-boundary	
+pay-off-work	终获回报	pay off	2	3	短语	付出终有回报	/peɪ ɔf/	word-boundary	
+pan-out	顺利如愿	pan out	3	4	短语	进展顺利见成效	/pæn aʊt/	word-boundary	
+fizzle-out	虎头蛇尾	fizzle out	4	5	短语	不了了之无疾而终	/ˈfɪzəl aʊt/	word-boundary	
+come-around	回心转意	come around	2	3	短语	改变主意回心转意	/kʌm əˈraʊnd/	word-boundary	
+warm-up-to	渐渐喜欢	warm up to	3	4	短语	逐渐产生好感	/wɔrm ʌp tu/	word-boundary	
+grow-apart	渐行渐远	grow apart	2	3	短语	关系日渐疏远	/ɡroʊ əˈpɑrt/	word-boundary	
+drift-apart	分道扬镳	drift apart	3	4	短语	日渐疏离分道扬镳	/drɪft əˈpɑrt/	word-boundary	
+hit-it-off	一拍即合	hit it off	3	4	短语	初次见面便很投缘	/hɪt ɪt ɔf/	word-boundary	
+click-together	格外投缘	really click	2	3	短语	默契投合	/ˈrɪli klɪk/	word-boundary	
+rub-wrong-way	看着不顺眼	rub the wrong way	3	4	短语	惹人反感不合拍	/rʌb ðə rɔŋ weɪ/	word-boundary	
+get-on-nerves	烦死人	get on one's nerves	2	3	短语	令人心烦意乱	/ɡet ɑn wʌnz nɜrvz/	word-boundary	
+drive-up-wall	逼疯抓狂	drive up the wall	3	4	短语	把人逼得抓狂	/draɪv ʌp ðə wɔl/	word-boundary	
+look-out-for	多多照应	look out for	2	3	短语	关照照应	/lʊk aʊt fɔr/	word-boundary	
+have-your-back	力挺撑腰	have someone's back	2	3	短语	做坚强后盾力挺	/hæv ˈsʌmwʌnz bæk/	word-boundary	
+lend-an-ear	耐心倾听	lend an ear	2	3	短语	洗耳恭听给予安慰	/lend æn ɪr/	word-boundary	
+give-a-hand	搭把手	lend a hand	1	2	短语	伸手帮一把	/lend ə hænd/	word-boundary	
+do-a-favor	帮个忙	do a favor	1	2	短语	帮个小忙	/du ə ˈfeɪvər/	word-boundary	
+return-favor	投桃报李	return the favor	2	3	短语	回馈人情	/rɪˈtɜrn ðə ˈfeɪvər/	word-boundary	
+owe-one	欠个人情	owe someone one	2	3	短语	欠某人一份人情	/oʊ ˈsʌmwʌn wʌn/	word-boundary	
+pass-it-on	传递善意	pay it forward	3	4	短语	将善意传递下去	/peɪ ɪt ˈfɔrwərd/	word-boundary	
+silver-tongued	巧舌如簧	silver-tongued	4	5	adj.	能言善辩巧舌如簧的	/ˈsɪlvər tʌŋd/	word-boundary	
+level-headed	头脑冷静	level-headed	3	4	adj.	冷静沉着理智的	/ˈlevəl ˈhedɪd/	word-boundary	
+street-smart	混社会精明	street-smart	3	4	adj.	精于世故的	/strit smɑrt/	word-boundary	
+book-smart	纸上谈兵	book-smart	3	4	adj.	擅长书本理论的	/bʊk smɑrt/	word-boundary	
+tech-savvy	精通数码	tech-savvy	3	4	adj.	精通科技数码的	/tek ˈsævi/	word-boundary	
+budget-friendly	性价比高	budget-friendly	2	3	adj.	实惠性价比高的	/ˈbʌdʒɪt ˈfrendli/	word-boundary	
+user-friendly	上手好用	user-friendly	2	3	adj.	人性化易用的	/ˈjuzər ˈfrendli/	word-boundary	
+time-consuming	费时耗力	time-consuming	2	3	adj.	耗费时间的	/taɪm kənˈsumɪŋ/	word-boundary	
+mind-blowing	震撼炸裂	mind-blowing	2	3	adj.	令人惊叹震撼的	/maɪnd ˈbloʊɪŋ/	word-boundary	
+heartwarming	暖心治愈	heartwarming	2	3	adj.	温馨感人暖心的	/ˈhɑrtˌwɔrmɪŋ/	word-boundary	
+hair-raising	胆战心寒	hair-raising	3	4	adj.	骇人听闻的	/ˈherˌreɪzɪŋ/	word-boundary	
+jaw-dropping	令人惊掉下巴	jaw-dropping	2	3	adj.	令人目瞪口呆的	/ˈdʒɔˌdrɑpɪŋ/	word-boundary	
+soul-searching	深刻自省	soul-searching	4	5	n.	扪心自问深刻反思	/ˈsoʊlˌsɜrtʃɪŋ/	word-boundary	
+life-changing	改变命运	life-changing	2	3	adj.	改变人生轨迹的	/laɪf ˈtʃeɪndʒɪŋ/	word-boundary	
+nostalgic	怀旧念旧	nostalgic	3	4	adj.	怀旧的；念旧的	/nɑˈstældʒɪk/	word-boundary	
+overrated	名过其实	overrated	2	3	adj.	被高估的	/ˌoʊvərˈreɪtɪd/	word-boundary	
+underrated	宝藏被低估	underrated	2	3	adj.	被低估的	/ˌʌndərˈreɪtɪd/	word-boundary	
+spot-on	精准到位	spot-on	3	4	adj.	非常准确恰当的	/spɑt ɑn/	word-boundary	
+far-fetched	牵强附会	far-fetched	3	4	adj.	牵强难以置信的	/fɑr fetʃt/	word-boundary	
+laid-back	慵懒惬意	laid-back	2	3	adj.	悠闲随性的	/leɪd bæk/	word-boundary	
+upbeat-mood	积极明快	upbeat	3	4	adj.	乐观欢快的	/ˈʌpˌbit/	word-boundary	
+overwhelmed	忙得焦头烂额	overwhelmed	2	3	adj.	应接不暇压垮的	/ˌoʊvərˈwelmd/	word-boundary	
+burnt-out	身心掏空	burnt-out	3	4	adj.	精疲力竭倦怠的	/bɜrnt aʊt/	word-boundary	
+hungover	宿醉头疼	hungover	3	4	adj.	宿醉未醒的	/ˈhʌŋˌoʊvər/	word-boundary	
+jet-lagged	时差倒不过来	jet-lagged	3	4	adj.	倒时差疲惫的	/ˈdʒetˌlæɡd/	word-boundary	
+starstruck	追星痴迷	starstruck	3	4	adj.	见到偶像激动的	/ˈstɑrˌstrʌk/	word-boundary	
+awestruck	震撼敬畏	awestruck	3	4	adj.	肃然起敬震惊的	/ˈɔˌstrʌk/	word-boundary	
+tonguetied	张口结舌	tongue-tied	3	4	adj.	紧张得说不出话的	/ˈtʌŋˌtaɪd/	word-boundary	
+crestfallen	黯然神伤	crestfallen	4	5	adj.	垂头丧气沮丧的	/ˈkrestˌfɔlən/	word-boundary	
+sheepish	不好意思腼腆	sheepish	4	5	adj.	羞怯尴尬的	/ˈʃipɪʃ/	word-boundary	
+grumpy-mood	起床气暴躁	grumpy	2	3	adj.	脾气暴躁爱抱怨的	/ˈɡrʌmpi/	word-boundary	
+cranky	烦躁易怒	cranky	3	4	adj.	暴躁易怒的	/ˈkræŋki/	word-boundary	
+picky-eater	挑食挑剔	picky	1	2	adj.	挑剔苛求的	/ˈpɪki/	word-boundary	
+nosy-person	爱打听八卦	nosy	2	3	adj.	爱管闲事打听的	/ˈnoʊzi/	word-boundary	
+bossy-style	爱指手画脚	bossy	2	3	adj.	专横爱发号施令的	/ˈbɔsi/	word-boundary	
+quirky-style	古灵精怪	quirky	3	4	adj.	古怪有趣的	/ˈkwɜrki/	word-boundary	
+cheeky-grin	调皮没大没小	cheeky	3	4	adj.	厚脸皮俏皮的	/ˈtʃiki/	word-boundary	
+savvy-pro	精明干练	savvy	3	4	adj.	精明懂行的	/ˈsævi/	word-boundary	
+charming	风趣迷人	charming	2	3	adj.	迷人有魅力的	/ˈtʃɑrmɪŋ/	word-boundary	
+cluttered	杂乱无章	cluttered	3	4	adj.	杂乱堆满东西的	/ˈklʌtərd/	word-boundary	
+spotless	一尘不染	spotless	3	4	adj.	极其洁净无瑕的	/ˈspɑtləs/	word-boundary	
+chic-style	时髦高级	chic	3	4	adj.	别致时髦的	/ʃik/	word-boundary	
+vintage-style	复古怀旧	vintage	2	3	adj.	复古经典的	/ˈvɪntɪdʒ/	word-boundary	
+tacky-look	俗气土味	tacky	3	4	adj.	俗气廉价的	/ˈtæki/	word-boundary	
+breezy-day	微风徐徐	breezy	2	3	adj.	微风轻拂的；轻松的	/ˈbrizi/	word-boundary	
+bustling-st	熙熙攘攘	bustling	3	4	adj.	热闹繁忙的	/ˈbʌslɪŋ/	word-boundary	
+scenic-spot	风景如画	scenic	2	3	adj.	风景优美的	/ˈsinɪk/	word-boundary	
+picturesque	如诗如画	picturesque	3	4	adj.	风景如画的	/ˌpɪktʃəˈresk/	word-boundary	
+breathtaking	美得令人窒息	breathtaking	2	3	adj.	惊艳绝美的	/ˈbreθˌteɪkɪŋ/	word-boundary	

@@ -6,11 +6,12 @@ import MixReadSpec.ReviewSessionFsm
 import MixReadSpec.DualModeWeb
 import MixReadSpec.ReaderOverlayFsm
 import MixReadSpec.AiGatewaySafety
+import MixReadSpec.VocabAssessment
 
 /-!
 # MixRead v3 Formal Specification Root (`MixReadSpec`)
 
-Imports all eight pure Lean 4 specification modules and prints the exact kernel axiom
+Imports all nine pure Lean 4 specification modules and prints the exact kernel axiom
 footprint of every core safety theorem during `lake build`.
 
 Expected result: ZERO `sorryAx`, ZERO custom axioms (only standard Lean 4 kernel axioms
@@ -59,3 +60,9 @@ such as `propext`, `Quot.sound`, or none at all).
 #print axioms MixReadSpec.AiGatewaySafety.remote_ai_dispatch_always_redacts_pii
 #print axioms MixReadSpec.AiGatewaySafety.ai_failure_never_blocks_reading
 #print axioms MixReadSpec.AiGatewaySafety.bounded_lru_cache_invariant
+
+-- 9. Vocabulary Assessment (Yes/No + Pseudoword Guess-Correction)
+#print axioms MixReadSpec.VocabAssessment.guess_corrected_rate_bounded
+#print axioms MixReadSpec.VocabAssessment.high_false_alarm_invalidates
+#print axioms MixReadSpec.VocabAssessment.estimate_bounded_by_corpus
+#print axioms MixReadSpec.VocabAssessment.recommended_window_valid

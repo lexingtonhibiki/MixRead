@@ -49,6 +49,21 @@
       "file": "domain-academic.json.gz",
       "bundle": "optional",
       "packId": "domain-academic"
+    },
+    {
+      "file": "exam-practice-ext.json.gz",
+      "bundle": "optional",
+      "packId": "exam-practice"
+    },
+    {
+      "file": "novel-daily-ext.json.gz",
+      "bundle": "optional",
+      "packId": "novel-daily"
+    },
+    {
+      "file": "novel-core-ext-3.json.gz",
+      "bundle": "base",
+      "packId": "novel-core-ext"
     }
   ]
 }

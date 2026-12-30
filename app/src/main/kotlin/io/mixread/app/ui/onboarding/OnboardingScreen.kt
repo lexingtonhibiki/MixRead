@@ -30,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.getValue
@@ -47,6 +48,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import io.mixread.app.ui.icons.MixReadIcons
 import io.mixread.app.ui.theme.MixReadTheme
+import io.mixread.core.model.VocabTier
 
 @Immutable
 private data class OnboardingDemoWord(
@@ -93,13 +95,12 @@ fun OnboardingScreen(
     initialFloorTier: Int = 1,
     onTryGuxiang: (floorTier: Int) -> Unit,
     onEnterBookshelf: (floorTier: Int) -> Unit,
+    onStartVocabTest: (() -> Unit)? = null,
     modifier: Modifier = Modifier,
 ) {
     val extended = MixReadTheme.colors
     var selectedFloorTier by remember(initialFloorTier) {
-        mutableIntStateOf(
-            VocabStartOptions.firstOrNull { it.floorTier == initialFloorTier }?.floorTier ?: 1,
-        )
+        mutableIntStateOf(initialFloorTier.coerceIn(1, 6))
     }
 
     Column(
@@ -210,6 +211,26 @@ fun OnboardingScreen(
                             onClick = { selectedFloorTier = VocabStartOptions[3].floorTier },
                             modifier = Modifier.weight(1f),
                         )
+                    }
+                    if (VocabStartOptions.none { it.floorTier == selectedFloorTier }) {
+                        Text(
+                            text = "已按词汇量测试校准起点：${VocabTier.shortLabelZh(selectedFloorTier)}",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.padding(top = 2.dp),
+                        )
+                    }
+                    if (onStartVocabTest != null) {
+                        TextButton(
+                            onClick = onStartVocabTest,
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 2.dp),
+                        ) {
+                            Text(
+                                text = "不确定起点？1 分钟测词汇量 →",
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.primary,
+                            )
+                        }
                     }
                 }
             }

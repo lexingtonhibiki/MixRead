@@ -40,6 +40,7 @@ import io.mixread.app.ui.bookshelf.ClassicBookItem
 import io.mixread.app.ui.learn.FootprintWordUi
 import io.mixread.app.ui.learn.LearningHubScreen
 import io.mixread.app.ui.learn.StudySwipeQuizScreen
+import io.mixread.app.ui.learn.VocabSizeTestScreen
 import io.mixread.app.ui.mixread.MixReadPackChip
 import io.mixread.app.ui.mixread.MixReadReadingReceiptCard
 import io.mixread.app.ui.mixread.MixReadSettingsSheet
@@ -61,6 +62,7 @@ import io.mixread.app.ui.settings.SettingsHubScreen
 import io.mixread.app.ui.sources.PurifyRuleManageScreen
 import io.mixread.app.ui.sources.SourceManageScreen
 import io.mixread.app.ui.theme.MixReadTheme
+import io.mixread.core.assessment.VocabAssessmentResult
 import io.mixread.core.lexicon.CustomImportPreview
 import io.mixread.core.lexicon.MixReadCustomPackParser
 import io.mixread.core.lexicon.MixReadLexicon
@@ -91,6 +93,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.security.MessageDigest
+import java.util.Locale
 
 private sealed interface MainOverlay {
     data object None : MainOverlay
@@ -99,6 +102,7 @@ private sealed interface MainOverlay {
     data object PurifyRules : MainOverlay
     data object Packs : MainOverlay
     data object StudyQuiz : MainOverlay
+    data object VocabAssessment : MainOverlay
 }
 
 class MainActivity : ComponentActivity() {
@@ -715,22 +719,69 @@ private fun MixReadRoot(
         }
     }
 
+    fun applyVocabAssessmentRecommendation(
+        floorTier: Int,
+        ceilingTier: Int,
+        result: VocabAssessmentResult,
+    ) {
+        val floor = floorTier.coerceIn(1, 6)
+        val ceil = ceilingTier.coerceIn(floor, 6)
+        container.prefs.update { state ->
+            state.copy(
+                vocabFloorTier = floor,
+                vocabCeilingTier = ceil,
+                lastVocabEstimate = result.estimatedVocabSize,
+                lastVocabCefr = result.cefrGrade.code,
+                lastVocabTestedAtMillis = System.currentTimeMillis(),
+            )
+        }
+        Toast.makeText(
+            activity,
+            "已应用推荐区间 G${floor}–G${ceil}（约 ${String.format(Locale.US, "%,d", result.estimatedVocabSize)} 词 · ${result.cefrGrade.code}）",
+            Toast.LENGTH_SHORT,
+        ).show()
+        overlay = MainOverlay.None
+    }
+
+    fun speakAssessmentWord(word: String) {
+        ensureSpeech().speak(
+            word = word,
+            targetLocale = MixReadLocaleMapper.toTtsLocale("en", prefs.englishAccent),
+            quietMode = false,
+            userInitiated = true,
+        )
+    }
+
     // First-run onboarding with fixed FlowRow baseline alignment and 1-step vocab floor choice.
     if (!prefs.onboardingDone) {
-        OnboardingScreen(
-            initialFloorTier = prefs.vocabFloorTier,
-            onTryGuxiang = { floorTier ->
-                container.prefs.update {
-                    it.copy(onboardingDone = true, vocabFloorTier = floorTier)
-                }
-                openClassic(BuiltInClassicBooks.first())
-            },
-            onEnterBookshelf = { floorTier ->
-                container.prefs.update {
-                    it.copy(onboardingDone = true, vocabFloorTier = floorTier)
-                }
-            },
-        )
+        if (overlay == MainOverlay.VocabAssessment) {
+            BackHandler(enabled = true) {
+                overlay = MainOverlay.None
+            }
+            VocabSizeTestScreen(
+                lastEstimate = prefs.lastVocabEstimate,
+                lastCefr = prefs.lastVocabCefr,
+                onApplyRecommendation = ::applyVocabAssessmentRecommendation,
+                onSpeakWord = ::speakAssessmentWord,
+                onExit = { overlay = MainOverlay.None },
+            )
+        } else {
+            OnboardingScreen(
+                initialFloorTier = prefs.vocabFloorTier,
+                onTryGuxiang = { floorTier ->
+                    container.prefs.update {
+                        it.copy(onboardingDone = true, vocabFloorTier = floorTier)
+                    }
+                    openClassic(BuiltInClassicBooks.first())
+                },
+                onEnterBookshelf = { floorTier ->
+                    container.prefs.update {
+                        it.copy(onboardingDone = true, vocabFloorTier = floorTier)
+                    }
+                },
+                onStartVocabTest = { overlay = MainOverlay.VocabAssessment },
+            )
+        }
         return
     }
 
@@ -1017,6 +1068,16 @@ private fun MixReadRoot(
             )
         }
 
+        MainOverlay.VocabAssessment -> {
+            VocabSizeTestScreen(
+                lastEstimate = prefs.lastVocabEstimate,
+                lastCefr = prefs.lastVocabCefr,
+                onApplyRecommendation = ::applyVocabAssessmentRecommendation,
+                onSpeakWord = ::speakAssessmentWord,
+                onExit = { overlay = MainOverlay.None },
+            )
+        }
+
         MainOverlay.None -> {
             val bookshelfItems = remember(shelfEntities) {
                 shelfEntities.map { it.toShelfItem() }
@@ -1097,6 +1158,9 @@ private fun MixReadRoot(
                         onOpenMixReadSettings = { showMixReadSheet = true },
                         onOpenManagePacks = { overlay = MainOverlay.Packs },
                         onStartSwipeQuiz = { launchSwipeQuiz() },
+                        lastVocabEstimate = prefs.lastVocabEstimate,
+                        lastVocabCefr = prefs.lastVocabCefr,
+                        onStartVocabTest = { overlay = MainOverlay.VocabAssessment },
                         onSpeakWord = { wordId, target ->
                             val locale = MixReadLexicon.ttsLocaleForWordId(wordId, prefs.englishAccent)
                             ensureSpeech().speak(
