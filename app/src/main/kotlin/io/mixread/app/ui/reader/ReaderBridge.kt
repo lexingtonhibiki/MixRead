@@ -19,6 +19,7 @@ import io.mixread.app.data.db.ChapterEntity
 import io.mixread.app.data.db.PurifyRuleEntity
 import io.mixread.app.data.db.ReadingReceiptEntity
 import io.mixread.app.data.db.WordStateEntity
+import io.mixread.app.data.db.toEntity as toSourceEntity
 import io.mixread.app.data.db.toModel
 import io.mixread.app.data.prefs.MixReadPrefs
 import io.mixread.app.data.prefs.MixReadPrefsState
@@ -63,11 +64,13 @@ import io.mixread.source.local.EpubBookParser
 import io.mixread.source.local.LocalBookChapter
 import io.mixread.source.local.LocalBookFormat
 import io.mixread.source.local.TxtBookParser
+import io.mixread.source.model.ContentRule
 import io.mixread.source.model.PurifyRule
 import io.mixread.source.model.SourceBook
 import io.mixread.source.model.SourceChapter
 import io.mixread.source.purify.ContentPurifier
 import io.mixread.source.web.MixReadWebBook
+import io.mixread.source.web.SmartNovelSourceDetector
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -713,13 +716,74 @@ internal class ReaderChapterBridge(
                     isVolume = chapterEntity?.isVolume ?: false,
                 )
                 val nextChapterUrl = chapters.getOrNull(chapterRef.chapterIndex + 1)?.url
-                webBook.getChapterContent(
-                    source = source,
-                    book = sourceBook,
-                    chapter = sourceChapter,
-                    nextChapterUrl = nextChapterUrl,
-                    purifyRules = emptyList(),
-                )
+                val isAutoDetected = source.bookSourceGroup == "自动探测"
+                val primaryResult = runCatching {
+                    webBook.getChapterContent(
+                        source = source,
+                        book = sourceBook,
+                        chapter = sourceChapter,
+                        nextChapterUrl = nextChapterUrl,
+                        purifyRules = emptyList(),
+                    )
+                }
+                val primaryText = primaryResult.getOrNull()?.trim().orEmpty()
+                val needsSelfHeal = primaryResult.isFailure || (isAutoDetected && primaryText.length < 40)
+                val needsChainProbe = isAutoDetected && chapterRef.chapterIndex == chapters.lastIndex
+
+                if (isAutoDetected && (needsSelfHeal || needsChainProbe)) {
+                    val resolvedChapterUrl = sourceChapter.resolveUrl()
+                    val fetched = runCatching {
+                        SmartNovelSourceDetector.fetchHtml(resolvedChapterUrl, container.httpClient)
+                    }.getOrNull()
+                    if (fetched != null) {
+                        val (finalChapterUrl, html) = fetched
+                        val detected = SmartNovelSourceDetector.detectFromHtml(finalChapterUrl, html)
+
+                        // Dynamic next-chapter discovery for chain-only / tail chapters.
+                        val discoveredNext = detected.detectedNextChapterUrl?.trim().orEmpty()
+                        if (needsChainProbe && discoveredNext.isNotEmpty() && chapters.none { it.url == discoveredNext }) {
+                            val nextIdx = chapters.size
+                            val updatedChapters = chapters + ChapterEntity(
+                                bookUrl = book.bookUrl,
+                                chapterIndex = nextIdx,
+                                title = "第 ${nextIdx + 1} 章",
+                                url = discoveredNext,
+                                baseUrl = finalChapterUrl,
+                            )
+                            val updatedBook = book.copy(totalChapterNum = updatedChapters.size)
+                            container.bookRepository.replaceChapters(book.bookUrl, updatedChapters)
+                            container.bookRepository.saveBook(updatedBook)
+                            activeBook = updatedBook
+                            cachedChapters = updatedChapters
+                            onBookMetadataLoaded(updatedBook, updatedChapters)
+                        }
+
+                        if (needsSelfHeal) {
+                            if (detected.detectedContentSelector.isNotBlank()) {
+                                val upgradedSource = source.copy(
+                                    ruleContent = ContentRule(
+                                        content = "@CSS:${detected.detectedContentSelector}@html",
+                                        nextContentUrl = detected.source.ruleContent?.nextContentUrl
+                                            ?: source.ruleContent?.nextContentUrl,
+                                    ),
+                                    lastUpdateTime = System.currentTimeMillis(),
+                                )
+                                runCatching {
+                                    container.bookSourceRepository.upsert(upgradedSource.toSourceEntity())
+                                }
+                            }
+                            val healed = SmartNovelSourceDetector.extractCleanChapterText(
+                                url = finalChapterUrl,
+                                html = html,
+                                detected = detected,
+                            )
+                            if (healed.isNotBlank()) {
+                                return@ChapterContentFetcher healed
+                            }
+                        }
+                    }
+                }
+                primaryResult.getOrThrow()
             }
         }
     }

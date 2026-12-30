@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "channel": "official",
-  "tagName": "v1.1.4-v3",
-  "versionName": "1.1.4-v3",
-  "versionCode": 32674,
-  "publishedAt": "2026-12-30T11:17:58Z",
+  "tagName": "v1.1.5-v3",
+  "versionName": "1.1.5-v3",
+  "versionCode": 32675,
+  "publishedAt": "2026-12-30T12:01:08Z",
   "minAndroidSdk": 26,
   "signingCertSha256": [
     "c7f4e0edf08ca7efae0c8d26b4f3f4123fbb7b6f07388e836d8d442032313b5a"
   ],
-  "notes": "MixRead Android 1.1.4-v3（MPL-2.0 开源版，arm64-v8a / 1 DEX / 6.83 MB）：\n• 修复「排版与护眼」面板下滑 UI 闪烁：固定外层护眼滤镜节点、预染底部面板底色、关闭拉伸回弹冲突，并优化底部安全区与标题留白。\n• 全新一键「检查应用更新」与更新公告弹窗：无需手动填写网址，自动拉取官方清单展示更新日志，校验大小、SHA-256 与签名证书后无损原位升级。\n• 新增轻量「订阅与常读」（零 WebView、零 Room 迁移）：支持 RSS 2.0 / Atom 1.0 / JSON Feed 1.1 与网页上游订阅自动探测、诚实公众号桥接指引、轻量常读文档链接收藏及 Lean 4 证明的 15 篇有界 LRU 正文缓存，单槽预览不污染书架。\n• 包含护眼小憩翻页间歇提醒、词汇量快速测试、10,082 条离线词库、50ms 本地 TTS 插件槽与 12 模块 47 定理 Lean 4 形式化验证。\n• 同步 iOS SwiftPM v3.3 核心与 macOS GitHub Actions CI。",
+  "notes": "MixRead Android 1.1.5-v3（arm64-v8a / 1 DEX / 6.84 MB）：\n• 修复「粘贴小说网址只能读一章」与「探测书源后找不到书」：书架粘贴网址默认改为「智能识别并直接阅读」，自动区分小说目录页 / 章节页 / 普通网页与公众号。\n• 小说目录页导入完整章节（不再截断到 10 章），去重时保留「正文目录」顺序防止「最新章节」顶掉第 1 章，并自动探测第 1 章正文选择器（统一 @CSS: 规则，严格区分章内「下一页」与跨章「下一章」）。\n• 粘贴单个小说章节页时自动 1 跳目录页拉取整本并定位到当前章；无目录页但含「下一章」时自动建章节链并在末章动态续探。\n• 「书架粘贴网址」与「书源管理 → 从网址探测书源」双入口均自动保存书源、整本加入书架并直接打开阅读器。\n• 阅读器为自动探测书源增加正文自愈回退：若候选选择器未命中，自动抽取正文并升级回写该书源规则。",
   "assets": [
     {
       "abi": "arm64-v8a",
-      "fileName": "MixRead-Android-1.1.4-v3-arm64-v8a.apk",
-      "downloadUrl": "https://github.com/lexingtonhibiki/MixRead/releases/download/v1.1.4-v3/MixRead-Android-1.1.4-v3-arm64-v8a.apk",
-      "sizeBytes": 7157686,
-      "sha256": "4cb57a8f11f341b944625a464eeabe6d48c5c961b43f8b2a80d71df113464961"
+      "fileName": "MixRead-Android-1.1.5-v3-arm64-v8a.apk",
+      "downloadUrl": "https://github.com/lexingtonhibiki/MixRead/releases/download/v1.1.5-v3/MixRead-Android-1.1.5-v3-arm64-v8a.apk",
+      "sizeBytes": 7174067,
+      "sha256": "8d8cb0ecd0feb5355c6c3767fd19a5c9d7a6e4f508f33f0e08c66f22ceea290e"
     }
   ]
 }

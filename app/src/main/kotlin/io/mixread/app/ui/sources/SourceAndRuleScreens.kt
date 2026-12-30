@@ -272,8 +272,11 @@ fun SourceManageScreen(
                         modifier = Modifier.fillMaxWidth(),
                         singleLine = false,
                         maxLines = 3,
-                        label = { Text("小说目录页或正文页网址") },
+                        label = { Text("小说目录页或任意章节页网址") },
                         placeholder = { Text("https://...") },
+                        supportingText = {
+                            Text("粘贴小说目录页或任意章节页，将自动识别书源、导入全部章节并直接打开阅读")
+                        },
                     )
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         TextButton(

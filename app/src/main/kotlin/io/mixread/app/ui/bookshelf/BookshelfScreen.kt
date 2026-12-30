@@ -507,7 +507,7 @@ private fun PasteUrlImportDialog(
     val extended = MixReadTheme.colors
 
     var urlInput by remember { mutableStateOf("") }
-    var asNovelSource by remember { mutableStateOf(false) }
+    var forceSingleArticle by remember { mutableStateOf(false) }
 
     val normalizedUrl = remember(urlInput) { extractNormalizedHttpUrl(urlInput) }
     val isWeChatUrl = remember(normalizedUrl) {
@@ -527,7 +527,7 @@ private fun PasteUrlImportDialog(
                         urlInput = raw
                         val candidate = extractNormalizedHttpUrl(raw)
                         if (candidate.isNotEmpty() && UrlArticleExtractor.isWeChatOfficialUrl(candidate)) {
-                            asNovelSource = false
+                            forceSingleArticle = true
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -568,7 +568,7 @@ private fun PasteUrlImportDialog(
                                     urlInput = clip
                                     val candidate = extractNormalizedHttpUrl(clip)
                                     if (candidate.isNotEmpty() && UrlArticleExtractor.isWeChatOfficialUrl(candidate)) {
-                                        asNovelSource = false
+                                        forceSingleArticle = true
                                     }
                                 }
                             }
@@ -580,25 +580,25 @@ private fun PasteUrlImportDialog(
                 }
 
                 UrlModeOptionCard(
-                    title = "按文章/公众号直读",
+                    title = "智能识别并直接阅读（推荐）",
                     subtitle = if (isWeChatUrl) {
-                        "自动提取公众号正文与作者，保存离线直入阅读"
+                        "已识别公众号，自动提取正文与作者并离线直读"
                     } else {
-                        "自动抽取网页正文并保存为离线文章，即刻混合阅读"
+                        "小说目录/章节页→整本加入书架多章连读；网页→离线全文直读"
                     },
-                    selected = !asNovelSource,
+                    selected = !forceSingleArticle,
                     cardBorderColor = extended.cardBorder,
                     selectedBg = extended.chipSelectedBg,
-                    onClick = { asNovelSource = false },
+                    onClick = { forceSingleArticle = false },
                 )
 
                 UrlModeOptionCard(
-                    title = "探测为小说书源",
-                    subtitle = "自动识别目录与正文选择器，保存书源后可调优",
-                    selected = asNovelSource,
+                    title = "仅保存为单篇离线文章",
+                    subtitle = "强制仅抓取当前页正文，存为单章离线阅读",
+                    selected = forceSingleArticle,
                     cardBorderColor = extended.cardBorder,
                     selectedBg = extended.chipSelectedBg,
-                    onClick = { asNovelSource = true },
+                    onClick = { forceSingleArticle = true },
                 )
 
                 HorizontalDivider(color = extended.subtleDivider, thickness = 0.75.dp)
@@ -643,9 +643,9 @@ private fun PasteUrlImportDialog(
         confirmButton = {
             Button(
                 enabled = urlValid,
-                onClick = { onConfirm(normalizedUrl, asNovelSource) },
+                onClick = { onConfirm(normalizedUrl, !forceSingleArticle) },
             ) {
-                Text(if (asNovelSource) "开始探测" else "立即提取阅读")
+                Text(if (forceSingleArticle) "提取单篇阅读" else "智能识别并阅读")
             }
         },
         dismissButton = {

@@ -36,7 +36,7 @@ class MixReadUpdaterTest {
 
         assertEquals(1, manifest.schemaVersion)
         assertEquals("official", manifest.channel)
-        assertEquals(32674L, manifest.versionCode)
+        assertEquals(32675L, manifest.versionCode)
         assertTrue(manifest.signingCertSha256.contains(permanentCertSha256))
         assertTrue(manifest.assets.any { it.abi == "arm64-v8a" })
     }

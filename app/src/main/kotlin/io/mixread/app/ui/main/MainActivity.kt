@@ -90,6 +90,7 @@ import io.mixread.source.model.BookSource
 import io.mixread.source.model.SearchBook
 import io.mixread.source.web.FeedSubscriptionEngine
 import io.mixread.source.web.MixReadWebBook
+import io.mixread.source.web.ResolvedUrlNovel
 import io.mixread.source.web.SmartNovelSourceDetector
 import io.mixread.source.web.SourceSearchEvent
 import io.mixread.source.web.UpstreamDiscoveryResult
@@ -632,83 +633,185 @@ private fun MixReadRoot(
         }
     }
 
+    suspend fun persistExtractedArticleAndOpen(
+        url: String,
+        article: io.mixread.source.web.ExtractedWebArticle,
+    ) {
+        val (bookUrl, title) = withContext(Dispatchers.IO) {
+            val bodyText = article.content.trim()
+            if (bodyText.isBlank()) {
+                error("未能提取到有效正文内容")
+            }
+            val resolvedTitle = article.title.trim().ifBlank {
+                if (article.isWeChatOfficial) "微信公众号文章" else article.siteName.ifBlank { "网页文章" }
+            }
+            val resolvedOriginName = if (article.isWeChatOfficial) {
+                "微信公众号"
+            } else {
+                article.siteName.trim().ifBlank { "网页文章" }
+            }
+            val dir = container.localBooksDir
+            if (!dir.exists() && !dir.mkdirs()) {
+                error("无法创建本地存储目录")
+            }
+            val sha256 = sha256Hex("web-article|$url")
+            val outFile = File(dir, "$sha256.txt")
+            val tmpFile = File(dir, ".article-$sha256.tmp")
+            val utf8Bytes = bodyText.toByteArray(Charsets.UTF_8)
+            tmpFile.writeBytes(utf8Bytes)
+            if (!tmpFile.renameTo(outFile)) {
+                outFile.writeBytes(utf8Bytes)
+                tmpFile.delete()
+            }
+            val nowMs = System.currentTimeMillis()
+            val localBookUrl = "local://$sha256"
+            val book = BookEntity(
+                bookUrl = localBookUrl,
+                tocUrl = outFile.absolutePath,
+                origin = url,
+                originName = resolvedOriginName,
+                name = resolvedTitle,
+                author = article.author.trim(),
+                intro = url,
+                charset = Charsets.UTF_8.name(),
+                type = BookEntity.TYPE_LOCAL,
+                isSample = false,
+                latestChapterTitle = resolvedTitle,
+                totalChapterNum = 1,
+                durChapterTitle = resolvedTitle,
+                durChapterIndex = 0,
+                durChapterPos = 0,
+                durChapterTime = nowMs,
+                wordCount = "${bodyText.length} 字",
+                canUpdate = false,
+            )
+            val chapter = ChapterEntity(
+                bookUrl = localBookUrl,
+                chapterIndex = 0,
+                title = resolvedTitle,
+                url = "txt://0-${utf8Bytes.size}",
+                baseUrl = outFile.absolutePath,
+                startOffset = 0L,
+                endOffset = utf8Bytes.size.toLong(),
+                wordCount = bodyText.length,
+            )
+            container.bookRepository.saveBook(book)
+            container.bookRepository.replaceChapters(localBookUrl, listOf(chapter))
+            localBookUrl to resolvedTitle
+        }
+        MixReadNightSummaryHolder.consume()
+        Toast.makeText(activity, "已保存离线文章《$title》", Toast.LENGTH_SHORT).show()
+        activity.openReader(bookUrl = bookUrl, chapterIndex = 0, charOffset = 0)
+    }
+
+    suspend fun persistResolvedNovelAndOpen(resolved: ResolvedUrlNovel) {
+        data class SavedNovelMeta(val bookUrl: String, val name: String, val count: Int, val index: Int)
+        val saved = withContext(Dispatchers.IO) {
+            container.bookSourceRepository.upsert(resolved.source.toSourceEntity())
+            val existing = container.bookRepository.findBook(resolved.bookUrl)
+            val resolvedIndex = if (resolved.usedTocHop) {
+                resolved.startChapterIndex.coerceIn(0, (resolved.chapters.size - 1).coerceAtLeast(0))
+            } else {
+                existing?.durChapterIndex?.coerceIn(0, (resolved.chapters.size - 1).coerceAtLeast(0))
+                    ?: resolved.startChapterIndex.coerceIn(0, (resolved.chapters.size - 1).coerceAtLeast(0))
+            }
+            val nowMs = System.currentTimeMillis()
+            val name = resolved.title.trim().ifBlank { resolved.source.bookSourceName }
+            val book = BookEntity(
+                bookUrl = resolved.bookUrl,
+                tocUrl = resolved.tocUrl,
+                origin = resolved.source.bookSourceUrl,
+                originName = resolved.source.bookSourceName,
+                name = name,
+                author = resolved.author.trim(),
+                intro = resolved.confidenceNote.ifBlank { null },
+                type = BookEntity.TYPE_WEB,
+                isSample = false,
+                latestChapterTitle = resolved.chapters.lastOrNull()?.first,
+                totalChapterNum = resolved.chapters.size,
+                durChapterTitle = resolved.chapters.getOrNull(resolvedIndex)?.first,
+                durChapterIndex = resolvedIndex,
+                durChapterPos = 0,
+                durChapterTime = nowMs,
+                canUpdate = !resolved.isChainOnly,
+            )
+            val chapters = resolved.chapters.mapIndexed { idx, (chTitle, chUrl) ->
+                ChapterEntity(
+                    bookUrl = resolved.bookUrl,
+                    chapterIndex = idx,
+                    title = chTitle,
+                    url = chUrl,
+                    baseUrl = resolved.tocUrl,
+                )
+            }
+            container.bookRepository.saveBook(book)
+            container.bookRepository.replaceChapters(resolved.bookUrl, chapters)
+            SavedNovelMeta(resolved.bookUrl, name, chapters.size, resolvedIndex)
+        }
+        MixReadNightSummaryHolder.consume()
+        overlay = MainOverlay.None
+        val suffix = if (resolved.isChainOnly) "（章节链模式，读至末章自动续探）" else ""
+        Toast.makeText(
+            activity,
+            "已加入书架《${saved.name}》（共 ${saved.count} 章）$suffix",
+            Toast.LENGTH_LONG,
+        ).show()
+        activity.openReader(bookUrl = saved.bookUrl, chapterIndex = saved.index, charOffset = 0)
+    }
+
     fun importUrlAsArticle(rawUrl: String) {
         val url = rawUrl.trim()
         if (url.isEmpty()) return
         Toast.makeText(activity, "正在抓取网页正文…", Toast.LENGTH_SHORT).show()
         scope.launch {
             runCatching {
-                val (bookUrl, title) = withContext(Dispatchers.IO) {
-                    val article = UrlArticleExtractor.fetchAndExtract(url, container.httpClient)
-                    val bodyText = article.content.trim()
-                    if (bodyText.isBlank()) {
-                        error("未能提取到有效正文内容")
-                    }
-                    val resolvedTitle = article.title.trim().ifBlank {
-                        if (article.isWeChatOfficial) "微信公众号文章" else article.siteName.ifBlank { "网页文章" }
-                    }
-                    val resolvedOriginName = if (article.isWeChatOfficial) {
-                        "微信公众号"
-                    } else {
-                        article.siteName.trim().ifBlank { "网页文章" }
-                    }
-                    val dir = container.localBooksDir
-                    if (!dir.exists() && !dir.mkdirs()) {
-                        error("无法创建本地存储目录")
-                    }
-                    val sha256 = sha256Hex("web-article|$url")
-                    val outFile = File(dir, "$sha256.txt")
-                    val tmpFile = File(dir, ".article-$sha256.tmp")
-                    val utf8Bytes = bodyText.toByteArray(Charsets.UTF_8)
-                    tmpFile.writeBytes(utf8Bytes)
-                    if (!tmpFile.renameTo(outFile)) {
-                        outFile.writeBytes(utf8Bytes)
-                        tmpFile.delete()
-                    }
-                    val nowMs = System.currentTimeMillis()
-                    val localBookUrl = "local://$sha256"
-                    val book = BookEntity(
-                        bookUrl = localBookUrl,
-                        tocUrl = outFile.absolutePath,
-                        origin = url,
-                        originName = resolvedOriginName,
-                        name = resolvedTitle,
-                        author = article.author.trim(),
-                        intro = url,
-                        charset = Charsets.UTF_8.name(),
-                        type = BookEntity.TYPE_LOCAL,
-                        isSample = false,
-                        latestChapterTitle = resolvedTitle,
-                        totalChapterNum = 1,
-                        durChapterTitle = resolvedTitle,
-                        durChapterIndex = 0,
-                        durChapterPos = 0,
-                        durChapterTime = nowMs,
-                        wordCount = "${bodyText.length} 字",
-                        canUpdate = false,
-                    )
-                    val chapter = ChapterEntity(
-                        bookUrl = localBookUrl,
-                        chapterIndex = 0,
-                        title = resolvedTitle,
-                        url = "txt://0-${utf8Bytes.size}",
-                        baseUrl = outFile.absolutePath,
-                        startOffset = 0L,
-                        endOffset = utf8Bytes.size.toLong(),
-                        wordCount = bodyText.length,
-                    )
-                    container.bookRepository.saveBook(book)
-                    container.bookRepository.replaceChapters(localBookUrl, listOf(chapter))
-                    localBookUrl to resolvedTitle
+                val article = withContext(Dispatchers.IO) {
+                    UrlArticleExtractor.fetchAndExtract(url, container.httpClient)
                 }
-                MixReadNightSummaryHolder.consume()
-                Toast.makeText(activity, "已保存离线文章《$title》", Toast.LENGTH_SHORT).show()
-                activity.openReader(bookUrl = bookUrl, chapterIndex = 0, charOffset = 0)
+                persistExtractedArticleAndOpen(url, article)
             }.onFailure { err ->
                 if (err is CancellationException) throw err
                 Toast.makeText(
                     activity,
                     "抓取失败：${err.message ?: "请检查网址或网络"}",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        }
+    }
+
+    fun importUrlSmart(rawUrl: String) {
+        val url = rawUrl.trim()
+        if (url.isEmpty()) return
+        if (UrlArticleExtractor.isWeChatOfficialUrl(url)) {
+            importUrlAsArticle(url)
+            return
+        }
+        Toast.makeText(activity, "正在识别网页 / 小说章节…", Toast.LENGTH_SHORT).show()
+        scope.launch {
+            runCatching {
+                val (fetched, resolved) = withContext(Dispatchers.IO) {
+                    val pair = SmartNovelSourceDetector.fetchHtml(url, container.httpClient)
+                    val novel = SmartNovelSourceDetector.resolveNovelFromUrl(
+                        rawUrl = url,
+                        httpClient = container.httpClient,
+                        prefetchedHtml = pair,
+                    )
+                    pair to novel
+                }
+                if (resolved != null) {
+                    persistResolvedNovelAndOpen(resolved)
+                } else {
+                    val article = withContext(Dispatchers.IO) {
+                        UrlArticleExtractor.extractFromHtml(fetched.first, fetched.second)
+                    }
+                    persistExtractedArticleAndOpen(fetched.first, article)
+                }
+            }.onFailure { err ->
+                if (err is CancellationException) throw err
+                Toast.makeText(
+                    activity,
+                    "导入失败：${err.message ?: "请检查网址或网络"}",
                     Toast.LENGTH_LONG,
                 ).show()
             }
@@ -940,25 +1043,37 @@ private fun MixReadRoot(
     fun detectNovelSourceFromUrl(rawUrl: String) {
         val url = rawUrl.trim()
         if (url.isEmpty()) return
-        Toast.makeText(activity, "正在探测小说书源…", Toast.LENGTH_SHORT).show()
+        Toast.makeText(activity, "正在探测小说书源与章节…", Toast.LENGTH_SHORT).show()
         scope.launch {
             runCatching {
-                val detected = withContext(Dispatchers.IO) {
-                    val result = SmartNovelSourceDetector.fetchAndDetect(url, container.httpClient)
-                    container.bookSourceRepository.upsert(result.source.toSourceEntity())
-                    result
-                }
-                val summary = buildString {
-                    append("已保存书源「").append(detected.source.bookSourceName).append("」")
-                    if (detected.detectedTitle.isNotBlank()) {
-                        append(" · 《").append(detected.detectedTitle).append("》")
+                val (resolved, fallbackDetected) = withContext(Dispatchers.IO) {
+                    val fetched = SmartNovelSourceDetector.fetchHtml(url, container.httpClient)
+                    val novel = SmartNovelSourceDetector.resolveNovelFromUrl(
+                        rawUrl = url,
+                        httpClient = container.httpClient,
+                        prefetchedHtml = fetched,
+                    )
+                    if (novel != null) {
+                        novel to null
+                    } else {
+                        val det = SmartNovelSourceDetector.detectFromHtml(fetched.first, fetched.second)
+                        container.bookSourceRepository.upsert(det.source.toSourceEntity())
+                        null to det
                     }
-                    append("\n目录: ").append(detected.detectedTocSelector.ifBlank { "待调整" })
-                    append(" | 正文: ").append(detected.detectedContentSelector.ifBlank { "待调整" })
-                    append(" | 样章: ").append(detected.sampleChapters.size).append(" 章")
                 }
-                Toast.makeText(activity, summary, Toast.LENGTH_LONG).show()
-                overlay = MainOverlay.Sources
+                if (resolved != null) {
+                    persistResolvedNovelAndOpen(resolved)
+                } else if (fallbackDetected != null) {
+                    val summary = buildString {
+                        append("已保存基础书源「").append(fallbackDetected.source.bookSourceName).append("」")
+                        if (fallbackDetected.detectedTitle.isNotBlank()) {
+                            append(" · 《").append(fallbackDetected.detectedTitle).append("》")
+                        }
+                        append("\n当前页未发现多章目录，请在书源管理中补充目录选择器")
+                    }
+                    Toast.makeText(activity, summary, Toast.LENGTH_LONG).show()
+                    overlay = MainOverlay.Sources
+                }
             }.onFailure { err ->
                 if (err is CancellationException) throw err
                 Toast.makeText(
@@ -1509,9 +1624,9 @@ private fun MixReadRoot(
                                 container.chapterDiskCache.deleteBook(item.name, item.bookUrl)
                             }
                         },
-                        onImportUrlClick = { url, asNovelSource ->
-                            if (asNovelSource) {
-                                detectNovelSourceFromUrl(url)
+                        onImportUrlClick = { url, smartNovelAuto ->
+                            if (smartNovelAuto) {
+                                importUrlSmart(url)
                             } else {
                                 importUrlAsArticle(url)
                             }
