@@ -2168,6 +2168,7 @@ class ReaderActivity : ComponentActivity() {
                             container.prefs.update { it.copy(swipeDownAction = action.id) }
                         },
                         eyeCareSheetModifier = eyeCareModifier,
+                        effectiveEyeCareKelvin = effectiveKelvinState,
                         eyeRestEnabled = prefs.eyeRestEnabled,
                         eyeRestIntervalMinutes = prefs.eyeRestIntervalMinutes,
                         eyeRestVibrate = prefs.eyeRestVibrate,
@@ -2200,6 +2201,7 @@ class ReaderActivity : ComponentActivity() {
                         },
                         onDismiss = { dispatchOverlay(ReaderOverlayEvent.Dismiss) },
                         eyeCareSheetModifier = eyeCareModifier,
+                        effectiveEyeCareKelvin = effectiveKelvinState,
                     )
                 }
 

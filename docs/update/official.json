@@ -1,22 +1,22 @@
 {
   "schemaVersion": 1,
   "channel": "official",
-  "tagName": "v1.0.5-v2",
-  "versionName": "1.0.5-v2",
-  "versionCode": 32666,
-  "publishedAt": "2026-12-29T12:06:34Z",
+  "tagName": "v1.1.4-v3",
+  "versionName": "1.1.4-v3",
+  "versionCode": 32674,
+  "publishedAt": "2026-12-30T11:17:58Z",
   "minAndroidSdk": 26,
   "signingCertSha256": [
     "c7f4e0edf08ca7efae0c8d26b4f3f4123fbb7b6f07388e836d8d442032313b5a"
   ],
-  "notes": "MixRead Android 1.0.5-v2 (MIT 净室开源版，仅 arm64-v8a)：彻底移除 GPL Rhino 封装与旧版素材，开放公开更新清单接口，包含 HUD 返回书架修复、非阻塞阅读微收据与升级版复习卡片。",
+  "notes": "MixRead Android 1.1.4-v3（MPL-2.0 开源版，arm64-v8a / 1 DEX / 6.83 MB）：\n• 修复「排版与护眼」面板下滑 UI 闪烁：固定外层护眼滤镜节点、预染底部面板底色、关闭拉伸回弹冲突，并优化底部安全区与标题留白。\n• 全新一键「检查应用更新」与更新公告弹窗：无需手动填写网址，自动拉取官方清单展示更新日志，校验大小、SHA-256 与签名证书后无损原位升级。\n• 新增轻量「订阅与常读」（零 WebView、零 Room 迁移）：支持 RSS 2.0 / Atom 1.0 / JSON Feed 1.1 与网页上游订阅自动探测、诚实公众号桥接指引、轻量常读文档链接收藏及 Lean 4 证明的 15 篇有界 LRU 正文缓存，单槽预览不污染书架。\n• 包含护眼小憩翻页间歇提醒、词汇量快速测试、10,082 条离线词库、50ms 本地 TTS 插件槽与 12 模块 47 定理 Lean 4 形式化验证。\n• 同步 iOS SwiftPM v3.3 核心与 macOS GitHub Actions CI。",
   "assets": [
     {
       "abi": "arm64-v8a",
-      "fileName": "MixRead-Android-1.0.5-v2-arm64-v8a.apk",
-      "downloadUrl": "https://github.com/lexingtonhibiki/MixRead/releases/download/v1.0.5-v2/MixRead-Android-1.0.5-v2-arm64-v8a.apk",
-      "sizeBytes": 6823837,
-      "sha256": "c4a1b9d16fbe2aa653fd8919a59bf0ec7c66611163b0aac9b484ce9d9a7acb2e"
+      "fileName": "MixRead-Android-1.1.4-v3-arm64-v8a.apk",
+      "downloadUrl": "https://github.com/lexingtonhibiki/MixRead/releases/download/v1.1.4-v3/MixRead-Android-1.1.4-v3-arm64-v8a.apk",
+      "sizeBytes": 7157686,
+      "sha256": "4cb57a8f11f341b944625a464eeabe6d48c5c961b43f8b2a80d71df113464961"
     }
   ]
 }

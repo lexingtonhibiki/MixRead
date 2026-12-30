@@ -6,9 +6,9 @@
 
 ---
 
-## 一、MixRead v3 多端构建与验证总览
+## 一、MixRead v3.3 多端构建与验证总览
 
-MixRead v3 包含 4 个可独立验证的子系统，本地或云端 CI 均应按以下门禁执行：
+MixRead v3.3（`1.1.4-v3` / `versionCode = 32674`）包含 4 个可独立验证的子系统，本地或云端 CI 均应按以下门禁执行：
 
 ### 1. 所需工具链
 
@@ -24,7 +24,7 @@ MixRead v3 包含 4 个可独立验证的子系统，本地或云端 CI 均应�
 
 ### 2. v3 统一验证命令
 
-#### Lean 4.16.0 形式化证明（8 模块 · 27 条核心定理）
+#### Lean 4.16.0 形式化证明（12 模块 · 47 条核心定理 · 零 `sorryAx`）
 
 ```bash
 cd formal/MixReadSpec
@@ -58,11 +58,22 @@ npm test
 npm run build
 ```
 
-#### iOS SwiftUI + SwiftPM（仅限 macOS / GitHub Actions `macos-15`）
+#### iOS SwiftUI + SwiftPM（GitHub Actions `macos-15` CI 与 macOS 本机）
+
+仓库已内置 [`.github/workflows/ios-ci.yml`](../../.github/workflows/ios-ci.yml)，在 `main` / `v3-formal` 分支的 `push`、`pull_request` 及手动 `workflow_dispatch` 时，自动于 **`macos-15`** 运行以下 SwiftPM 核心校验（超时 10 分钟，工作目录 `ios/MixReadApp`）：
+
+```bash
+swift --version
+swift build
+swift test --verbose
+swift build -c release
+```
+
+如需在 macOS 15+ 本机验证完整 iOS App 工程（需安装 Xcode 16+ 与 XcodeGen）：
 
 ```bash
 cd ios/MixReadApp
-swift test
+swift test --verbose
 xcodegen generate
 xcodebuild build \
   -project MixReadApp.xcodeproj \
@@ -85,7 +96,7 @@ xcodebuild build \
 在编写或审查 MixRead 的单元测试、打包脚本及 CI 门禁时，必须严格遵守**数据与软件分离原则**：
 
 1. **词库文件（`.json.gz`）属于语言数据，而非软件二进制膨胀**：
-   - 严禁在 Gradle 单测、Python 构建脚本或 CI 门禁中对词库总压缩体积施加 **`<= 200 KB`**（或垂直词包 `<= 35 KB`）等人为字节数硬帽。
+   - 当前内置 `10,082` 个离线词条 ID；严禁在 Gradle 单测、Python 构建脚本或 CI 门禁中对词库总压缩体积施加 **`<= 200 KB`**（或垂直词包 `<= 35 KB`）等人为字节数硬帽。
    - 体积优化门禁应当关注**软件代码层**（保持 4 模块零循环架构、零臃肿 UI/遥测 SDK、扩展零 React/Vue 运行时），而非牺牲词汇覆盖与释义品质。
 2. **词库数据必须通过的 5 项刚性正确性与安全门禁**：
    - **真实阅读效果与信噪比**：高频实用，中文触发词避免误拆复合词或成语；
@@ -96,13 +107,39 @@ xcodebuild build \
 
 ---
 
-## 三、签名与发版安全规范
+## 三、签名、`1.1.4-v3`（`32674`）发版流程与安全规范
+
+### 1. 签名安全约束
 
 - **切勿将任何 `.jks` / `.keystore`、`signing.properties` 或密码提交到 Git 仓库**。
 - MixRead 正式版 Android APK 统一使用永久 RSA-4096 证书签名，其公开 SHA-256 指纹为：
   `c7f4e0edf08ca7efae0c8d26b4f3f4123fbb7b6f07388e836d8d442032313b5a`
 - 执行 `:app:verifyReleaseSigningFingerprint` 可自动调用 `apksigner` 校验产出 APK 证书指纹与永久指纹完全一致；若本地测试无正式密钥，仅可显式传入 `-PallowEphemeralSigning=true`（严禁外发官方渠道）。
-- 公开更新清单字段规范与发版校验清单见 [UPDATE-API.md](UPDATE-API.md)。
+
+### 2. `1.1.4-v3`（`versionCode = 32674`）正式发布与 `official.json` 单 ABI 发布流
+
+1. **版本递增**：在 `app/build.gradle.kts` 更新 `projectVersionName = "1.1.4-v3"` 与单调递增 `versionCode = 32674`。
+2. **全量门禁**：确认 `formal/MixReadSpec` 12 模块 47 定理零 `sorryAx`、Android 4 模块全部单元测试通过、词包零冲突校验通过。
+3. **单 ABI `arm64-v8a` 签名打包与验签**：
+   ```powershell
+   .\gradlew.bat :app:assembleRelease :app:verifyReleaseSigningFingerprint `
+     -PenableAbiSplits=true `
+     "-PmixreadSigningProps=E:/DevTools/Signing/signing.properties"
+   ```
+   仅提取 **`arm64-v8a`** 正式签名 APK，计算精确 `sizeBytes` 与 64 位小写 `sha256`（并生成 `sha256.txt`）。
+4. **更新单一公开清单 `docs/update/official.json`（仅 `main` 分支，零额外分支）**：
+   - 将 `tagName`（`v1.1.4-v3`）、`versionName`（`1.1.4-v3`）、`versionCode`（`32674`）、`publishedAt`、`notes` 及单条 **`arm64-v8a`** `assets[0]`（`fileName`、`downloadUrl`、`sizeBytes`、`sha256`）写入 `docs/update/official.json`，保留永久证书指纹 `c7f4e0edf08ca7efae0c8d26b4f3f4123fbb7b6f07388e836d8d442032313b5a`。
+   - 运行 `:app:testDebugUnitTest` 确认 `MixReadUpdaterTest` 对真实 `docs/update/official.json` 的反序列化与单调 `versionCode` 校验通过后再提交推送。
+5. **轻量标签铁律（配合 `pre-push` 钩子，严禁 `git tag -a`）**：
+   - 发版打标**必须使用轻量标签（lightweight tag）**，**严禁使用附注标签 `git tag -a`**（附注标签创建独立 tag 对象，与仓库 `pre-push` 安全校验钩子存在冲突，会触发推送拦截或校验异常）：
+     ```bash
+     git tag v1.1.4-v3
+     git push origin main v1.1.4-v3
+     ```
+   - 推送后使用 `gh release create v1.1.4-v3` 上传单 ABI `arm64-v8a` APK 与 `sha256.txt`，并在 Release 正文显式保留 `versionCode = 32674` 供回退 API 解析。
+6. **云端 iOS CI 复核**：推送 `main` / `v3-formal` 后确认 GitHub Actions **iOS SwiftPM CI**（`.github/workflows/ios-ci.yml`，`macos-15`）绿灯通过。
+
+公开更新清单字段规范与发版校验清单详见 [UPDATE-API.md](UPDATE-API.md)。
 
 ---
 
@@ -124,7 +161,7 @@ adb shell cmd package compile -m speed-profile -f io.mixread.reader # 对照安�
 
 ## 参考资料
 
-- [v3 形式化架构规范与 27 定理追踪表](V3-FORMAL-ARCHITECTURE.md)
+- [v3.3 形式化架构规范与 47 定理追踪表](V3-FORMAL-ARCHITECTURE.md)
 - [FSRS-5 记忆调度与有限休眠模型](FSRS-MEMORY-MODEL.md)
 - [Android 使用说明](ANDROID-USE.md)
 - [词包结构与扩展说明](ANDROID-WORDPACKS.md)

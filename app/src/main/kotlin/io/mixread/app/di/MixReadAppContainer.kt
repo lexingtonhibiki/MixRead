@@ -4,6 +4,7 @@ import android.content.Context
 import io.mixread.app.data.db.BookEntity
 import io.mixread.app.data.db.MixReadDatabase
 import io.mixread.app.data.db.toEntity
+import io.mixread.app.data.feed.FeedSubscriptionStore
 import io.mixread.app.data.packs.MixReadCustomPackStore
 import io.mixread.app.data.prefs.MixReadPrefs
 import io.mixread.app.data.repository.BookRepository
@@ -49,6 +50,10 @@ class MixReadAppContainer(context: Context) {
 
     val customPackStore: MixReadCustomPackStore by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         MixReadCustomPackStore(customPacksDir)
+    }
+
+    val feedStore: FeedSubscriptionStore by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        FeedSubscriptionStore(File(appContext.filesDir, "mixread"))
     }
 
     val httpClient: MixReadHttpClient by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {

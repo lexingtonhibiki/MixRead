@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.asComposeRenderEffect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.toArgb
 import io.mixread.app.data.db.BookEntity
 import io.mixread.app.data.db.ChapterEntity
 import io.mixread.app.data.db.PurifyRuleEntity
@@ -125,6 +126,25 @@ fun Modifier.eyeCareSheetFilter(effectiveKelvin: Int?): Modifier {
                 drawRect(color = tintColor, blendMode = BlendMode.Modulate)
             }
     }
+}
+
+/**
+ * Applies the exact eye-care color-temperature matrix to a single Compose [Color]
+ * (e.g. for `ModalBottomSheet(containerColor = ...)` so untinted sheet chrome never flashes
+ * cold-white behind a warmed sheet during pull/drag gestures).
+ */
+@Stable
+fun Color.applyEyeCareTint(effectiveKelvin: Int?): Color {
+    val normalized = effectiveKelvin
+        ?.let(EyeCareColorTemp::clampKelvin)
+        ?.takeUnless(EyeCareColorTemp::isIdentityKelvin)
+        ?: return this
+    return Color(
+        EyeCareColorTemp.applyMatrixToArgb(
+            this.toArgb(),
+            EyeCareColorTemp.matrixValuesForKelvin(normalized),
+        ),
+    )
 }
 
 @RequiresApi(Build.VERSION_CODES.S)

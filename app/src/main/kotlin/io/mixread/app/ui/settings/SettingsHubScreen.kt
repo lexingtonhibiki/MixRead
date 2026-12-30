@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
@@ -23,7 +24,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -34,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -56,7 +57,6 @@ import io.mixread.app.ui.mixread.SettingSwitchRow
 import io.mixread.app.ui.theme.MixReadTheme
 import io.mixread.app.ui.theme.MixReadThemeMode
 import io.mixread.app.update.AppSigningInspector
-import io.mixread.app.update.AvailableUpdate
 import io.mixread.app.update.MixReadUpdater
 import io.mixread.app.update.UpdateChannel
 import io.mixread.app.update.UpdateCheckResult
@@ -89,18 +89,32 @@ fun SettingsHubScreen(
 
     var showPrivacySheet by remember { mutableStateOf(false) }
     var showUpdateDialog by remember { mutableStateOf(false) }
-    var updateStatus by remember { mutableStateOf<String?>(null) }
+    var updateRetryNonce by remember { mutableIntStateOf(0) }
     var checkingUpdate by remember { mutableStateOf(false) }
-    var availableUpdate by remember { mutableStateOf<AvailableUpdate?>(null) }
+    var updateCheckResult by remember { mutableStateOf<UpdateCheckResult?>(null) }
     var downloadProgress by remember { mutableFloatStateOf(-1f) }
+    var downloadStatus by remember { mutableStateOf<String?>(null) }
     var signatureMismatch by remember { mutableStateOf<UpdateDownloadVerifyResult.SignatureMismatch?>(null) }
-    var selectedChannel by remember { mutableStateOf(UpdateChannel.OFFICIAL) }
+    var mirrorAdvancedExpanded by remember { mutableStateOf(false) }
     var mirrorInput by remember(prefs.updateMirrorUrl) { mutableStateOf(prefs.updateMirrorUrl) }
+    var activeMirrorUrl by remember(prefs.updateMirrorUrl) { mutableStateOf(prefs.updateMirrorUrl) }
     var aiExpanded by remember { mutableStateOf(false) }
     var aiBaseUrlInput by remember { mutableStateOf(prefs.aiBaseUrl) }
     var aiApiKeyInput by remember { mutableStateOf(prefs.aiApiKey) }
     var aiModelInput by remember { mutableStateOf(prefs.aiModel) }
     var showAiApiKey by remember { mutableStateOf(false) }
+
+    LaunchedEffect(showUpdateDialog, updateRetryNonce) {
+        if (!showUpdateDialog) return@LaunchedEffect
+        checkingUpdate = true
+        updateCheckResult = null
+        signatureMismatch = null
+        downloadProgress = -1f
+        downloadStatus = null
+        val result = updater.checkForUpdate(UpdateChannel.OFFICIAL, activeMirrorUrl)
+        updateCheckResult = result
+        checkingUpdate = false
+    }
 
     LaunchedEffect(prefs.aiBaseUrl) {
         if (prefs.aiBaseUrl != aiBaseUrlInput.trim().trimEnd('/')) {
@@ -215,11 +229,15 @@ fun SettingsHubScreen(
                 title = "检查应用更新",
                 subtitle = "当前版本 ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · 原地校验直装",
                 onClick = {
-                    showUpdateDialog = true
-                    updateStatus = null
-                    availableUpdate = null
+                    mirrorInput = prefs.updateMirrorUrl
+                    activeMirrorUrl = prefs.updateMirrorUrl
+                    mirrorAdvancedExpanded = false
+                    checkingUpdate = true
+                    updateCheckResult = null
                     signatureMismatch = null
                     downloadProgress = -1f
+                    downloadStatus = null
+                    showUpdateDialog = true
                 },
             )
             HorizontalDivider(color = MixReadTheme.colors.subtleDivider)
@@ -431,165 +449,346 @@ fun SettingsHubScreen(
         )
     }
 
-    // Clean 3-step in-place update dialog targeting lexingtonhibiki/MixRead
+    // 1-tap official in-place update dialog targeting lexingtonhibiki/MixRead
     if (showUpdateDialog) {
+        val currentResult = updateCheckResult
+        val availableUpdate = (currentResult as? UpdateCheckResult.UpdateAvailable)?.update
+        val isDownloading = downloadProgress >= 0f
+
         AlertDialog(
-            onDismissRequest = { if (downloadProgress < 0f) showUpdateDialog = false },
-            title = { Text("应用内更新") },
+            onDismissRequest = { if (!isDownloading) showUpdateDialog = false },
+            title = { Text("应用更新") },
             text = {
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        for (ch in listOf(UpdateChannel.OFFICIAL, UpdateChannel.BETA)) {
-                            SelectablePillButton(
-                                text = ch.displayLabel,
-                                selected = selectedChannel == ch,
-                                modifier = Modifier.weight(1f),
-                                onClick = {
-                                    if (selectedChannel != ch) {
-                                        selectedChannel = ch
-                                        availableUpdate = null
-                                        signatureMismatch = null
-                                        updateStatus = null
-                                    }
-                                },
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    val mismatch = signatureMismatch
+                    when {
+                        checkingUpdate -> {
+                            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+                            Text(
+                                text = "正在检查官方更新…",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                    }
-                    val mirrorInvalid = mirrorInput.isNotBlank() &&
-                        !mirrorInput.trim().startsWith("https://", ignoreCase = true)
-                    OutlinedTextField(
-                        value = mirrorInput,
-                        onValueChange = { mirrorInput = it },
-                        modifier = Modifier.fillMaxWidth(),
-                        singleLine = true,
-                        isError = mirrorInvalid,
-                        label = { Text("可选 HTTPS 镜像前缀") },
-                        placeholder = { Text("留空直连 GitHub") },
-                        supportingText = if (mirrorInvalid) {
-                            { Text("仅支持 https:// 前缀，无效值检查时将自动忽略") }
-                        } else {
-                            null
-                        },
-                    )
 
-                    val mismatch = signatureMismatch
-                    if (mismatch != null) {
-                        val curFp = mismatch.installedSha256s.firstOrNull()
-                            ?.let(AppSigningInspector::shortFingerprint) ?: "未知"
-                        val newFp = mismatch.apkSha256s.firstOrNull()
-                            ?.let(AppSigningInspector::shortFingerprint) ?: "未知"
-                        Text(
-                            text = "检测到签名证书变更（当前 $curFp → 新包 $newFp），系统禁止跨签名覆盖，请先卸载旧版后再重新安装。",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.error,
-                        )
-                    } else if (availableUpdate != null) {
-                        val u = availableUpdate!!
-                        Text(
-                            text = "发现新版本：${u.versionName} (${u.abi})",
-                            style = MaterialTheme.typography.titleSmall,
-                            fontWeight = FontWeight.SemiBold,
-                        )
-                        if (u.releaseNotes.isNotBlank()) {
+                        mismatch != null -> {
+                            val curFp = mismatch.installedSha256s.firstOrNull()
+                                ?.let(AppSigningInspector::shortFingerprint) ?: "未知"
+                            val newFp = mismatch.apkSha256s.firstOrNull()
+                                ?.let(AppSigningInspector::shortFingerprint) ?: "未知"
                             Text(
-                                text = u.releaseNotes.take(400),
+                                text = "签名校验不一致",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                            Text(
+                                text = "检测到签名证书变更（当前 $curFp → 新包 $newFp），系统禁止跨签名覆盖，请先卸载旧版后再重新安装。",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
+
+                        availableUpdate != null -> {
+                            val sizeLabel = MixReadUpdater.formatApkSize(availableUpdate.sizeBytes)
+                            val dateLabel = availableUpdate.publishedAt
+                                .trim()
+                                .take(10)
+                                .takeIf { it.length == 10 && it[4] == '-' }
+                            val metaSummary = listOfNotNull(
+                                sizeLabel.takeIf(String::isNotBlank),
+                                availableUpdate.abi.takeIf(String::isNotBlank),
+                                dateLabel,
+                            ).joinToString(" · ")
+
+                            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                                Text(
+                                    text = "发现新版本 · ${availableUpdate.versionName}",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                )
+                                if (metaSummary.isNotBlank()) {
+                                    Text(
+                                        text = metaSummary,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
+                            }
+
+                            UpdateReleaseNotesBox(
+                                title = "更新公告",
+                                notes = availableUpdate.releaseNotes.trim()
+                                    .ifBlank { "包含体验优化与稳定性改进。" },
+                            )
+
+                            Text(
+                                text = "保留全部书架、书源、词包与阅读进度，校验 SHA-256 与签名后原位安装",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+
+                            if (isDownloading) {
+                                LinearProgressIndicator(
+                                    progress = { downloadProgress.coerceIn(0f, 1f) },
+                                    modifier = Modifier.fillMaxWidth(),
+                                )
+                            }
+
+                            downloadStatus?.let { status ->
+                                Text(
+                                    text = status,
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+
+                        currentResult is UpdateCheckResult.UpToDate -> {
+                            Text(
+                                text = "当前已是最新版本 · ${BuildConfig.VERSION_NAME}",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                            )
+                            val currentNotes = currentResult.latestManifest?.notes
+                                ?.trim()
+                                .takeIf { !it.isNullOrBlank() }
+                                ?: "当前版本已包含最新改进与安全校验。"
+                            UpdateReleaseNotesBox(
+                                title = "当前版本更新公告",
+                                notes = currentNotes,
+                            )
+                        }
+
+                        currentResult is UpdateCheckResult.Failed -> {
+                            Text(
+                                text = "暂时无法获取官方更新",
+                                style = MaterialTheme.typography.titleSmall,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                            Text(
+                                text = currentResult.message.ifBlank { "网络连接异常，请稍后重试。" },
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
                     }
 
-                    if (downloadProgress >= 0f) {
-                        LinearProgressIndicator(
-                            progress = { downloadProgress.coerceIn(0f, 1f) },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
-                    }
-
-                    updateStatus?.let {
-                        Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    // Collapsed-by-default advanced mirror acceleration settings (hidden during normal updates)
+                    if (!isDownloading) {
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            Text(
+                                text = if (mirrorAdvancedExpanded) "收起高级加速设置" else "网络较慢？高级加速设置",
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier
+                                    .clickable { mirrorAdvancedExpanded = !mirrorAdvancedExpanded }
+                                    .padding(vertical = 2.dp),
+                            )
+                            AnimatedVisibility(visible = mirrorAdvancedExpanded) {
+                                val trimmedMirror = mirrorInput.trim()
+                                val mirrorInvalid = trimmedMirror.isNotEmpty() &&
+                                    MixReadUpdater.normalizeHttpsMirror(trimmedMirror) == null
+                                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    OutlinedTextField(
+                                        value = mirrorInput,
+                                        onValueChange = { mirrorInput = it },
+                                        modifier = Modifier.fillMaxWidth(),
+                                        singleLine = true,
+                                        isError = mirrorInvalid,
+                                        label = { Text("HTTPS 加速镜像前缀") },
+                                        placeholder = { Text("留空直连 GitHub") },
+                                        supportingText = if (mirrorInvalid) {
+                                            { Text("仅支持有效的 https:// 地址") }
+                                        } else {
+                                            null
+                                        },
+                                    )
+                                    Row(
+                                        modifier = Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.End,
+                                    ) {
+                                        if (mirrorInput.isNotEmpty() || prefs.updateMirrorUrl.isNotEmpty()) {
+                                            TextButton(
+                                                enabled = !checkingUpdate,
+                                                onClick = {
+                                                    mirrorInput = ""
+                                                    activeMirrorUrl = ""
+                                                    checkingUpdate = true
+                                                    onUpdatePrefs { it.copy(updateMirrorUrl = "") }
+                                                    updateRetryNonce++
+                                                },
+                                            ) {
+                                                Text("清除并直连")
+                                            }
+                                        }
+                                        TextButton(
+                                            enabled = !mirrorInvalid && !checkingUpdate,
+                                            onClick = {
+                                                val normalized = MixReadUpdater
+                                                    .normalizeHttpsMirror(trimmedMirror)
+                                                    .orEmpty()
+                                                mirrorInput = normalized
+                                                activeMirrorUrl = normalized
+                                                checkingUpdate = true
+                                                onUpdatePrefs { it.copy(updateMirrorUrl = normalized) }
+                                                updateRetryNonce++
+                                            },
+                                        ) {
+                                            Text("保存并重检")
+                                        }
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             },
             confirmButton = {
-                val u = availableUpdate
-                if (u != null && signatureMismatch == null) {
-                    Button(
-                        enabled = downloadProgress < 0f,
-                        onClick = {
-                            scope.launch {
-                                downloadProgress = 0f
-                                updateStatus = "正在下载并校验安装包…"
-                                when (
-                                    val res = updater.downloadAndVerify(u) { done, total ->
-                                        downloadProgress = if (total > 0L) done.toFloat() / total else 0.5f
-                                    }
-                                ) {
-                                    is UpdateDownloadVerifyResult.ReadyToInstall -> {
-                                        downloadProgress = -1f
-                                        if (!updater.canRequestPackageInstalls()) {
-                                            updateStatus = "请先允许「安装未知应用」权限，然后再次点击安装"
-                                            runCatching { context.startActivity(updater.createUnknownSourcesSettingsIntent()) }
-                                        } else {
-                                            updateStatus = "校验通过，正在调起系统安装…"
-                                            runCatching { context.startActivity(updater.createInstallIntent(res.apkFile)) }
-                                                .onFailure { updateStatus = "调起安装失败：${it.message.orEmpty()}" }
+                when {
+                    checkingUpdate -> {
+                        TextButton(onClick = { showUpdateDialog = false }) {
+                            Text("取消")
+                        }
+                    }
+
+                    signatureMismatch != null -> {
+                        TextButton(onClick = { showUpdateDialog = false }) {
+                            Text("关闭")
+                        }
+                    }
+
+                    availableUpdate != null -> {
+                        Button(
+                            enabled = !isDownloading,
+                            onClick = {
+                                scope.launch {
+                                    downloadProgress = 0f
+                                    downloadStatus = "正在下载并校验安装包…"
+                                    when (
+                                        val res = updater.downloadAndVerify(availableUpdate) { done, total ->
+                                            downloadProgress = if (total > 0L) done.toFloat() / total else 0.5f
+                                        }
+                                    ) {
+                                        is UpdateDownloadVerifyResult.ReadyToInstall -> {
+                                            downloadProgress = -1f
+                                            if (!updater.canRequestPackageInstalls()) {
+                                                downloadStatus = "请先允许「安装未知应用」权限，然后再次点击安装"
+                                                runCatching {
+                                                    context.startActivity(updater.createUnknownSourcesSettingsIntent())
+                                                }
+                                            } else {
+                                                downloadStatus = "校验通过，正在调起系统安装…"
+                                                runCatching {
+                                                    context.startActivity(updater.createInstallIntent(res.apkFile))
+                                                }.onFailure {
+                                                    downloadStatus = "调起安装失败：${it.message.orEmpty()}"
+                                                }
+                                            }
+                                        }
+                                        is UpdateDownloadVerifyResult.SignatureMismatch -> {
+                                            downloadProgress = -1f
+                                            signatureMismatch = res
+                                            downloadStatus = null
+                                        }
+                                        is UpdateDownloadVerifyResult.Failed -> {
+                                            downloadProgress = -1f
+                                            downloadStatus = res.reason
                                         }
                                     }
-                                    is UpdateDownloadVerifyResult.SignatureMismatch -> {
-                                        downloadProgress = -1f
-                                        signatureMismatch = res
-                                        updateStatus = null
-                                    }
-                                    is UpdateDownloadVerifyResult.Failed -> {
-                                        downloadProgress = -1f
-                                        updateStatus = res.reason
-                                    }
                                 }
-                            }
-                        },
-                    ) {
-                        Text("下载并更新")
+                            },
+                        ) {
+                            Text(if (isDownloading) "下载校验中…" else "确认更新并安装")
+                        }
                     }
-                } else {
-                    Button(
-                        enabled = !checkingUpdate,
-                        onClick = {
-                            onUpdatePrefs { it.copy(updateMirrorUrl = mirrorInput.trim()) }
-                            scope.launch {
+
+                    currentResult is UpdateCheckResult.Failed -> {
+                        Button(
+                            onClick = {
                                 checkingUpdate = true
-                                updateStatus = "正在检查 lexingtonhibiki/MixRead …"
-                                when (val res = updater.checkForUpdate(selectedChannel, mirrorInput)) {
-                                    is UpdateCheckResult.UpdateAvailable -> {
-                                        availableUpdate = res.update
-                                        updateStatus = null
-                                    }
-                                    UpdateCheckResult.UpToDate -> {
-                                        availableUpdate = null
-                                        updateStatus = "已是最新版本"
-                                    }
-                                    is UpdateCheckResult.Failed -> {
-                                        availableUpdate = null
-                                        updateStatus = res.message
-                                    }
-                                }
-                                checkingUpdate = false
-                            }
-                        },
-                    ) {
-                        Text(if (checkingUpdate) "检查中…" else "检查更新")
+                                updateRetryNonce++
+                            },
+                        ) {
+                            Text("重试")
+                        }
+                    }
+
+                    else -> {
+                        TextButton(onClick = { showUpdateDialog = false }) {
+                            Text("关闭")
+                        }
                     }
                 }
             },
-            dismissButton = {
-                TextButton(
-                    enabled = downloadProgress < 0f,
-                    onClick = { showUpdateDialog = false },
-                ) {
-                    Text("关闭")
+            dismissButton = if (checkingUpdate || signatureMismatch != null) {
+                null
+            } else {
+                {
+                    if (currentResult is UpdateCheckResult.UpToDate) {
+                        TextButton(
+                            onClick = {
+                                checkingUpdate = true
+                                updateRetryNonce++
+                            },
+                        ) {
+                            Text("重新检查")
+                        }
+                    } else {
+                        TextButton(
+                            enabled = !isDownloading,
+                            onClick = { showUpdateDialog = false },
+                        ) {
+                            Text("关闭")
+                        }
+                    }
                 }
             },
         )
+    }
+}
+
+@Composable
+private fun UpdateReleaseNotesBox(
+    title: String,
+    notes: String,
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = title,
+                style = MaterialTheme.typography.labelLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = MaterialTheme.colorScheme.primary,
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 260.dp)
+                    .verticalScroll(rememberScrollState()),
+            ) {
+                Text(
+                    text = notes,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+        }
     }
 }
 

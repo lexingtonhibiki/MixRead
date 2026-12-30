@@ -159,11 +159,20 @@ public final class MixReadAppStore: ObservableObject {
     @Published public var densityCapPerPage: Int = 14
     @Published public var minGapChars: Int = 8
     @Published public var vocabFloorTier: LexicalTier = .tier1
+    @Published public var vocabCeilingTier: LexicalTier = .tier6
     @Published public var enabledPackIds: Set<String> = Set(StarterLexicon.packs.map(\.id))
 
-    // Eye-care pure color temperature (6500K -> 2700K)
+    // Vocabulary assessment history
+    @Published public var lastVocabEstimate: Int = 0
+    @Published public var lastVocabCefr: String = ""
+
+    // Eye-care pure color temperature (6500K -> 2700K) & boundary-deferred eye rest
     @Published public var eyeCareEnabled: Bool = false
     @Published public var eyeCareKelvin: Int = 4500
+    @Published public var eyeRestEnabled: Bool = true
+    @Published public var eyeRestIntervalMinutes: Int = 25
+    @Published public var eyeRestDurationSeconds: Int = EyeRestState.defaultRestDurationSeconds
+    @Published public var eyeRestSkipsToday: Int = 0
 
     // Audio preferences (strict en-US / en-GB isolation + independent study quiz switch)
     @Published public var preferredAccent: String = SpeechLocaleIsolation.defaultLocaleTag
@@ -172,12 +181,30 @@ public final class MixReadAppStore: ObservableObject {
     // Optional BYOK / local-Ollama AI contextual explanation (disabled & empty by default)
     @Published public var aiConfig: MixReadAiConfig
 
+    // v3.3 Native upstream subscriptions, metadata-only pinboard & <= 15 LRU body cache
+    @Published public var feedSubscriptions: [FeedSubscription] = []
+    @Published public var feedItems: [FeedArticleItem] = []
+    @Published public var pinnedDocuments: [PinnedDocument] = []
+    @Published public var bodyCache = BoundedBodyCacheOrder(maxCap: BoundedBodyCacheOrder.defaultMaxCap)
+
+    // v3.3 One-tap official update checker (zero manual URL box)
+    public let currentAppVersionCode: Int64 = 32674
+    public let currentAppVersionName: String = "1.1.4-v3"
+    @Published public var updateStatus: UpdateCheckStatus?
+    @Published public var isCheckingUpdate: Bool = false
+
     public let tts = AVSpeechTtsService()
     public let aiGateway = MixReadAiGateway()
     private let defaults = UserDefaults.standard
     private let wordStatesKey = "mixread.v3.wordStates"
     private let booksKey = "mixread.v3.books"
     private let aiConfigKey = "mixread.v3.aiConfig"
+    private let feedsKey = "mixread.v33.feeds"
+    private let feedItemsKey = "mixread.v33.feedItems"
+    private let pinnedDocsKey = "mixread.v33.pinnedDocs"
+    private let bodyCacheKey = "mixread.v33.bodyCache"
+    private let lastVocabEstimateKey = "mixread.v33.lastVocabEstimate"
+    private let lastVocabCefrKey = "mixread.v33.lastVocabCefr"
 
     public init() {
         if let data = defaults.data(forKey: wordStatesKey),
@@ -201,6 +228,25 @@ public final class MixReadAppStore: ObservableObject {
         } else {
             self.aiConfig = .disabled
         }
+
+        if let data = defaults.data(forKey: feedsKey),
+           let decoded = try? JSONDecoder().decode([FeedSubscription].self, from: data) {
+            self.feedSubscriptions = decoded
+        }
+        if let data = defaults.data(forKey: feedItemsKey),
+           let decoded = try? JSONDecoder().decode([FeedArticleItem].self, from: data) {
+            self.feedItems = decoded
+        }
+        if let data = defaults.data(forKey: pinnedDocsKey),
+           let decoded = try? JSONDecoder().decode([PinnedDocument].self, from: data) {
+            self.pinnedDocuments = decoded
+        }
+        if let data = defaults.data(forKey: bodyCacheKey),
+           let decoded = try? JSONDecoder().decode(BoundedBodyCacheOrder.self, from: data) {
+            self.bodyCache = decoded
+        }
+        self.lastVocabEstimate = defaults.integer(forKey: lastVocabEstimateKey)
+        self.lastVocabCefr = defaults.string(forKey: lastVocabCefrKey) ?? ""
     }
 
     public var isNightQuietActive: Bool {
@@ -343,10 +389,148 @@ public final class MixReadAppStore: ObservableObject {
         archivedReceipts.removeAll { $0.id == id }
     }
 
+    /// Applies recommended `[floorTier...ceilingTier]` from a completed vocabulary assessment.
+    public func applyVocabAssessment(_ result: VocabAssessmentResult) {
+        vocabFloorTier = LexicalTier.clamped(result.recommendedFloorTier)
+        vocabCeilingTier = LexicalTier.clamped(result.recommendedCeilingTier)
+        lastVocabEstimate = result.estimatedVocabSize
+        lastVocabCefr = result.cefrGrade.code
+        defaults.set(lastVocabEstimate, forKey: lastVocabEstimateKey)
+        defaults.set(lastVocabCefr, forKey: lastVocabCefrKey)
+    }
+
+    /// Saves or refreshes an upstream feed subscription and merges items without duplicates,
+    /// preserving existing `isRead` flags (`FeedSubscriptionSafety.lean`: `dedup_merge_preserves_nodup`).
+    public func addFeedSubscription(_ parsed: ParsedFeed) {
+        let now = currentMillis()
+        let sub = FeedSubscription(
+            feedUrl: parsed.feedUrl,
+            siteUrl: parsed.siteUrl,
+            title: parsed.title,
+            format: parsed.format,
+            lastFetchedAtMillis: now
+        )
+        if let existingIdx = feedSubscriptions.firstIndex(where: { $0.id == sub.id }) {
+            feedSubscriptions[existingIdx] = sub
+        } else {
+            feedSubscriptions.insert(sub, at: 0)
+        }
+        feedItems = FeedSubscriptionEngine.mergeFeedItems(existing: feedItems, incoming: parsed.items)
+        persistFeeds()
+    }
+
+    public func removeFeedSubscription(id: String) {
+        feedSubscriptions.removeAll { $0.id == id }
+        feedItems.removeAll { $0.feedId == id }
+        persistFeeds()
+    }
+
+    public func markFeedItemRead(id: String) {
+        guard let idx = feedItems.firstIndex(where: { $0.id == id }) else { return }
+        if !feedItems[idx].isRead {
+            feedItems[idx].isRead = true
+            persistFeeds()
+        }
+    }
+
+    public func pinDocument(
+        title: String,
+        url: String,
+        originName: String,
+        isWeChatOfficial: Bool
+    ) {
+        guard FeedSubscriptionEngine.isSafeFeedUrl(url) else { return }
+        let doc = PinnedDocument(
+            title: title,
+            url: url,
+            originName: originName,
+            isWeChatOfficial: isWeChatOfficial,
+            pinnedAtMillis: currentMillis()
+        )
+        pinnedDocuments.removeAll { $0.id == doc.id }
+        pinnedDocuments.insert(doc, at: 0)
+        persistFeeds()
+    }
+
+    public func unpinDocument(id: String) {
+        pinnedDocuments.removeAll { $0.id == id }
+        persistFeeds()
+    }
+
+    public func cacheArticleBody(key: String, body: String) {
+        bodyCache.put(key: key, body: body)
+        if let data = try? JSONEncoder().encode(bodyCache) {
+            defaults.set(data, forKey: bodyCacheKey)
+        }
+    }
+
+    public func openOrUpdateArticleBook(
+        id: String,
+        title: String,
+        author: String,
+        originName: String,
+        isWeChatOfficial: Bool,
+        sourceURL: String?,
+        content: String
+    ) -> StarterBookItem {
+        if let idx = books.firstIndex(where: { $0.id == id }) {
+            let existingOffset = books[idx].anchorCharOffset
+            let updated = StarterBookItem(
+                id: id,
+                title: title,
+                author: author,
+                originName: originName,
+                isWeChatOfficial: isWeChatOfficial,
+                sourceURL: sourceURL,
+                content: content,
+                anchorCharOffset: min(existingOffset, max(0, content.count - 1))
+            )
+            books[idx] = updated
+            persistBooks()
+            return updated
+        }
+        let created = StarterBookItem(
+            id: id,
+            title: title,
+            author: author,
+            originName: originName,
+            isWeChatOfficial: isWeChatOfficial,
+            sourceURL: sourceURL,
+            content: content,
+            anchorCharOffset: 0
+        )
+        books.insert(created, at: 0)
+        persistBooks()
+        return created
+    }
+
+    /// One-tap official update check strictly targeting `AppUpdateChecker.officialManifestUrl`.
+    public func checkForOfficialUpdate() async {
+        guard !isCheckingUpdate else { return }
+        isCheckingUpdate = true
+        defer { isCheckingUpdate = false }
+        updateStatus = await AppUpdateChecker.checkOfficialFeed(
+            currentVersionCode: currentAppVersionCode,
+            currentVersionName: currentAppVersionName
+        )
+    }
+
     /// Persists optional BYOK / local-Ollama AI config locally on-device (never logs API key).
     public func saveAiConfig() {
         if let data = try? JSONEncoder().encode(aiConfig) {
             defaults.set(data, forKey: aiConfigKey)
+        }
+    }
+
+    private func persistFeeds() {
+        if let data = try? JSONEncoder().encode(feedSubscriptions) {
+            defaults.set(data, forKey: feedsKey)
+        }
+        if let data = try? JSONEncoder().encode(feedItems) {
+            defaults.set(data, forKey: feedItemsKey)
+        }
+        if let data = try? JSONEncoder().encode(pinnedDocuments) {
+            defaults.set(data, forKey: pinnedDocsKey)
         }
     }
 
@@ -388,6 +572,11 @@ private struct RootTabView: View {
             BookshelfView()
                 .tabItem {
                     Label("书架", systemImage: "books.vertical")
+                }
+
+            FeedSubscriptionsView()
+                .tabItem {
+                    Label("订阅", systemImage: "dot.radiowaves.up.forward")
                 }
 
             WordpackManagerView()

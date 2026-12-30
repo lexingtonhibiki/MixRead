@@ -17,12 +17,12 @@ public struct WordLookupPayload: Equatable, Hashable, Sendable {
     }
 }
 
-/// Closed 8-case mutually exclusive top-level UI state of the MixRead reader screen.
+/// Closed 9-case mutually exclusive top-level UI state of the MixRead reader screen.
 ///
 /// Mirrors `formal/MixReadSpec/MixReadSpec/ReaderOverlayFsm.lean` 1:1:
 /// - `activeCount(state) <= 1` and `activeCount(state) == 0 <-> state == .cleanReading`.
-/// - No two overlays (HUD, lookup card, review sheet, receipt, style/TOC/MixRead sheets)
-///   can ever be simultaneously active.
+/// - No two overlays (HUD, lookup card, review sheet, receipt, style/TOC/MixRead sheets,
+///   or eye-rest interstitial) can ever be simultaneously active.
 public enum ReaderOverlayState: Equatable, Sendable {
     case cleanReading
     case hudVisible
@@ -32,6 +32,7 @@ public enum ReaderOverlayState: Equatable, Sendable {
     case styleSheet
     case tocSheet
     case mixReadSheet
+    case eyeRestInterstitial(EyeRestState)
 
     public var isCleanReading: Bool {
         if case .cleanReading = self { return true }
@@ -56,10 +57,17 @@ public enum ReaderOverlayState: Equatable, Sendable {
         }
         return nil
     }
+
+    public var activeEyeRest: EyeRestState? {
+        if case let .eyeRestInterstitial(restState) = self {
+            return restState
+        }
+        return nil
+    }
 }
 
-/// Exhaustive user, navigation, async-AI, and lifecycle events handled by `ReaderOverlayFsm`.
-/// Mirrors `ReaderOverlayFsm.lean` plus race-safe `updateLookupAi(tokenId:state:)`.
+/// Exhaustive user, navigation, async-AI, eye-rest, and lifecycle events handled by `ReaderOverlayFsm`.
+/// Mirrors `ReaderOverlayFsm.lean` plus race-safe `updateLookupAi(tokenId:state:)` and `updateEyeRest(_:)`.
 public enum ReaderOverlayEvent: Equatable, Sendable {
     case tapCenter
     case pageTurn
@@ -72,6 +80,8 @@ public enum ReaderOverlayEvent: Equatable, Sendable {
     case openStyle
     case openToc
     case openMixRead
+    case openEyeRest(EyeRestState)
+    case updateEyeRest(EyeRestState)
     case hudBack
     case systemBack
     case dismiss
@@ -121,7 +131,8 @@ public enum ReaderOverlayFsm {
              .readingReceipt,
              .styleSheet,
              .tocSheet,
-             .mixReadSheet:
+             .mixReadSheet,
+             .eyeRestInterstitial:
             return 1
         }
     }
@@ -143,6 +154,8 @@ public enum ReaderOverlayFsm {
             return true
         case .openReview,
              .showReceipt,
+             .openEyeRest,
+             .updateEyeRest,
              .hudBack,
              .updateLookupAi:
             return false
@@ -160,12 +173,13 @@ public enum ReaderOverlayFsm {
              .readingReceipt,
              .styleSheet,
              .tocSheet,
-             .mixReadSheet:
+             .mixReadSheet,
+             .eyeRestInterstitial:
             return false
         }
     }
 
-    /// Pure total reducer enforcing single-active-overlay semantics and race-safe AI lookup updates.
+    /// Pure total reducer enforcing single-active-overlay semantics and race-safe async updates.
     public static func reduce(
         _ state: ReaderOverlayState,
         _ event: ReaderOverlayEvent
@@ -176,7 +190,7 @@ public enum ReaderOverlayFsm {
             switch event {
             case .tapCenter:
                 return OverlayTransition(state: .hudVisible, effect: .showSystemBars)
-            case .pageTurn, .swipeAction, .volumeKey, .dismiss, .updateLookupAi:
+            case .pageTurn, .swipeAction, .volumeKey, .dismiss, .updateLookupAi, .updateEyeRest:
                 return OverlayTransition(state: .cleanReading, effect: .none)
             case .tapToken(let payload):
                 return OverlayTransition(
@@ -193,6 +207,8 @@ public enum ReaderOverlayFsm {
                 return OverlayTransition(state: .tocSheet, effect: .none)
             case .openMixRead:
                 return OverlayTransition(state: .mixReadSheet, effect: .none)
+            case .openEyeRest(let restState):
+                return OverlayTransition(state: .eyeRestInterstitial(restState), effect: .none)
             case .hudBack, .systemBack:
                 return OverlayTransition(state: .cleanReading, effect: .exitToBookshelf)
             }
@@ -207,7 +223,7 @@ public enum ReaderOverlayFsm {
                     state: .wordLookup(payload: payload, aiState: .idle),
                     effect: .hideSystemBars
                 )
-            case .updateLookupAi:
+            case .updateLookupAi, .updateEyeRest:
                 return OverlayTransition(state: .hudVisible, effect: .none)
             case .openReview:
                 return OverlayTransition(state: .lightReview, effect: .hideSystemBars)
@@ -219,6 +235,8 @@ public enum ReaderOverlayFsm {
                 return OverlayTransition(state: .tocSheet, effect: .hideSystemBars)
             case .openMixRead:
                 return OverlayTransition(state: .mixReadSheet, effect: .hideSystemBars)
+            case .openEyeRest(let restState):
+                return OverlayTransition(state: .eyeRestInterstitial(restState), effect: .hideSystemBars)
             case .hudBack:
                 return OverlayTransition(state: .cleanReading, effect: .exitToBookshelf)
             }
@@ -242,6 +260,8 @@ public enum ReaderOverlayFsm {
                     state: .wordLookup(payload: currentPayload, aiState: aiState),
                     effect: .none
                 )
+            case .updateEyeRest:
+                return OverlayTransition(state: state, effect: .none)
             case .openReview:
                 return OverlayTransition(state: .lightReview, effect: .clearTokenSelection)
             case .showReceipt(let receipt):
@@ -252,6 +272,11 @@ public enum ReaderOverlayFsm {
                 return OverlayTransition(state: .tocSheet, effect: .clearTokenSelection)
             case .openMixRead:
                 return OverlayTransition(state: .mixReadSheet, effect: .clearTokenSelection)
+            case .openEyeRest(let restState):
+                return OverlayTransition(
+                    state: .eyeRestInterstitial(restState),
+                    effect: .clearTokenSelection
+                )
             }
 
         // MARK: Non-Blocking Reading Micro-Receipt
@@ -274,9 +299,14 @@ public enum ReaderOverlayFsm {
                 return OverlayTransition(state: .tocSheet, effect: .dismissReceiptTracker)
             case .openMixRead:
                 return OverlayTransition(state: .mixReadSheet, effect: .dismissReceiptTracker)
+            case .openEyeRest(let restState):
+                return OverlayTransition(
+                    state: .eyeRestInterstitial(restState),
+                    effect: .dismissReceiptTracker
+                )
             case .hudBack:
                 return OverlayTransition(state: .cleanReading, effect: .exitToBookshelf)
-            case .updateLookupAi:
+            case .updateLookupAi, .updateEyeRest:
                 return OverlayTransition(state: state, effect: .none)
             }
 
@@ -296,7 +326,9 @@ public enum ReaderOverlayFsm {
                  .openReview,
                  .openStyle,
                  .openToc,
-                 .openMixRead:
+                 .openMixRead,
+                 .openEyeRest,
+                 .updateEyeRest:
                 return OverlayTransition(state: state, effect: .none)
             }
 
@@ -315,7 +347,32 @@ public enum ReaderOverlayFsm {
                  .showReceipt,
                  .openStyle,
                  .openToc,
-                 .openMixRead:
+                 .openMixRead,
+                 .openEyeRest,
+                 .updateEyeRest:
+                return OverlayTransition(state: state, effect: .none)
+            }
+
+        // MARK: Boundary-Deferred Eye-Rest Interstitial
+        case .eyeRestInterstitial:
+            switch event {
+            case .showReceipt(let receipt):
+                return OverlayTransition(state: .readingReceipt(receipt), effect: .none)
+            case .updateEyeRest(let nextRestState):
+                return OverlayTransition(state: .eyeRestInterstitial(nextRestState), effect: .none)
+            case .hudBack, .systemBack, .dismiss:
+                return OverlayTransition(state: .cleanReading, effect: .none)
+            case .tapCenter,
+                 .pageTurn,
+                 .swipeAction,
+                 .volumeKey,
+                 .tapToken,
+                 .updateLookupAi,
+                 .openReview,
+                 .openStyle,
+                 .openToc,
+                 .openMixRead,
+                 .openEyeRest:
                 return OverlayTransition(state: state, effect: .none)
             }
         }

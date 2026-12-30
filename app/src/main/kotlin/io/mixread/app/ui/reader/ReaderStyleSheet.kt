@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.LocalOverscrollFactory
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -15,9 +16,12 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -39,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,9 +55,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -90,6 +97,7 @@ fun ReaderStyleSheet(
     onSwipeUpActionChange: (ReaderSwipeAction) -> Unit = {},
     onSwipeDownActionChange: (ReaderSwipeAction) -> Unit = {},
     eyeCareSheetModifier: Modifier = Modifier,
+    effectiveEyeCareKelvin: Int? = null,
     eyeRestEnabled: Boolean = true,
     eyeRestIntervalMinutes: Int = MixReadPrefs.DEFAULT_EYE_REST_INTERVAL_MINUTES,
     eyeRestVibrate: Boolean = true,
@@ -116,38 +124,65 @@ fun ReaderStyleSheet(
 
     val displayedKelvin = if (draggingKelvin) localKelvin else state.eyeCareKelvin.coerceIn(MIN_KELVIN, MAX_KELVIN)
     val warmthSliderValue = (MAX_KELVIN - displayedKelvin).toFloat().coerceIn(0f, KELVIN_SPAN)
+    val scrollState = rememberScrollState()
+    val warmSheetContainerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        .applyEyeCareTint(effectiveEyeCareKelvin)
+    val maxSheetHeight = (LocalConfiguration.current.screenHeightDp * 0.84f).dp
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = warmSheetContainerColor,
         dragHandle = null,
+        contentWindowInsets = { WindowInsets(0) },
     ) {
-        // Apply the same pure color-temperature filter over an opaque sheet background so the
-        // sheet never looks cold-white against a warmed reading page (and API 26-30 stays clean).
+        // Keep eyeCareSheetModifier strictly on a bounded non-scrolling node (never on the
+        // verticalScroll node) so RenderEffect / Offscreen layers never reallocate or flicker
+        // during scrolling, and place it before background() so the opaque surface is tinted.
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .heightIn(max = maxSheetHeight)
                 .then(eyeCareSheetModifier)
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+                .background(MaterialTheme.colorScheme.surfaceContainerLow)
+                .navigationBarsPadding(),
         ) {
-            // Compact centered pill drag handle
-            Box(
+            // Pinned compact header (never scrolls away or jams under the status bar)
+            Column(
                 modifier = Modifier
-                    .align(Alignment.CenterHorizontally)
-                    .size(width = 36.dp, height = 4.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)),
-            )
+                    .fillMaxWidth()
+                    .padding(start = 16.dp, end = 16.dp, top = 12.dp, bottom = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.CenterHorizontally)
+                        .size(width = 36.dp, height = 4.dp)
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.35f)),
+                )
 
-            Text(
-                text = "排版与护眼",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-            )
+                Text(
+                    text = "排版与护眼",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                )
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+
+            // Inner scrolling container — no eyeCareSheetModifier on the scrolling node, and
+            // stretch overscroll disabled so downward drag hands off cleanly to ModalBottomSheet.
+            CompositionLocalProvider(LocalOverscrollFactory provides null) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f, fill = false)
+                        .clipToBounds()
+                        .verticalScroll(scrollState, overscrollEffect = null)
+                        .padding(horizontal = 16.dp, vertical = 12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
 
             // Font size & Line spacing steppers
             Row(
@@ -607,7 +642,9 @@ fun ReaderStyleSheet(
                 }
             }
 
-            Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(8.dp))
+                }
+            }
         }
     }
 }

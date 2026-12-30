@@ -9,11 +9,12 @@ import MixReadSpec.AiGatewaySafety
 import MixReadSpec.VocabAssessment
 import MixReadSpec.PortContracts
 import MixReadSpec.EyeRestFsm
+import MixReadSpec.FeedSubscriptionSafety
 
 /-!
-# MixRead v3.2 Formal Specification Root (`MixReadSpec`)
+# MixRead v3.3 Formal Specification Root (`MixReadSpec`)
 
-Imports all eleven pure Lean 4 specification modules and prints the exact kernel axiom
+Imports all twelve pure Lean 4 specification modules and prints the exact kernel axiom
 footprint of every core safety theorem during `lake build`.
 
 Expected result: ZERO `sorryAx`, ZERO custom axioms (only standard Lean 4 kernel axioms
@@ -83,3 +84,10 @@ such as `propext`, `Quot.sound`, or none at all).
 #print axioms MixReadSpec.EyeRestFsm.rest_tick_completes_iff_final
 #print axioms MixReadSpec.EyeRestFsm.skip_increments_counter_and_resets_non_blocking
 #print axioms MixReadSpec.EyeRestFsm.page_boundary_triggers_rest_only_when_pending
+
+-- 12. Feed Subscription Safety (Scheme Allowlist, Bounded LRU Cache, Dedup, Discovery)
+#print axioms MixReadSpec.FeedSubscriptionSafety.safe_feed_url_requires_http
+#print axioms MixReadSpec.FeedSubscriptionSafety.bounded_body_cache_invariant
+#print axioms MixReadSpec.FeedSubscriptionSafety.bounded_body_cache_contains_latest
+#print axioms MixReadSpec.FeedSubscriptionSafety.dedup_merge_preserves_nodup
+#print axioms MixReadSpec.FeedSubscriptionSafety.discover_returns_safe_feed_only

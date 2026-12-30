@@ -28,6 +28,7 @@ public struct ReaderView: View {
     @State private var toastMessage: String?
 
     @State private var sessionTracker = ReadingSessionTracker()
+    @State private var eyeRestState = EyeRestState()
     @State private var pageEnteredAt: Date = Date()
 
     public init(bookId: String, onExitToBookshelf: @escaping () -> Void) {
@@ -52,13 +53,18 @@ public struct ReaderView: View {
                 case .tocSheet: return .tocSheet
                 case .mixReadSheet: return .mixReadSheet
                 case .lightReview: return .lightReview
-                case .cleanReading, .hudVisible, .wordLookup, .readingReceipt:
+                case .cleanReading, .hudVisible, .wordLookup, .readingReceipt, .eyeRestInterstitial:
                     return nil
                 }
             },
             set: { newValue in
                 if newValue == nil {
-                    dispatchOverlay(.dismiss)
+                    switch overlayState {
+                    case .styleSheet, .tocSheet, .mixReadSheet, .lightReview:
+                        dispatchOverlay(.dismiss)
+                    case .cleanReading, .hudVisible, .wordLookup, .readingReceipt, .eyeRestInterstitial:
+                        break
+                    }
                 }
             }
         )
@@ -155,6 +161,7 @@ public struct ReaderView: View {
                     store.wakeExpiredDormantWords()
                     initializeBookAnchor()
                     recomputePaginationPreservingAnchor()
+                    syncEyeRestConfig()
                     pageEnteredAt = Date()
                 }
                 .onChange(of: proxy.size) { newSize in
@@ -284,6 +291,31 @@ public struct ReaderView: View {
                 }
                 .transition(.move(edge: .bottom).combined(with: .opacity))
 
+            case .eyeRestInterstitial(let currentRest):
+                EyeRestInterstitialView(
+                    eyeRestState: currentRest,
+                    theme: store.paperTheme,
+                    todayReadMinutes: max(1, Int((sessionTracker.effectiveSeconds / 60.0).rounded())),
+                    encounteredWords: sessionTracker.encounteredTargets.count,
+                    onStartRest: {
+                        let started = EyeRestReminderFsm.onStartRest(currentRest, allowManualFromIdle: true)
+                        eyeRestState = started
+                        dispatchOverlay(.updateEyeRest(started))
+                    },
+                    onSkip: {
+                        let skipped = EyeRestReminderFsm.onSkip(currentRest)
+                        eyeRestState = skipped
+                        store.eyeRestSkipsToday = skipped.skipsToday
+                        dispatchOverlay(.dismiss)
+                    },
+                    onResume: {
+                        let resumed = EyeRestReminderFsm.onResumeAfterEncouragement(currentRest)
+                        eyeRestState = resumed
+                        dispatchOverlay(.dismiss)
+                    }
+                )
+                .transition(.opacity)
+
             case .cleanReading, .lightReview, .styleSheet, .tocSheet, .mixReadSheet:
                 EmptyView()
             }
@@ -316,14 +348,40 @@ public struct ReaderView: View {
             }
         }
         .readerStatusBarHidden(statusBarHidden)
+        .task {
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: 1_000_000_000)
+                guard !Task.isCancelled else { break }
+                handleOneSecondEyeRestTick()
+            }
+        }
+        .onChange(of: store.eyeRestIntervalMinutes) { _ in
+            syncEyeRestConfig()
+        }
         .onChange(of: relayoutSignature) { _ in
             recomputePaginationPreservingAnchor()
         }
         .sheet(item: activeSheetBinding) { sheet in
             switch sheet {
             case .styleSheet:
-                ReaderStyleAndEyeCareSheet()
-                    .environmentObject(store)
+                ReaderStyleAndEyeCareSheet(
+                    onTriggerEyeRestNow: {
+                        let started = EyeRestReminderFsm.onStartRest(
+                            EyeRestState(
+                                phase: .pendingAtBoundary,
+                                elapsedReadSeconds: 0,
+                                intervalSeconds: max(60, store.eyeRestIntervalMinutes * 60),
+                                restDurationSeconds: store.eyeRestDurationSeconds,
+                                skipsToday: store.eyeRestSkipsToday,
+                                tipIndex: eyeRestState.tipIndex
+                            )
+                        )
+                        eyeRestState = started
+                        dispatchOverlay(.dismiss)
+                        dispatchOverlay(.openEyeRest(started))
+                    }
+                )
+                .environmentObject(store)
             case .tocSheet:
                 ReaderTocSheet(
                     bookTitle: book?.title ?? "",
@@ -492,6 +550,47 @@ public struct ReaderView: View {
         anchorCharOffset = pages[nextIdx].start
         store.updateBookAnchor(bookId: bookId, anchorCharOffset: anchorCharOffset)
         pageEnteredAt = Date()
+
+        // Natural page boundary trigger (`EyeRestFsm.lean`: `page_boundary_triggers_rest_only_when_pending`)
+        if store.eyeRestEnabled && eyeRestState.phase == .pendingAtBoundary {
+            let triggered = EyeRestReminderFsm.onPageBoundary(eyeRestState)
+            eyeRestState = triggered
+            dispatchOverlay(.openEyeRest(triggered))
+        }
+    }
+
+    private func syncEyeRestConfig() {
+        let intervalSec = max(60, store.eyeRestIntervalMinutes * 60)
+        if eyeRestState.phase == .idle {
+            eyeRestState = EyeRestState(
+                phase: .idle,
+                elapsedReadSeconds: eyeRestState.elapsedReadSeconds,
+                intervalSeconds: intervalSec,
+                restDurationSeconds: store.eyeRestDurationSeconds,
+                skipsToday: store.eyeRestSkipsToday,
+                tipIndex: eyeRestState.tipIndex
+            )
+        }
+    }
+
+    @MainActor
+    private func handleOneSecondEyeRestTick() {
+        switch overlayState {
+        case .cleanReading:
+            eyeRestState = EyeRestReminderFsm.onReadTick(
+                eyeRestState,
+                deltaSeconds: 1,
+                enabled: store.eyeRestEnabled
+            )
+        case .eyeRestInterstitial(let currentRest):
+            if case .resting = currentRest.phase {
+                let nextRest = EyeRestReminderFsm.onRestTick(currentRest)
+                eyeRestState = nextRest
+                dispatchOverlay(.updateEyeRest(nextRest))
+            }
+        case .hudVisible, .wordLookup, .lightReview, .readingReceipt, .styleSheet, .tocSheet, .mixReadSheet:
+            break
+        }
     }
 
     private func commitCurrentPageDwell() {
@@ -1142,6 +1241,8 @@ private struct ReaderStyleAndEyeCareSheet: View {
     @EnvironmentObject private var store: MixReadAppStore
     @Environment(\.dismiss) private var dismiss
 
+    let onTriggerEyeRestNow: () -> Void
+
     var body: some View {
         NavigationStack {
             Form {
@@ -1226,6 +1327,28 @@ private struct ReaderStyleAndEyeCareSheet: View {
                     Text("纯色温护眼")
                 } footer: {
                     Text("采用乘法色温矩阵：OLED 纯黑 #000000 零灰雾，不修改系统亮度；<= 3500K 自动进入夜间静音。")
+                }
+
+                Section {
+                    Toggle("翻页边界护眼小憩提醒", isOn: $store.eyeRestEnabled)
+                    if store.eyeRestEnabled {
+                        Picker("提醒间隔", selection: $store.eyeRestIntervalMinutes) {
+                            Text("15 分钟").tag(15)
+                            Text("20 分钟").tag(20)
+                            Text("25 分钟（推荐）").tag(25)
+                            Text("30 分钟").tag(30)
+                            Text("45 分钟").tag(45)
+                        }
+                    }
+                    Button {
+                        onTriggerEyeRestNow()
+                    } label: {
+                        Label("立即小憩 \(store.eyeRestDurationSeconds) 秒", systemImage: "eye")
+                    }
+                } header: {
+                    Text("护眼小憩")
+                } footer: {
+                    Text("阅读倒计时满后绝不在页中弹窗打断，仅在下次自然翻页时柔和切入 20 秒远眺间页。")
                 }
             }
             .navigationTitle("排印与护眼")

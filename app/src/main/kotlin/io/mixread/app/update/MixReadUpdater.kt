@@ -20,6 +20,7 @@ import java.io.File
 import java.io.FileOutputStream
 import java.net.URI
 import java.security.MessageDigest
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 enum class UpdateChannel(val id: String, val displayLabel: String) {
@@ -83,11 +84,12 @@ data class AvailableUpdate(
     val expectedSha256: String?,
     val checksumFileUrl: String?,
     val manifestCertSha256s: List<String>,
+    val publishedAt: String = "",
 )
 
 sealed interface UpdateCheckResult {
     data class UpdateAvailable(val update: AvailableUpdate) : UpdateCheckResult
-    data object UpToDate : UpdateCheckResult
+    data class UpToDate(val latestManifest: UpdateManifest? = null) : UpdateCheckResult
     data class Failed(val message: String) : UpdateCheckResult
 }
 
@@ -151,6 +153,7 @@ class MixReadUpdater(
         cleanupStaleApks()
         val safeMirror = normalizeHttpsMirror(mirrorPrefix)
         val candidates = mutableListOf<AvailableUpdate>()
+        var latestManifest: UpdateManifest? = null
 
         val manifestTargets = when (channel) {
             UpdateChannel.OFFICIAL -> listOf(UpdateChannel.OFFICIAL)
@@ -158,7 +161,13 @@ class MixReadUpdater(
             UpdateChannel.ALL -> listOf(UpdateChannel.OFFICIAL, UpdateChannel.BETA)
         }
         for (ch in manifestTargets) {
-            fetchManifestCandidate(ch, safeMirror, supportedAbis)?.let(candidates::add)
+            fetchManifestWithCandidate(ch, safeMirror, supportedAbis)?.let { (candidate, manifest) ->
+                val prev = latestManifest
+                if (prev == null || manifest.versionCode > prev.versionCode) {
+                    latestManifest = manifest
+                }
+                candidate?.let(candidates::add)
+            }
         }
 
         if (candidates.isEmpty()) {
@@ -173,7 +182,23 @@ class MixReadUpdater(
             .filter { isNewerRelease(it, currentVersionCode, BuildConfig.VERSION_NAME) }
             .maxWithOrNull(compareBy<AvailableUpdate> { it.versionCode }.thenBy { it.tagName })
 
-        if (best != null) UpdateCheckResult.UpdateAvailable(best) else UpdateCheckResult.UpToDate
+        if (best != null) {
+            UpdateCheckResult.UpdateAvailable(best)
+        } else {
+            val resolvedManifest = latestManifest ?: candidates
+                .maxWithOrNull(compareBy<AvailableUpdate> { it.versionCode }.thenBy { it.tagName })
+                ?.let { latest ->
+                    UpdateManifest(
+                        channel = latest.channel.id,
+                        tagName = latest.tagName,
+                        versionName = latest.versionName,
+                        versionCode = latest.versionCode,
+                        publishedAt = latest.publishedAt,
+                        notes = latest.releaseNotes,
+                    )
+                }
+            UpdateCheckResult.UpToDate(resolvedManifest)
+        }
     }
 
     suspend fun downloadAndVerify(
@@ -338,11 +363,11 @@ class MixReadUpdater(
         )
     }
 
-    private fun fetchManifestCandidate(
+    private fun fetchManifestWithCandidate(
         channel: UpdateChannel,
         mirrorPrefix: String?,
         supportedAbis: List<String>,
-    ): AvailableUpdate? = runCatching {
+    ): Pair<AvailableUpdate?, UpdateManifest>? = runCatching {
         val rawUrl = "$manifestBaseUrl/${channel.id}.json"
         val url = applyMirror(rawUrl, mirrorPrefix)
         val request = Request.Builder().url(url).build()
@@ -350,21 +375,25 @@ class MixReadUpdater(
             if (!resp.isSuccessful) return@runCatching null
             val body = resp.body.string()
             val manifest = json.decodeFromString<UpdateManifest>(body)
-            val asset = pickAssetForAbi(manifest.assets, supportedAbis) ?: return@runCatching null
-            AvailableUpdate(
-                channel = channel,
-                tagName = manifest.tagName,
-                versionName = manifest.versionName.ifBlank { manifest.tagName },
-                versionCode = manifest.versionCode,
-                releaseNotes = manifest.notes,
-                abi = asset.abi,
-                fileName = asset.fileName,
-                downloadUrl = applyMirror(asset.downloadUrl, mirrorPrefix),
-                sizeBytes = asset.sizeBytes,
-                expectedSha256 = asset.sha256.takeIf { it.isNotBlank() },
-                checksumFileUrl = null,
-                manifestCertSha256s = manifest.signingCertSha256,
-            )
+            val asset = pickAssetForAbi(manifest.assets, supportedAbis)
+            val candidate = asset?.let {
+                AvailableUpdate(
+                    channel = channel,
+                    tagName = manifest.tagName,
+                    versionName = manifest.versionName.ifBlank { manifest.tagName },
+                    versionCode = manifest.versionCode,
+                    releaseNotes = manifest.notes,
+                    abi = it.abi,
+                    fileName = it.fileName,
+                    downloadUrl = applyMirror(it.downloadUrl, mirrorPrefix),
+                    sizeBytes = it.sizeBytes,
+                    expectedSha256 = it.sha256.takeIf { s -> s.isNotBlank() },
+                    checksumFileUrl = null,
+                    manifestCertSha256s = manifest.signingCertSha256,
+                    publishedAt = manifest.publishedAt,
+                )
+            }
+            candidate to manifest
         }
     }.getOrNull()
 
@@ -418,6 +447,7 @@ class MixReadUpdater(
                     expectedSha256 = null,
                     checksumFileUrl = checksumAsset?.browserDownloadUrl?.let { applyMirror(it, mirrorPrefix) },
                     manifestCertSha256s = emptyList(),
+                    publishedAt = rel.createdAt.orEmpty(),
                 )
             }
         }
@@ -449,6 +479,13 @@ class MixReadUpdater(
         internal const val DEFAULT_MANIFEST_BASE_PATH = "main/docs/update"
         private val KNOWN_ABIS = listOf("arm64-v8a", "armeabi-v7a")
         private val VERSION_CODE_REGEX = Regex("""versionCode\s*[=:]\s*(\d+)""", RegexOption.IGNORE_CASE)
+
+        fun formatApkSize(sizeBytes: Long): String = when {
+            sizeBytes <= 0L -> ""
+            sizeBytes >= 1024L * 1024L -> String.format(Locale.US, "%.1f MB", sizeBytes / (1024.0 * 1024.0))
+            sizeBytes >= 1024L -> String.format(Locale.US, "%.0f KB", sizeBytes / 1024.0)
+            else -> "$sizeBytes B"
+        }
 
         internal fun normalizeHttpsMirror(raw: String?): String? {
             val cleaned = raw?.trim()?.trimEnd('/').orEmpty()

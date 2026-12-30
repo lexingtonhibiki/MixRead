@@ -36,7 +36,7 @@ class MixReadUpdaterTest {
 
         assertEquals(1, manifest.schemaVersion)
         assertEquals("official", manifest.channel)
-        assertEquals(32666L, manifest.versionCode)
+        assertEquals(32674L, manifest.versionCode)
         assertTrue(manifest.signingCertSha256.contains(permanentCertSha256))
         assertTrue(manifest.assets.any { it.abi == "arm64-v8a" })
     }
@@ -148,5 +148,56 @@ class MixReadUpdaterTest {
         assertNull(MixReadUpdater.normalizeHttpsMirror(null))
         assertNull(MixReadUpdater.normalizeHttpsMirror("not a valid uri"))
         assertNull(MixReadUpdater.normalizeHttpsMirror("https://"))
+    }
+
+    @Test
+    fun upToDateResultPreservesLatestManifestReleaseNotes() {
+        val manifest = UpdateManifest(
+            schemaVersion = 1,
+            channel = "official",
+            tagName = "v1.1.4-v3",
+            versionName = "1.1.4-v3",
+            versionCode = 32674L,
+            publishedAt = "2026-12-30T12:00:00Z",
+            notes = "修复排版与护眼下滑闪烁，升级一键官方更新公告体验。",
+        )
+
+        val result = UpdateCheckResult.UpToDate(latestManifest = manifest)
+        assertEquals(manifest, result.latestManifest)
+        assertEquals(
+            "修复排版与护眼下滑闪烁，升级一键官方更新公告体验。",
+            result.latestManifest?.notes,
+        )
+        assertEquals("2026-12-30T12:00:00Z", result.latestManifest?.publishedAt)
+
+        val defaultResult = UpdateCheckResult.UpToDate()
+        assertNull(defaultResult.latestManifest)
+    }
+
+    @Test
+    fun availableUpdatePreservesPublishedAtAndFormatsApkSize() {
+        val update = AvailableUpdate(
+            channel = UpdateChannel.OFFICIAL,
+            tagName = "v1.1.4-v3",
+            versionName = "1.1.4-v3",
+            versionCode = 32674L,
+            releaseNotes = "更新日志",
+            abi = "arm64-v8a",
+            fileName = "MixRead-Android-1.1.4-v3-arm64-v8a.apk",
+            downloadUrl = "https://example.com/app.apk",
+            sizeBytes = 7_130_317L,
+            expectedSha256 = null,
+            checksumFileUrl = null,
+            manifestCertSha256s = emptyList(),
+            publishedAt = "2026-12-30T12:00:00Z",
+        )
+        assertEquals("2026-12-30T12:00:00Z", update.publishedAt)
+
+        assertEquals("", MixReadUpdater.formatApkSize(0L))
+        assertEquals("", MixReadUpdater.formatApkSize(-10L))
+        assertEquals("512 B", MixReadUpdater.formatApkSize(512L))
+        assertEquals("2 KB", MixReadUpdater.formatApkSize(2048L))
+        assertEquals("6.5 MB", MixReadUpdater.formatApkSize(6_823_837L))
+        assertEquals("6.8 MB", MixReadUpdater.formatApkSize(7_130_317L))
     }
 }

@@ -33,10 +33,14 @@ import io.mixread.app.data.db.PurifyRuleEntity
 import io.mixread.app.data.db.WordStateEntity
 import io.mixread.app.data.db.toEntity as toSourceEntity
 import io.mixread.app.data.db.toModel
+import io.mixread.app.data.feed.CachedFeedArticleBody
 import io.mixread.app.ui.bookshelf.BookshelfBookItem
 import io.mixread.app.ui.bookshelf.BookshelfScreen
 import io.mixread.app.ui.bookshelf.BuiltInClassicBooks
 import io.mixread.app.ui.bookshelf.ClassicBookItem
+import io.mixread.app.ui.feeds.FeedInitialDiscoveryPrompt
+import io.mixread.app.ui.feeds.FeedSubscriptionsScreen
+import io.mixread.app.ui.feeds.deriveDefaultLinkTitle
 import io.mixread.app.ui.learn.FootprintWordUi
 import io.mixread.app.ui.learn.LearningHubScreen
 import io.mixread.app.ui.learn.StudySwipeQuizScreen
@@ -84,9 +88,11 @@ import io.mixread.reader.speech.MixReadSpeech
 import io.mixread.source.local.LocalBookImporter
 import io.mixread.source.model.BookSource
 import io.mixread.source.model.SearchBook
+import io.mixread.source.web.FeedSubscriptionEngine
 import io.mixread.source.web.MixReadWebBook
 import io.mixread.source.web.SmartNovelSourceDetector
 import io.mixread.source.web.SourceSearchEvent
+import io.mixread.source.web.UpstreamDiscoveryResult
 import io.mixread.source.web.UrlArticleExtractor
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -98,6 +104,8 @@ import java.io.File
 import java.security.MessageDigest
 import java.util.Locale
 
+private const val FEED_PREVIEW_BOOK_URL = "mixread://feed-preview"
+
 private sealed interface MainOverlay {
     data object None : MainOverlay
     data object Search : MainOverlay
@@ -106,6 +114,7 @@ private sealed interface MainOverlay {
     data object Packs : MainOverlay
     data object StudyQuiz : MainOverlay
     data object VocabAssessment : MainOverlay
+    data object Feeds : MainOverlay
 }
 
 class MainActivity : ComponentActivity() {
@@ -205,6 +214,7 @@ private fun MixReadRoot(
     val dailyStatEntities by container.learningRepository.observeDailyStats().collectAsState(initial = emptyList())
     val nightSummary by MixReadNightSummaryHolder.pending.collectAsState()
     val externalPackRevision by MixReadLexicon.externalRevision.collectAsState()
+    val feedSnapshot by container.feedStore.state.collectAsState()
 
     val scope = rememberCoroutineScope()
     val webBook = remember(container) {
@@ -221,6 +231,22 @@ private fun MixReadRoot(
     var quizCards by remember { mutableStateOf<List<StudyQuizCard>>(emptyList()) }
     var quizLoading by remember { mutableStateOf(false) }
     var cachedClassicSentences by remember { mutableStateOf<List<StudyQuizSnippet>>(emptyList()) }
+    var feedCacheStats by remember { mutableStateOf(0 to 0L) }
+    var feedsInitialTab by remember { mutableStateOf(0) }
+    var pendingFeedDiscovery by remember { mutableStateOf<FeedInitialDiscoveryPrompt?>(null) }
+
+    LaunchedEffect(Unit) {
+        feedCacheStats = withContext(Dispatchers.IO) {
+            container.feedStore.snapshot()
+            container.feedStore.cacheStats()
+        }
+    }
+
+    LaunchedEffect(feedSnapshot.cachedBodyOrder) {
+        feedCacheStats = withContext(Dispatchers.IO) {
+            container.feedStore.cacheStats()
+        }
+    }
 
     fun launchSwipeQuiz() {
         overlay = MainOverlay.StudyQuiz
@@ -689,6 +715,228 @@ private fun MixReadRoot(
         }
     }
 
+    fun openFeedOrPinnedArticle(
+        title: String,
+        url: String,
+        forceRefresh: Boolean = false,
+        subscriptionId: String? = null,
+        pinnedLinkId: String? = null,
+    ) {
+        val cleanUrl = url.trim()
+        if (cleanUrl.isEmpty()) return
+        scope.launch {
+            runCatching {
+                val cached = if (!forceRefresh) {
+                    withContext(Dispatchers.IO) { container.feedStore.readCachedBody(cleanUrl) }
+                } else {
+                    null
+                }
+                val cachedBodyText = cached?.paragraphs?.joinToString("\n\n")?.trim().orEmpty()
+                val resolved = if (cached != null && cachedBodyText.isNotBlank()) {
+                    Triple(
+                        cached.title.trim().ifBlank { title.trim().ifBlank { "订阅文章" } },
+                        cached.author.trim(),
+                        cachedBodyText,
+                    )
+                } else {
+                    Toast.makeText(activity, "正在抓取正文…", Toast.LENGTH_SHORT).show()
+                    withContext(Dispatchers.IO) {
+                        val article = UrlArticleExtractor.fetchAndExtract(cleanUrl, container.httpClient)
+                        val bodyText = article.content.trim()
+                        if (bodyText.isBlank()) {
+                            error("未能提取到有效正文内容")
+                        }
+                        val resolvedTitle = article.title.trim().ifBlank {
+                            title.trim().ifBlank {
+                                if (article.isWeChatOfficial) "微信公众号文章" else article.siteName.ifBlank { "网页文章" }
+                            }
+                        }
+                        val paragraphs = bodyText
+                            .split(Regex("""\n{2,}"""))
+                            .map { it.trim() }
+                            .filter { it.isNotEmpty() }
+                        container.feedStore.putCachedBody(
+                            CachedFeedArticleBody(
+                                url = cleanUrl,
+                                title = resolvedTitle,
+                                author = article.author.trim(),
+                                paragraphs = paragraphs,
+                                cachedAtMs = System.currentTimeMillis(),
+                            ),
+                        )
+                        Triple(resolvedTitle, article.author.trim(), bodyText)
+                    }
+                }
+                val (resolvedTitle, resolvedAuthor, bodyText) = resolved
+                val nextStats = withContext(Dispatchers.IO) {
+                    if (!subscriptionId.isNullOrBlank()) {
+                        container.feedStore.markItemRead(subscriptionId, cleanUrl)
+                    }
+                    if (!pinnedLinkId.isNullOrBlank()) {
+                        container.feedStore.markLinkOpened(pinnedLinkId)
+                    }
+
+                    val dir = container.localBooksDir
+                    if (!dir.exists() && !dir.mkdirs()) {
+                        error("无法创建本地阅读缓存目录")
+                    }
+                    val outFile = File(dir, "mixread-feed-preview.txt")
+                    val tmpFile = File(dir, ".feed-preview-${System.nanoTime()}.tmp")
+                    val utf8Bytes = bodyText.toByteArray(Charsets.UTF_8)
+                    tmpFile.writeBytes(utf8Bytes)
+                    if (!tmpFile.renameTo(outFile)) {
+                        outFile.writeBytes(utf8Bytes)
+                        tmpFile.delete()
+                    }
+
+                    // Clear stale ChapterDiskCache for the reusable transient slot before opening.
+                    container.bookRepository.findBook(FEED_PREVIEW_BOOK_URL)?.let { prev ->
+                        container.chapterDiskCache.deleteBook(prev.name, prev.bookUrl)
+                    }
+                    container.chapterDiskCache.deleteBook(resolvedTitle, FEED_PREVIEW_BOOK_URL)
+
+                    val nowMs = System.currentTimeMillis()
+                    val previewBook = BookEntity(
+                        bookUrl = FEED_PREVIEW_BOOK_URL,
+                        tocUrl = outFile.absolutePath,
+                        origin = cleanUrl,
+                        originName = if (UrlArticleExtractor.isWeChatOfficialUrl(cleanUrl)) "微信公众号" else "订阅与常读",
+                        name = resolvedTitle,
+                        author = resolvedAuthor,
+                        intro = cleanUrl,
+                        charset = Charsets.UTF_8.name(),
+                        type = BookEntity.TYPE_LOCAL,
+                        isSample = false,
+                        latestChapterTitle = resolvedTitle,
+                        totalChapterNum = 1,
+                        durChapterTitle = resolvedTitle,
+                        durChapterIndex = 0,
+                        durChapterPos = 0,
+                        durChapterTime = nowMs,
+                        wordCount = "${bodyText.length} 字",
+                        canUpdate = false,
+                    )
+                    val chapter = ChapterEntity(
+                        bookUrl = FEED_PREVIEW_BOOK_URL,
+                        chapterIndex = 0,
+                        title = resolvedTitle,
+                        url = "txt://0-${utf8Bytes.size}",
+                        baseUrl = outFile.absolutePath,
+                        startOffset = 0L,
+                        endOffset = utf8Bytes.size.toLong(),
+                        wordCount = bodyText.length,
+                    )
+                    container.bookRepository.saveBook(previewBook)
+                    container.bookRepository.replaceChapters(FEED_PREVIEW_BOOK_URL, listOf(chapter))
+                    container.feedStore.cacheStats()
+                }
+                feedCacheStats = nextStats
+                MixReadNightSummaryHolder.consume()
+                activity.openReader(bookUrl = FEED_PREVIEW_BOOK_URL, chapterIndex = 0, charOffset = 0)
+            }.onFailure { err ->
+                if (err is CancellationException) throw err
+                Toast.makeText(
+                    activity,
+                    "打开文章失败：${err.message ?: "请检查网址或网络"}",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        }
+    }
+
+    fun subscribeUpstreamFromUrl(rawUrl: String) {
+        val url = rawUrl.trim()
+        if (url.isEmpty()) return
+        Toast.makeText(activity, "正在探测上游订阅源…", Toast.LENGTH_SHORT).show()
+        scope.launch {
+            runCatching {
+                val result = withContext(Dispatchers.IO) {
+                    FeedSubscriptionEngine.discoverOrFetchUpstream(url, container.okHttpClient)
+                }
+                when (result) {
+                    is UpstreamDiscoveryResult.DirectFeed -> {
+                        val saved = withContext(Dispatchers.IO) {
+                            container.feedStore.upsertSubscription(result.feed)
+                        }
+                        feedsInitialTab = 0
+                        pendingFeedDiscovery = null
+                        overlay = MainOverlay.Feeds
+                        Toast.makeText(
+                            activity,
+                            "已订阅「${saved.title}」（${saved.items.size} 篇）",
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    }
+
+                    is UpstreamDiscoveryResult.Discovered -> {
+                        if (result.feeds.size == 1) {
+                            val feed = result.feeds.first()
+                            val saved = withContext(Dispatchers.IO) {
+                                val parsed = FeedSubscriptionEngine.fetchAndParseFeed(
+                                    feed.feedUrl,
+                                    container.okHttpClient,
+                                )
+                                container.feedStore.upsertSubscription(parsed)
+                            }
+                            feedsInitialTab = 0
+                            pendingFeedDiscovery = null
+                            overlay = MainOverlay.Feeds
+                            Toast.makeText(
+                                activity,
+                                "已发现并订阅「${saved.title}」（${saved.items.size} 篇）",
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        } else {
+                            feedsInitialTab = 0
+                            pendingFeedDiscovery = FeedInitialDiscoveryPrompt(url = url, result = result)
+                            overlay = MainOverlay.Feeds
+                        }
+                    }
+
+                    is UpstreamDiscoveryResult.WeChatBridgeHint,
+                    is UpstreamDiscoveryResult.NoFeedFound,
+                    -> {
+                        feedsInitialTab = 0
+                        pendingFeedDiscovery = FeedInitialDiscoveryPrompt(url = url, result = result)
+                        overlay = MainOverlay.Feeds
+                    }
+                }
+            }.onFailure { err ->
+                if (err is CancellationException) throw err
+                Toast.makeText(
+                    activity,
+                    "探测失败：${err.message ?: "请检查网址或网络"}",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        }
+    }
+
+    fun pinReadLinkFromUrl(rawUrl: String) {
+        val url = rawUrl.trim()
+        if (url.isEmpty()) return
+        scope.launch {
+            runCatching {
+                val saved = withContext(Dispatchers.IO) {
+                    val autoTag = if (UrlArticleExtractor.isWeChatOfficialUrl(url)) "公众号" else "技术文档"
+                    val defaultTitle = deriveDefaultLinkTitle(url)
+                    container.feedStore.pinLink(title = defaultTitle, url = url, tag = autoTag)
+                }
+                feedsInitialTab = 1
+                pendingFeedDiscovery = null
+                overlay = MainOverlay.Feeds
+                Toast.makeText(activity, "已存入常读文档「${saved.title}」", Toast.LENGTH_SHORT).show()
+            }.onFailure { err ->
+                if (err is CancellationException) throw err
+                Toast.makeText(
+                    activity,
+                    "保存失败：${err.message ?: "请检查链接格式"}",
+                    Toast.LENGTH_LONG,
+                ).show()
+            }
+        }
+    }
+
     fun detectNovelSourceFromUrl(rawUrl: String) {
         val url = rawUrl.trim()
         if (url.isEmpty()) return
@@ -795,6 +1043,10 @@ private fun MixReadRoot(
                 cancelSearch()
                 searchDetailJob?.cancel()
                 searchState = searchState.copy(selectedDetail = null)
+                overlay = MainOverlay.None
+            }
+            overlay == MainOverlay.Feeds -> {
+                pendingFeedDiscovery = null
                 overlay = MainOverlay.None
             }
             overlay != MainOverlay.None -> overlay = MainOverlay.None
@@ -1081,9 +1333,123 @@ private fun MixReadRoot(
             )
         }
 
+        MainOverlay.Feeds -> {
+            FeedSubscriptionsScreen(
+                snapshot = feedSnapshot,
+                cachedArticleCount = feedCacheStats.first,
+                cachedBytes = feedCacheStats.second,
+                initialTabIndex = feedsInitialTab,
+                initialDiscoveryPrompt = pendingFeedDiscovery,
+                onConsumeInitialDiscoveryPrompt = { pendingFeedDiscovery = null },
+                onBack = {
+                    pendingFeedDiscovery = null
+                    overlay = MainOverlay.None
+                },
+                onDiscoverUpstream = { rawUrl ->
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            val result = FeedSubscriptionEngine.discoverOrFetchUpstream(
+                                rawUrl,
+                                container.okHttpClient,
+                            )
+                            if (result is UpstreamDiscoveryResult.DirectFeed) {
+                                container.feedStore.upsertSubscription(result.feed)
+                            }
+                            result
+                        }.onFailure { err ->
+                            if (err is CancellationException) throw err
+                        }
+                    }
+                },
+                onSubscribeFeedUrl = { feedUrl ->
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            val parsed = FeedSubscriptionEngine.fetchAndParseFeed(
+                                feedUrl,
+                                container.okHttpClient,
+                            )
+                            container.feedStore.upsertSubscription(parsed)
+                        }.onFailure { err ->
+                            if (err is CancellationException) throw err
+                        }
+                    }
+                },
+                onRefreshSubscription = { sub ->
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            val parsed = FeedSubscriptionEngine.fetchAndParseFeed(
+                                sub.feedUrl,
+                                container.okHttpClient,
+                            )
+                            container.feedStore.upsertSubscription(parsed, category = sub.category)
+                        }.onFailure { err ->
+                            if (err is CancellationException) throw err
+                        }
+                    }
+                },
+                onRefreshAll = {
+                    withContext(Dispatchers.IO) {
+                        val subs = container.feedStore.snapshot().subscriptions
+                        var ok = 0
+                        var fail = 0
+                        for (sub in subs) {
+                            runCatching {
+                                val parsed = FeedSubscriptionEngine.fetchAndParseFeed(
+                                    sub.feedUrl,
+                                    container.okHttpClient,
+                                )
+                                container.feedStore.upsertSubscription(parsed, category = sub.category)
+                            }.onSuccess {
+                                ok++
+                            }.onFailure { err ->
+                                if (err is CancellationException) throw err
+                                fail++
+                            }
+                        }
+                        ok to fail
+                    }
+                },
+                onRemoveSubscription = { subId ->
+                    scope.launch(Dispatchers.IO) {
+                        container.feedStore.removeSubscription(subId)
+                    }
+                },
+                onOpenFeedArticle = { subId, item ->
+                    openFeedOrPinnedArticle(
+                        title = item.title,
+                        url = item.url,
+                        forceRefresh = false,
+                        subscriptionId = subId,
+                    )
+                },
+                onPinLink = { title, url, tag ->
+                    withContext(Dispatchers.IO) {
+                        runCatching {
+                            container.feedStore.pinLink(title = title, url = url, tag = tag)
+                        }
+                    }
+                },
+                onOpenPinnedLink = { link, forceRefresh ->
+                    openFeedOrPinnedArticle(
+                        title = link.title,
+                        url = link.url,
+                        forceRefresh = forceRefresh,
+                        pinnedLinkId = link.id,
+                    )
+                },
+                onRemovePinnedLink = { linkId ->
+                    scope.launch(Dispatchers.IO) {
+                        container.feedStore.removePinnedLink(linkId)
+                    }
+                },
+            )
+        }
+
         MainOverlay.None -> {
             val bookshelfItems = remember(shelfEntities) {
-                shelfEntities.map { it.toShelfItem() }
+                shelfEntities
+                    .filterNot { it.bookUrl == FEED_PREVIEW_BOOK_URL }
+                    .map { it.toShelfItem() }
             }
 
             MainScreen(
@@ -1150,6 +1516,13 @@ private fun MixReadRoot(
                                 importUrlAsArticle(url)
                             }
                         },
+                        onOpenFeedsClick = {
+                            feedsInitialTab = 0
+                            pendingFeedDiscovery = null
+                            overlay = MainOverlay.Feeds
+                        },
+                        onSubscribeUpstreamClick = ::subscribeUpstreamFromUrl,
+                        onPinReadLinkClick = ::pinReadLinkFromUrl,
                     )
                 },
                 learnContent = {

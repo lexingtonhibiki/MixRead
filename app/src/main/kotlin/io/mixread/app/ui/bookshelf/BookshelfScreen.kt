@@ -31,6 +31,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -153,6 +154,9 @@ fun BookshelfScreen(
     onClearCache: (BookshelfBookItem) -> Unit,
     onDeleteBook: (BookshelfBookItem) -> Unit,
     onImportUrlClick: (url: String, asNovelSource: Boolean) -> Unit = { _, _ -> },
+    onOpenFeedsClick: () -> Unit = {},
+    onSubscribeUpstreamClick: (url: String) -> Unit = {},
+    onPinReadLinkClick: (url: String) -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val extended = MixReadTheme.colors
@@ -216,6 +220,21 @@ fun BookshelfScreen(
                     )
                 }
                 Surface(
+                    onClick = onOpenFeedsClick,
+                    shape = RoundedCornerShape(10.dp),
+                    color = extended.chipBg,
+                    modifier = Modifier.padding(horizontal = 2.dp),
+                ) {
+                    Text(
+                        text = "订阅",
+                        style = MaterialTheme.typography.labelMedium,
+                        color = extended.chipText,
+                        fontWeight = FontWeight.Medium,
+                        maxLines = 1,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
+                    )
+                }
+                Surface(
                     onClick = { showPasteUrlDialog = true },
                     shape = RoundedCornerShape(10.dp),
                     color = extended.chipBg,
@@ -227,7 +246,7 @@ fun BookshelfScreen(
                         color = extended.chipText,
                         fontWeight = FontWeight.Medium,
                         maxLines = 1,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
                     )
                 }
                 IconButton(
@@ -463,6 +482,14 @@ fun BookshelfScreen(
                 showPasteUrlDialog = false
                 onImportUrlClick(url, asNovelSource)
             },
+            onSubscribeUpstream = { url ->
+                showPasteUrlDialog = false
+                onSubscribeUpstreamClick(url)
+            },
+            onPinReadLink = { url ->
+                showPasteUrlDialog = false
+                onPinReadLinkClick(url)
+            },
         )
     }
 }
@@ -471,6 +498,8 @@ fun BookshelfScreen(
 private fun PasteUrlImportDialog(
     onDismiss: () -> Unit,
     onConfirm: (url: String, asNovelSource: Boolean) -> Unit,
+    onSubscribeUpstream: (url: String) -> Unit,
+    onPinReadLink: (url: String) -> Unit,
 ) {
     val context = LocalContext.current
     val clipboard = LocalClipboard.current
@@ -571,6 +600,44 @@ private fun PasteUrlImportDialog(
                     selectedBg = extended.chipSelectedBg,
                     onClick = { asNovelSource = true },
                 )
+
+                HorizontalDivider(color = extended.subtleDivider, thickness = 0.75.dp)
+
+                Text(
+                    text = "轻量追踪（不占书架）：订阅上游源 / 仅存常读链接",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    OutlinedButton(
+                        enabled = urlValid,
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                        onClick = { onSubscribeUpstream(normalizedUrl) },
+                    ) {
+                        Text(
+                            text = "订阅上游",
+                            style = MaterialTheme.typography.labelMedium,
+                            maxLines = 1,
+                        )
+                    }
+                    OutlinedButton(
+                        enabled = urlValid,
+                        modifier = Modifier.weight(1f),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 6.dp),
+                        onClick = { onPinReadLink(normalizedUrl) },
+                    ) {
+                        Text(
+                            text = "存常读",
+                            style = MaterialTheme.typography.labelMedium,
+                            maxLines = 1,
+                        )
+                    }
+                }
             }
         },
         confirmButton = {
@@ -578,7 +645,7 @@ private fun PasteUrlImportDialog(
                 enabled = urlValid,
                 onClick = { onConfirm(normalizedUrl, asNovelSource) },
             ) {
-                Text(if (asNovelSource) "开始探测" else "抓取并阅读")
+                Text(if (asNovelSource) "开始探测" else "立即提取阅读")
             }
         },
         dismissButton = {

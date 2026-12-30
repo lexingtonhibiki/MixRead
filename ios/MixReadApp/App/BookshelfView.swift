@@ -10,6 +10,8 @@ public struct BookshelfView: View {
     @EnvironmentObject private var store: MixReadAppStore
     @State private var activeBookId: String?
     @State private var showPasteURLSheet = false
+    @State private var showVocabTestSheet = false
+    @State private var showUpdateSheet = false
 
     private let columns = [
         GridItem(.adaptive(minimum: 156, maximum: 220), spacing: 14),
@@ -27,6 +29,40 @@ public struct BookshelfView: View {
                         }
                     }
 
+                    // Quick vocab level entry pill
+                    Button {
+                        showVocabTestSheet = true
+                    } label: {
+                        HStack(spacing: 10) {
+                            Image(systemName: "chart.bar.doc.horizontal")
+                                .foregroundStyle(store.paperTheme.accentColor)
+                            VStack(alignment: .leading, spacing: 2) {
+                                Text(
+                                    store.lastVocabEstimate > 0
+                                        ? "当前估算词汇量：约 \(store.lastVocabEstimate) 词（CEFR \(store.lastVocabCefr)）"
+                                        : "1 分钟测算阅读词汇量（Yes/No + 伪词校正）"
+                                )
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(store.paperTheme.textColor)
+                                Text("自动推荐 G1–G6 沉浸难度区间 · 纯离线题库")
+                                    .font(.caption2)
+                                    .foregroundStyle(store.paperTheme.textColor.opacity(0.62))
+                            }
+                            Spacer()
+                            Image(systemName: "chevron.right")
+                                .font(.caption2)
+                                .foregroundStyle(store.paperTheme.accentColor)
+                        }
+                        .padding(12)
+                        .background(store.paperTheme.cardColor)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .stroke(store.paperTheme.borderColor.opacity(0.65), lineWidth: 1)
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+                    }
+                    .buttonStyle(.plain)
+
                     LazyVGrid(columns: columns, spacing: 16) {
                         ForEach(store.books) { book in
                             BookGridCard(book: book, theme: store.paperTheme) {
@@ -40,7 +76,22 @@ public struct BookshelfView: View {
             .background(store.paperTheme.canvasColor.ignoresSafeArea())
             .navigationTitle("MixRead 书架")
             .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button {
+                        showUpdateSheet = true
+                    } label: {
+                        Label("检查更新", systemImage: "arrow.down.circle")
+                    }
+                    .accessibilityLabel("一键检查官方更新与公告")
+                }
+                ToolbarItemGroup(placement: .navigationBarTrailing) {
+                    Button {
+                        showVocabTestSheet = true
+                    } label: {
+                        Label("词汇量测试", systemImage: "chart.bar.doc.horizontal")
+                    }
+                    .accessibilityLabel("测算英语词汇量")
+
                     Button {
                         showPasteURLSheet = true
                     } label: {
@@ -48,6 +99,14 @@ public struct BookshelfView: View {
                     }
                     .accessibilityLabel("粘贴网址导入公众号或网页文章")
                 }
+            }
+            .sheet(isPresented: $showVocabTestSheet) {
+                VocabSizeTestView()
+                    .environmentObject(store)
+            }
+            .sheet(isPresented: $showUpdateSheet) {
+                OfficialUpdateCheckSheet()
+                    .environmentObject(store)
             }
             .sheet(isPresented: $showPasteURLSheet) {
                 PasteURLDialogSheet { importedBook in
@@ -266,6 +325,120 @@ private struct PasteURLDialogSheet: View {
             onImported(item)
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+}
+
+// MARK: - One-Tap Official Update & Release Notes Sheet (Zero Manual URL Box)
+
+private struct OfficialUpdateCheckSheet: View {
+    @EnvironmentObject private var store: MixReadAppStore
+    @Environment(\.dismiss) private var dismiss
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("当前版本") {
+                    HStack {
+                        Text("MixRead")
+                        Spacer()
+                        Text("\(store.currentAppVersionName) (\(store.currentAppVersionCode))")
+                            .font(.subheadline.monospacedDigit())
+                            .foregroundStyle(.secondary)
+                    }
+                    Button {
+                        Task { await store.checkForOfficialUpdate() }
+                    } label: {
+                        HStack {
+                            Spacer()
+                            if store.isCheckingUpdate {
+                                ProgressView()
+                                    .padding(.trailing, 6)
+                                Text("正在检查官方更新清单…")
+                            } else {
+                                Label("一键检查官方更新", systemImage: "arrow.triangle.2.circlepath")
+                                    .fontWeight(.semibold)
+                            }
+                            Spacer()
+                        }
+                    }
+                    .disabled(store.isCheckingUpdate)
+                }
+
+                if let status = store.updateStatus {
+                    switch status {
+                    case .updateAvailable(let manifest):
+                        Section("发现新版本 · \(manifest.displayVersionName)") {
+                            manifestDetailsView(manifest: manifest, isNewer: true)
+                        }
+
+                    case .upToDate(_, let latest):
+                        Section("已是最新版本") {
+                            Label("当前已是官方最新稳定版（\(latest.displayVersionName)）。", systemImage: "checkmark.seal.fill")
+                                .font(.footnote)
+                                .foregroundStyle(store.paperTheme.accentColor)
+                            manifestDetailsView(manifest: latest, isNewer: false)
+                        }
+
+                    case .failed(let message):
+                        Section("检查结果") {
+                            Text(message)
+                                .font(.footnote)
+                                .foregroundStyle(.orange)
+                        }
+                    }
+                }
+            }
+            .navigationTitle("官方更新与公告")
+            #if os(iOS)
+            .navigationBarTitleDisplayMode(.inline)
+            #endif
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("完成") { dismiss() }
+                }
+            }
+            .task {
+                if store.updateStatus == nil {
+                    await store.checkForOfficialUpdate()
+                }
+            }
+        }
+        .presentationDetents([.medium, .large])
+    }
+
+    @ViewBuilder
+    private func manifestDetailsView(manifest: UpdateManifest, isNewer: Bool) -> some View {
+        let bullets = AppUpdateChecker.releaseNotesBullets(manifest.notes)
+        if !bullets.isEmpty {
+            ForEach(bullets, id: \.self) { bullet in
+                Text("• \(bullet)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+        } else {
+            Text(AppUpdateChecker.summarizeReleaseNotes(manifest.notes))
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+
+        if let firstAsset = manifest.assets.first, firstAsset.sizeBytes > 0 {
+            HStack {
+                Text("官方包体积（\(firstAsset.abi.isEmpty ? "universal" : firstAsset.abi)）")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text(AppUpdateChecker.formatByteSize(firstAsset.sizeBytes))
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+        }
+
+        if isNewer, let releasesURL = URL(string: AppUpdateChecker.releasesPageUrl) {
+            Link(destination: releasesURL) {
+                Label("前往 GitHub Releases 查看发布详情", systemImage: "safari")
+                    .font(.subheadline.weight(.medium))
+            }
         }
     }
 }

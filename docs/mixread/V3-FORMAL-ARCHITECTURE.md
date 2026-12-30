@@ -1,5 +1,6 @@
-# MixRead v3 形式化架构规范（Formal-Verification Hexagonal Architecture）
+# MixRead v3.3 形式化架构规范（Formal-Verification Hexagonal Architecture）
 
+> **当前版本**：MixRead v3.3（`1.1.4-v3` / `versionCode = 32674`）  
 > **文档许可协议**：CC BY-SA 4.0（详见 [../LICENSE-DOCS](../LICENSE-DOCS)）  
 > **源代码许可协议**：MPL-2.0（详见 [../../LICENSE](../../LICENSE)，v3 已由早期 v2 MIT 草案正式升级为 MPL-2.0）  
 > **引用信息**：见仓库根目录 [CITATION.cff](../../CITATION.cff)（`license: [MPL-2.0, CC-BY-SA-4.0]`）  
@@ -7,18 +8,20 @@
 
 ---
 
-## 0. 架构总纲与 v3 核心架构跃迁
+## 0. 架构总纲与 v3.3 核心架构跃迁
 
-MixRead v3 不是对 v2 的零散补丁叠加，而是一次由**形式化不变量先行**驱动的跨端架构收敛，围绕五大核心跃迁构建：
+MixRead v3.3 是一次由**形式化不变量先行**驱动的跨端架构收敛，围绕六大核心跃迁构建：
 
-1. **先证明再实现（Lean 4.16.0 · 8 模块 · 27 条机检定理）**：用零 Mathlib 依赖的纯 **Lean 4.16.0**（`formal/MixReadSpec/`）对架构无环性、PII 脱敏门控、非重叠匹配与保护区隔离、重排锚点保真、FSRS-5 有限休眠与到期自动苏醒、复习 FSM、8 态互斥 `ReaderOverlayFsm`、网页 `notranslate` 幂等及 AI 网关安全与有界缓存建立机检定理（零 `sorryAx`、零 `admit`、零自定义 `axiom`）。
-2. **封闭代数覆盖层状态机（`ReaderOverlayFsm`）**：彻底淘汰易冲突的多布尔 UI 开关，以封闭的 8 态互斥代数类型驱动阅读器顶层覆盖态（`cleanReading` / `hudVisible` / `wordLookup` / `lightReview` / `readingReceipt` / `styleSheet` / `tocSheet` / `mixReadSheet`），从类型层面根治状态竞态与收据卡死。
-3. **统一 FSRS-5 调度与有限休眠自动苏醒**：将主复习评级（`MixReadReviewPolicy.grade()`）与章节规划（`MixReadChapterPlanner` / `MixReadScaffoldingPolicy`）全面统一至 `Fsrs5Scheduler`，实现 `30–365` 天有限休眠到期自动苏醒为 Stage 2 裸读轻检，同时确保显式永久抑制（`USER_SUPPRESSED`）永不自动打扰，并保持 Android Room v1 零 Schema 迁移无损兼容。
-4. **离线确定性基底 + 隐私优先可选 BYOK AI 增强**：
-   - 核心阅读与匹配链路坚持**零 LLM 依赖、O(N) 低 CPU、100% 本地离线可运行**；
+1. **先证明再实现（Lean 4.16.0 · 12 模块 · 47 条机检定理）**：用零 Mathlib 依赖的纯 **Lean 4.16.0**（`formal/MixReadSpec/`）对架构无环性、PII 脱敏门控、非重叠匹配与保护区隔离、重排锚点保真、FSRS-5 有限休眠与到期自动苏醒、复习 FSM、9 态互斥 `ReaderOverlayFsm`、网页 `notranslate` 幂等、AI 网关安全、Yes/No + 伪词词汇量评估、50ms 本地 TTS 与整段上下文复核端口、翻页间歇护眼小憩 FSM，以及订阅源协议安全与 15 篇有界正文缓存建立机检定理（零 `sorryAx`、零 `admit`、零自定义 `axiom`）。
+2. **封闭 9 态互斥覆盖层状态机（`ReaderOverlayFsm`）与翻页间歇护眼**：以封闭的 9 态互斥代数类型驱动阅读器顶层覆盖态（`cleanReading` / `hudVisible` / `wordLookup` / `lightReview` / `readingReceipt` / `styleSheet` / `tocSheet` / `mixReadSheet` / `eyeRestInterstitial`），配合边界延迟的 `EyeRestReminderFsm`（阅读中途绝不打断，翻页边界插入纸感护眼间页）与防闪烁 `ReaderStyleSheet` 渲染层分离，从类型与渲染层双重根治状态竞态与 UI 闪烁。
+3. **统一 FSRS-5 调度与有限休眠自动苏醒**：将主复习评级（`MixReadReviewPolicy.grade()`）、章节规划（`MixReadChapterPlanner` / `MixReadScaffoldingPolicy`）与词汇足迹治理全面统一至 `Fsrs5Scheduler`，实现 `30–365` 天有限休眠到期自动苏醒为 Stage 2 裸读轻检，同时确保显式永久抑制（`USER_SUPPRESSED`）永不自动打扰，并保持 Android Room v1 零 Schema 迁移无损兼容。
+4. **轻量化「订阅上一级」与常读文档（零 WebView、零 Room 迁移）**：通过 `:core-source` `FeedSubscriptionEngine` 与 `:app` `FeedSubscriptionStore` 实现 RSS 2.0 / Atom 1.0 / JSON Feed 解析、`<link rel="alternate">` 上游源探测、规范 URL 去重、诚实微信公众号桥接引导、纯元数据常读链接板与 Lean 4 证明的 `<= 15` 篇有界 LRU 正文磁盘缓存。
+5. **离线确定性基底 + 可插拔 50ms 本地语音/复核端口 + 隐私优先可选 BYOK AI**：
+   - 核心阅读与匹配链路坚持**零 LLM 依赖、O(N) 低 CPU、100% 本地离线可运行**，内置 **`10,082`** 条离线词库 ID 与 Yes/No + 伪词词汇量评估；
+   - 新增 **50ms `LocalTtsPlugin` / `TtsRouter`** 与 **`ContextualReplacementVetter` / `ContextualVettingGateway`** 端口契约，慢插件或离线态 100% 无感回退；
    - **Android / iOS**：查词卡支持按需开启的可选 BYOK **`AI 语境精讲`**（`MixReadAiGateway` + 强制本地 `PiiRedactor` / `SafeRemoteTranslationGateway` + 有界 LRU 缓存 + 断网完全回退离线，默认关闭零静默联网）；
    - **AI 拥抱型浏览器扩展（MV3）**：在保持零 React/Vue 轻量化与离线 O(N) 内核基础上，原生提供 **`AI 语境精讲`**、**`AI 辅助稀疏选词`**、**`划词 AI 工具条`** 与 **`FSRS-5 网页词卡复习`**，全部远程请求受同一 PII 脱敏门控与断网离线回退保障。
-5. **数据与软件分离原则（Data vs. Software Separation Principle）**：明确区分「软件运行时体积」与「语言词库数据（`.json.gz`）」，拒绝以伪软件体积上限扼杀词库质量（详见第三节）。
+6. **数据与软件分离原则（Data vs. Software Separation Principle）**：明确区分「软件运行时体积」与「语言词库数据（`.json.gz`）」，拒绝以伪软件体积上限扼杀词库质量（详见第三节）。
 
 ---
 
@@ -85,8 +88,8 @@ MixRead 不做「贬低同行」式营销，而是从第一性原理出发，客
 | **排印风格** | 纸书排版 | WordDrip 鲜艳蓝色药丸框打断停顿 | 双语对照 / AI 侧栏工作台 | 双语段落对照 | **微斜体 `-6°` + 继承 `currentColor` 低对比小字，零药丸框** |
 | **浏览交互哲学** | 直接读 | 多依赖悬停看释义 | 主动精读/AI 问答 | 扫读双语 | **视线先行、不悬停可细读**（余光小字兜底，点查/划词按需展开 AI 精讲） |
 | **英文技术文档协同** | 无 | 弱 | 双语 / AI 精读 | 整页双语翻译 | **W3C `notranslate` + `ImmersiveTranslateBridge`（Mode B）+ 视口 PII 轻译（Mode C）+ AI 稀疏选词/划词工具条** |
-| **移动端离线长篇阅读** | 纸书 | 无 | 非主战场 | 非主战场 | **120Hz 原生 Canvas + 8 态互斥 `ReaderOverlayFsm` + 纯色温 OLED 护眼 + 公众号直读 + 可选 BYOK AI 精讲** |
-| **记忆调度与防误伤** | 人工固定 | 简单词表/存在拆词风险 | AI 辅助记忆 | 无内建词汇间隔调度 | **统一 FSRS-5 有限休眠（30–365 天到期自动苏醒）+ Lean 4.16.0（8 模块 27 定理）+ 复合词/代码护盾** |
+| **移动端离线长篇阅读** | 纸书 | 无 | 非主战场 | 非主战场 | **120Hz 原生 Canvas + 9 态互斥 `ReaderOverlayFsm` + 翻页间歇护眼小憩 + 零 WebView 订阅常读 + 纯色温 OLED 护眼 + 可选 BYOK AI 精讲** |
+| **记忆调度与防误伤** | 人工固定 | 简单词表/存在拆词风险 | AI 辅助记忆 | 无内建词汇间隔调度 | **统一 FSRS-5 有限休眠（30–365 天到期自动苏醒）+ Lean 4.16.0（12 模块 47 定理）+ 10,082 离线词库 + 复合词/代码护盾** |
 
 ---
 
@@ -95,7 +98,7 @@ MixRead 不做「贬低同行」式营销，而是从第一性原理出发，客
 MixRead v3 将**软件工程本体**与**语言词库数据**在架构、单测门禁与打包审计上彻底解耦：
 
 1. **词库文件（`.json.gz`）是数据，不是软件二进制膨胀**：
-   - 内置 6 阶核心词库与 `domain-tech.json.gz` / `domain-ecommerce.json.gz` / `domain-academic.json.gz` 等垂直领域词包承载的是高密度语言学知识（中文触发词、目标外文词、精确释义、词性与真实美式 IPA `/.../`）。
+   - 内置 **`10,082`** 个全局零冲突离线词条 ID（涵盖 6 阶核心/扩充词库与 `domain-tech.json.gz` / `domain-ecommerce.json.gz` / `domain-academic.json.gz` 等垂直领域词包），承载高密度语言学知识（中文触发词、目标外文词、精确释义、词性与真实美式 IPA `/.../`）。
    - **严禁对 `.json.gz` 词库数据施加诸如 `<= 200 KB` 或 `<= 35 KB` 的人为字节数硬上限**。软件体积控制作用于代码架构（零臃肿 UI 框架、零遥测 SDK、零重复依赖、纯原生渲染），绝不应通过阉割词库覆盖率与释义准确度来换取虚假的 KB 指标。
 2. **词库数据的五大刚性质量门禁**：
    - **真实阅读有效性**：高频高信噪比，中文触发词避开破坏成语/复合词的歧义单字陷阱；
@@ -113,22 +116,22 @@ MixRead v3 严格按照 **4 层无环有向图（DAG）** 组织依赖方向，�
 ```mermaid
 flowchart TD
     subgraph L3["Rank 3 - 平台适配器与 UI 层 (Platforms)"]
-        PA["PlatformAndroid: :core-source / :core-reader / :app (ReaderOverlayFsm + MixReadAiGateway)"]
+        PA["PlatformAndroid: :core-source (FeedSubscriptionEngine) / :core-reader / :app (9 态 ReaderOverlayFsm + FeedSubscriptionStore + MixReadAiGateway)"]
         PB["PlatformBrowser: extensions/mixread-browser MV3 (AI 精讲/选词/工具条/FSRS 词卡)"]
-        PI["PlatformIos: ios/MixReadApp SwiftUI (ReaderOverlayFsm + MixReadAiGateway)"]
+        PI["PlatformIos: ios/MixReadApp SwiftUI (v3.3 MixReadCore 同构 + macos-15 CI)"]
     end
 
     subgraph L2["Rank 2 - 端口契约与隐私安全门控层 (CorePorts)"]
-        PORTS["CorePorts: Translation / Tts / ContentExtractor / Lexicon / MemoryScheduler"]
+        PORTS["CorePorts: Translation / Tts (50ms TtsRouter) / ContextualVetter / ContentExtractor / Lexicon / MemoryScheduler"]
         GW["SafeRemoteTranslationGateway + AiGatewaySafety (强制 PiiRedactor 脱敏 + 有界 LRU + 离线回退)"]
         PORTS --- GW
     end
 
     subgraph L1["Rank 1 - 纯算法内核层 (Pure Core)"]
-        CL["CoreLexicon (6 阶核心 + 3 垂直词包 + MixReadGzipUtils.decompressBounded)"]
-        CF["CoreFsrs (统一 FSRS-5 遗忘曲线 + 有限休眠到期自动苏醒)"]
+        CL["CoreLexicon (10,082 离线 ID + 6 阶核心与 3 垂直词包 + MixReadGzipUtils.decompressBounded)"]
+        CF["CoreFsrs (统一 FSRS-5 有限休眠 + VocabAssessment + EyeRestFsm)"]
         CM["CoreMatcher (O(N) 自动机 + 复合词与代码护盾)"]
-        CE["CoreExtractor (公众号与文章结构抽象)"]
+        CE["CoreExtractor (公众号提取与 FeedSubscriptionSafety 抽象)"]
     end
 
     subgraph L0["Rank 0 - 领域值对象层 (CoreDomain)"]
@@ -165,11 +168,31 @@ flowchart TD
 | **`LexicalTier(1..6)`** | 通用 6 阶词汇难度标尺（`1` 最基础高频 → `6` 高阶专业/学术），支撑全局门槛过滤（`vocabFloor`）与词库页「按分级」排序。 | Kotlin `LexicalTier`；TS `LexicalTier`；Swift `LexicalTier` |
 | **`TranslationPort` + `PiiRedactor` + `SafeRemoteTranslationGateway`** | `PiiRedactor` 本地捕获邮箱、国内/国际手机号、13–19 位银行卡号、API 密钥（`sk-...`、`ghp_...`、`github_pat_...`、`AIza...`、`AKIA...`）并替换为可逆占位符 `[[MIXREAD_PII_i]]`。**`SafeRemoteTranslationGateway` 是所有非本地远程调用的唯一合法出站门控**：出站前必先 `redact()`，回包后本地 `restore()`。 | Kotlin `MixReadPorts.kt`；Browser `src/core/piiRedactor.ts` + `src/core/ports.ts`；Swift `MixReadPorts.swift` |
 | **`MixReadAiGateway` / `aiEngine.ts`** | 可选 BYOK AI 语境增强网关（默认关闭）：① 先查有界 LRU 缓存（Android/iOS `128` 条，Browser `200` 条）；② 本机回环端点（严格校验 `localhost` / `127.0.0.1` / `::1`）直连本地 Ollama；③ 远程 BYOK（OpenAI / DeepSeek / OpenRouter / Anthropic / Gemini）强制经 `SafeRemoteTranslationGateway` + `PiiRedactor`；④ 网络异常/配置缺失/JSON 异常 100% 优雅降级，永不阻塞阅读。 | Android `app/.../data/ai/MixReadAiGateway.kt`；Browser `src/core/aiEngine.ts` + `src/core/aiSparseSelector.ts`；iOS `Sources/MixReadCore/MixReadAiGateway.swift` |
-| **`ReaderOverlayFsm`** | 封闭 8 态互斥阅读器覆盖层状态机（`CleanReading`、`HudVisible`、`WordLookup`、`LightReview`、`ReadingReceipt`、`StyleSheet`、`TocSheet`、`MixReadSheet`），统一收敛全部手势、返回键、微收据关闭与异步 AI 回包（带 `tokenId` 防竞态校验）。 | Android `app/.../ui/reader/ReaderOverlayFsm.kt`；iOS `Sources/MixReadCore/ReaderOverlayFsm.swift` |
-| **`TtsPort`** | 本地离线优先语音接口，严格隔离 `en-US` 与 `en-GB`（`en-GB` 绝不回退内置 `en-US` MP3），未显式配置云端适配器绝不静默联网。 | Android `MixReadSpeech` / `MixReadSpeechPolicy`；Browser Web Speech API；iOS `AVSpeechSynthesizer` |
-| **`ContentExtractorPort`** | 提取 `mp.weixin.qq.com` 微信公众号正文、通用 Readability 网页文章与小说站智能目录/正文选择器（`SmartNovelSourceDetector`）。 | Android `:core-source` `UrlArticleExtractor` + `SmartNovelSourceDetector`；iOS `UrlArticleExtractor.swift` |
-| **`LexiconPort` + `MixReadGzipUtils`** | 统一词库加载、优先级合并、ReDoS 静态安全校验与 `MixReadGzipUtils.decompressBounded` 防炸弹解压。 | Android `MixReadLexicon` + `MixReadGzipUtils`；Browser `src/core/lexicon.ts`；iOS `MixReadCore` |
+| **`ReaderOverlayFsm`** | 封闭 9 态互斥阅读器覆盖层状态机（`CleanReading`、`HudVisible`、`WordLookup`、`LightReview`、`ReadingReceipt`、`StyleSheet`、`TocSheet`、`MixReadSheet`、`EyeRestInterstitial`），统一收敛全部手势、返回键、微收据关闭、护眼小憩与异步 AI 回包（带 `tokenId` 防竞态校验）。 | Android `app/.../ui/reader/ReaderOverlayFsm.kt`；iOS `Sources/MixReadCore/ReaderOverlayFsm.swift` |
+| **`TtsPort` + `LocalTtsPlugin` / `TtsRouter`** | 本地离线优先语音接口，严格隔离 `en-US` 与 `en-GB`（`en-GB` 绝不回退内置 `en-US` MP3）；v3.2 引入 `LocalTtsPlugin` 可插拔槽位与 `TtsRouter` **50ms 冷启动预算**门控（超出 50ms 或未就绪瞬时回退系统/内置发音，绝不卡顿）。 | Kotlin `MixReadPorts.kt` + `MixReadSpeech.kt`；Browser Web Speech API；iOS `PortContracts.swift` + `AVSpeechSynthesizer` |
+| **`ContextualReplacementVetter` / `ContextualVettingGateway`** | 整段上下文复核端口：一次接收完整段落及全部候选替换，给出 `Keep` / `Drop` / `RefineGloss` 裁决，严格保持密度上限、受保护区不变量与离线原样直通回退。 | Kotlin `MixReadPorts.kt`；iOS `PortContracts.swift` |
+| **`VocabSizeAssessmentEngine`** | Read-Frog 风格 Yes/No + 伪词猜词校正评估引擎（快速定级 36 题 / 精准测算 75 题），以 High-Threshold 校正公式估计 `0..20,000` 词汇量、判定高误报失真并输出 `[floor, ceil] ⊆ [1, 6]` 推荐窗口。 | Kotlin `VocabSizeAssessmentEngine.kt` + `VocabAssessmentBank.kt`；iOS `VocabSizeAssessmentEngine.swift` + `VocabAssessmentBank.swift` |
+| **`EyeRestReminderFsm`** | 翻页间歇护眼小憩纯状态机：阅读计时到期仅置 `.pendingBoundary` 绝不中途弹窗，在下一次自然翻页边界转入 `.resting` 倒计时，归零后方允许展示 `.restCompleteEncouragement`，跳过立即归零并计次。 | Kotlin `EyeRestReminderFsm.kt` + `EyeRestOverlayCard.kt`；iOS `EyeRestReminderFsm.swift` + `EyeRestInterstitialView.swift` |
+| **`ContentExtractorPort` + `FeedSubscriptionEngine` + `FeedSubscriptionStore`** | 正文提取（`UrlArticleExtractor`，含公众号清洗、Cloudflare 邮箱占位符与装饰分隔线净化）+ v3.3 轻量化「订阅上一级」引擎与有界存储（详见下方 4.1 节）。 | Android `:core-source` `UrlArticleExtractor` / `FeedSubscriptionEngine` + `:app` `FeedSubscriptionStore`；iOS `UrlArticleExtractor.swift` / `FeedSubscriptionEngine.swift` |
+| **`LexiconPort` + `MixReadGzipUtils`** | 统一词库加载（`10,082` 离线 ID）、优先级合并、ReDoS 静态安全校验与 `MixReadGzipUtils.decompressBounded` 防炸弹解压。 | Android `MixReadLexicon` + `MixReadGzipUtils`；Browser `src/core/lexicon.ts`；iOS `MixReadCore` |
 | **`MemorySchedulerPort`（统一 FSRS-5）** | 统一间隔重复调度、有限休眠（`30–365` 天）与到期自动苏醒（`shouldWakeDormant` / `wakeIfDormancyExpired`）；数学与 Room v1 零迁移映射见 [FSRS-MEMORY-MODEL.md](FSRS-MEMORY-MODEL.md)。 | Kotlin `Fsrs5Scheduler.kt` + `MixReadReviewPolicy.kt` + `MixReadChapterPlanner.kt`；TS `src/core/fsrs5.ts` + `src/core/reviewDeck.ts`；Swift `Fsrs5Scheduler.swift` |
+
+### 4.1 v3.3 轻量化订阅与常读架构（`FeedSubscriptionEngine` + `FeedSubscriptionStore`）
+
+为解决读者追更独立博客、技术周刊与常读文档时的痛点，同时拒绝引入重型内嵌浏览器或无限增长的本地数据库，MixRead v3.3 采用**解析/存储解耦 + 零 WebView + 零 Room Schema 迁移 + Lean 4 机检有界缓存**架构：
+
+1. **解析与上游探测层 — `:core-source` `FeedSubscriptionEngine`**（零新增第三方依赖，仅复用既有 `OkHttp` + `Jsoup` XML/HTML 解析器 + `kotlinx.serialization.json`）：
+   - **协议安全白名单（`isSafeFeedUrl`）**：严格仅接受 `http` / `https` 且 host 非空的 URL，拒绝 `file:`、`javascript:`、`data:` 等非法协议（对应 `safe_feed_url_requires_http`）。
+   - **三格式订阅解析（`parseFeed`）**：统一支持 **RSS 2.0**、**Atom 1.0** 与 **JSON Feed 1.0/1.1**；通过 Jsoup XML 解析器处理 `<link>` 相对路径解析与摘要 HTML 清洗（上限 `MAX_SUMMARY_CHARS = 140`，单源默认保留 `DEFAULT_MAX_ITEMS = 30` 条）。
+   - **上游 `<link rel="alternate">` 自动发现（`discoverUpstreamFeedsFromHtml`）**：粘贴普通博客/文档文章页时，自动扫描 `application/rss+xml`、`application/atom+xml`、`application/feed+json` 等链接并解析相对 `href`，全部结果经 `isSafeFeedUrl` 过滤（对应 `discover_returns_safe_feed_only`）。
+   - **诚实的微信公众号边界**：`discoverOrFetchUpstream` 优先检测 `UrlArticleExtractor.isWeChatOfficialUrl(url)`，命中后直接返回 `UpstreamDiscoveryResult.WeChatBridgeHint`，诚实告知微信公众号无公开免登列表接口，引导使用 WeWe-RSS / RSSHub 桥接源或存为常读链接。
+   - **规范 URL 去重合并（`canonicalizeItemUrl` / `mergeFeedItems`）**：去除 `#fragment` 与常见追踪参数（`utm_*`、`spm`、`from`、`isappinstalled`、`chksm`、`scene`），以稳定 SHA-256 前缀生成条目 ID，新条目按首次出现顺序前插、已有条目严格保留 `isRead` 状态且全局无重复（对应 `dedup_merge_preserves_nodup`）。
+   - **纯函数有界缓存序（`BoundedBodyCacheOrder`）**：默认容量 `DEFAULT_MAX_CAP = 15`，每次写入将最新键提升至队首并精确返回被淘汰键集合（对应 `bounded_body_cache_invariant` 与 `bounded_body_cache_contains_latest`）。
+2. **原子存储与有界缓存层 — `:app` `FeedSubscriptionStore`**（**零 Room DB 迁移**）：
+   - 订阅源元数据（`FeedSubscription`）与常读文档链接板（`PinnedReadLink`，每条仅存标题、链接与分类标签，`< 200 B`）经临时文件 + 原子重命名持久化至 `filesDir/mixread/feeds_v1.json`。
+   - 文章正文按需经 `UrlArticleExtractor` 提取后写入 `filesDir/mixread/feed_body_cache/`，由 `BoundedBodyCacheOrder` 强制约束硬上限 **`MAX_CACHED_BODIES = 15` 篇**；写入第 16 篇时立即从磁盘删除被淘汰文件，并清理任何孤儿缓存文件。
+   - 打开订阅或常读文章直接通过受控阅读入口启动原生 `ReaderActivity`（完整享受稀疏英文内嵌、FSRS-5 查词与纯色温护眼），绝不向书架批量灌入一次性废弃书籍，且全链路 **ZERO WebView**。
+3. **跨端同构**：iOS 端 `Sources/MixReadCore/FeedSubscriptionEngine.swift` 以纯 `Foundation`（`XMLParser` + `JSONDecoder`）实现完全等价的协议白名单、三格式解析、`<link rel="alternate">` 探测、微信边界提示、规范去重与 15 篇 `BoundedBodyCacheOrder`。
 
 ---
 
@@ -197,7 +220,7 @@ stateDiagram-v2
 
 > **核心不变量**：`remote_translation_requires_pii_redaction` 与 `remote_ai_dispatch_always_redacts_pii` 机检证明任何远程出站路径必满足 `piiRedacted = true`；`ai_failure_never_blocks_reading` 机检证明即使 `networkOk = false`，阅读主界面始终 `readingUnblocked = true`。
 
-### 2. 封闭 8 态互斥阅读器覆盖层状态机（`ReaderOverlayFsm.lean`）
+### 2. 封闭 9 态互斥阅读器覆盖层状态机（`ReaderOverlayFsm.lean`）
 
 ```mermaid
 stateDiagram-v2
@@ -209,6 +232,7 @@ stateDiagram-v2
     CleanReading --> StyleSheet: "openStyle"
     CleanReading --> TocSheet: "openToc"
     CleanReading --> MixReadSheet: "openMixRead"
+    CleanReading --> EyeRestInterstitial: "openEyeRest（page boundary）"
     CleanReading --> [*]: "hudBack / systemBack（exitToBookshelf）"
 
     HudVisible --> CleanReading: "tapCenter / pageTurn / swipe / volumeKey / systemBack / dismiss（hideSystemBars）"
@@ -219,16 +243,18 @@ stateDiagram-v2
     ReadingReceipt --> [*]: "hudBack（exitToBookshelf）"
     LightReview --> ReadingReceipt: "showReceipt"
     LightReview --> CleanReading: "hudBack / systemBack / dismiss"
+    EyeRestInterstitial --> ReadingReceipt: "showReceipt"
+    EyeRestInterstitial --> CleanReading: "hudBack / systemBack / dismiss"
     StyleSheet --> CleanReading: "hudBack / systemBack / dismiss"
     TocSheet --> CleanReading: "hudBack / systemBack / dismiss"
     MixReadSheet --> CleanReading: "hudBack / systemBack / dismiss"
 ```
 
-> **核心不变量**：任意时刻最多仅 1 个覆盖层活跃（`overlay_mutual_exclusion`），且安静的复习邀请条仅允许在 `CleanReading` 展示（`invitation_banner_only_in_clean_reading`）。
+> **核心不变量**：任意时刻最多仅 1 个覆盖层活跃（`overlay_mutual_exclusion`，9 态全覆盖），且安静的复习邀请条仅允许在 `CleanReading` 展示（`invitation_banner_only_in_clean_reading`）。
 
-### 3. Lean 4.16.0 形式化定理全量追踪表（8 模块 · 27 条机检定理）
+### 3. Lean 4.16.0 形式化定理全量追踪表（12 模块 · 47 条机检定理）
 
-形式化规范工程位于 `formal/MixReadSpec/`，锁定工具链 **`leanprover/lean4:v4.16.0`**，基于纯 Lean 4 核心库（`Init` / `Nat` / `List` / `Bool` / `Option` / `Prop`，**零 Mathlib 依赖**），严守 **零 `sorryAx` · 零 `admit` · 零自定义 `axiom`**。全部 27 条定理均在根模块 [`formal/MixReadSpec/MixReadSpec.lean`](../../formal/MixReadSpec/MixReadSpec.lean) 中执行 `#print axioms` 审计：
+形式化规范工程位于 `formal/MixReadSpec/`，锁定工具链 **`leanprover/lean4:v4.16.0`**，基于纯 Lean 4 核心库（`Init` / `Nat` / `List` / `Bool` / `Option` / `Prop`，**零 Mathlib 依赖**），严守 **零 `sorryAx` · 零 `admit` · 零自定义 `axiom`**。全部 47 条定理均在根模块 [`formal/MixReadSpec/MixReadSpec.lean`](../../formal/MixReadSpec/MixReadSpec.lean) 中执行 `#print axioms` 审计：
 
 | # | Lean 4.16.0 模块（`formal/MixReadSpec/MixReadSpec/`） | 定理名称（`#print axioms` 全覆盖） | 形式化不变量语义 | Android（Kotlin）实现与单测 | Browser（TypeScript）实现与单测 | iOS（Swift）实现与单测 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -251,16 +277,36 @@ stateDiagram-v2
 | 17 | `DualModeWeb.lean` | `code_nodes_invariant` | 代码块与交互节点（`CODE`/`PRE`/`KBD`/`SAMP`/`INPUT`/`TEXTAREA`/`SVG`/`MATH`/`contenteditable`）在 A/B/C 三模式下严格保持原样 | N/A（纯文本章节引擎） | `src/content/processor.ts` + `src/core/matcher.ts`<br/>单测：`processor.test.ts`、`matcher.test.ts` | N/A |
 | 18 | `DualModeWeb.lean` | `notranslate_wrap_idempotent` | Mode B `notranslate` 包裹满足严格幂等 `applyKeep(applyKeep(n)) = applyKeep(n)`，配合 `MutationObserver` 绝不双包裹 | N/A | `src/content/processor.ts`（`ImmersiveTranslateBridge`）<br/>单测：`processor.test.ts` | N/A |
 | 19 | `DualModeWeb.lean` | `process_list_preserves_length` | 对节点列表执行 `processNode` 严格保持节点总数不变（不误删、不误增 DOM 节点） | N/A | `src/content/processor.ts`<br/>单测：`processor.test.ts` | N/A |
-| 20 | `ReaderOverlayFsm.lean` | `overlay_mutual_exclusion` | 8 个顶层覆盖态严格互斥：`activeCount s ≤ 1` 且 `activeCount s = 0 ↔ s = .cleanReading` | `ReaderOverlayFsm.kt` + `ReaderActivity.kt`<br/>单测：`ReaderOverlayFsmTest.kt` | N/A（单悬停卡/浮条模式） | `ReaderOverlayFsm.swift` + `ReaderView.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 20 | `ReaderOverlayFsm.lean` | `overlay_mutual_exclusion` | 9 个顶层覆盖态（含 `EyeRestInterstitial`）严格互斥：`activeCount s ≤ 1` 且 `activeCount s = 0 ↔ s = .cleanReading` | `ReaderOverlayFsm.kt` + `ReaderActivity.kt`<br/>单测：`ReaderOverlayFsmTest.kt` | N/A（单悬停卡/浮条模式） | `ReaderOverlayFsm.swift` + `ReaderView.swift`<br/>单测：`MixReadCoreTests.swift` |
 | 21 | `ReaderOverlayFsm.lean` | `receipt_never_blocks_any_reading_event` | 所有阅读、导航、关闭与开面板事件均立即退出 `.readingReceipt` 并派发 `.dismissReceiptTracker` | `ReaderOverlayFsm.kt` + `ReaderActivity.kt`<br/>单测：`ReaderOverlayFsmTest.kt` | N/A | `ReaderOverlayFsm.swift` + `ReaderView.swift`<br/>单测：`MixReadCoreTests.swift` |
 | 22 | `ReaderOverlayFsm.lean` | `hud_back_always_exits_to_bookshelf` | `.hudVisible` 下触发 `.hudBack` 恒转入 `(.cleanReading, .exitToBookshelf)` | `ReaderOverlayFsm.kt` + `ReaderActivity.kt`<br/>单测：`ReaderOverlayFsmTest.kt` | N/A | `ReaderOverlayFsm.swift`<br/>单测：`MixReadCoreTests.swift` |
-| 23 | `ReaderOverlayFsm.lean` | `system_back_from_clean_exits` | `.cleanReading` 下系统返回直退书架；其余 7 态下系统返回均收敛回 `.cleanReading` 并清理状态 | `ReaderOverlayFsm.kt` + `ReaderActivity.kt`<br/>单测：`ReaderOverlayFsmTest.kt` | N/A | `ReaderOverlayFsm.swift`<br/>单测：`MixReadCoreTests.swift` |
-| 24 | `ReaderOverlayFsm.lean` | `invitation_banner_only_in_clean_reading` | 安静复习邀请横幅严格仅允许在 `.cleanReading` 态显示，永不与 HUD/查词/面板/收据重叠 | `ReaderOverlayFsm.kt` + `ReaderActivity.kt`<br/>单测：`ReaderOverlayFsmTest.kt` | N/A | `ReaderOverlayFsm.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 23 | `ReaderOverlayFsm.lean` | `system_back_from_clean_exits` | `.cleanReading` 下系统返回直退书架；其余 8 态下系统返回均收敛回 `.cleanReading` 并清理状态 | `ReaderOverlayFsm.kt` + `ReaderActivity.kt`<br/>单测：`ReaderOverlayFsmTest.kt` | N/A | `ReaderOverlayFsm.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 24 | `ReaderOverlayFsm.lean` | `invitation_banner_only_in_clean_reading` | 安静复习邀请横幅严格仅允许在 `.cleanReading` 态显示，永不与 HUD/查词/面板/收据/护眼页重叠 | `ReaderOverlayFsm.kt` + `ReaderActivity.kt`<br/>单测：`ReaderOverlayFsmTest.kt` | N/A | `ReaderOverlayFsm.swift`<br/>单测：`MixReadCoreTests.swift` |
 | 25 | `AiGatewaySafety.lean` | `remote_ai_dispatch_always_redacts_pii` | 任何路由至 `.remoteByokLlm` 的 AI 请求必已完成本地 PII 脱敏（`piiRedacted = true`）且必为非回环端点 | `MixReadAiGateway.kt` + `MixReadPorts.kt`<br/>单测：`MixReadAiGatewayTest.kt` | `src/core/aiEngine.ts` + `src/core/piiRedactor.ts`<br/>单测：`aiEngine.test.ts` | `MixReadAiGateway.swift`<br/>单测：`MixReadCoreTests.swift` |
 | 26 | `AiGatewaySafety.lean` | `ai_failure_never_blocks_reading` | 断网或端点故障（`networkOk = false`）时，缓存未命中一律优雅回退 `.offlineFallback`，全部路径恒保持 `readingUnblocked = true` | `MixReadAiGateway.kt` + `MixReadWordLookupCard.kt`<br/>单测：`MixReadAiGatewayTest.kt` | `src/core/aiEngine.ts` + `src/core/aiSparseSelector.ts`<br/>单测：`aiEngine.test.ts` | `MixReadAiGateway.swift` + `ReaderView.swift`<br/>单测：`MixReadCoreTests.swift` |
 | 27 | `AiGatewaySafety.lean` | `bounded_lru_cache_invariant` | 对任意容量 `maxEntries`、已有缓存与插入项，`lruInsert` 结果长度严格满足 `length ≤ maxEntries` | `MixReadAiGateway.kt`（`MAX_CACHE_ENTRIES = 128`）<br/>单测：`MixReadAiGatewayTest.kt` | `src/core/aiEngine.ts`（`MAX_AI_CACHE_ENTRIES = 200`）<br/>单测：`aiEngine.test.ts` | `MixReadAiGateway.swift`（`maxEntries = 128`）<br/>单测：`MixReadCoreTests.swift` |
+| 28 | `VocabAssessment.lean` | `guess_corrected_rate_bounded` | 任意命中率 `h` 与伪词误报率 `f`，Abbott 猜词校正率千分值恒满足 `guessCorrectedRate h f ≤ 1000` | `VocabSizeAssessmentEngine.kt`<br/>单测：`VocabSizeAssessmentEngineTest.kt` | 规划中（复用 `LexicalTier`） | `VocabSizeAssessmentEngine.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 29 | `VocabAssessment.lean` | `high_false_alarm_invalidates` | 当存在伪词且误报超过半数（`2 * fakeYes > fakeTotal`）时，评估可靠性严格判为 `false` | `VocabSizeAssessmentEngine.kt`<br/>单测：`VocabSizeAssessmentEngineTest.kt` | 规划中 | `VocabSizeAssessmentEngine.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 30 | `VocabAssessment.lean` | `estimate_bounded_by_corpus` | 跨 6 阶频段加权估算的词汇量恒不超过语料总容量 `20,000` | `VocabSizeAssessmentEngine.kt`<br/>单测：`VocabSizeAssessmentEngineTest.kt` | 规划中 | `VocabSizeAssessmentEngine.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 31 | `VocabAssessment.lean` | `recommended_window_valid` | 任意可靠性标志与连续掌握阶数下，推荐阅读窗口 `(fl, cl)` 恒满足 `1 ≤ fl ≤ cl ≤ 6` | `VocabSizeAssessmentEngine.kt`<br/>单测：`VocabSizeAssessmentEngineTest.kt` | 规划中 | `VocabSizeAssessmentEngine.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 32 | `PortContracts.lean` | `tts_never_blocks_on_slow_plugin` | 本地神经 TTS 插件冷启动延迟 `coldStartMs > maxBudgetMs`（默认 `50ms`）时，路由恒立即回退 `.systemOs` | `MixReadPorts.kt`（`TtsRouter`）+ `MixReadSpeech.kt`<br/>单测：`PortContractsTest.kt`、`MixReadSpeechRouterTest.kt` | N/A（Web Speech API） | `PortContracts.swift`（`TtsRouter`）<br/>单测：`MixReadCoreTests.swift` |
+| 33 | `PortContracts.lean` | `tts_routing_is_total` | 任意偏好、就绪态与延迟参数下，TTS 路由恒为全函数且立即发声（`spoke = true`） | `MixReadPorts.kt` + `MixReadSpeech.kt`<br/>单测：`PortContractsTest.kt`、`MixReadSpeechRouterTest.kt` | N/A | `PortContracts.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 34 | `PortContracts.lean` | `tts_fast_plugin_selected_within_budget` | 当本地神经插件就绪且 `coldStartMs ≤ maxBudgetMs`（`≤ 50ms`）时，精准选中 `.localNeuralPlugin` | `MixReadPorts.kt` + `MixReadSpeech.kt`<br/>单测：`PortContractsTest.kt`、`MixReadSpeechRouterTest.kt` | N/A | `PortContracts.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 35 | `PortContracts.lean` | `vetter_preserves_cap` | 整段上下文复核无论在线或离线回退，输出词数恒满足 `length ≤ candidates.length`（不突破密度上限） | `MixReadPorts.kt`（`ContextualVettingGateway`）<br/>单测：`PortContractsTest.kt` | 规划中（现有视口 AI 选词另经上限校验） | `PortContracts.swift`（`ContextualVettingGateway`）<br/>单测：`MixReadCoreTests.swift` |
+| 36 | `PortContracts.lean` | `vetter_preserves_protected_invariance` | 上游候选满足的任意保护/安全谓词 `safe`（如护盾与非重叠），经复核后对全部输出仍严格成立 | `MixReadPorts.kt`（`ContextualVettingGateway`）<br/>单测：`PortContractsTest.kt` | 规划中 | `PortContracts.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 37 | `PortContracts.lean` | `vetter_offline_fallback_exact` | 本地 SLM 不可用（`false`）时，复核器原样返回输入候选列表，零改动零阻塞 | `MixReadPorts.kt`（`ContextualVettingGateway`）<br/>单测：`PortContractsTest.kt` | 规划中 | `PortContracts.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 38 | `EyeRestFsm.lean` | `timer_expiry_never_interrupts_mid_page` | 从 `.reading` 推进计时仅可停留 `.reading` 或置为 `.pendingBoundary`，绝不在页内中途跃迁至休息态 | `EyeRestReminderFsm.kt` + `ReaderActivity.kt`<br/>单测：`EyeRestReminderFsmTest.kt` | N/A（移动端长读定时） | `EyeRestReminderFsm.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 39 | `EyeRestFsm.lean` | `encouragement_only_after_countdown_zero` | 温和鼓励卡片仅当且仅当 FSM 处于 `.restCompleteEncouragement` 时允许展示 | `EyeRestReminderFsm.kt` + `EyeRestOverlayCard.kt`<br/>单测：`EyeRestReminderFsmTest.kt` | N/A | `EyeRestReminderFsm.swift` + `EyeRestInterstitialView.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 40 | `EyeRestFsm.lean` | `rest_tick_completes_iff_final` | 从 `.resting r` 走时一秒进入 `.restCompleteEncouragement` 当且仅当 `r ≤ 1`（倒计时归零） | `EyeRestReminderFsm.kt`<br/>单测：`EyeRestReminderFsmTest.kt` | N/A | `EyeRestReminderFsm.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 41 | `EyeRestFsm.lean` | `skip_increments_counter_and_resets_non_blocking` | 跳过护眼小憩恒无阻塞回到 `.reading`，将 `elapsedReadSec` 归零并将 `skipsToday` 递增 1 | `EyeRestReminderFsm.kt` + `ReaderActivity.kt`<br/>单测：`EyeRestReminderFsmTest.kt` | N/A | `EyeRestReminderFsm.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 42 | `EyeRestFsm.lean` | `page_boundary_triggers_rest_only_when_pending` | 自然翻页边界仅在 `.pendingBoundary` 时触发 `.resting restDurationSec`，在 `.reading` 时保持原状 | `EyeRestReminderFsm.kt` + `ReaderActivity.kt`<br/>单测：`EyeRestReminderFsmTest.kt` | N/A | `EyeRestReminderFsm.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 43 | `FeedSubscriptionSafety.lean` | `safe_feed_url_requires_http` | 凡通过 `isSafeFeedUrl` 的订阅 URL 协议必严格为 `.http` 或 `.https`，全面拦截 `file:`/`javascript:`/`data:` | `FeedSubscriptionEngine.kt`<br/>单测：`FeedSubscriptionEngineTest.kt` | N/A（原生阅读器订阅） | `FeedSubscriptionEngine.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 44 | `FeedSubscriptionSafety.lean` | `bounded_body_cache_invariant` | 对任意容量 `maxCap`（默认 `15`）、已有缓存与新键，`cachePut` 后长度恒满足 `≤ maxCap` | `BoundedBodyCacheOrder` + `FeedSubscriptionStore.kt`<br/>单测：`FeedSubscriptionEngineTest.kt`、`FeedSubscriptionStoreTest.kt` | N/A | `FeedSubscriptionEngine.swift`（`BoundedBodyCacheOrder`）<br/>单测：`MixReadCoreTests.swift` |
+| 45 | `FeedSubscriptionSafety.lean` | `bounded_body_cache_contains_latest` | 当 `0 < maxCap` 时，最近写入的文章键必定存在于 `cachePut maxCap cache key` 中（最新即读保真） | `BoundedBodyCacheOrder` + `FeedSubscriptionStore.kt`<br/>单测：`FeedSubscriptionEngineTest.kt`、`FeedSubscriptionStoreTest.kt` | N/A | `FeedSubscriptionEngine.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 46 | `FeedSubscriptionSafety.lean` | `dedup_merge_preserves_nodup` | 若既有列表无重复（`existing.Nodup`），规范 URL 去重合并 `mergeFeedItems` 后恒保持 `Nodup` 且新条目前插保序 | `FeedSubscriptionEngine.kt` + `FeedSubscriptionStore.kt`<br/>单测：`FeedSubscriptionEngineTest.kt`、`FeedSubscriptionStoreTest.kt` | N/A | `FeedSubscriptionEngine.swift`<br/>单测：`MixReadCoreTests.swift` |
+| 47 | `FeedSubscriptionSafety.lean` | `discover_returns_safe_feed_only` | 上游 `<link rel="alternate">` 自动发现若返回 `some s`，必严格满足 `isSafeFeedUrl s = true` | `FeedSubscriptionEngine.kt`（`discoverUpstreamFeedsFromHtml`）<br/>单测：`FeedSubscriptionEngineTest.kt` | N/A | `FeedSubscriptionEngine.swift`<br/>单测：`MixReadCoreTests.swift` |
 
-> **公理审计结论**：执行 `lake clean && lake build && lake env lean MixReadSpec.lean` 后，全部 27 条核心定理及若干辅助推论（如 `easy_defer_eventually_wakes`、`reduce_preserves_mutual_exclusion`、`network_outage_cache_or_fallback`）仅依赖 Lean 4 标准内置公理（`propext` / `Quot.sound` 或无公理），**零 `sorryAx`、零自定义公理**。
+> **公理审计结论**：执行 `lake clean && lake build && lake env lean MixReadSpec.lean` 后，全部 **12 模块 · 47 条核心定理**及若干辅助推论（如 `easy_defer_eventually_wakes`、`reduce_preserves_mutual_exclusion`、`network_outage_cache_or_fallback`）仅依赖 Lean 4 标准内置公理（`propext` / `Quot.sound` 或无公理），**零 `sorryAx`、零自定义公理**。
 
 ---
 
@@ -270,15 +316,16 @@ stateDiagram-v2
 
 ```text
 MixRead/
+├── .github/workflows/ios-ci.yml         # GitHub Actions macos-15 自动执行 iOS MixReadCore SwiftPM 构建与测试
 ├── formal/MixReadSpec/                  # Lean 4.16.0 形式化规范工程（零 Mathlib，纯 Init 内核）
 │   ├── lakefile.toml                    # MixReadSpec 包声明
 │   ├── lean-toolchain                   # 锁定 leanprover/lean4:v4.16.0
-│   ├── MixReadSpec.lean                 # 根入口 + 27 条核心定理 #print axioms 公理足迹审计
-│   └── MixReadSpec/                     # 8 个机检模块（HexagonalDag / MatcherSafety / RelayoutAnchor / FsrsMemory / ReviewSessionFsm / DualModeWeb / ReaderOverlayFsm / AiGatewaySafety）
-├── core-mixread/                        # Android 纯 JVM 领域内核（统一 FSRS-5 与到期苏醒 / Ports & PiiRedactor / Aho-Corasick / CompoundShield / MixReadGzipUtils.decompressBounded / 核心与三大垂直词包）
-├── core-source/                         # Android 数据源层（OkHttp / Jsoup / MPL-2.0 org.mozilla:rhino 1.8.1 沙箱 / UrlArticleExtractor / SmartNovelSourceDetector / 本地书与公版名著）
-├── core-reader/                         # Android 阅读渲染引擎（120Hz 原生 Canvas / 色温护眼 / ChapterWindowPipeline 锚点保真 / 离线 TTS）
-├── app/                                 # Android Material 3 应用壳（8 态互斥 ReaderOverlayFsm / 可选 BYOK MixReadAiGateway / Room v1 8 表零迁移无损兼容 / 粘贴网址直读 / 词库 5 维排序）
+│   ├── MixReadSpec.lean                 # 根入口 + 47 条核心定理 #print axioms 公理足迹审计
+│   └── MixReadSpec/                     # 12 个机检模块（HexagonalDag / MatcherSafety / RelayoutAnchor / FsrsMemory / ReviewSessionFsm / DualModeWeb / ReaderOverlayFsm / AiGatewaySafety / VocabAssessment / PortContracts / EyeRestFsm / FeedSubscriptionSafety）
+├── core-mixread/                        # Android 纯 JVM 领域内核（统一 FSRS-5 与到期苏醒 / Ports & PiiRedactor / 50ms TtsRouter & Vetter / VocabSizeAssessmentEngine / EyeRestReminderFsm / Aho-Corasick / CompoundShield / MixReadGzipUtils.decompressBounded / 10,082 离线词库）
+├── core-source/                         # Android 数据源层（OkHttp / Jsoup / MPL-2.0 org.mozilla:rhino 1.8.1 沙箱 / UrlArticleExtractor / FeedSubscriptionEngine / SmartNovelSourceDetector / 本地书与公版名著）
+├── core-reader/                         # Android 阅读渲染引擎（120Hz 原生 Canvas / 色温护眼 / ChapterWindowPipeline 锚点保真 / 离线发音与 50ms LocalTtsPlugin 路由）
+├── app/                                 # Android Material 3 应用壳（9 态互斥 ReaderOverlayFsm / 防闪烁 ReaderStyleSheet / EyeRestOverlayCard / FeedSubscriptionStore & FeedSubscriptionsScreen / 一键官方更新与公告 / 可选 BYOK MixReadAiGateway / Room v1 8 表零迁移无损兼容）
 ├── extensions/mixread-browser/          # MV3 浏览器扩展（Chrome / Edge / Firefox；纯 TS + esbuild + Vitest，零 React/Vue）
 │   ├── manifest.json                    # MV3 + browser_specific_settings.gecko
 │   ├── src/core/                        # 与 Lean 4 同构纯核心（types / matcher / fsrs5 / piiRedactor / ports / lexicon / aiEngine / aiSparseSelector / reviewDeck）
@@ -287,8 +334,8 @@ MixRead/
 │   └── tests/                           # Vitest 单元测试套件（含 aiEngine.test.ts、reviewDeck.test.ts）
 ├── ios/MixReadApp/                      # iOS SwiftUI + Swift Package（零 CocoaPods，io.mixread.reader.ios）
 │   ├── Package.swift · project.yml      # Swift 5.9+（iOS 16+ / macOS 13+）+ XcodeGen 描述
-│   ├── Sources/MixReadCore/             # 纯 Swift 核心（Fsrs5Scheduler / SparseMatcher / MixReadPorts / UrlArticleExtractor / ReviewSessionFsm / ReaderOverlayFsm / MixReadAiGateway / RelayoutPaginator）
-│   ├── App/                             # SwiftUI 视图（BookshelfView / ReaderView / WordpackManagerView / StudyQuizView）
+│   ├── Sources/MixReadCore/             # 纯 Foundation 核心（Fsrs5Scheduler / SparseMatcher / MixReadPorts / PortContracts / VocabSizeAssessmentEngine / EyeRestReminderFsm / FeedSubscriptionEngine / AppUpdateChecker / UrlArticleExtractor / ReviewSessionFsm / ReaderOverlayFsm / MixReadAiGateway / RelayoutPaginator）
+│   ├── App/                             # SwiftUI 视图（BookshelfView / ReaderView / WordpackManagerView / StudyQuizView / VocabSizeTestView / EyeRestInterstitialView / FeedSubscriptionsView）
 │   └── Tests/MixReadCoreTests/          # XCTest 不变量单测
 ├── tools/                               # 词包确定性构建脚本（build-mixread-wordpacks.py / build-vertical-packs.py）与词源 TSV
 ├── docs/                                # 架构与设计文档（统一 CC BY-SA 4.0，见 docs/LICENSE-DOCS）
@@ -300,21 +347,21 @@ MixRead/
 
 | 目标子系统 | Windows 本机可执行验证 | 验证命令 | 诚实边界说明 |
 | --- | --- | --- | --- |
-| **Lean 4.16.0 形式化证明**（`formal/MixReadSpec/`） | **可完整验证** | `lake clean && lake build && lake env lean MixReadSpec.lean` | 全机检通过即代表 8 模块 27 条核心定理零 `sorryAx`、零自定义公理成立 |
+| **Lean 4.16.0 形式化证明**（`formal/MixReadSpec/`） | **可完整验证** | `lake clean && lake build && lake env lean MixReadSpec.lean` | 全机检通过即代表 **12 模块 47 条核心定理**零 `sorryAx`、零自定义公理成立 |
 | **Android 4 模块**（`:core-mixread` / `:core-source` / `:core-reader` / `:app`） | **可完整验证** | `.\gradlew.bat :core-mixread:test :core-source:testDebugUnitTest :core-reader:testDebugUnitTest :app:testDebugUnitTest` | 需要 JDK 21 与 Android SDK `platforms;android-37.1`；Release 签名密钥存放在仓库之外 |
 | **垂直词包质量与防炸弹校验**（`tools/`） | **可完整验证** | `python tools/build-vertical-packs.py --check-only` | 校验零全局 ID 冲突、IPA/释义完整性、确定性 gzip 头与有界解压安全（零人为 200 KB 上限） |
 | **Browser Extension**（`extensions/mixread-browser/`） | **可完整验证** | `npm run typecheck`、`npm test` 与 `npm run build` | 完整覆盖核心算法、AI 网关/PII 脱敏、FSRS 词卡与 DOM 桥接单元测试；真实商店打包审核需目标浏览器加载实测 |
-| **iOS App**（`ios/MixReadApp/`） | **无法在 Windows 本机编译或运行测试** | 须在 **macOS** 或 **GitHub Actions `macos-15`** 执行（见下） | **明确声明**：Windows 平台不存在 Apple Xcode、`xcodebuild` 与 iOS SwiftUI/UIKit SDK，本机绝不宣称已完成 iOS 编译通过；仅保证源码与 Lean 4 契约及 Swift 5.9+ 语法规范对齐 |
+| **iOS App**（`ios/MixReadApp/`） | **不可在 Windows 本机编译；由 `.github/workflows/ios-ci.yml` 在 `macos-15` 自动验证 SwiftPM** | macOS 本机执行 `swift test` / `xcodebuild`，云端由 `.github/workflows/ios-ci.yml` 自动触发 | **明确声明**：Windows 平台不存在 Apple Xcode、`xcodebuild` 与 iOS SwiftUI/UIKit SDK；云端 `macos-15` CI 覆盖 `MixReadCore` 的 `swift build` / `swift test --verbose` / `swift build -c release`，完整 SwiftUI App 打包与真机调试仍须在 macOS + Xcode 16+ 上执行 |
 
 #### iOS macOS 本机与 GitHub Actions `macos-15` 验证指南
 
-在 macOS 15+（安装 Xcode 16+ 与 [XcodeGen](https://github.com/yonaskolb/XcodeGen)）环境下执行：
+仓库已内置 [`.github/workflows/ios-ci.yml`](../../.github/workflows/ios-ci.yml)，在 `main` / `v3-formal` 分支推送、PR 或手动触发时自动于 **`macos-15`** 运行 `swift build`、`swift test --verbose` 与 `swift build -c release`。在 macOS 15+ 本机（安装 Xcode 16+ 与 [XcodeGen](https://github.com/yonaskolb/XcodeGen)）也可执行完整模拟器构建：
 
 ```bash
 cd ios/MixReadApp
 
-# 1. 运行纯 Swift 核心层 XCTest（覆盖 FSRS-5 休眠苏醒、PII 脱敏、ReaderOverlayFsm、MixReadAiGateway、匹配护盾、公众号提取）
-swift test
+# 1. 运行纯 Foundation 核心层 XCTest（覆盖 12 模块对应 Swift 契约）
+swift test --verbose
 
 # 2. 从 project.yml 生成 Xcode 工程并运行 iOS 模拟器构建
 xcodegen generate
@@ -323,29 +370,6 @@ xcodebuild build \
   -scheme MixReadApp \
   -destination 'generic/platform=iOS Simulator' \
   CODE_SIGNING_ALLOWED=NO
-```
-
-GitHub Actions 推荐配置（`runs-on: macos-15`）：
-
-```yaml
-jobs:
-  ios-verify:
-    runs-on: macos-15
-    steps:
-      - uses: actions/checkout@v4
-      - name: Run MixReadCore SwiftPM tests
-        working-directory: ios/MixReadApp
-        run: swift test
-      - name: Generate Xcode project and build for iOS Simulator
-        working-directory: ios/MixReadApp
-        run: |
-          brew install xcodegen
-          xcodegen generate
-          xcodebuild build \
-            -project MixReadApp.xcodeproj \
-            -scheme MixReadApp \
-            -destination 'generic/platform=iOS Simulator' \
-            CODE_SIGNING_ALLOWED=NO
 ```
 
 ---

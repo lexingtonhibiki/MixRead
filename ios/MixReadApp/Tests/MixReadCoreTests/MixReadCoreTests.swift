@@ -525,6 +525,15 @@ final class MixReadCoreTests: XCTestCase {
             createdAtMillis: 1_735_000_000_000
         )
 
+        let eyeRestSeed = EyeRestState(
+            phase: .resting(remainingSeconds: 20, totalSeconds: 20),
+            elapsedReadSeconds: 0,
+            intervalSeconds: 1500,
+            restDurationSeconds: 20,
+            skipsToday: 0,
+            tipIndex: 0
+        )
+
         let allStates: [ReaderOverlayState] = [
             .cleanReading,
             .hudVisible,
@@ -534,6 +543,7 @@ final class MixReadCoreTests: XCTestCase {
             .styleSheet,
             .tocSheet,
             .mixReadSheet,
+            .eyeRestInterstitial(eyeRestSeed),
         ]
 
         let allEvents: [ReaderOverlayEvent] = [
@@ -548,6 +558,8 @@ final class MixReadCoreTests: XCTestCase {
             .openStyle,
             .openToc,
             .openMixRead,
+            .openEyeRest(eyeRestSeed),
+            .updateEyeRest(eyeRestSeed),
             .hudBack,
             .systemBack,
             .dismiss,
@@ -911,6 +923,922 @@ final class MixReadCoreTests: XCTestCase {
         XCTAssertEqual(outagePlan.outcome, .offlineFallback)
         XCTAssertTrue(outagePlan.readingUnblocked)
     }
+
+    // MARK: - 10. VocabSizeAssessmentEngine (VocabAssessment.lean)
+
+    func testVocabAssessmentBankIntegrityAndDeterministicSession() {
+        XCTAssertEqual(VocabAssessmentBank.realItems.count, 180)
+        XCTAssertEqual(VocabAssessmentBank.pseudowords.count, 45)
+
+        let byTier = Dictionary(grouping: VocabAssessmentBank.realItems, by: \.tier)
+        for tier in 1...6 {
+            XCTAssertEqual(byTier[tier]?.count, 30, "Expected 30 real words in G\(tier)")
+        }
+        XCTAssertTrue(VocabAssessmentBank.pseudowords.allSatisfy { !$0.isReal && $0.tier == 0 })
+
+        let allIds = (VocabAssessmentBank.realItems + VocabAssessmentBank.pseudowords).map(\.id)
+        XCTAssertEqual(Set(allIds).count, allIds.count)
+
+        let quickA = VocabSizeAssessmentEngine.buildSession(mode: .quick, seed: 42)
+        let quickB = VocabSizeAssessmentEngine.buildSession(mode: .quick, seed: 42)
+        XCTAssertEqual(quickA, quickB)
+        XCTAssertEqual(quickA.count, VocabTestMode.quick.totalCount)
+        XCTAssertEqual(quickA.count, 36)
+        XCTAssertTrue(quickA[0].isReal)
+        XCTAssertEqual(quickA[0].tier, 1)
+
+        // No two pseudowords may appear back-to-back
+        for idx in 1..<quickA.count {
+            XCTAssertFalse(!quickA[idx - 1].isReal && !quickA[idx].isReal)
+        }
+
+        let standard = VocabSizeAssessmentEngine.buildSession(mode: .standard, seed: 99)
+        XCTAssertEqual(standard.count, 75)
+        XCTAssertEqual(standard.filter { !$0.isReal }.count, 15)
+        XCTAssertEqual(standard.filter(\.isReal).count, 60)
+    }
+
+    func testVocabAssessmentPerfectAndNoisyGuessCorrection() {
+        let items = VocabSizeAssessmentEngine.buildSession(mode: .standard, seed: 101)
+
+        // 1. Perfect score: all real known, zero fake known -> 20,000, C2, reliable, window [5...6]
+        var perfectAnswers: [String: Bool] = [:]
+        for item in items {
+            perfectAnswers[item.id] = item.isReal
+        }
+        let perfect = VocabSizeAssessmentEngine.evaluate(
+            mode: .standard,
+            items: items,
+            answers: perfectAnswers
+        )
+        XCTAssertTrue(perfect.isReliable)
+        XCTAssertEqual(perfect.falseAlarmCount, 0)
+        XCTAssertEqual(perfect.estimatedVocabSize, 20_000)
+        XCTAssertEqual(perfect.cefrGrade, .c2)
+        XCTAssertEqual(perfect.recommendedFloorTier, 5)
+        XCTAssertEqual(perfect.recommendedCeilingTier, 6)
+        XCTAssertTrue(perfect.unknownRealWords.isEmpty)
+
+        // 2. High-Threshold guess correction formula: correctedRate = max(0, (h - fa) / (1 - fa))
+        //    With h = 0.80, fa = 0.20 -> (0.80 - 0.20) / (1 - 0.20) = 0.60 / 0.80 = 0.75
+        XCTAssertEqual(
+            VocabSizeAssessmentEngine.guessCorrectedRate(rawHitRate: 0.80, falseAlarmRate: 0.20),
+            0.75,
+            accuracy: 1e-9
+        )
+        XCTAssertEqual(
+            VocabSizeAssessmentEngine.guessCorrectedRate(rawHitRate: 0.15, falseAlarmRate: 0.20),
+            0.0,
+            accuracy: 1e-9
+        )
+
+        // 3. Noisy session (3/15 fake = 20% false alarms, 8/10 real per band = 80% raw hit rate)
+        var noisyAnswers: [String: Bool] = [:]
+        var fakeYesRemaining = 3
+        var tierYesRemaining: [Int: Int] = [1: 8, 2: 8, 3: 8, 4: 8, 5: 8, 6: 8]
+        for item in items {
+            if item.isReal {
+                let rem = tierYesRemaining[item.tier] ?? 0
+                if rem > 0 {
+                    noisyAnswers[item.id] = true
+                    tierYesRemaining[item.tier] = rem - 1
+                } else {
+                    noisyAnswers[item.id] = false
+                }
+            } else {
+                if fakeYesRemaining > 0 {
+                    noisyAnswers[item.id] = true
+                    fakeYesRemaining -= 1
+                } else {
+                    noisyAnswers[item.id] = false
+                }
+            }
+        }
+        let noisy = VocabSizeAssessmentEngine.evaluate(
+            mode: .standard,
+            items: items,
+            answers: noisyAnswers
+        )
+        XCTAssertTrue(noisy.isReliable)
+        XCTAssertEqual(noisy.falseAlarmCount, 3)
+        XCTAssertEqual(noisy.falseAlarmRate, 0.20, accuracy: 1e-9)
+        for stat in noisy.tierStats {
+            XCTAssertEqual(stat.rawHitRate, 0.80, accuracy: 1e-9)
+            XCTAssertEqual(stat.correctedRate, 0.75, accuracy: 1e-9)
+        }
+        // 20,000 * 0.75 = 15,000 (strictly lower than naive 16,000 without guess correction)
+        XCTAssertEqual(noisy.estimatedVocabSize, 15_000)
+    }
+
+    func testVocabAssessmentHighFalseAlarmInvalidatesAtFortyPercent() {
+        // Exact boundary checks: fa >= 0.40 invalidates, fa < 0.40 remains reliable
+        XCTAssertTrue(VocabSizeAssessmentEngine.isReliable(falseAlarmCount: 0, fakeTotalCount: 15))
+        XCTAssertTrue(VocabSizeAssessmentEngine.isReliable(falseAlarmCount: 5, fakeTotalCount: 15))
+        XCTAssertFalse(VocabSizeAssessmentEngine.isReliable(falseAlarmCount: 6, fakeTotalCount: 15)) // 0.40
+        XCTAssertFalse(VocabSizeAssessmentEngine.isReliable(falseAlarmCount: 8, fakeTotalCount: 15)) // > 0.50
+        XCTAssertTrue(VocabSizeAssessmentEngine.isReliable(falseAlarmCount: 3, fakeTotalCount: 10))
+        XCTAssertFalse(VocabSizeAssessmentEngine.isReliable(falseAlarmCount: 4, fakeTotalCount: 10)) // 0.40
+
+        // End-to-end evaluation with 6/15 fake selected (fa == 0.40) -> unreliable -> full window [1...6]
+        let items = VocabSizeAssessmentEngine.buildSession(mode: .standard, seed: 202)
+        var answers: [String: Bool] = [:]
+        var fakesClaimed = 0
+        for item in items {
+            if item.isReal {
+                answers[item.id] = true
+            } else {
+                if fakesClaimed < 6 {
+                    answers[item.id] = true
+                    fakesClaimed += 1
+                } else {
+                    answers[item.id] = false
+                }
+            }
+        }
+        let result = VocabSizeAssessmentEngine.evaluate(mode: .standard, items: items, answers: answers)
+        XCTAssertFalse(result.isReliable)
+        XCTAssertEqual(result.falseAlarmRate, 0.40, accuracy: 1e-9)
+        XCTAssertEqual(result.recommendedFloorTier, 1)
+        XCTAssertEqual(result.recommendedCeilingTier, 6)
+    }
+
+    func testVocabAssessmentCorpusBoundsAndRecommendedWindowInvariants() {
+        // Theorem 1 (`guess_corrected_rate_bounded`)
+        for h in stride(from: 0, through: 1200, by: 100) {
+            for f in stride(from: 0, through: 1200, by: 100) {
+                let permille = VocabSizeAssessmentEngine.guessCorrectedRatePermille(
+                    hitRatePermille: h,
+                    fakeRatePermille: f
+                )
+                XCTAssertGreaterThanOrEqual(permille, 0)
+                XCTAssertLessThanOrEqual(permille, 1000)
+            }
+        }
+
+        // Theorem 3 (`estimate_bounded_by_corpus`: <= 20,000 even for out-of-range inputs)
+        XCTAssertEqual(
+            VocabSizeAssessmentEngine.estimateVocabPermille(bandRatesPermille: [1000, 1000, 1000, 1000, 1000, 1000]),
+            20_000
+        )
+        XCTAssertLessThanOrEqual(
+            VocabSizeAssessmentEngine.estimateVocabPermille(bandRatesPermille: [5000, 5000, 5000, 5000, 5000, 5000]),
+            VocabSizeAssessmentEngine.maxEstimatedVocabSize
+        )
+
+        // Theorem 4 (`recommended_window_valid`: 1 <= floor <= ceil <= 6)
+        for reliable in [false, true] {
+            for mastered in -2...10 {
+                let win = VocabSizeAssessmentEngine.recommendWindow(
+                    isReliable: reliable,
+                    consecutiveMastered: mastered
+                )
+                XCTAssertGreaterThanOrEqual(win.floorTier, 1)
+                XCTAssertLessThanOrEqual(win.floorTier, win.ceilingTier)
+                XCTAssertLessThanOrEqual(win.ceilingTier, 6)
+            }
+        }
+    }
+
+    // MARK: - 11. PortContracts: 50ms TtsRouter & ContextualReplacementVetter (PortContracts.lean)
+
+    func testTtsRouterSelectsFastReadyPluginWithinBudget() async {
+        let fastPlugin = MockLocalTtsPlugin(
+            pluginId: "piper-en-us-fast",
+            estimatedColdStartMs: 28,
+            isReady: true,
+            supportedLocales: ["en-US", "en-GB"],
+            speakSucceeds: true
+        )
+        let decision = TtsRouter.decide(
+            preferred: .localNeuralPlugin,
+            plugin: fastPlugin,
+            requestedLocale: "en-US"
+        )
+        XCTAssertEqual(decision.provider, .localNeuralPlugin)
+        XCTAssertTrue(decision.spoke)
+        XCTAssertFalse(decision.fellBackToSystem)
+
+        // Exact 50ms ceiling boundary is accepted (`coldStartMs <= maxBudgetMs`)
+        let boundaryPlugin = MockLocalTtsPlugin(
+            pluginId: "kokoro-50ms",
+            estimatedColdStartMs: TtsRouter.maxColdStartMs,
+            isReady: true,
+            supportedLocales: ["en-GB"],
+            speakSucceeds: true
+        )
+        let boundaryDecision = TtsRouter.decide(
+            preferred: .localNeuralPlugin,
+            plugin: boundaryPlugin,
+            requestedLocale: "en-GB"
+        )
+        XCTAssertEqual(boundaryDecision.provider, .localNeuralPlugin)
+        XCTAssertFalse(boundaryDecision.fellBackToSystem)
+
+        let fallbackRecorder = FallbackCallRecorder()
+        let runDecision = await TtsRouter.speakWithFallback(
+            text: "ephemeral",
+            locale: "en-US",
+            preferred: .localNeuralPlugin,
+            plugin: fastPlugin
+        ) { _, _, _ in
+            await fallbackRecorder.markCalled()
+        }
+        XCTAssertEqual(runDecision.provider, .localNeuralPlugin)
+        let fallbackWasCalled = await fallbackRecorder.called
+        XCTAssertFalse(fallbackWasCalled)
+    }
+
+    func testTtsRouterRejectsSlowNotReadyOrUnsupportedLocalePluginAndNeverBlocks() async {
+        // 1. Slow plugin (> 50ms) strictly rejected -> instant `.systemOs` fallback
+        let slowPlugin = MockLocalTtsPlugin(
+            pluginId: "slow-neural-85ms",
+            estimatedColdStartMs: 85,
+            isReady: true,
+            supportedLocales: ["en-US"],
+            speakSucceeds: true
+        )
+        let slowDecision = TtsRouter.decide(preferred: .localNeuralPlugin, plugin: slowPlugin)
+        XCTAssertEqual(slowDecision.provider, .systemOs)
+        XCTAssertTrue(slowDecision.spoke)
+        XCTAssertTrue(slowDecision.fellBackToSystem)
+
+        // 2. Not-ready plugin strictly rejected -> instant `.systemOs` fallback
+        let unreadyPlugin = MockLocalTtsPlugin(
+            pluginId: "warming-plugin",
+            estimatedColdStartMs: 12,
+            isReady: false,
+            supportedLocales: ["en-US"],
+            speakSucceeds: true
+        )
+        let unreadyDecision = TtsRouter.decide(preferred: .localNeuralPlugin, plugin: unreadyPlugin)
+        XCTAssertEqual(unreadyDecision.provider, .systemOs)
+        XCTAssertTrue(unreadyDecision.spoke)
+        XCTAssertTrue(unreadyDecision.fellBackToSystem)
+
+        // 3. Unsupported strict accent (`en-GB` requested on `en-US`-only plugin) -> fallback
+        let usOnlyPlugin = MockLocalTtsPlugin(
+            pluginId: "us-only",
+            estimatedColdStartMs: 15,
+            isReady: true,
+            supportedLocales: ["en-US"],
+            speakSucceeds: true
+        )
+        let accentDecision = TtsRouter.decide(
+            preferred: .localNeuralPlugin,
+            plugin: usOnlyPlugin,
+            requestedLocale: "en-GB"
+        )
+        XCTAssertEqual(accentDecision.provider, .systemOs)
+        XCTAssertTrue(accentDecision.fellBackToSystem)
+
+        // 4. Nil plugin & `.byokCloud` always route immediately with `spoke == true`
+        for provider in TtsProviderKind.allCases {
+            let d = TtsRouter.decide(preferred: provider, plugin: nil)
+            XCTAssertEqual(d.provider, .systemOs)
+            XCTAssertTrue(d.spoke)
+        }
+
+        // 5. Runtime speak failure falls back immediately to system synthesizer
+        let failingPlugin = MockLocalTtsPlugin(
+            pluginId: "failing-runtime",
+            estimatedColdStartMs: 10,
+            isReady: true,
+            supportedLocales: ["en-US"],
+            speakSucceeds: false
+        )
+        let fallbackRecorder = FallbackCallRecorder()
+        let runtimeDecision = await TtsRouter.speakWithFallback(
+            text: "resilient",
+            locale: "en-US",
+            preferred: .localNeuralPlugin,
+            plugin: failingPlugin
+        ) { _, _, _ in
+            await fallbackRecorder.markCalled()
+        }
+        XCTAssertEqual(runtimeDecision.provider, .systemOs)
+        XCTAssertTrue(runtimeDecision.spoke)
+        XCTAssertTrue(runtimeDecision.fellBackToSystem)
+        let fallbackCalled = await fallbackRecorder.called
+        XCTAssertTrue(fallbackCalled)
+    }
+
+    func testContextualVetterPreservesCapProtectedSpansAndRefinesGloss() async throws {
+        let paragraph = "他的记忆非常鲜明，但也有转瞬即逝的寂静。"
+        let rules = Array(StarterLexicon.rules.prefix(4))
+        let candidates = try [
+            SparseMatch(span: XCTUnwrap(TextSpan(start: 2, stop: 4)), rule: rules[0]),
+            SparseMatch(span: XCTUnwrap(TextSpan(start: 6, stop: 8)), rule: rules[1]),
+            SparseMatch(span: XCTUnwrap(TextSpan(start: 12, stop: 16)), rule: rules[2]),
+            SparseMatch(span: XCTUnwrap(TextSpan(start: 17, stop: 19)), rule: rules[3]),
+        ]
+        let protectedSpan = ProtectedSpan(
+            span: try XCTUnwrap(TextSpan(start: 12, stop: 16)),
+            reason: .custom,
+            strictSubmatchOnly: false
+        )
+
+        let vetter = MockContextualVetter(
+            vetterId: "local-slm-vetter",
+            isAvailable: true,
+            verdicts: [
+                ContextualVettingGateway.candidateKey(candidates[0]): .refineGloss(contextualMeaning: "本段语境：珍贵回忆"),
+                ContextualVettingGateway.candidateKey(candidates[1]): .drop,
+                ContextualVettingGateway.candidateKey(candidates[2]): .keep,
+                ContextualVettingGateway.candidateKey(candidates[3]): .keep,
+            ]
+        )
+
+        let vetted = await ContextualVettingGateway.vetWithFallback(
+            paragraph: paragraph,
+            candidates: candidates,
+            vetter: vetter,
+            maxPerPage: 2,
+            protectedSpans: [protectedSpan]
+        )
+
+        // Respects cap <= 2, dropped candidate[1], shielded candidate[2], kept refined[0] and kept[3]
+        XCTAssertLessThanOrEqual(vetted.count, 2)
+        XCTAssertLessThanOrEqual(vetted.count, candidates.count)
+        XCTAssertEqual(vetted.count, 2)
+        XCTAssertEqual(vetted[0].span, candidates[0].span)
+        XCTAssertEqual(vetted[0].rule.id, candidates[0].rule.id)
+        XCTAssertEqual(vetted[0].rule.target, candidates[0].rule.target)
+        XCTAssertEqual(vetted[0].rule.meaning, "本段语境：珍贵回忆")
+        XCTAssertEqual(vetted[1], candidates[3])
+        XCTAssertFalse(vetted.contains(where: { protectedSpan.blocks($0.span) }))
+    }
+
+    func testContextualVetterExactOfflineFallbackOnNilUnavailableOrError() async throws {
+        let candidates = try [
+            SparseMatch(span: XCTUnwrap(TextSpan(start: 0, stop: 2)), rule: StarterLexicon.rules[0]),
+            SparseMatch(span: XCTUnwrap(TextSpan(start: 5, stop: 7)), rule: StarterLexicon.rules[1]),
+        ]
+
+        // 1. Nil vetter -> exact unmodified candidates
+        let nilResult = await ContextualVettingGateway.vetWithFallback(
+            paragraph: "测试段落",
+            candidates: candidates,
+            vetter: nil
+        )
+        XCTAssertEqual(nilResult, candidates)
+
+        // 2. Unavailable vetter -> exact unmodified candidates
+        let offlineVetter = MockContextualVetter(
+            vetterId: "offline-slm",
+            isAvailable: false,
+            verdicts: [candidates[0].rule.id: .drop]
+        )
+        let offlineResult = await ContextualVettingGateway.vetWithFallback(
+            paragraph: "测试段落",
+            candidates: candidates,
+            vetter: offlineVetter
+        )
+        XCTAssertEqual(offlineResult, candidates)
+
+        // 3. Throwing vetter -> exact unmodified candidates (never blocks reading)
+        let throwingVetter = MockContextualVetter(
+            vetterId: "error-slm",
+            isAvailable: true,
+            shouldThrow: true
+        )
+        let errorResult = await ContextualVettingGateway.vetWithFallback(
+            paragraph: "测试段落",
+            candidates: candidates,
+            vetter: throwingVetter
+        )
+        XCTAssertEqual(errorResult, candidates)
+
+        // 4. Formal span-level `vetter_offline_fallback_exact`
+        let rawSpans = candidates.map(\.span)
+        XCTAssertEqual(
+            ContextualVettingGateway.vetSpansWithFallback(slmAvailable: false, candidates: rawSpans) { _ in .drop },
+            rawSpans
+        )
+    }
+
+    // MARK: - 12. EyeRestReminderFsm (EyeRestFsm.lean)
+
+    func testEyeRestNeverInterruptsMidPageAndTriggersStrictlyAtBoundary() {
+        var state = EyeRestState(
+            phase: .idle,
+            elapsedReadSeconds: 0,
+            intervalSeconds: 60,
+            restDurationSeconds: 20
+        )
+
+        // Ticking below interval stays `.idle` and boundary does NOT trigger rest
+        state = EyeRestReminderFsm.onReadTick(state, deltaSeconds: 30, enabled: true)
+        XCTAssertEqual(state.phase, .idle)
+        XCTAssertEqual(EyeRestReminderFsm.onPageBoundary(state).phase, .idle)
+
+        // Crossing interval strictly arms `.pendingAtBoundary` — NEVER jumps to `.resting` mid-page!
+        state = EyeRestReminderFsm.onReadTick(state, deltaSeconds: 35, enabled: true)
+        XCTAssertEqual(state.phase, .pendingAtBoundary)
+        XCTAssertFalse(EyeRestReminderFsm.canShowEncouragement(state))
+
+        // Disabled reminder never arms
+        let disabled = EyeRestReminderFsm.onReadTick(
+            EyeRestState(phase: .idle, elapsedReadSeconds: 0, intervalSeconds: 10),
+            deltaSeconds: 100,
+            enabled: false
+        )
+        XCTAssertEqual(disabled.phase, .idle)
+
+        // Natural page boundary triggers `.resting(remainingSeconds: 20, totalSeconds: 20)` and resets elapsed
+        let resting = EyeRestReminderFsm.onPageBoundary(state)
+        XCTAssertEqual(resting.phase, .resting(remainingSeconds: 20, totalSeconds: 20))
+        XCTAssertEqual(resting.elapsedReadSeconds, 0)
+        XCTAssertFalse(EyeRestReminderFsm.canShowEncouragement(resting))
+    }
+
+    func testEyeRestEncouragementStrictlyAtCountdownZero() {
+        var state = EyeRestState(
+            phase: .resting(remainingSeconds: 3, totalSeconds: 3),
+            elapsedReadSeconds: 0,
+            intervalSeconds: 1500,
+            restDurationSeconds: 3
+        )
+        XCTAssertFalse(EyeRestReminderFsm.canShowEncouragement(state))
+
+        // 3 -> 2
+        state = EyeRestReminderFsm.onRestTick(state)
+        XCTAssertEqual(state.phase, .resting(remainingSeconds: 2, totalSeconds: 3))
+        XCTAssertFalse(EyeRestReminderFsm.canShowEncouragement(state))
+
+        // 2 -> 1
+        state = EyeRestReminderFsm.onRestTick(state)
+        XCTAssertEqual(state.phase, .resting(remainingSeconds: 1, totalSeconds: 3))
+        XCTAssertFalse(EyeRestReminderFsm.canShowEncouragement(state))
+
+        // 1 -> 0 => strictly enters `.encouragement`!
+        state = EyeRestReminderFsm.onRestTick(state)
+        XCTAssertEqual(state.phase, .encouragement)
+        XCTAssertTrue(EyeRestReminderFsm.canShowEncouragement(state))
+
+        // Resuming cleanly returns to `.idle` and rotates tip
+        let tipBefore = EyeRestReminderFsm.currentTip(for: state)
+        let resumed = EyeRestReminderFsm.onResumeAfterEncouragement(state)
+        XCTAssertEqual(resumed.phase, .idle)
+        XCTAssertEqual(resumed.elapsedReadSeconds, 0)
+        XCTAssertFalse(EyeRestReminderFsm.canShowEncouragement(resumed))
+        XCTAssertNotEqual(EyeRestReminderFsm.currentTip(for: resumed), tipBefore)
+    }
+
+    func testEyeRestSkipIncrementsCounterAndResetsNonBlocking() {
+        let resting = EyeRestState(
+            phase: .resting(remainingSeconds: 14, totalSeconds: 20),
+            elapsedReadSeconds: 120,
+            intervalSeconds: 1500,
+            restDurationSeconds: 20,
+            skipsToday: 1,
+            tipIndex: 0
+        )
+        let skipped = EyeRestReminderFsm.onSkip(resting)
+        XCTAssertEqual(skipped.phase, .idle)
+        XCTAssertEqual(skipped.elapsedReadSeconds, 0)
+        XCTAssertEqual(skipped.skipsToday, 2)
+        XCTAssertEqual(skipped.tipIndex, 1)
+        XCTAssertFalse(EyeRestReminderFsm.canShowEncouragement(skipped))
+    }
+
+    // MARK: - 13. 9-State ReaderOverlayFsm Eye-Rest Transitions (ReaderOverlayFsm.lean)
+
+    func testReaderOverlayFsmNineStateEyeRestTransitionsAndRaceSafety() {
+        let restStart = EyeRestState(
+            phase: .resting(remainingSeconds: 20, totalSeconds: 20),
+            intervalSeconds: 1500,
+            restDurationSeconds: 20
+        )
+        let restTicked = EyeRestReminderFsm.onRestTick(restStart)
+
+        // Open from clean reading -> `.eyeRestInterstitial`
+        let opened = ReaderOverlayFsm.reduce(.cleanReading, .openEyeRest(restStart))
+        XCTAssertEqual(opened.state, .eyeRestInterstitial(restStart))
+        XCTAssertEqual(opened.effect, .none)
+        XCTAssertEqual(ReaderOverlayFsm.activeCount(opened.state), 1)
+        XCTAssertFalse(ReaderOverlayFsm.canShowInvitationBanner(opened.state))
+
+        // Live countdown update while active
+        let updated = ReaderOverlayFsm.reduce(opened.state, .updateEyeRest(restTicked))
+        XCTAssertEqual(updated.state, .eyeRestInterstitial(restTicked))
+        XCTAssertEqual(updated.state.activeEyeRest?.phase, .resting(remainingSeconds: 19, totalSeconds: 20))
+
+        // `systemBack` & `dismiss` return cleanly to `.cleanReading`
+        XCTAssertEqual(
+            ReaderOverlayFsm.reduce(updated.state, .systemBack),
+            OverlayTransition(state: .cleanReading, effect: .none)
+        )
+        XCTAssertEqual(
+            ReaderOverlayFsm.reduce(updated.state, .dismiss),
+            OverlayTransition(state: .cleanReading, effect: .none)
+        )
+
+        // Race-safety: late `.updateEyeRest` after returning to `.cleanReading` NEVER reopens overlay
+        XCTAssertEqual(
+            ReaderOverlayFsm.reduce(.cleanReading, .updateEyeRest(restTicked)),
+            OverlayTransition(state: .cleanReading, effect: .none)
+        )
+
+        // Opening eye rest from `.hudVisible` hides system bars
+        let fromHud = ReaderOverlayFsm.reduce(.hudVisible, .openEyeRest(restStart))
+        XCTAssertEqual(fromHud.state, .eyeRestInterstitial(restStart))
+        XCTAssertEqual(fromHud.effect, .hideSystemBars)
+    }
+
+    // MARK: - 14. FeedSubscriptionEngine (FeedSubscriptionSafety.lean)
+
+    func testFeedSubscriptionParsersRss2Atom1AndJsonFeed11() throws {
+        // 1. RSS 2.0 XML
+        let rssXml = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+          <channel>
+            <title>MixRead 工程周刊</title>
+            <link>https://blog.example.org/</link>
+            <image><title>Logo Should Not Overwrite Channel Title</title></image>
+            <item>
+              <title><![CDATA[形式化验证与离线阅读]]></title>
+              <link>https://blog.example.org/posts/formal-reading/?utm_source=rss#top</link>
+              <dc:creator>Alice</dc:creator>
+              <pubDate>Tue, 29 Dec 2026 12:00:00 +0000</pubDate>
+              <description><![CDATA[<p>用 Lean 4 证明阅读器核心不变量。</p>]]></description>
+              <content:encoded><![CDATA[<p>第一段完整正文。</p><p>第二段补充说明。</p>]]></content:encoded>
+            </item>
+          </channel>
+        </rss>
+        """
+        let rss = try FeedSubscriptionEngine.parseFeed(
+            text: rssXml,
+            feedUrl: "https://blog.example.org/rss.xml"
+        )
+        XCTAssertEqual(rss.format, .rss2)
+        XCTAssertEqual(rss.title, "MixRead 工程周刊")
+        XCTAssertEqual(rss.siteUrl, "https://blog.example.org/")
+        XCTAssertEqual(rss.items.count, 1)
+        XCTAssertEqual(rss.items[0].title, "形式化验证与离线阅读")
+        XCTAssertEqual(rss.items[0].url, "https://blog.example.org/posts/formal-reading")
+        XCTAssertEqual(rss.items[0].author, "Alice")
+        XCTAssertTrue(rss.items[0].contentText.contains("第一段完整正文"))
+        XCTAssertGreaterThan(rss.items[0].publishedAtMillis, 0)
+
+        // 2. Atom 1.0 XML
+        let atomXml = """
+        <?xml version="1.0" encoding="utf-8"?>
+        <feed xmlns="http://www.w3.org/2005/Atom">
+          <title>Swift &amp; Systems Notes</title>
+          <link rel="self" href="https://notes.example.com/atom.xml"/>
+          <link rel="alternate" href="https://notes.example.com/"/>
+          <entry>
+            <id>tag:notes.example.com,2026:entry-1</id>
+            <title>Pure Foundation Parsing</title>
+            <link rel="alternate" href="/articles/pure-foundation?fbclid=abc#section"/>
+            <author><name>Bob</name></author>
+            <published>2026-12-28T08:30:00Z</published>
+            <summary>Zero third-party dependencies for RSS and Atom.</summary>
+          </entry>
+        </feed>
+        """
+        let atom = try FeedSubscriptionEngine.parseFeed(
+            text: atomXml,
+            feedUrl: "https://notes.example.com/atom.xml"
+        )
+        XCTAssertEqual(atom.format, .atom1)
+        XCTAssertEqual(atom.title, "Swift & Systems Notes")
+        XCTAssertEqual(atom.siteUrl, "https://notes.example.com/")
+        XCTAssertEqual(atom.items.count, 1)
+        XCTAssertEqual(atom.items[0].title, "Pure Foundation Parsing")
+        XCTAssertEqual(atom.items[0].url, "https://notes.example.com/articles/pure-foundation")
+        XCTAssertEqual(atom.items[0].author, "Bob")
+        XCTAssertGreaterThan(atom.items[0].publishedAtMillis, 0)
+
+        // 3. JSON Feed 1.1
+        let jsonFeed = """
+        {
+          "version": "https://jsonfeed.org/version/1.1",
+          "title": "JSON Feed Dispatch",
+          "home_page_url": "https://dispatch.example.dev/",
+          "items": [
+            {
+              "id": "jf-1",
+              "url": "https://dispatch.example.dev/issues/42/?utm_medium=feed#frag",
+              "title": "Bounded LRU Caches in Practice",
+              "authors": [{ "name": "Carol" }],
+              "date_published": "2026-12-29T10:15:00Z",
+              "content_html": "<p>Keeping article cache capped at 15 entries.</p>"
+            }
+          ]
+        }
+        """
+        let parsedJson = try FeedSubscriptionEngine.parseFeed(
+            text: jsonFeed,
+            feedUrl: "https://dispatch.example.dev/feed.json"
+        )
+        XCTAssertEqual(parsedJson.format, .jsonFeed)
+        XCTAssertEqual(parsedJson.title, "JSON Feed Dispatch")
+        XCTAssertEqual(parsedJson.items.count, 1)
+        XCTAssertEqual(parsedJson.items[0].url, "https://dispatch.example.dev/issues/42")
+        XCTAssertEqual(parsedJson.items[0].author, "Carol")
+        XCTAssertTrue(parsedJson.items[0].contentText.contains("capped at 15 entries"))
+        XCTAssertGreaterThan(parsedJson.items[0].publishedAtMillis, 0)
+    }
+
+    func testFeedUpstreamAlternateAutoDiscoveryRelativeAndSafeOnly() {
+        let html = """
+        <!DOCTYPE html>
+        <html>
+        <head>
+          <link rel="stylesheet" href="/style.css" />
+          <link rel="alternate" type="application/rss+xml" title="Evil JS" href="javascript:alert(1)" />
+          <link rel="alternate" type="application/atom+xml" title="Evil File" href="file:///etc/passwd" />
+          <link rel="alternate" type="application/atom+xml; charset=utf-8" title="Main Atom" href="/feeds/atom.xml" />
+          <link rel="alternate" type="application/feed+json" title="JSON Feed" href="feed.json" />
+          <link rel="alternate" type="application/rss+xml" title="Mirror RSS" href="https://cdn.example.org/rss.xml" />
+        </head>
+        <body><p>Blog homepage</p></body>
+        </html>
+        """
+
+        let links = FeedSubscriptionEngine.discoverUpstreamFeeds(
+            pageUrl: "https://blog.example.org/writing/index.html",
+            html: html
+        )
+        XCTAssertEqual(links.count, 3)
+        XCTAssertEqual(links[0].url, "https://blog.example.org/feeds/atom.xml")
+        XCTAssertEqual(links[0].format, .atom1)
+        XCTAssertEqual(links[0].title, "Main Atom")
+
+        XCTAssertEqual(links[1].url, "https://blog.example.org/writing/feed.json")
+        XCTAssertEqual(links[1].format, .jsonFeed)
+
+        XCTAssertEqual(links[2].url, "https://cdn.example.org/rss.xml")
+        XCTAssertEqual(links[2].format, .rss2)
+
+        // Formal invariant `discover_returns_safe_feed_only`
+        for link in links {
+            XCTAssertTrue(FeedSubscriptionEngine.isSafeFeedUrl(link.url))
+        }
+    }
+
+    func testFeedSafeUrlCanonicalizationAndWeChatBoundary() {
+        // 1. Safe scheme allowlist (`safe_feed_url_requires_http`)
+        XCTAssertTrue(FeedSubscriptionEngine.isSafeFeedUrl("https://example.com/feed.xml"))
+        XCTAssertTrue(FeedSubscriptionEngine.isSafeFeedUrl("http://example.com/rss"))
+        XCTAssertFalse(FeedSubscriptionEngine.isSafeFeedUrl("file:///etc/passwd"))
+        XCTAssertFalse(FeedSubscriptionEngine.isSafeFeedUrl("javascript:alert(1)"))
+        XCTAssertFalse(FeedSubscriptionEngine.isSafeFeedUrl("data:text/xml,<rss/>"))
+        XCTAssertFalse(FeedSubscriptionEngine.isSafeFeedUrl("ftp://example.com/rss.xml"))
+        XCTAssertFalse(FeedSubscriptionEngine.isSafeFeedUrl("https://"))
+        XCTAssertFalse(FeedSubscriptionEngine.isSafeFeedUrl(""))
+
+        XCTAssertThrowsError(
+            try FeedSubscriptionEngine.parseFeed(text: "<rss/>", feedUrl: "file:///tmp/evil.xml")
+        )
+
+        // 2. Canonicalization strips tracking params, fragment, default port, trailing slash, sorts query
+        let rawA = "HTTPS://Example.COM:443/posts/hello/?utm_source=x&b=2&fbclid=zzz&a=1&spm=123#comments"
+        let rawB = "https://example.com/posts/hello?a=1&b=2"
+        XCTAssertEqual(
+            FeedSubscriptionEngine.canonicalizeItemUrl(rawA),
+            FeedSubscriptionEngine.canonicalizeItemUrl(rawB)
+        )
+        XCTAssertEqual(FeedSubscriptionEngine.canonicalizeItemUrl(rawA), rawB)
+
+        // 3. Honest WeChat Official Account boundary
+        let wxUrl = "https://mp.weixin.qq.com/s/mixread-article-id"
+        XCTAssertTrue(FeedSubscriptionEngine.isWeChatOfficialUrl(wxUrl))
+        XCTAssertFalse(FeedSubscriptionEngine.isWeChatOfficialUrl("https://example.com/mp.weixin.qq.com"))
+
+        let hint = WeChatBridgeHint.hint(for: wxUrl)
+        XCTAssertNotNil(hint)
+        XCTAssertFalse(hint?.alternatives.isEmpty ?? true)
+        XCTAssertNil(WeChatBridgeHint.hint(for: "https://blog.example.org/atom.xml"))
+    }
+
+    func testFeedMergeItemsDeduplicatesAndPreservesIsRead() {
+        let existing: [FeedArticleItem] = [
+            FeedArticleItem(
+                id: "https://blog.example.org/post-1",
+                feedId: "f1",
+                title: "Post 1",
+                url: "https://blog.example.org/post-1",
+                isRead: true
+            ),
+            FeedArticleItem(
+                id: "https://blog.example.org/post-2",
+                feedId: "f1",
+                title: "Post 2",
+                url: "https://blog.example.org/post-2",
+                isRead: false
+            ),
+        ]
+
+        let incoming: [FeedArticleItem] = [
+            FeedArticleItem(
+                id: "new-3",
+                feedId: "f1",
+                title: "Post 3",
+                url: "https://blog.example.org/post-3/?utm_source=newsletter",
+                isRead: false
+            ),
+            // Duplicate of existing post-1 with tracking params and `isRead: false`
+            FeedArticleItem(
+                id: "dup-1",
+                feedId: "f1",
+                title: "Post 1 Reloaded",
+                url: "https://blog.example.org/post-1?fbclid=123#top",
+                isRead: false
+            ),
+            // Duplicate within the same incoming batch
+            FeedArticleItem(
+                id: "dup-3",
+                feedId: "f1",
+                title: "Post 3 Dup",
+                url: "https://blog.example.org/post-3",
+                isRead: false
+            ),
+        ]
+
+        let merged = FeedSubscriptionEngine.mergeFeedItems(existing: existing, incoming: incoming)
+        XCTAssertEqual(merged.count, 3)
+        XCTAssertEqual(merged.map(\.title), ["Post 3", "Post 1", "Post 2"])
+
+        // Existing `isRead == true` MUST be preserved!
+        let post1 = merged.first(where: { FeedSubscriptionEngine.canonicalizeItemUrl($0.url) == "https://blog.example.org/post-1" })
+        XCTAssertEqual(post1?.isRead, true)
+
+        // All canonical keys strictly unique (`dedup_merge_preserves_nodup`)
+        let keys = merged.map { FeedSubscriptionEngine.itemDedupKey($0) }
+        XCTAssertEqual(Set(keys).count, keys.count)
+    }
+
+    func testBoundedBodyCacheOrderEnforcesCap15After50Inserts() {
+        var cache = BoundedBodyCacheOrder(maxCap: BoundedBodyCacheOrder.defaultMaxCap)
+        XCTAssertEqual(cache.maxCap, 15)
+
+        for idx in 1...50 {
+            let key = "https://example.com/article-\(idx)"
+            cache.put(key: key, body: "Body \(idx)")
+            // Invariant 2 (`bounded_body_cache_invariant`): count <= 15 after EVERY insert
+            XCTAssertLessThanOrEqual(cache.count, 15)
+            XCTAssertEqual(cache.bodies.count, cache.count)
+            // Invariant 3 (`bounded_body_cache_contains_latest`): latest key always present at head
+            XCTAssertEqual(cache.keys.first, key)
+            XCTAssertTrue(cache.contains(key: key))
+        }
+
+        XCTAssertEqual(cache.count, 15)
+        XCTAssertFalse(cache.contains(key: "https://example.com/article-1"))
+        XCTAssertFalse(cache.contains(key: "https://example.com/article-35"))
+        XCTAssertTrue(cache.contains(key: "https://example.com/article-36"))
+        XCTAssertTrue(cache.contains(key: "https://example.com/article-50"))
+
+        // Reading article-36 promotes it to MRU head so inserting article-51 evicts article-37 instead
+        XCTAssertEqual(cache.get(key: "https://example.com/article-36"), "Body 36")
+        XCTAssertEqual(cache.keys.first, "https://example.com/article-36")
+        cache.put(key: "https://example.com/article-51", body: "Body 51")
+        XCTAssertEqual(cache.count, 15)
+        XCTAssertTrue(cache.contains(key: "https://example.com/article-36"))
+        XCTAssertFalse(cache.contains(key: "https://example.com/article-37"))
+    }
+
+    // MARK: - 15. AppUpdateChecker (docs/update/official.json)
+
+    func testAppUpdateCheckerDecodesOfficialJsonSchema() throws {
+        let officialJson = """
+        {
+          "schemaVersion": 1,
+          "channel": "official",
+          "tagName": "v1.0.5-v2",
+          "versionName": "1.0.5-v2",
+          "versionCode": 32666,
+          "publishedAt": "2026-12-29T12:06:34Z",
+          "minAndroidSdk": 26,
+          "signingCertSha256": [
+            "c7f4e0edf08ca7efae0c8d26b4f3f4123fbb7b6f07388e836d8d442032313b5a"
+          ],
+          "notes": "MixRead Android 1.0.5-v2：开放公开更新清单接口；修复 HUD 返回书架；非阻塞阅读微收据。",
+          "assets": [
+            {
+              "abi": "arm64-v8a",
+              "fileName": "MixRead-Android-1.0.5-v2-arm64-v8a.apk",
+              "downloadUrl": "https://github.com/lexingtonhibiki/MixRead/releases/download/v1.0.5-v2/MixRead-Android-1.0.5-v2-arm64-v8a.apk",
+              "sizeBytes": 6823837,
+              "sha256": "c4a1b9d16fbe2aa653fd8919a59bf0ec7c66611163b0aac9b484ce9d9a7acb2e"
+            }
+          ],
+          "futureUnknownField": "ignored-safely"
+        }
+        """
+
+        let manifest = try AppUpdateChecker.decodeManifest(from: officialJson)
+        XCTAssertEqual(manifest.schemaVersion, 1)
+        XCTAssertEqual(manifest.channel, "official")
+        XCTAssertEqual(manifest.tagName, "v1.0.5-v2")
+        XCTAssertEqual(manifest.versionName, "1.0.5-v2")
+        XCTAssertEqual(manifest.versionCode, 32666)
+        XCTAssertEqual(manifest.minAndroidSdk, 26)
+        XCTAssertEqual(manifest.signingCertSha256.count, 1)
+        XCTAssertEqual(manifest.assets.count, 1)
+        XCTAssertEqual(manifest.assets[0].abi, "arm64-v8a")
+        XCTAssertEqual(manifest.assets[0].sizeBytes, 6_823_837)
+    }
+
+    func testAppUpdateCheckerVersionComparisonAndDowngradeRejection() {
+        let manifestNewer = UpdateManifest(
+            tagName: "v1.1.4-v3",
+            versionName: "1.1.4-v3",
+            versionCode: 32674
+        )
+        let manifestDowngrade = UpdateManifest(
+            tagName: "v9.9.9-fake",
+            versionName: "9.9.9-fake",
+            versionCode: 32666
+        )
+
+        // Monotonic `versionCode` authority
+        XCTAssertTrue(AppUpdateChecker.isNewerVersion(candidate: manifestNewer, currentVersionCode: 32666))
+        XCTAssertFalse(AppUpdateChecker.isNewerVersion(candidate: manifestNewer, currentVersionCode: 32674))
+        // Strictly rejects downgrade even if tagName looks higher!
+        XCTAssertFalse(
+            AppUpdateChecker.isNewerVersion(
+                candidate: manifestDowngrade,
+                currentVersionCode: 32674,
+                currentVersionName: "1.1.4-v3"
+            )
+        )
+        XCTAssertFalse(AppUpdateChecker.isNewerVersion(candidateVersionCode: 32666, currentVersionCode: 32674))
+        XCTAssertTrue(AppUpdateChecker.isNewerVersion(candidateVersionCode: 32675, currentVersionCode: 32674))
+
+        // Fallback numeric tag compare when versionCode == 0
+        let tagOnly = UpdateManifest(tagName: "v1.2.0", versionName: "1.2.0", versionCode: 0)
+        XCTAssertTrue(
+            AppUpdateChecker.isNewerVersion(
+                candidate: tagOnly,
+                currentVersionCode: 32674,
+                currentVersionName: "1.1.4-v3"
+            )
+        )
+    }
+
+    func testAppUpdateCheckerFormatByteSizeReleaseNotesAndOneTapCheck() async {
+        XCTAssertEqual(AppUpdateChecker.formatByteSize(0), "0 B")
+        XCTAssertEqual(AppUpdateChecker.formatByteSize(512), "512 B")
+        XCTAssertEqual(AppUpdateChecker.formatByteSize(2048), "2.0 KB")
+        XCTAssertEqual(AppUpdateChecker.formatByteSize(6_823_837), "6.51 MB")
+        XCTAssertEqual(AppUpdateChecker.formatByteSize(1_073_741_824), "1.00 GB")
+
+        XCTAssertEqual(AppUpdateChecker.summarizeReleaseNotes("   "), "暂无更新说明。")
+        let longNotes = String(repeating: "更新亮点内容", count: 100)
+        let summarized = AppUpdateChecker.summarizeReleaseNotes(longNotes, maxChars: 40)
+        XCTAssertLessThanOrEqual(summarized.count, 40)
+        XCTAssertTrue(summarized.hasSuffix("…"))
+
+        let bullets = AppUpdateChecker.releaseNotesBullets("- 订阅上一级；\n- 护眼小憩\n* 一键更新")
+        XCTAssertEqual(bullets.count, 3)
+        XCTAssertEqual(bullets[1], "护眼小憩")
+
+        // One-tap official feed check via mock transport (zero manual URL box)
+        let manifestBody = """
+        {"schemaVersion":1,"channel":"official","tagName":"v1.1.4-v3","versionName":"1.1.4-v3","versionCode":32674,"notes":"v3.3 正式发布"}
+        """
+        let transport = SpyAiHttpTransport { request in
+            XCTAssertEqual(request.url.absoluteString, AppUpdateChecker.officialManifestUrl)
+            return AiHttpResponse(statusCode: 200, bodyString: manifestBody)
+        }
+        let available = await AppUpdateChecker.checkOfficialFeed(
+            currentVersionCode: 32666,
+            transport: transport
+        )
+        if case .updateAvailable(let manifest) = available {
+            XCTAssertEqual(manifest.versionCode, 32674)
+        } else {
+            XCTFail("Expected .updateAvailable, got \(available)")
+        }
+
+        let upToDate = await AppUpdateChecker.checkOfficialFeed(
+            currentVersionCode: 32674,
+            transport: transport
+        )
+        if case .upToDate(let code, let manifest) = upToDate {
+            XCTAssertEqual(code, 32674)
+            XCTAssertEqual(manifest.versionCode, 32674)
+        } else {
+            XCTFail("Expected .upToDate, got \(upToDate)")
+        }
+
+        let failingTransport = SpyAiHttpTransport { _ in
+            throw SimulatedNetworkOfflineError()
+        }
+        let failed = await AppUpdateChecker.checkOfficialFeed(
+            currentVersionCode: 32674,
+            transport: failingTransport
+        )
+        if case .failed = failed {
+            // Expected non-throwing failure
+        } else {
+            XCTFail("Expected .failed on network error, got \(failed)")
+        }
+    }
 }
 
 // MARK: - Test Doubles
@@ -932,6 +1860,52 @@ private actor SpyRemoteTranslationPort: TranslationPort {
 }
 
 private struct SimulatedNetworkOfflineError: Error {}
+
+private struct MockLocalTtsPlugin: LocalTtsPlugin {
+    let pluginId: String
+    let estimatedColdStartMs: Int
+    let isReady: Bool
+    let supportedLocales: [String]
+    let speakSucceeds: Bool
+
+    func speak(text: String, locale: String, rate: Float) async -> Bool {
+        speakSucceeds
+    }
+}
+
+private actor FallbackCallRecorder {
+    private(set) var called: Bool = false
+    func markCalled() { called = true }
+}
+
+private struct MockContextualVetter: ContextualReplacementVetter {
+    let vetterId: String
+    let isAvailable: Bool
+    let verdicts: [String: CandidateVerdict]
+    let shouldThrow: Bool
+
+    init(
+        vetterId: String,
+        isAvailable: Bool,
+        verdicts: [String: CandidateVerdict] = [:],
+        shouldThrow: Bool = false
+    ) {
+        self.vetterId = vetterId
+        self.isAvailable = isAvailable
+        self.verdicts = verdicts
+        self.shouldThrow = shouldThrow
+    }
+
+    func vetParagraph(
+        _ paragraph: String,
+        candidates: [SparseMatch]
+    ) async throws -> [String: CandidateVerdict] {
+        if shouldThrow {
+            throw SimulatedNetworkOfflineError()
+        }
+        return verdicts
+    }
+}
 
 private actor SpyAiHttpTransport: AiHttpTransport {
     private let handler: @Sendable (AiHttpRequest) async throws -> AiHttpResponse
